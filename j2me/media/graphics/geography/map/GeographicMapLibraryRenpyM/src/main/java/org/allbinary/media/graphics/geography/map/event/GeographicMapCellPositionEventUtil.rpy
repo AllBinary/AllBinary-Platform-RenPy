@@ -1,0 +1,57 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.event
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.media.graphics.geography.map.event:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_GeographicMapCellPositionEventUtil():
+
+
+
+        class GeographicMapCellPositionEventUtil:
+
+            def _init_fields(self) -> None:
+                if "geographicMapCellPositionEvent" not in vars(self): self.geographicMapCellPositionEvent: GeographicMapCellPositionEvent = None
+                self.geographicMapCellPositionEventHandler: GeographicMapCellPositionEventHandler = GeographicMapCellPositionEventHandler.getInstance()
+
+
+            def __init__(self, anyType: object) -> None:
+                from org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEvent import GeographicMapCellPositionEvent
+                from org.allbinary.graphics.CellPositionFactory import CellPositionFactory
+                __class__._init_fields(self)
+                self.geographicMapCellPositionEvent = GeographicMapCellPositionEvent(anyType, CellPositionFactory.getInstance().NONE)
+
+
+            # throws Exception
+            def update(self, geographicMapCellPositionTracking: GeographicMapCellPositionTracking) -> None:
+                from org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking import GeographicMapCellPositionTracking
+                self.geographicMapCellPositionEvent.setGeographicMapCellPosition(geographicMapCellPositionTracking.getCurrentGeographicMapCellPosition())
+                self.geographicMapCellPositionEventHandler.fireEvent(self.geographicMapCellPositionEvent)
+
+
+            # throws Exception
+            def remove(self, geographicMapCellPositionTracking: GeographicMapCellPositionTracking) -> None:
+                from org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking import GeographicMapCellPositionTracking
+                self.geographicMapCellPositionEvent.setGeographicMapCellPosition(geographicMapCellPositionTracking.getCurrentGeographicMapCellPosition())
+                self.geographicMapCellPositionEventHandler.fireRemoveEvent(self.geographicMapCellPositionEvent)
+        # from org.allbinary.graphics.CellPositionFactory import CellPositionFactory
+        # from org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking import GeographicMapCellPositionTracking
+        from org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEventHandler import GeographicMapCellPositionEventHandler
+        return locals()
+
+    jr_module("org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEventUtil", _jdefine_GeographicMapCellPositionEventUtil)
+

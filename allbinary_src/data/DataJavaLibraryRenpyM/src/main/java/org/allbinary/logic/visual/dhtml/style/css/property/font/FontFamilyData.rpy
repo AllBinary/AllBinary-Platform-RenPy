@@ -1,0 +1,50 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.style.css.property.font
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.logic.visual.dhtml.style.css.property.font:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_FontFamilyData():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class FontFamilyData:
+            instance: FontFamilyData = None
+
+            def _init_fields(self) -> None:
+                self.NAME: str = "FONT_FAMILY_NAME"
+                self.VALUE: str = "font-family"
+
+
+            @staticmethod
+            def getInstance() -> FontFamilyData:
+                return FontFamilyData.instance
+
+
+            def __init__(self) -> None:
+                __class__._init_fields(self)
+
+
+        def _FontFamilyData_instance() -> object:
+            return FontFamilyData()
+
+        lazy_static(FontFamilyData, "instance", _FontFamilyData_instance)
+        return locals()
+
+    jr_module("org.allbinary.logic.visual.dhtml.style.css.property.font.FontFamilyData", _jdefine_FontFamilyData)
+

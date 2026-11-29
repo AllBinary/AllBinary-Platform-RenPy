@@ -1,0 +1,56 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.opengles.renderer
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.graphics.opengles.renderer:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_AllBinaryRendererBase3():
+
+
+
+        class AllBinaryRendererBase3:
+
+            def _init_fields(self) -> None:
+                from org.allbinary.util.BasicArrayListD import BasicArrayListD
+                self.list_: BasicArrayList = BasicArrayListD()
+
+            def __init__(self) -> None:
+                __class__._init_fields(self)
+
+
+            # throws Exception
+            def update(self, gl: GL10) -> None:
+                from javax.microedition.khronos.opengles.GL10 import GL10
+                from org.allbinary.image.opengles.OpenGLESImage import OpenGLESImage
+                while self.list_.size() > 0:
+                    openGLESImage: OpenGLESImage = self.list_.removeAt(0)
+                    if openGLESImage is not None:
+                        openGLESImage.set(gl)
+
+
+            def add(self, image: Image) -> None:
+                from javax.microedition.lcdui.Image import Image
+                self.list_.add(image)
+        # from javax.microedition.khronos.opengles.GL10 import GL10
+        # from javax.microedition.lcdui.Image import Image
+        # from org.allbinary.image.opengles.OpenGLESImage import OpenGLESImage
+        # from org.allbinary.util.BasicArrayList import BasicArrayList
+        # from org.allbinary.util.BasicArrayListD import BasicArrayListD
+        return locals()
+
+    jr_module("org.allbinary.graphics.opengles.renderer.AllBinaryRendererBase3", _jdefine_AllBinaryRendererBase3)
+

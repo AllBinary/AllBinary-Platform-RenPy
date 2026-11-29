@@ -1,0 +1,56 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.globals
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.globals:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_UrlGlobalsViewFactory():
+
+
+
+        class UrlGlobalsViewFactory:
+
+
+            def __init__(self) -> None:
+                pass
+
+
+            @staticmethod
+            def getInstance() -> DomNodeInterface:
+                from org.allbinary.globals.UrlGlobalsView import UrlGlobalsView
+                from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
+                from org.allbinary.logic.communication.log.LogUtil import LogUtil
+                from org.allbinary.string.CommonStrings import CommonStrings
+                from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+                from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+                logUtil: LogUtil = LogUtil.getInstance()
+                try:
+                    return UrlGlobalsView()
+                except Exception as e:
+                    commonStrings: CommonStrings = CommonStrings.getInstance()
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR):
+                        logUtil.put(commonStrings.EXCEPTION, "GlobalsViewFactory", commonStrings.GET_INSTANCE, e)
+                    return None
+        # from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
+        # from org.allbinary.logic.communication.log.LogUtil import LogUtil
+        # from org.allbinary.string.CommonStrings import CommonStrings
+        # from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+        # from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        return locals()
+
+    jr_module("org.allbinary.globals.UrlGlobalsViewFactory", _jdefine_UrlGlobalsViewFactory)
+

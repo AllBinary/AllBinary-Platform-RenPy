@@ -1,0 +1,49 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.canvas
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.canvas:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_CustomGameMenuUtil():
+
+        from java.lang.JavaRuntimeStatic import java_predicate
+
+
+        class CustomGameMenuUtil:
+
+
+            @staticmethod
+            def add(canvas: MyCanvas) -> None:
+                from org.allbinary.AppletUtil import AppletUtil
+                from org.allbinary.J2MEUtil import J2MEUtil
+                from org.allbinary.game.commands.GameCommandsFactory import GameCommandsFactory
+                from org.allbinary.graphics.displayable.MyCanvas import MyCanvas
+                gameCommandsFactory: GameCommandsFactory = GameCommandsFactory.getInstance()
+                if AppletUtil.isAppletLoader(canvas):
+                    pass
+                elif java_predicate(J2MEUtil, "isHTML"):
+                    pass
+                else:
+                    canvas.addCommand(gameCommandsFactory.EXIT_COMMAND)
+        # from org.allbinary.AppletUtil import AppletUtil
+        # from org.allbinary.J2MEUtil import J2MEUtil
+        # from org.allbinary.game.commands.GameCommandsFactory import GameCommandsFactory
+        # from org.allbinary.graphics.displayable.MyCanvas import MyCanvas
+        return locals()
+
+    jr_module("org.allbinary.canvas.CustomGameMenuUtil", _jdefine_CustomGameMenuUtil)
+

@@ -1,0 +1,50 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.string
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.logic.string:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_ServletStrings():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class ServletStrings:
+            instance: ServletStrings = None
+
+            def _init_fields(self) -> None:
+                self.DOPOST: str = "doPost"
+                self.DOGET: str = "doGet"
+                self.REQUEST_EXCEPTION: str = "Request Failed"
+
+            def __init__(self) -> None:
+                __class__._init_fields(self)
+
+
+            @staticmethod
+            def getInstance() -> ServletStrings:
+                return ServletStrings.instance
+
+
+        def _ServletStrings_instance() -> object:
+            return ServletStrings()
+
+        lazy_static(ServletStrings, "instance", _ServletStrings_instance)
+        return locals()
+
+    jr_module("org.allbinary.logic.string.ServletStrings", _jdefine_ServletStrings)
+

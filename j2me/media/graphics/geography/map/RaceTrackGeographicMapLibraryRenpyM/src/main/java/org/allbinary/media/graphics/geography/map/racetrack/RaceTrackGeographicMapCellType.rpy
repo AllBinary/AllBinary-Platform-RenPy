@@ -1,0 +1,52 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.media.graphics.geography.map.racetrack:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_RaceTrackGeographicMapCellType():
+
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
+
+
+        @java_inherited_overloads
+        class RaceTrackGeographicMapCellType(GeographicMapCellType):
+            def _java_defaults(self):
+                vars(self).setdefault("name", None)
+                vars(self).setdefault("travelCost", 0)
+
+            def _init_fields(self) -> None:
+                if "name" not in vars(self): self.name: str = None
+                if "travelCost" not in vars(self): self.travelCost: int = 0
+
+
+            def __init__(self, name: str, type_: int, travelCost: int, reset: int) -> None:
+                __class__._java_defaults(self)
+                super().__init__(type_, reset)
+                __class__._init_fields(self)
+                self.name = name
+                self.travelCost = travelCost
+
+
+            def getTravelCost(self) -> int:
+                return self.travelCost
+        # from org.allbinary.string.CommonStrings import CommonStrings
+        return locals()
+
+    jr_module("org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType", _jdefine_RaceTrackGeographicMapCellType)
+

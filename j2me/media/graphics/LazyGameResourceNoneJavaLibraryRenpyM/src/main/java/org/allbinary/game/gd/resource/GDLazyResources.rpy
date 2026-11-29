@@ -1,0 +1,50 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.gd.resource
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.gd.resource:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_GDLazyResources():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class GDLazyResources:
+            instance: GDLazyResources = None
+
+            def _init_fields(self) -> None:
+                self.imageResourceWidthArray: list[int] = []
+                self.imageResourceHeightArray: list[int] = []
+                self.requiredResourcesBeforeLoadingArray: list[str] = []
+
+            def __init__(self) -> None:
+                __class__._init_fields(self)
+
+
+            @staticmethod
+            def getInstance() -> GDLazyResources:
+                return GDLazyResources.instance
+
+
+        def _GDLazyResources_instance() -> object:
+            return GDLazyResources()
+
+        lazy_static(GDLazyResources, "instance", _GDLazyResources_instance)
+        return locals()
+
+    jr_module("org.allbinary.game.gd.resource.GDLazyResources", _jdefine_GDLazyResources)
+

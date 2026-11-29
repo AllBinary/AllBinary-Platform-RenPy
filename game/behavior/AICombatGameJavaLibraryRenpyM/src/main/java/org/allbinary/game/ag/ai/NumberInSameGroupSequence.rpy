@@ -1,0 +1,65 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.ag.ai
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.ag.ai:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_NumberInSameGroupSequence():
+
+
+
+        class NumberInSameGroupSequence:
+
+            def _init_fields(self) -> None:
+                if "NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO" not in vars(self): self.NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO: int = None
+                if "NUMBER_ON_SAME_TEAM_SEQUENCE_ONE" not in vars(self): self.NUMBER_ON_SAME_TEAM_SEQUENCE_ONE: int = None
+                if "NUMBER_ON_SAME_TEAM_SEQUENCE_TWO" not in vars(self): self.NUMBER_ON_SAME_TEAM_SEQUENCE_TWO: int = None
+                if "NUMBER_ON_SAME_TEAM_SEQUENCE_THREE" not in vars(self): self.NUMBER_ON_SAME_TEAM_SEQUENCE_THREE: int = None
+                if "NUMBER_ON_SAME_TEAM_SEQUENCE_FOUR" not in vars(self): self.NUMBER_ON_SAME_TEAM_SEQUENCE_FOUR: int = None
+                if "NUMBER_ON_SAME_TEAM_SEQUENCE_FIVE" not in vars(self): self.NUMBER_ON_SAME_TEAM_SEQUENCE_FIVE: int = None
+                if "NUMBER_ON_SAME_TEAM_SEQUENCE_SIX" not in vars(self): self.NUMBER_ON_SAME_TEAM_SEQUENCE_SIX: int = None
+                if "NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN" not in vars(self): self.NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN: int = None
+                if "NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT" not in vars(self): self.NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT: int = None
+                if "NUMBER_ON_SAME_TEAM_SEQUENCE_NINE" not in vars(self): self.NUMBER_ON_SAME_TEAM_SEQUENCE_NINE: int = None
+                if "NUMBER_ON_SAME_TEAM_SEQUENCE" not in vars(self): self.NUMBER_ON_SAME_TEAM_SEQUENCE: list[int] = None
+
+
+            @staticmethod
+            def getInstance() -> NumberInSameGroupSequence:
+                return NumberInSameGroupSequence()
+
+
+            def __init__(self) -> None:
+                from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
+                __class__._init_fields(self)
+                smallIntegerSingletonFactory: SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
+                self.NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO = smallIntegerSingletonFactory.getAt(100)
+                self.NUMBER_ON_SAME_TEAM_SEQUENCE_ONE = smallIntegerSingletonFactory.getAt(101)
+                self.NUMBER_ON_SAME_TEAM_SEQUENCE_TWO = smallIntegerSingletonFactory.getAt(102)
+                self.NUMBER_ON_SAME_TEAM_SEQUENCE_THREE = smallIntegerSingletonFactory.getAt(103)
+                self.NUMBER_ON_SAME_TEAM_SEQUENCE_FOUR = smallIntegerSingletonFactory.getAt(104)
+                self.NUMBER_ON_SAME_TEAM_SEQUENCE_FIVE = smallIntegerSingletonFactory.getAt(105)
+                self.NUMBER_ON_SAME_TEAM_SEQUENCE_SIX = smallIntegerSingletonFactory.getAt(106)
+                self.NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN = smallIntegerSingletonFactory.getAt(107)
+                self.NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT = smallIntegerSingletonFactory.getAt(108)
+                self.NUMBER_ON_SAME_TEAM_SEQUENCE_NINE = smallIntegerSingletonFactory.getAt(109)
+                self.NUMBER_ON_SAME_TEAM_SEQUENCE = [self.NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO, self.NUMBER_ON_SAME_TEAM_SEQUENCE_ONE, self.NUMBER_ON_SAME_TEAM_SEQUENCE_THREE, self.NUMBER_ON_SAME_TEAM_SEQUENCE_FOUR, self.NUMBER_ON_SAME_TEAM_SEQUENCE_FIVE, self.NUMBER_ON_SAME_TEAM_SEQUENCE_SIX, self.NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN, self.NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT, self.NUMBER_ON_SAME_TEAM_SEQUENCE_NINE]
+        # from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
+        return locals()
+
+    jr_module("org.allbinary.game.ag.ai.NumberInSameGroupSequence", _jdefine_NumberInSameGroupSequence)
+

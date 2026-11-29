@@ -1,0 +1,56 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.configuration.persistance
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.configuration.persistance:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_GameDifficultyFactory():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class GameDifficultyFactory:
+            instance: GameDifficultyFactory = None
+
+            def _init_fields(self) -> None:
+                self.level: int = 0
+
+            def __init__(self) -> None:
+                __class__._init_fields(self)
+
+
+            @staticmethod
+            def getInstance() -> GameDifficultyFactory:
+                return GameDifficultyFactory.instance
+
+
+            def setLevel(self, level: int) -> None:
+                self.level = level
+
+
+            def getLevel(self) -> int:
+                return self.level
+
+
+        def _GameDifficultyFactory_instance() -> object:
+            return GameDifficultyFactory()
+
+        lazy_static(GameDifficultyFactory, "instance", _GameDifficultyFactory_instance)
+        return locals()
+
+    jr_module("org.allbinary.game.configuration.persistance.GameDifficultyFactory", _jdefine_GameDifficultyFactory)
+

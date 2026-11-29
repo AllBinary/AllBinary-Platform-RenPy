@@ -1,0 +1,57 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.drop
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.media.graphics.geography.map.drop:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_BaseDropCellPositionGenerator():
+
+        from org.allbinary.media.graphics.geography.map.drop.DropCellPositionGeneratorInterface import DropCellPositionGeneratorInterface
+
+
+        class BaseDropCellPositionGenerator(DropCellPositionGeneratorInterface):
+
+
+            def getName(self) -> str:
+                return __import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(self))
+
+
+            # throws Exception
+            def update(self, allBinaryGameLayerManager: AllBinaryGameLayerManager, geographicMapInterface: BasicGeographicMap) -> None:
+                from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
+                from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
+                pass
+
+
+            # throws Exception
+            def isDropAllowedAt(self, geographicMapCellPosition: GeographicMapCellPosition) -> bool:
+                from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
+                return True
+
+
+            # throws Exception
+            def processTick(self, allBinaryLayerManager: AllBinaryLayerManager) -> None:
+                from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
+                pass
+        # from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
+        # from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
+        # from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
+        # from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
+        return locals()
+
+    jr_module("org.allbinary.media.graphics.geography.map.drop.BaseDropCellPositionGenerator", _jdefine_BaseDropCellPositionGenerator)
+

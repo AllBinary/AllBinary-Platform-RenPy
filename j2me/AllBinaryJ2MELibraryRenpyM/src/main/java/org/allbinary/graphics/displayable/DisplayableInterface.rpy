@@ -1,0 +1,55 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.displayable
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.graphics.displayable:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_DisplayableInterface():
+
+
+
+        # Java interface
+        class DisplayableInterface:
+
+
+            def addCommand(self, cmd: Command) -> None:
+                from javax.microedition.lcdui.Command import Command
+                raise NotImplementedError()
+
+
+            def getHeight(self) -> int:
+                raise NotImplementedError()
+
+
+            def getWidth(self) -> int:
+                raise NotImplementedError()
+
+
+            def removeCommand(self, cmd: Command) -> None:
+                from javax.microedition.lcdui.Command import Command
+                raise NotImplementedError()
+
+
+            def setCommandListener(self, l: CommandListener) -> None:
+                from javax.microedition.lcdui.CommandListener import CommandListener
+                raise NotImplementedError()
+        # from javax.microedition.lcdui.Command import Command
+        # from javax.microedition.lcdui.CommandListener import CommandListener
+        return locals()
+
+    jr_module("org.allbinary.graphics.displayable.DisplayableInterface", _jdefine_DisplayableInterface)
+

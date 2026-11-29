@@ -1,0 +1,83 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.globals
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.globals:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_AppUrlGlobals():
+
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        import threading
+        from java.lang.JavaRuntimeStatic import lazy_static
+        from org.allbinary.globals.UrlGlobalsInterface import UrlGlobalsInterface
+
+
+        #implements
+        @java_inherited_overloads
+        class AppUrlGlobals(UrlGlobalsInterface):
+            NULL_APP_URL_GLOBALS: AppUrlGlobals = None
+            _lock = threading.RLock()
+            def _java_defaults(self):
+                vars(self).setdefault("path", None)
+
+            def _init_fields(self) -> None:
+                from org.allbinary.logic.string.StringUtil import StringUtil
+                self.path: str = StringUtil.getInstance().EMPTY_STRING
+
+            def __init__(self) -> None:
+                __class__._java_defaults(self)
+                super().__init__()
+                __class__._init_fields(self)
+
+
+            def isTestingMode(self) -> bool:
+                return False
+
+
+            def getWebappPath(self) -> str:
+                return self.path
+
+
+            def setWebappPath(self, path: str) -> None:
+                with self._lock:
+                    return __class__.__dict__["_setWebappPath_unlocked"].__get__(self, __class__)(path)
+
+            def _setWebappPath_unlocked(self, path: str) -> None:
+                self.path = path
+                if not (self.path.endswith("\\") or self.path.endswith("/")):
+                    self.path = self.path + "\\"
+
+
+            def getTestHtmlPath(self) -> str:
+                from org.allbinary.logic.string.StringUtil import StringUtil
+                return StringUtil.getInstance().EMPTY_STRING
+
+
+            # throws Exception
+            def getMainPath(self) -> str:
+                return self.path
+        # from org.allbinary.logic.string.StringUtil import StringUtil
+
+
+        def _AppUrlGlobals_NULL_APP_URL_GLOBALS() -> object:
+            return AppUrlGlobals()
+
+        lazy_static(AppUrlGlobals, "NULL_APP_URL_GLOBALS", _AppUrlGlobals_NULL_APP_URL_GLOBALS)
+        return locals()
+
+    jr_module("org.allbinary.globals.AppUrlGlobals", _jdefine_AppUrlGlobals)
+

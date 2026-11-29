@@ -1,0 +1,45 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.score
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.score:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_NullHighScoresSingletonFactory():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class NullHighScoresSingletonFactory:
+            SINGLETON: HighScores = None
+
+
+            @staticmethod
+            def getInstance() -> HighScores:
+                return NullHighScoresSingletonFactory.SINGLETON
+        # from org.allbinary.string.CommonStrings import CommonStrings
+
+
+        def _NullHighScoresSingletonFactory_SINGLETON() -> object:
+            from org.allbinary.game.score.HighScores import HighScores
+            from org.allbinary.string.CommonStrings import CommonStrings
+            return HighScores(CommonStrings.getInstance().LOADING, "High Scores Not Loaded", CommonStrings.getInstance().PERIODS)
+
+        lazy_static(NullHighScoresSingletonFactory, "SINGLETON", _NullHighScoresSingletonFactory_SINGLETON)
+        return locals()
+
+    jr_module("org.allbinary.game.score.NullHighScoresSingletonFactory", _jdefine_NullHighScoresSingletonFactory)
+

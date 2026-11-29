@@ -1,0 +1,59 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.displayable.event
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.graphics.displayable.event:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_DisplayChangeEventHandler():
+
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import lazy_static
+        from org.allbinary.logic.util.event.handler.BasicEventHandler import BasicEventHandler
+
+
+        @java_inherited_overloads
+        class DisplayChangeEventHandler(BasicEventHandler):
+            SINGLETON: DisplayChangeEventHandler = None
+
+
+            @staticmethod
+            def getInstance() -> DisplayChangeEventHandler:
+                return DisplayChangeEventHandler.SINGLETON
+
+
+            def __init__(self) -> None:
+                super().__init__()
+
+
+            # throws Exception
+            def process(self, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) -> None:
+                from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+                from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
+                displayChangeEventListener: DisplayChangeEventListener = (eventListenerInterface)
+                displayChangeEventListener.onDisplayChangeEvent(eventObject)
+        # from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+        # from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
+
+
+        def _DisplayChangeEventHandler_SINGLETON() -> object:
+            return DisplayChangeEventHandler()
+
+        lazy_static(DisplayChangeEventHandler, "SINGLETON", _DisplayChangeEventHandler_SINGLETON)
+        return locals()
+
+    jr_module("org.allbinary.graphics.displayable.event.DisplayChangeEventHandler", _jdefine_DisplayChangeEventHandler)
+

@@ -1,0 +1,42 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.advertisement.area
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.business.advertisement.area:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_AdvertisementAreaConstraintsInterface():
+
+
+
+        # Java interface
+        class AdvertisementAreaConstraintsInterface:
+
+
+            def getDisplayInBrowserContraints(self) -> DisplayInBrowserContraintsInterface:
+                from org.allbinary.logic.control.contraints.display.browser.DisplayInBrowserContraintsInterface import DisplayInBrowserContraintsInterface
+                raise NotImplementedError()
+
+
+            def getTwoDimensionContraints(self) -> TwoDimensionalConstraintInterface:
+                from org.allbinary.logic.control.contraints.size.TwoDimensionalConstraintInterface import TwoDimensionalConstraintInterface
+                raise NotImplementedError()
+        # from org.allbinary.logic.control.contraints.display.browser.DisplayInBrowserContraintsInterface import DisplayInBrowserContraintsInterface
+        # from org.allbinary.logic.control.contraints.size.TwoDimensionalConstraintInterface import TwoDimensionalConstraintInterface
+        return locals()
+
+    jr_module("org.allbinary.business.advertisement.area.AdvertisementAreaConstraintsInterface", _jdefine_AdvertisementAreaConstraintsInterface)
+

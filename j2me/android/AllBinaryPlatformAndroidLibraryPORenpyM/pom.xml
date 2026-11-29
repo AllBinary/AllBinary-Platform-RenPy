@@ -1,0 +1,53 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>AllBinaryPlatformAndroidLibraryPOMRenpy</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>AllBinaryPlatformAndroidLibraryPOMRenpy</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+
+
+    <modules>
+
+        <module>../../../j2me/AndroidBaseJavaLibraryRenpyM</module>
+        <module>../../../j2me/input/platform/android/GameInputAndroidBaseJavaLibraryRenpyM</module>
+        <module>../../../j2me/android/AndroidThroughAPI4JavaLibraryRenpyM</module>
+        <module>../../../j2me/android/AndroidAPI5AndUpJavaLibraryRenpyM</module>
+        <module>../../../j2me/android/AndroidAPI16UpTo19JavaLibraryRenpyM</module>        
+        <module>../../../j2me/android/AndroidAPI19UpTo29JavaLibraryRenpyM</module>
+        
+        <module>../../../j2me/input/android/MotionInputAndroidJavaLibraryRenpyM</module>
+        <module>../../../j2me/input/android/MotionInputAPI5AndUpAndroidJavaLibraryRenpyM</module>
+        <module>../../../j2me/input/android/MotionInputThroughAPI4AndroidJavaLibraryRenpyM</module>
+        
+<!--        <module>../j2me/input/android/MotionInputAndroidxAPI21OnUpDynamicJavaLibraryRenpyM</module>-->
+        <module>../../../j2me/input/android/MotionInputAndroidDynamicJavaLibraryRenpyM</module>
+
+        <module>../../../j2me/android/AndroidAPI3AndUpJavaLibraryRenpyM</module>
+        <module>../../../j2me/FullScreenAndroidJavaLibraryRenpyM</module>
+        
+                
+        <module>../../../j2me/AndroidToJ2MELibraryRenpyM</module>
+                
+    </modules>
+
+</project>
+

@@ -1,0 +1,71 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.input
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.input:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_Input():
+
+
+
+        class Input:
+
+            def _init_fields(self) -> None:
+                from org.allbinary.logic.string.StringUtil import StringUtil
+                if "id" not in vars(self): self.id: int = 0
+                self.name: str = StringUtil.getInstance().EMPTY_STRING
+
+
+            def __init__(self, id: int, name: str) -> None:
+                __class__._init_fields(self)
+                self.setId(id)
+                self.setName(name)
+
+
+            def getId(self) -> int:
+                return self.id
+
+
+            def setId(self, key: int) -> None:
+                self.id = key
+
+
+            def getName(self) -> str:
+                return self.name
+
+
+            def setName(self, keyName: str) -> None:
+                self.name = keyName
+
+
+            def toString(self) -> str:
+                from org.allbinary.logic.string.StringMaker import StringMaker
+                stringBuffer: StringMaker = StringMaker()
+                stringBuffer.append("Name: ")
+                stringBuffer.append(self.getName())
+                stringBuffer.append(" Id: ")
+                stringBuffer.appendint(self.getId())
+                return str(stringBuffer)
+
+            def __str__(self) -> str:
+                return self.toString()
+        # from org.allbinary.logic.string.StringMaker import StringMaker
+        # from org.allbinary.logic.string.StringUtil import StringUtil
+        return locals()
+
+    jr_module("org.allbinary.game.input.Input", _jdefine_Input)
+

@@ -1,0 +1,54 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.layer:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_VehicleProperties():
+
+
+
+        class VehicleProperties:
+
+            def _init_fields(self) -> None:
+                if "velocityProperties" not in vars(self): self.velocityProperties: VelocityProperties = None
+                if "vehicleFrictionProperties" not in vars(self): self.vehicleFrictionProperties: VehicleFrictionProperties = None
+
+
+            def __init__(self, velocityProperties: VelocityProperties, vehicleFrictionProperties: VehicleFrictionProperties) -> None:
+                from org.allbinary.game.physics.velocity.VelocityProperties import VelocityProperties
+                __class__._init_fields(self)
+                self.velocityProperties = velocityProperties
+                self.vehicleFrictionProperties = vehicleFrictionProperties
+
+
+            def getVehicleFrictionProperties(self) -> VehicleFrictionProperties:
+                return self.vehicleFrictionProperties
+
+
+            def setVehicleFrictionProperties(self, vehicleFrictionProperties: VehicleFrictionProperties) -> None:
+                self.vehicleFrictionProperties = vehicleFrictionProperties
+
+
+            def getVelocityProperties(self) -> VelocityProperties:
+                from org.allbinary.game.physics.velocity.VelocityProperties import VelocityProperties
+                return self.velocityProperties
+        # from org.allbinary.game.physics.velocity.VelocityProperties import VelocityProperties
+        return locals()
+
+    jr_module("org.allbinary.game.layer.VehicleProperties", _jdefine_VehicleProperties)
+

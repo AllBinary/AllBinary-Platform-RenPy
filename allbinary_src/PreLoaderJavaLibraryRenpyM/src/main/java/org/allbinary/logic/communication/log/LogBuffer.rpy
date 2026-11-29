@@ -1,0 +1,54 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.log
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.logic.communication.log:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_LogBuffer():
+
+
+
+        class LogBuffer:
+
+            def _init_fields(self) -> None:
+                self.logUtil: LogUtil = LogUtil.getInstance()
+                if "logEntryVector" not in vars(self): self.logEntryVector: BasicArrayList = None
+
+
+            def __init__(self) -> None:
+                from org.allbinary.util.BasicArrayListD import BasicArrayListD
+                __class__._init_fields(self)
+                self.logEntryVector = BasicArrayListD()
+
+
+            def add(self, log: Log) -> None:
+                self.logEntryVector.add(log)
+
+
+            def logAll(self) -> None:
+                size: int = self.logEntryVector.size()
+                for index in range(0, size):
+                    log: Log = self.logEntryVector.get(index)
+                    self.logUtil.putL(log)
+        # from org.allbinary.util.BasicArrayList import BasicArrayList
+        # from org.allbinary.util.BasicArrayListD import BasicArrayListD
+        # from org.allbinary.logic.StdUtil import StdUtil
+        from org.allbinary.logic.communication.log.LogUtil import LogUtil
+        return locals()
+
+    jr_module("org.allbinary.logic.communication.log.LogBuffer", _jdefine_LogBuffer)
+

@@ -1,0 +1,50 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.control.validate
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.logic.control.validate:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_ValidatorBaseInterface():
+
+
+
+        # Java interface
+        class ValidatorBaseInterface:
+
+
+            def isValid(self) -> bool:
+                raise NotImplementedError()
+
+
+            def validationInfo(self) -> str:
+                raise NotImplementedError()
+
+
+            def toHashtable(self) -> ABHashtable[object, object]:
+                from org.allbinary.util.ABHashtable import ABHashtable
+                raise NotImplementedError()
+
+
+            def toList(self) -> BasicArrayList:
+                from org.allbinary.util.BasicArrayList import BasicArrayList
+                raise NotImplementedError()
+        # from org.allbinary.util.ABHashtable import ABHashtable
+        # from org.allbinary.util.BasicArrayList import BasicArrayList
+        return locals()
+
+    jr_module("org.allbinary.logic.control.validate.ValidatorBaseInterface", _jdefine_ValidatorBaseInterface)
+

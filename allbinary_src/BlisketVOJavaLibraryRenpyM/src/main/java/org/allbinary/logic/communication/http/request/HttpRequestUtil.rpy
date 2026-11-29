@@ -1,0 +1,64 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http.request
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.logic.communication.http.request:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_HttpRequestUtil():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class HttpRequestUtil:
+            instance: HttpRequestUtil = None
+
+
+            @staticmethod
+            def getInstance() -> HttpRequestUtil:
+                return HttpRequestUtil.instance
+
+
+            def __init__(self) -> None:
+                pass
+
+
+            def getLastSeparatorIndex(self, requestPath: str) -> int:
+                from org.allbinary.logic.io.path.AbPathData import AbPathData
+                beginIndex: int = requestPath.rfind(AbPathData.getInstance().SEPARATOR)
+                if beginIndex < 0:
+                    beginIndex = requestPath.rfind("\\")
+                return beginIndex
+
+
+            # throws Exception
+            def generateFileName(self, requestPath: str) -> str:
+                beginIndex: int = self.getLastSeparatorIndex(requestPath)
+                if beginIndex < 0:
+                    return requestPath
+                else:
+                    return requestPath[beginIndex + 1:]
+        # from org.allbinary.logic.io.path.AbPathData import AbPathData
+
+
+        def _HttpRequestUtil_instance() -> object:
+            return HttpRequestUtil()
+
+        lazy_static(HttpRequestUtil, "instance", _HttpRequestUtil_instance)
+        return locals()
+
+    jr_module("org.allbinary.logic.communication.http.request.HttpRequestUtil", _jdefine_HttpRequestUtil)
+

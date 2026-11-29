@@ -1,0 +1,42 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.configuration.persistance
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.configuration.persistance:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_NullRecordComparator():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+        from javax.microedition.rms.RecordComparator import RecordComparator
+
+
+        class NullRecordComparator(RecordComparator):
+            NULL_RECORD_COMPARATOR: NullRecordComparator = None
+
+
+            def compare(self, rec1: list[int], rec2: list[int]) -> int:
+                return 0
+
+
+        def _NullRecordComparator_NULL_RECORD_COMPARATOR() -> object:
+            return NullRecordComparator()
+
+        lazy_static(NullRecordComparator, "NULL_RECORD_COMPARATOR", _NullRecordComparator_NULL_RECORD_COMPARATOR)
+        return locals()
+
+    jr_module("org.allbinary.game.configuration.persistance.NullRecordComparator", _jdefine_NullRecordComparator)
+

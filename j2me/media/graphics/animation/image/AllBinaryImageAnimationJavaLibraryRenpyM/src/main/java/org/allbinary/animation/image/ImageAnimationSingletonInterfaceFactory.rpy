@@ -1,0 +1,43 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.animation.image
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.animation.image:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_ImageAnimationSingletonInterfaceFactory():
+
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from org.allbinary.animation.SingletonAnimationInterfaceFactory import SingletonAnimationInterfaceFactory
+
+
+        @java_inherited_overloads
+        class ImageAnimationSingletonInterfaceFactory(SingletonAnimationInterfaceFactory):
+
+
+            def __init__(self, animationInterface: Animation, width: int, height: int) -> None:
+                from org.allbinary.animation.image.ImageAnimation import ImageAnimation
+                from org.allbinary.animation.Animation import Animation
+                from org.allbinary.animation.AnimationBehavior import AnimationBehavior
+                from org.allbinary.image.AnimationFrameToImageUtil import AnimationFrameToImageUtil
+                super().__init__(ImageAnimation(AnimationFrameToImageUtil.getInstance().getInstanceWH(width, height, animationInterface), AnimationBehavior.getInstance()))
+        # from org.allbinary.animation.Animation import Animation
+        # from org.allbinary.animation.AnimationBehavior import AnimationBehavior
+        # from org.allbinary.image.AnimationFrameToImageUtil import AnimationFrameToImageUtil
+        return locals()
+
+    jr_module("org.allbinary.animation.image.ImageAnimationSingletonInterfaceFactory", _jdefine_ImageAnimationSingletonInterfaceFactory)
+

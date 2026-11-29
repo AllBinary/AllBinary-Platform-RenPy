@@ -1,0 +1,41 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.view
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.view:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_CenterStaticViewPositionFactory():
+
+
+
+        class CenterStaticViewPositionFactory:
+
+
+            def __init__(self) -> None:
+                pass
+
+
+            def getInstance(self, z: int) -> ViewPositionBase:
+                from org.allbinary.view.StaticViewPosition import StaticViewPosition
+                from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
+                displayInfoSingleton: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
+                return StaticViewPosition((displayInfoSingleton.getLastWidth() >> 1), (displayInfoSingleton.getLastHeight() >> 1), z)
+        # from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
+        return locals()
+
+    jr_module("org.allbinary.view.CenterStaticViewPositionFactory", _jdefine_CenterStaticViewPositionFactory)
+

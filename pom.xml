@@ -1,0 +1,71 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.allbinary</groupId>
+  <artifactId>AllBinaryPlatformPOMRenpy</artifactId>
+  <packaging>pom</packaging>
+  <!-- AllBinary Platform Version Start -->
+  <version>1.0.0-SNAPSHOT</version>
+  <!-- AllBinary Platform Version End -->
+
+  <name>AllBinaryPlatformPOMRenpy</name>
+  <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+        <module>../work_cpp/j2me/AvianNativeForJ2SELibraryM</module>
+        <module>../workrenpy/j2me/NativeJ2SEForRenpyLibraryRenpyM</module>
+
+        <!--
+        -->
+        <module>../working_thirdpartyrenpy/embedded/j2me/microemulator/2_0_4/microemu-cldcRenpy</module>
+        <module>../working_thirdpartyrenpy/embedded/j2me/microemulator/2_0_4/microemu-midpRenpy</module>
+        <module>../working_thirdpartyrenpy/embedded/j2me/microemulator/2_0_4/microemu-extensions/microemu-jsr-135Renpy</module>
+        
+        <module>./j2me/AllBinaryBaseLibraryPORenpyM</module>
+        <module>./j2me/AllBinaryJ2MELibraryRenpyP</module>
+        <module>./AllBinaryPersistenceLibraryRenpyP</module>
+
+        <!--<module>./automation/InputAutomationToolsRenpyP</module>-->
+        <module>./graphics/GraphicsToolsRenpyP</module>
+        <!--<module>./allbinary_src/FreeblisketJavaLibraryRenpyP</module>-->
+        <module>./j2me/games/platform/AllBinaryOnAllPlatformsJavaLibraryRenpyP</module>
+
+        <!--
+        <module>./j2me/media/graphics/animation/image/AllBinaryHTMLImageAnimationRotationJavaLibraryRenpyM</module>
+        <module>./j2me/media/graphics/animation/image/AllBinaryHTML2ImageAnimationRotationJavaLibraryRenpyM</module>
+        -->
+        <!--<module>./j2me/media/graphics/animation/image/AllBinaryJ2SEImageAnimationRotationJavaLibraryRenpyM</module>-->
+        <!--<module>./j2me/games/Resources/sounds/release/GameSoundsJ2SEOggResourcesJavaLibraryRenpyM</module>-->
+        <!--<module>./graphics/opengl/AllBinaryJOGLResourcesJavaLibraryRenpyM</module>-->
+
+    </modules>
+
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+
+
+</dependencies>
+</project>
+

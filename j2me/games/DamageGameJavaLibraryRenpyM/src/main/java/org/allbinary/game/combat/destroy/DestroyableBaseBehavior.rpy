@@ -1,0 +1,58 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.combat.destroy
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.combat.destroy:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_DestroyableBaseBehavior():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+        from org.allbinary.game.combat.destroy.DestroyableInterface import DestroyableInterface
+
+
+        class DestroyableBaseBehavior(DestroyableInterface):
+            instance: DestroyableBaseBehavior = None
+
+
+            @staticmethod
+            def getInstance() -> DestroyableBaseBehavior:
+                return DestroyableBaseBehavior.instance
+
+
+            def getName(self) -> str:
+                return __import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(self))
+
+
+            # throws Exception
+            def isDestroyed(self) -> bool:
+                from org.allbinary.string.CommonStrings import CommonStrings
+                raise Exception(CommonStrings.getInstance().NOT_IMPLEMENTED)
+
+
+            def setDestroyed(self, destroyed: bool) -> None:
+                pass
+        # from org.allbinary.string.CommonStrings import CommonStrings
+
+
+        def _DestroyableBaseBehavior_instance() -> object:
+            return DestroyableBaseBehavior()
+
+        lazy_static(DestroyableBaseBehavior, "instance", _DestroyableBaseBehavior_instance)
+        return locals()
+
+    jr_module("org.allbinary.game.combat.destroy.DestroyableBaseBehavior", _jdefine_DestroyableBaseBehavior)
+

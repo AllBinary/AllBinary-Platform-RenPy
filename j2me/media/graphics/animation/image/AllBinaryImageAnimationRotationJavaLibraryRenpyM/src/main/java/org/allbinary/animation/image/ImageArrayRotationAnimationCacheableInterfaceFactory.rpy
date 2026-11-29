@@ -1,0 +1,40 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.animation.image
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.animation.image:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_ImageArrayRotationAnimationCacheableInterfaceFactory():
+
+        from org.allbinary.logic.util.cache.CacheableInterfaceFactoryInterface import CacheableInterfaceFactoryInterface
+
+
+        class ImageArrayRotationAnimationCacheableInterfaceFactory(CacheableInterfaceFactoryInterface):
+
+
+            # throws Exception
+            def getInstance(self, key: object) -> CacheableInterface:
+                from org.allbinary.animation.image.ImageArrayRotationAnimationCacheable import ImageArrayRotationAnimationCacheable
+                from org.allbinary.animation.AnimationBehavior import AnimationBehavior
+                from org.allbinary.logic.util.cache.CacheableInterface import CacheableInterface
+                return ImageArrayRotationAnimationCacheable(key, AnimationBehavior.getInstance())
+        # from org.allbinary.animation.AnimationBehavior import AnimationBehavior
+        # from org.allbinary.logic.util.cache.CacheableInterface import CacheableInterface
+        return locals()
+
+    jr_module("org.allbinary.animation.image.ImageArrayRotationAnimationCacheableInterfaceFactory", _jdefine_ImageArrayRotationAnimationCacheableInterfaceFactory)
+

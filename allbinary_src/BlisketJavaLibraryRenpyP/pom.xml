@@ -1,0 +1,148 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary.business</groupId>
+    <artifactId>BlisketJavaLibraryPRenpy</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>BlisketJavaLibraryPRenpy</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+
+    
+    </dependencies>
+    <modules>
+
+        <!--
+        <module>../../j2me/AllBinaryJ2MELibraryP</module>
+        -->
+        <!--
+        <module>../data/DataJavaLibraryRenpyM</module>
+        -->
+
+        <module>../licensing/TestServiceClientInfoJavaLibraryRenpyM</module>        
+
+        <module>../data/DataTableInterfacesRenpyM</module>
+        
+        <module>../QueueJavaLibraryRenpyM</module>
+        
+        <!--
+        <module>../TokenizerJavaLibraryRenpyM</module>
+        -->
+
+        <module>../logging/LogConfigTypeFreeblisketJavaLibraryRenpyM</module>
+
+        <module>../JavaUtilLibraryRenpyM</module>
+        <module>../NullInitInfoJavaLibraryRenpyM</module>        
+        <module>../InitInfoJavaLibraryRenpyM</module>
+        <module>../PreLoaderHttpJavaLibraryRenpyM</module>
+        
+        <module>../TagsBaseJavaLibraryRenpyM</module>
+        <module>../CustomLoaderJavaLibraryRenpyM</module>
+        
+        <!--
+        <module>../logic/data/file/FileJ2SEJavaLibraryRenpyM</module>
+        <module>../logic/data/file/FileJavaLibraryRenpyM</module>
+        -->
+
+        <module>../data/SQLAllBinaryJavaLibraryRenpyM</module>
+
+        <!--
+        <module>../licensing/FileLicenseInitInfoJavaLibraryRenpyM</module>
+        -->
+
+        <module>../DocumentObjectModelJavaLibraryRenpyM</module>
+
+        <module>../VisualStyleJavaLibraryRenpyM</module>
+
+        <module>../ConfigurationJavaLibraryRenpyM</module>
+
+        <module>../VisualTransformBaseJavaLibraryRenpyM</module>
+
+        <module>../CategoryBaseJavaLibraryRenpyM</module>
+        <module>../CategoryJavaLibraryRenpyM</module>
+
+        <module>../UserJavaLibraryRenpyM</module>
+
+        <module>../PaymentGatewayBaseJavaLibraryRenpyM</module>
+
+        <module>../data/vo/EntitiesBlisketVOJavaLibraryRenpyM</module>
+        <module>../PaymentGatewayJavaLibraryRenpyM</module>
+        <module>../data/vo/EntitiesOrderHistoryVOJavaLibraryRenpyM</module>
+        <module>../data/vo/EntityPaymentGatewayVOJavaLibraryRenpyM</module>
+        <module>../data/vo/EntityStoreFrontVOJavaLibraryRenpyM</module>
+
+        <module>../data/EntitiesBlisketBaseInterfacesJavaLibraryRenpyM</module>
+        <module>../data/EntitiesBlisketBaseJavaLibraryRenpyM</module>
+        
+        <module>../data/EntitiesAdvertisementBaseJavaLibraryRenpyM</module>
+        <module>../data/EntityOrderHistoryJavaLibraryRenpyM</module>
+        <module>../data/EntityPaymentGatewayJavaLibraryRenpyM</module>
+        <module>../data/EntityVisualTransformJavaLibraryRenpyM</module>
+        <module>../data/EntityUserJavaLibraryRenpyM</module>
+        <module>../data/EntityWorkflowJavaLibraryRenpyM</module>
+
+        <module>../SMTPConfigurationJavaLibraryRenpyM</module>
+        <module>../SMTPBaseJavaLibraryRenpyM</module>
+
+        <module>../VisualTransformJavaLibraryRenpyM</module>
+
+        <module>../../replace_these_stub_projects/allbinary_src/YourRuntimeEnvironmentJavaLibraryRenpyM</module>
+        <module>../GatewayJavaLibraryRenpyM</module>
+        
+        <module>../WorkflowBaseJavaLibraryRenpyM</module>
+        <module>../WorkflowJavaLibraryRenpyM</module>
+
+        <module>../IdGeneratorUsingFilesJavaLibraryRenpyM</module>
+        <module>../BlisketPreVOJavaLibraryRenpyM</module>
+
+        <!-- 
+        EntitiesOrderHistoryVOJavaLibrary
+        UserJavaLibrary
+        -->
+        
+        <module>../BlisketVOJavaLibraryRenpyM</module>
+
+        <module>../UserCommerceJavaLibraryRenpyM</module>
+
+        <module>../CustomizerValidatorsJavaLibraryRenpyM</module>
+
+        <!-- 
+        AllBinaryCacheForShiftOneJavaLibrary
+        AllBinaryJSECacheJavaLibrary
+        ColorJavaLibrary
+        ImageJavaLibrary
+        -->
+        
+        <module>../logic/data/file/FileMediaJ2SEJavaLibraryRenpyM</module>
+        <module>../BlisketBaseJavaLibraryRenpyM</module>
+
+        <module>../logging/LoggingGAEAllRenpyM</module>
+        <module>../BlisketJavaLibraryRenpyM</module>
+        
+    </modules>
+
+</project>
+

@@ -1,0 +1,45 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.image
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.media.image:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_ImageSwtUtil():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class ImageSwtUtil:
+            instance: ImageSwtUtil = None
+
+
+            @staticmethod
+            def getInstance() -> ImageSwtUtil:
+                return ImageSwtUtil.instance
+        # from org.eclipse.swt.graphics.Color import Color
+        # from org.eclipse.swt.graphics.RGB import RGB
+        # from org.microemu.app.BareMain import BareMain
+
+
+        def _ImageSwtUtil_instance() -> object:
+            return ImageSwtUtil()
+
+        lazy_static(ImageSwtUtil, "instance", _ImageSwtUtil_instance)
+        return locals()
+
+    jr_module("org.allbinary.media.image.ImageSwtUtil", _jdefine_ImageSwtUtil)
+

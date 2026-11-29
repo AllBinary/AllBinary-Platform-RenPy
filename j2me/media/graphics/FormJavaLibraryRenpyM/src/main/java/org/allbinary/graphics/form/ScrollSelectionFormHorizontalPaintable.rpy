@@ -1,0 +1,53 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.form
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.graphics.form:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_ScrollSelectionFormHorizontalPaintable():
+
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from org.allbinary.graphics.form.ItemIndexPaintable import ItemIndexPaintable
+
+
+        @java_inherited_overloads
+        class ScrollSelectionFormHorizontalPaintable(ItemIndexPaintable):
+            def _java_defaults(self):
+                vars(self).setdefault("scrollSelectionForm", None)
+
+            def _init_fields(self) -> None:
+                if "scrollSelectionForm" not in vars(self): self.scrollSelectionForm: ScrollSelectionForm = None
+
+
+            def __init__(self, scrollSelectionForm: ScrollSelectionForm) -> None:
+                __class__._java_defaults(self)
+                super().__init__()
+                __class__._init_fields(self)
+                self.scrollSelectionForm = scrollSelectionForm
+
+
+            # throws Exception
+            def paint(self, graphics: Graphics, index: int, item: ABCustomItem, dx: int, dy: int) -> int:
+                from javax.microedition.lcdui.Graphics import Graphics
+                from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
+                return self.scrollSelectionForm.paintItemHorizontal(graphics, index, item, dx, dy)
+        # from javax.microedition.lcdui.Graphics import Graphics
+        # from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
+        return locals()
+
+    jr_module("org.allbinary.graphics.form.ScrollSelectionFormHorizontalPaintable", _jdefine_ScrollSelectionFormHorizontalPaintable)
+

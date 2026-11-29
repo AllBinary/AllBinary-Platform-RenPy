@@ -1,0 +1,43 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.java.anyType.clazz.loader
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.logic.java.anyType.clazz.loader:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_ClassLoaderUtil():
+
+        from java.lang.ClassLoader import ClassLoader
+
+
+        class ClassLoaderUtil:
+
+
+            def __init__(self) -> None:
+                pass
+
+
+            # throws Exception
+            @staticmethod
+            def getName(anyType: object) -> str:
+                classLoader: ClassLoader = __import__("java.lang.ClassLoader", fromlist=["ClassLoader"]).ClassLoader.getSystemClassLoader()
+                if classLoader is not None:
+                    return "ClassLoader: " + __import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(classLoader))
+                raise Exception("Unable to get ClassLoader")
+        return locals()
+
+    jr_module("org.allbinary.logic.java.anyType.clazz.loader.ClassLoaderUtil", _jdefine_ClassLoaderUtil)
+

@@ -1,0 +1,58 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.layer:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_LinePathRelativeAnimation():
+
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import lazy_static
+        from org.allbinary.game.layer.LinePathAnimation import LinePathAnimation
+
+
+        @java_inherited_overloads
+        class LinePathRelativeAnimation(LinePathAnimation):
+            instanceC: LinePathRelativeAnimation = None
+
+            def __init__(self) -> None:
+                super().__init__()
+
+
+            @staticmethod
+            def getInstance() -> LinePathAnimation:
+                return LinePathRelativeAnimation.instanceC
+
+
+            def paint(self, graphics: Graphics, point: GPoint, nextPoint: GPoint, tiledLayer: Layer) -> None:
+                from javax.microedition.lcdui.Graphics import Graphics
+                from org.allbinary.graphics.GPoint import GPoint
+                from org.allbinary.layer.Layer import Layer
+                graphics.drawLine(nextPoint.getX() - tiledLayer.getXP(), nextPoint.getY() - tiledLayer.getYP(), point.getX() - tiledLayer.getXP(), point.getY() - tiledLayer.getYP())
+        # from javax.microedition.lcdui.Graphics import Graphics
+        # from org.allbinary.graphics.GPoint import GPoint
+        # from org.allbinary.layer.Layer import Layer
+
+
+        def _LinePathRelativeAnimation_instanceC() -> object:
+            return LinePathRelativeAnimation()
+
+        lazy_static(LinePathRelativeAnimation, "instanceC", _LinePathRelativeAnimation_instanceC)
+        return locals()
+
+    jr_module("org.allbinary.game.layer.LinePathRelativeAnimation", _jdefine_LinePathRelativeAnimation)
+

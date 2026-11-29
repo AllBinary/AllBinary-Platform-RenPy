@@ -1,0 +1,55 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2002 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.data.tables.generator
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.data.tables.generator:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_IdGeneratorEntityInterface():
+
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from org.allbinary.data.tables.BasicDataTableInterface import BasicDataTableInterface
+
+
+        # Java interface
+        @java_inherited_overloads
+        class IdGeneratorEntityInterface(BasicDataTableInterface):
+
+
+            # throws Exception
+            def get(self, name: str) -> int:
+                raise NotImplementedError()
+
+
+            def deleteWhere(self, key: str, value: str) -> None:
+                raise NotImplementedError()
+
+
+            def insert(self, values: BasicArrayList) -> None:
+                from org.allbinary.util.BasicArrayList import BasicArrayList
+                raise NotImplementedError()
+
+
+            def update(self, updatedValues: HashMap) -> None:
+                from java.util.HashMap import HashMap
+                raise NotImplementedError()
+        # from java.util.HashMap import HashMap
+        # from org.allbinary.util.BasicArrayList import BasicArrayList
+        # from org.allbinary.util.BasicArrayListD import BasicArrayListD
+        return locals()
+
+    jr_module("org.allbinary.data.tables.generator.IdGeneratorEntityInterface", _jdefine_IdGeneratorEntityInterface)
+

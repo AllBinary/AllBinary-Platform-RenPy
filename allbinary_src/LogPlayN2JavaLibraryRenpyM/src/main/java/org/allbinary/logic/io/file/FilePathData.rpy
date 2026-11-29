@@ -1,0 +1,51 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.logic.io.file
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.logic.io.file:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_FilePathData():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class FilePathData:
+            instance: FilePathData = None
+
+            def _init_fields(self) -> None:
+                self.SEPARATORCHAR: str = '\\'
+                self.PATH_START: str = "\\\\"
+
+
+            @staticmethod
+            def getInstance() -> FilePathData:
+                return FilePathData.instance
+
+
+            def __init__(self) -> None:
+                __class__._init_fields(self)
+        # from jsinterop.annotations.JsType import JsType
+
+
+        def _FilePathData_instance() -> object:
+            return FilePathData()
+
+        lazy_static(FilePathData, "instance", _FilePathData_instance)
+        return locals()
+
+    jr_module("org.allbinary.logic.io.file.FilePathData", _jdefine_FilePathData)
+

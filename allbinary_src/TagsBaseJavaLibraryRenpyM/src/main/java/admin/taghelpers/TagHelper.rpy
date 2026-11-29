@@ -1,0 +1,38 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package admin.taghelpers
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in admin.taghelpers:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_TagHelper():
+
+        from admin.taghelpers.TagHelperInterface import TagHelperInterface
+
+
+        class TagHelper(TagHelperInterface):
+
+            def _init_fields(self) -> None:
+                from org.allbinary.string.CommonStrings import CommonStrings
+                self.commonStrings: CommonStrings = CommonStrings.getInstance()
+
+            def __init__(self) -> None:
+                __class__._init_fields(self)
+        # from org.allbinary.string.CommonStrings import CommonStrings
+        return locals()
+
+    jr_module("admin.taghelpers.TagHelper", _jdefine_TagHelper)
+

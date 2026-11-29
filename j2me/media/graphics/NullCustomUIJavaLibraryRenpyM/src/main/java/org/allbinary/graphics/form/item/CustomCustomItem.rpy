@@ -1,0 +1,46 @@
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.form.item
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.graphics.form.item:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_CustomCustomItem():
+
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_bases
+        from org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
+        from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
+
+
+        @java_inherited_overloads
+        class CustomCustomItem(*java_bases(ABCustomItem, UpdateMyFontInterface)):
+            def _java_defaults(self):
+                vars(self).setdefault("updateMyFontProcessor", None)
+                vars(self).setdefault("myFontProcessor", None)
+
+            def _init_fields(self) -> None:
+                from org.allbinary.graphics.font.UpdateMyFontProcessor import UpdateMyFontProcessor
+                self.updateMyFontProcessor: MyFontProcessor = UpdateMyFontProcessor(self)
+                self.myFontProcessor: MyFontProcessor = self.updateMyFontProcessor
+
+
+            def __init__(self, label: str, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor) -> None:
+                __class__._java_defaults(self)
+                from org.allbinary.graphics.color.BasicColor import BasicColor
+                super().__init__(label, backgroundBasicColor, foregroundBasicColor)
+                __class__._init_fields(self)
+
+
+            def updateMeasurement(self, graphics: Graphics) -> None:
+                from javax.microedition.lcdui.Graphics import Graphics
+                pass
+        # from javax.microedition.lcdui.Graphics import Graphics
+        # from org.allbinary.graphics.color.BasicColor import BasicColor
+        # from org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
+        # from org.allbinary.graphics.font.UpdateMyFontProcessor import UpdateMyFontProcessor
+        return locals()
+
+    jr_module("org.allbinary.graphics.form.item.CustomCustomItem", _jdefine_CustomCustomItem)
+

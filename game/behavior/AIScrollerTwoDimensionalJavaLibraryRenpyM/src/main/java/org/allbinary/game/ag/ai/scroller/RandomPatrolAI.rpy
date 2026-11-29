@@ -1,0 +1,76 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.ag.ai.scroller
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.ag.ai.scroller:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_RandomPatrolAI():
+
+        from java.lang.JavaRuntimeStatic import java_super_call
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from org.allbinary.game.ag.ai.scroller.BasePatrolAI import BasePatrolAI
+
+
+        @java_inherited_overloads
+        class RandomPatrolAI(BasePatrolAI):
+            def _java_defaults(self):
+                vars(self).setdefault("changedDirection", False)
+
+            def _init_fields(self) -> None:
+                self.changedDirection: bool = True
+
+
+            def __init__(self, hashtable: ABHashtable[object, object], ownerLayerInterface: AllBinaryLayer, gameInput: GameInput) -> None:
+                __class__._java_defaults(self)
+                from org.allbinary.game.input.GameInput import GameInput
+                from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
+                from org.allbinary.util.ABHashtable import ABHashtable
+                super().__init__(hashtable, ownerLayerInterface, gameInput)
+                __class__._init_fields(self)
+                self.updateRandomDistance()
+
+
+            def updateRandomDistance(self) -> None:
+                from org.allbinary.game.rand.MyRandomFactory import MyRandomFactory
+                self.currentDistance = MyRandomFactory.getInstance().getAbsoluteNextInt(int(self.maxDistance))
+
+
+            # throws Exception
+            def processAI(self, allBinaryLayerManager: AllBinaryLayerManager) -> None:
+                from javax.microedition.lcdui.Canvas import Canvas
+                from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
+                java_super_call(super(), "update")
+                java_super_call(super(), "processKeyAI", self.keyDirection)
+                if self.changedDirection:
+                    java_super_call(super(), "processKeyAI", Canvas.KEY_NUM1)
+                    self.updateRandomDistance()
+                    self.changedDirection = False
+
+
+            def nextDirection(self) -> None:
+                java_super_call(super(), "nextDirection")
+                self.changedDirection = True
+        # from javax.microedition.lcdui.Canvas import Canvas
+        # from org.allbinary.game.input.GameInput import GameInput
+        # from org.allbinary.game.rand.MyRandomFactory import MyRandomFactory
+        # from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
+        # from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
+        # from org.allbinary.util.ABHashtable import ABHashtable
+        return locals()
+
+    jr_module("org.allbinary.game.ag.ai.scroller.RandomPatrolAI", _jdefine_RandomPatrolAI)
+

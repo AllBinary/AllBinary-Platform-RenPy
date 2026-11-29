@@ -1,0 +1,54 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.bounds
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.bounds:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_BoundsVisitorInterface():
+
+
+
+        # Java interface
+        class BoundsVisitorInterface:
+
+
+            def getX(self) -> int:
+                raise NotImplementedError()
+
+
+            def getY(self) -> int:
+                raise NotImplementedError()
+
+
+            def maxX(self) -> None:
+                raise NotImplementedError()
+
+
+            def maxY(self) -> None:
+                raise NotImplementedError()
+
+
+            def minX(self) -> None:
+                raise NotImplementedError()
+
+
+            def minY(self) -> None:
+                raise NotImplementedError()
+        return locals()
+
+    jr_module("org.allbinary.bounds.BoundsVisitorInterface", _jdefine_BoundsVisitorInterface)
+

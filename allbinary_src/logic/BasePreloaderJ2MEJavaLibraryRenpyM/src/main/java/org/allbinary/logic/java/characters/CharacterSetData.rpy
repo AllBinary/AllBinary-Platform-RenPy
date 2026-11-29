@@ -1,0 +1,54 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.java.characters
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.logic.java.characters:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_CharacterSetData():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class CharacterSetData:
+            instance: CharacterSetData = None
+
+            def _init_fields(self) -> None:
+                self.US_ASCII: str = "US-ASCII"
+                self.ISO_8859_1: str = "ISO-8859-1"
+                self.UTF_8: str = "UTF-8"
+                self.UTF_16: str = "UTF-16"
+                self.UTF_16BE: str = "UTF-16BE"
+                self.UTF_16LE: str = "UTF-16LE"
+
+
+            @staticmethod
+            def getInstance() -> CharacterSetData:
+                return CharacterSetData.instance
+
+
+            def __init__(self) -> None:
+                __class__._init_fields(self)
+
+
+        def _CharacterSetData_instance() -> object:
+            return CharacterSetData()
+
+        lazy_static(CharacterSetData, "instance", _CharacterSetData_instance)
+        return locals()
+
+    jr_module("org.allbinary.logic.java.characters.CharacterSetData", _jdefine_CharacterSetData)
+

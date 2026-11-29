@@ -1,0 +1,58 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.ag.life
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.ag.life:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_LifeInterface():
+
+
+
+        # Java interface
+        class LifeInterface:
+
+
+            def get(self) -> int:
+                raise NotImplementedError()
+
+
+            def set(self, lives: int) -> None:
+                raise NotImplementedError()
+
+
+            def reset(self) -> None:
+                raise NotImplementedError()
+
+
+            def add(self, lives: int) -> None:
+                raise NotImplementedError()
+
+
+            def deaths(self, lives: int) -> None:
+                raise NotImplementedError()
+
+
+            def getMaxlives(self) -> int:
+                raise NotImplementedError()
+
+
+            def isAlive(self) -> bool:
+                raise NotImplementedError()
+        return locals()
+
+    jr_module("org.allbinary.game.ag.life.LifeInterface", _jdefine_LifeInterface)
+

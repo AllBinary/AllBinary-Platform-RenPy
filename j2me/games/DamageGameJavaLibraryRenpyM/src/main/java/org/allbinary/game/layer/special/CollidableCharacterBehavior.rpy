@@ -1,0 +1,66 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.special
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.layer.special:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_CollidableCharacterBehavior():
+
+        from java.lang.JavaRuntimeStatic import java_super_call
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior import CollidableDestroyableDamageableBehavior
+
+
+        @java_inherited_overloads
+        class CollidableCharacterBehavior(CollidableDestroyableDamageableBehavior):
+
+
+            def __init__(self, collidable: bool) -> None:
+                super().__init__(collidable)
+
+
+            # throws Exception
+            def collide(self, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer) -> None:
+                from org.allbinary.game.collision.CollisionType import CollisionType
+                from org.allbinary.game.collision.CollisionTypeFactory import CollisionTypeFactory
+                from org.allbinary.game.layer.CollidableCompositeLayer import CollidableCompositeLayer
+                from org.allbinary.game.layer.pickup.PickedUpLayerInterface import PickedUpLayerInterface
+                collisionTypeFactory: CollisionTypeFactory = CollisionTypeFactory.getInstance()
+                collisionType: CollisionType = collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer)
+                if collisionType == collisionTypeFactory.PICKUP:
+                    collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer = ownerLayer
+                    collidableDestroyableDamageableLayer.getPickupBehavior().doPickupLayer(collidableInterfaceCompositeInterface)
+                else:
+                    java_super_call(super(), "collide", ownerLayer, collidableInterfaceCompositeInterface)
+
+
+            # throws Exception
+            def collideInterface(self, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableInterfaceCompositeInterface) -> None:
+                from org.allbinary.game.collision.CollidableInterfaceCompositeInterface import CollidableInterfaceCompositeInterface
+                from org.allbinary.game.layer.CollidableCompositeLayer import CollidableCompositeLayer
+                from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
+                ForcedLogUtil.log(self.commonStrings.NOT_IMPLEMENTED, self)
+        # from org.allbinary.game.collision.CollidableInterfaceCompositeInterface import CollidableInterfaceCompositeInterface
+        # from org.allbinary.game.collision.CollisionType import CollisionType
+        # from org.allbinary.game.collision.CollisionTypeFactory import CollisionTypeFactory
+        # from org.allbinary.game.layer.CollidableCompositeLayer import CollidableCompositeLayer
+        # from org.allbinary.game.layer.pickup.PickedUpLayerInterface import PickedUpLayerInterface
+        # from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
+        return locals()
+
+    jr_module("org.allbinary.game.layer.special.CollidableCharacterBehavior", _jdefine_CollidableCharacterBehavior)
+

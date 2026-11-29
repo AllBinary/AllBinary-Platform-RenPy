@@ -1,0 +1,72 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.combat
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.combat:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_CombatBaseBehavior():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class CombatBaseBehavior:
+            NULL_COMBAT_BEHAVIOR: CombatBaseBehavior = None
+
+            def _init_fields(self) -> None:
+                if "damageableBaseBehavior" not in vars(self): self.damageableBaseBehavior: DamageableBaseBehavior = None
+                if "destroyableBaseBehavior" not in vars(self): self.destroyableBaseBehavior: DestroyableBaseBehavior = None
+                if "readyForExplosion" not in vars(self): self.readyForExplosion: bool = False
+
+
+            def __init__(self, damageableBaseBehavior: DamageableBaseBehavior, destroyableBaseBehavior: DestroyableBaseBehavior) -> None:
+                from org.allbinary.game.combat.damage.DamageableBaseBehavior import DamageableBaseBehavior
+                from org.allbinary.game.combat.destroy.DestroyableBaseBehavior import DestroyableBaseBehavior
+                __class__._init_fields(self)
+                self.damageableBaseBehavior = damageableBaseBehavior
+                self.destroyableBaseBehavior = destroyableBaseBehavior
+
+
+            def getDamageableBaseBehavior(self) -> DamageableBaseBehavior:
+                from org.allbinary.game.combat.damage.DamageableBaseBehavior import DamageableBaseBehavior
+                return self.damageableBaseBehavior
+
+
+            def getDestroyableBaseBehavior(self) -> DestroyableBaseBehavior:
+                from org.allbinary.game.combat.destroy.DestroyableBaseBehavior import DestroyableBaseBehavior
+                return self.destroyableBaseBehavior
+
+
+            def isReadyForExplosion(self) -> bool:
+                return self.readyForExplosion
+
+
+            def setReadyForExplosion(self, readyForExplosion: bool) -> None:
+                self.readyForExplosion = readyForExplosion
+        # from org.allbinary.game.combat.damage.DamageableBaseBehavior import DamageableBaseBehavior
+        # from org.allbinary.game.combat.destroy.DestroyableBaseBehavior import DestroyableBaseBehavior
+
+
+        def _CombatBaseBehavior_NULL_COMBAT_BEHAVIOR() -> object:
+            from org.allbinary.game.combat.damage.DamageableBaseBehavior import DamageableBaseBehavior
+            from org.allbinary.game.combat.destroy.DestroyableBaseBehavior import DestroyableBaseBehavior
+            return CombatBaseBehavior(DamageableBaseBehavior.getInstance(), DestroyableBaseBehavior.getInstance())
+
+        lazy_static(CombatBaseBehavior, "NULL_COMBAT_BEHAVIOR", _CombatBaseBehavior_NULL_COMBAT_BEHAVIOR)
+        return locals()
+
+    jr_module("org.allbinary.game.combat.CombatBaseBehavior", _jdefine_CombatBaseBehavior)
+

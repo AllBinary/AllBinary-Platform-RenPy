@@ -1,0 +1,55 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.input
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.input:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_GameInputLayerProcessor():
+
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from org.allbinary.layer.LayerProcessor import LayerProcessor
+
+
+        @java_inherited_overloads
+        class GameInputLayerProcessor(LayerProcessor):
+
+
+            def __init__(self) -> None:
+                from org.allbinary.game.input.GameInputLayerManager import GameInputLayerManager
+                super().__init__(GameInputLayerManager())
+
+
+            # throws Exception
+            def processAt(self, allBinaryLayerManager: AllBinaryLayerManager, layerInterface: AllBinaryLayer, index: int) -> None:
+                from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
+                from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
+                gameInputInterface: GameInputInterface = layerInterface
+                gameInputInterface.processInput(allBinaryLayerManager)
+
+
+            def isProcessorLayer(self, layerInterface: AllBinaryLayer) -> bool:
+                from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
+                if layerInterface.implmentsGameInputInterface():
+                    return True
+                else:
+                    return False
+        # from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
+        # from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
+        return locals()
+
+    jr_module("org.allbinary.game.input.GameInputLayerProcessor", _jdefine_GameInputLayerProcessor)
+

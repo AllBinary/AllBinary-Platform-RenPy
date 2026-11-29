@@ -1,0 +1,46 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.util
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.util:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_BasicArrayListS():
+
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from org.allbinary.util.BasicArrayList import BasicArrayList
+
+
+        @java_inherited_overloads
+        class BasicArrayListS(BasicArrayList):
+
+
+            def __init__(self, size: int) -> None:
+                from org.allbinary.logic.NullUtil import NullUtil
+                from org.allbinary.logic.string.StringMaker import StringMaker
+                from jsinterop.annotations.JsConstructor import JsConstructor
+                super().__init__(NullUtil.getInstance().NULL_OBJECT_ARRAY)
+                if size < 0:
+                    raise ValueError(str(StringMaker().append("Init Size Exception: ").appendint(size)))
+                self.objectArray = [None] * (size)
+        # from jsinterop.annotations.JsType import JsType
+        # from org.allbinary.logic.NullUtil import NullUtil
+        # from org.allbinary.logic.string.StringMaker import StringMaker
+        # from jsinterop.annotations.JsConstructor import JsConstructor
+        return locals()
+
+    jr_module("org.allbinary.util.BasicArrayListS", _jdefine_BasicArrayListS)
+

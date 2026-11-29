@@ -1,0 +1,51 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.layer:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_SensorActionFactory():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class SensorActionFactory:
+            instance: SensorActionFactory = None
+
+            def _init_fields(self) -> None:
+                self.ATTACK: SensorAction = SensorAction("Attack")
+                self.EVADE: SensorAction = SensorAction("Evade")
+
+
+            @staticmethod
+            def getInstance() -> SensorActionFactory:
+                return SensorActionFactory.instance
+
+
+            def __init__(self) -> None:
+                __class__._init_fields(self)
+        from org.allbinary.game.layer.SensorAction import SensorAction
+
+
+        def _SensorActionFactory_instance() -> object:
+            return SensorActionFactory()
+
+        lazy_static(SensorActionFactory, "instance", _SensorActionFactory_instance)
+        return locals()
+
+    jr_module("org.allbinary.game.layer.SensorActionFactory", _jdefine_SensorActionFactory)
+

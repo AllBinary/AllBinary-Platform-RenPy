@@ -1,0 +1,76 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.init
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.business.init:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_InitInfoInterface():
+
+
+
+        # Java interface
+        class InitInfoInterface:
+
+
+            def isTesting(self) -> bool:
+                raise NotImplementedError()
+
+
+            def getTesting(self) -> str:
+                raise NotImplementedError()
+
+
+            def getTestHtmlPath(self) -> str:
+                raise NotImplementedError()
+
+
+            def getMainPath(self) -> str:
+                raise NotImplementedError()
+
+
+            def setTesting(self, value: str) -> None:
+                raise NotImplementedError()
+
+
+            def setTestHtmlPath(self, value: AbPath) -> None:
+                from org.allbinary.logic.io.path.AbPath import AbPath
+                raise NotImplementedError()
+
+
+            def setMainPath(self, value: AbPath) -> None:
+                from org.allbinary.logic.io.path.AbPath import AbPath
+                raise NotImplementedError()
+
+
+            # throws Exception
+            def isTestingValid(self, testing: str) -> bool:
+                raise NotImplementedError()
+
+
+            def isTestHtmlPathValid(self, value: AbPath) -> bool:
+                from org.allbinary.logic.io.path.AbPath import AbPath
+                raise NotImplementedError()
+
+
+            def isMainPathValid(self, value: AbPath) -> bool:
+                from org.allbinary.logic.io.path.AbPath import AbPath
+                raise NotImplementedError()
+        # from org.allbinary.logic.io.path.AbPath import AbPath
+        return locals()
+
+    jr_module("org.allbinary.business.init.InitInfoInterface", _jdefine_InitInfoInterface)
+

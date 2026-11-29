@@ -1,0 +1,65 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.input.motion.action
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.input.motion.action:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_NoCompleteMotionGestureInputEventListener():
+
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import lazy_static
+        from org.allbinary.game.input.CompleteMotionGestureInputEventListener import CompleteMotionGestureInputEventListener
+
+
+        @java_inherited_overloads
+        class NoCompleteMotionGestureInputEventListener(CompleteMotionGestureInputEventListener):
+            instance: NoCompleteMotionGestureInputEventListener = None
+
+
+            def __init__(self) -> None:
+                super().__init__()
+
+
+            def onEvent(self, eventObject: AllBinaryEventObject) -> None:
+                from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
+                from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+                from org.allbinary.logic.util.event.EventStrings import EventStrings
+                ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
+
+
+            def onCompleteMotionGestureInputEvent(self, completeMotionGestureInputEvent: CompleteMotionGestureInputEvent) -> None:
+                from org.allbinary.game.input.CompleteMotionGestureInputEvent import CompleteMotionGestureInputEvent
+                pass
+
+
+            @staticmethod
+            def getInstance() -> NoCompleteMotionGestureInputEventListener:
+                return NoCompleteMotionGestureInputEventListener.instance
+        # from org.allbinary.game.input.CompleteMotionGestureInputEvent import CompleteMotionGestureInputEvent
+        # from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
+        # from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+        # from org.allbinary.logic.util.event.EventStrings import EventStrings
+
+
+        def _NoCompleteMotionGestureInputEventListener_instance() -> object:
+            return NoCompleteMotionGestureInputEventListener()
+
+        lazy_static(NoCompleteMotionGestureInputEventListener, "instance", _NoCompleteMotionGestureInputEventListener_instance)
+        return locals()
+
+    jr_module("org.allbinary.game.input.motion.action.NoCompleteMotionGestureInputEventListener", _jdefine_NoCompleteMotionGestureInputEventListener)
+

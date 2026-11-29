@@ -1,0 +1,48 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package min3d.core
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in min3d.core:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_Renderer():
+
+
+
+        # Java interface
+        class Renderer:
+
+
+            def onSurfaceCreated(self, gl: GL10, config: EGLConfig) -> None:
+                from javax.microedition.khronos.egl.EGLConfig import EGLConfig
+                from javax.microedition.khronos.opengles.GL10 import GL10
+                raise NotImplementedError()
+
+
+            def onSurfaceChanged(self, gl: GL10, width: int, height: int) -> None:
+                from javax.microedition.khronos.opengles.GL10 import GL10
+                raise NotImplementedError()
+
+
+            def onDrawFrame(self, gl: GL10) -> None:
+                from javax.microedition.khronos.opengles.GL10 import GL10
+                raise NotImplementedError()
+        # from javax.microedition.khronos.egl.EGLConfig import EGLConfig
+        # from javax.microedition.khronos.opengles.GL10 import GL10
+        return locals()
+
+    jr_module("min3d.core.Renderer", _jdefine_Renderer)
+

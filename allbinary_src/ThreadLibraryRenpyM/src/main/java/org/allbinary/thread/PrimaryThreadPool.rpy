@@ -1,0 +1,74 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.thread
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.thread:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_PrimaryThreadPool():
+
+        import time
+        from java.lang.JavaRuntimeStatic import java_super_call
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import lazy_static
+        from org.allbinary.thread.ThreadPool import ThreadPool
+
+
+        @java_inherited_overloads
+        class PrimaryThreadPool(ThreadPool):
+            THREAD_POOL: ThreadPool = None
+
+
+            @staticmethod
+            def getInstance() -> ThreadPool:
+                return PrimaryThreadPool.THREAD_POOL
+
+
+            def __init__(self, poolName: str, numThreads: int, priority: int) -> None:
+                super().__init__(poolName, numThreads, priority)
+
+
+            def runTask(self, task: object) -> None:
+                from org.allbinary.logic.string.StringMaker import StringMaker
+                from org.allbinary.logic.string.StringUtil import StringUtil
+                self.logUtil.putF(str(StringMaker().append(StringUtil.getInstance().toString(task)).appendlong(int(int(time.time() * 1000)))), self, self.threadPoolStrings.ADD_TASK)
+                java_super_call(super(), "runTask", task)
+
+
+            def startTask(self, task: object) -> None:
+                from org.allbinary.logic.string.StringMaker import StringMaker
+                from org.allbinary.logic.string.StringUtil import StringUtil
+                self.logUtil.putF(str(StringMaker().append(self.threadPoolStrings.START_TASK).append(StringUtil.getInstance().toString(task))), self, self.commonStrings.RUN)
+
+
+            def completedTask(self, task: object) -> None:
+                from org.allbinary.logic.string.StringMaker import StringMaker
+                from org.allbinary.logic.string.StringUtil import StringUtil
+                self.logUtil.putF(str(StringMaker().append(self.threadPoolStrings.COMPLETE_TASK).append(StringUtil.getInstance().toString(task))), self, self.commonStrings.RUN)
+        # from org.allbinary.logic.string.StringMaker import StringMaker
+        # from org.allbinary.logic.string.StringUtil import StringUtil
+
+
+        def _PrimaryThreadPool_THREAD_POOL() -> object:
+            from org.allbinary.thread.ThreadPool import ThreadPool
+            from org.allbinary.thread.ThreadPool import ThreadPool
+            return ThreadPool("Primary", 1, ThreadPool.NORMAL_PRIORITY)
+
+        lazy_static(PrimaryThreadPool, "THREAD_POOL", _PrimaryThreadPool_THREAD_POOL)
+        return locals()
+
+    jr_module("org.allbinary.thread.PrimaryThreadPool", _jdefine_PrimaryThreadPool)
+

@@ -1,0 +1,59 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.bounds.event
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.bounds.event:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_BoundsChangeEventHandler():
+
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import lazy_static
+        from org.allbinary.logic.util.event.handler.BasicEventHandler import BasicEventHandler
+
+
+        @java_inherited_overloads
+        class BoundsChangeEventHandler(BasicEventHandler):
+            SINGLETON: BasicEventHandler = None
+
+
+            def __init__(self) -> None:
+                super().__init__()
+
+
+            @staticmethod
+            def getInstance() -> BasicEventHandler:
+                return BoundsChangeEventHandler.SINGLETON
+
+
+            # throws Exception
+            def process(self, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) -> None:
+                from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+                from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
+                boundsChangeEventListener: BoundsChangeEventListener = eventListenerInterface
+                boundsChangeEventListener.onBoundsChangeEvent(eventObject)
+        # from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+        # from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
+
+
+        def _BoundsChangeEventHandler_SINGLETON() -> object:
+            return BoundsChangeEventHandler()
+
+        lazy_static(BoundsChangeEventHandler, "SINGLETON", _BoundsChangeEventHandler_SINGLETON)
+        return locals()
+
+    jr_module("org.allbinary.bounds.event.BoundsChangeEventHandler", _jdefine_BoundsChangeEventHandler)
+

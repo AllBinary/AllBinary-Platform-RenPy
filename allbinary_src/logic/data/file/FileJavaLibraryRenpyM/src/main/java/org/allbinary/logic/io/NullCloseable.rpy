@@ -1,0 +1,44 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.logic.io
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.logic.io:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_NullCloseable():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+        from java.io.Closeable import Closeable
+
+
+        class NullCloseable(Closeable):
+            NULL_CLOSEABLE: NullCloseable = None
+
+
+            # throws IOException
+            def close(self) -> None:
+                pass
+        # from java.io.IOException import IOException
+
+
+        def _NullCloseable_NULL_CLOSEABLE() -> object:
+            return NullCloseable()
+
+        lazy_static(NullCloseable, "NULL_CLOSEABLE", _NullCloseable_NULL_CLOSEABLE)
+        return locals()
+
+    jr_module("org.allbinary.logic.io.NullCloseable", _jdefine_NullCloseable)
+

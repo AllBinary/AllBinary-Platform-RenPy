@@ -1,0 +1,48 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package tags
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in tags:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_TagStrings():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class TagStrings:
+            instance: TagStrings = None
+
+            def _init_fields(self) -> None:
+                self.DO_START_TAG: str = "doStartTag"
+
+            def __init__(self) -> None:
+                __class__._init_fields(self)
+
+
+            @staticmethod
+            def getInstance() -> TagStrings:
+                return TagStrings.instance
+
+
+        def _TagStrings_instance() -> object:
+            return TagStrings()
+
+        lazy_static(TagStrings, "instance", _TagStrings_instance)
+        return locals()
+
+    jr_module("tags.TagStrings", _jdefine_TagStrings)
+

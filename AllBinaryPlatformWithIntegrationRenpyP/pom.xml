@@ -1,0 +1,74 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>AllBinaryPlatformWithIntegrationPOMRenpy</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>AllBinaryPlatformWithIntegrationPOMRenpy</name>
+    <url>http://www.allbinary.com/</url>
+    
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+
+        <!--
+        -->
+        <module>../../AllBinary-Platform-Integrationrenpy</module>
+        
+<!--        <module>../j2me/games/platform/j2se/AllBinaryOnJ2SEBasePlatformJavaLibraryRenpyM</module>-->
+        <module>../j2me/games/platform/j2se/AllBinaryOnJ2SEPlatformJavaLibraryRenpyM</module>
+        
+        <module>../j2me/FullScreenJavaLibraryRenpyM</module>
+
+        <module>../j2me/SWTToJ2MELibraryRenpyM</module>
+        
+        <module>../j2me/media/graphics/ImageCacheOpenGLESJavaLibraryRenpyM</module>
+        <module>../graphics/opengl/Min3dForNullJavaLibraryRenpyM</module>
+        <module>../graphics/opengl/OpenGLESFileConfigurationJavaLibraryRenpyM</module>
+        <module>../graphics/opengl/OpenGLESJavaLibraryRenpyM</module>
+        <module>../j2me/media/graphics/animation/vector/SVGToAllBinaryJavaLibraryRenpyM</module>
+        <module>../j2me/media/graphics/animation/image/ImageSwtJ2SEJavaLibraryRenpyM</module>
+
+        <module>../j2me/media/graphics/layer/AllBinaryTiledLayerJavaLibraryRenpyM</module>        
+        <module>../j2me/media/graphics/geography/map/GeographicMapLibraryRenpyM</module>
+        <module>../j2me/media/graphics/geography/GeographicPathFindingLibraryRenpyM</module>
+        <module>../j2me/media/graphics/geography/map/RaceTrackGeographicMapLibraryRenpyM</module>
+        <module>../j2me/media/graphics/geography/map/BasicTopViewGeographicMapJavaLibraryRenpyM</module>
+        <module>../j2me/games/arcade/platformer/TopViewGameBehaviorJavaLibraryRenpyM</module>
+
+        <module>../j2me/games/GameJ2MEOptionalLibraryPORenpyM</module>
+
+        <module>../j2me/media/graphics/geography/map/GraphRenpyP</module>
+        <module>../j2me/games/strategy/rts/RTSGameJavaLibraryRenpyP</module>
+        
+        <!--<module>../j2me/android/AllBinaryPlatformAndroidLibraryPORenpyM</module>-->
+
+    </modules>
+
+    <dependencies>
+        
+
+
+</dependencies>
+</project>
+

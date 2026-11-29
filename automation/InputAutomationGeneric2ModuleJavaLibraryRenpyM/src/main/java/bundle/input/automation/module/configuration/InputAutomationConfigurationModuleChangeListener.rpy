@@ -1,0 +1,41 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package bundle.input.automation.module.configuration
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in bundle.input.automation.module.configuration:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_InputAutomationConfigurationModuleChangeListener():
+
+
+
+        # Java interface
+        class InputAutomationConfigurationModuleChangeListener:
+
+
+            def onAdd(self, inputAutomationConfigurationChangeEvent: InputAutomationConfigurationModuleChangeEvent) -> None:
+                from org.allbinary.input.automation.configuration.InputAutomationConfigurationModuleChangeEvent import InputAutomationConfigurationModuleChangeEvent
+                raise NotImplementedError()
+
+
+            def onRemove(self, inputAutomationConfigurationChangeEvent: InputAutomationConfigurationModuleChangeEvent) -> None:
+                from org.allbinary.input.automation.configuration.InputAutomationConfigurationModuleChangeEvent import InputAutomationConfigurationModuleChangeEvent
+                raise NotImplementedError()
+        # from org.allbinary.input.automation.configuration.InputAutomationConfigurationModuleChangeEvent import InputAutomationConfigurationModuleChangeEvent
+        return locals()
+
+    jr_module("bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener", _jdefine_InputAutomationConfigurationModuleChangeListener)
+

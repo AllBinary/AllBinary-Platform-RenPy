@@ -1,0 +1,61 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.inventory.order
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.business.user.commerce.inventory.order:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_OrderHistoryFactory():
+
+
+
+        #Retrieves a single order for a user
+        class OrderHistoryFactory:
+
+            def _init_fields(self) -> None:
+                from org.allbinary.logic.communication.log.LogUtil import LogUtil
+                self.logUtil: LogUtil = LogUtil.getInstance()
+
+
+            def __init__(self) -> None:
+                __class__._init_fields(self)
+
+
+            @staticmethod
+            def getInstance(id: str) -> OrderHistory:
+                from org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntity import OrderHistoryEntity
+                from org.allbinary.logic.communication.log.LogUtil import LogUtil
+                from org.allbinary.string.CommonStrings import CommonStrings
+                from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+                from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+                logUtil: LogUtil = LogUtil.getInstance()
+                try:
+                    orderHistoryEntityInterface: OrderHistoryEntity = OrderHistoryEntity()
+                    return orderHistoryEntityInterface.getOrder(id)
+                except Exception as e:
+                    commonStrings: CommonStrings = CommonStrings.getInstance()
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR):
+                        logUtil.put(commonStrings.EXCEPTION, "OrderHistoryFactory", commonStrings.GET_INSTANCE, e)
+                    return None
+        # from org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntity import OrderHistoryEntity
+        # from org.allbinary.logic.communication.log.LogUtil import LogUtil
+        # from org.allbinary.string.CommonStrings import CommonStrings
+        # from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+        # from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        return locals()
+
+    jr_module("org.allbinary.business.user.commerce.inventory.order.OrderHistoryFactory", _jdefine_OrderHistoryFactory)
+

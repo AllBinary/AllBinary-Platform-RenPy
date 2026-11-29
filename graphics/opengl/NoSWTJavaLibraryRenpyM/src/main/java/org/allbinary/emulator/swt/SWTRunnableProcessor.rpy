@@ -1,0 +1,54 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.emulator.swt
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.emulator.swt:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_SWTRunnableProcessor():
+
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import lazy_static
+        from org.allbinary.emulator.swt.SWTProcessor import SWTProcessor
+
+
+        @java_inherited_overloads
+        class SWTRunnableProcessor(SWTProcessor):
+            instanceR: SWTRunnableProcessor = None
+
+            def __init__(self) -> None:
+                super().__init__()
+
+
+            @staticmethod
+            def getInstance() -> SWTRunnableProcessor:
+                return SWTRunnableProcessor.instanceR
+
+
+            def process(self, display: Display) -> None:
+                from org.eclipse.swt.widgets.Display import Display
+                pass
+        # from org.eclipse.swt.widgets.Display import Display
+
+
+        def _SWTRunnableProcessor_instanceR() -> object:
+            return SWTRunnableProcessor()
+
+        lazy_static(SWTRunnableProcessor, "instanceR", _SWTRunnableProcessor_instanceR)
+        return locals()
+
+    jr_module("org.allbinary.emulator.swt.SWTRunnableProcessor", _jdefine_SWTRunnableProcessor)
+

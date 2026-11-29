@@ -1,0 +1,74 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.displayable.canvas
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.displayable.canvas:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_BaseMenuBehavior():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class BaseMenuBehavior:
+            instance: BaseMenuBehavior = None
+
+
+            @staticmethod
+            def getInstance() -> BaseMenuBehavior:
+                return BaseMenuBehavior.instance
+
+
+            # throws Exception
+            def onDisplayChangeEvent(self, allBinaryGameCanvas: AllBinaryGameCanvas, displayChangeEvent: DisplayChangeEvent) -> None:
+                from org.allbinary.graphics.displayable.event.DisplayChangeEvent import DisplayChangeEvent
+                pass
+
+
+            def initSpecialPaint(self, allBinaryGameCanvas: AllBinaryGameCanvas) -> None:
+                from org.allbinary.graphics.paint.NullPaintable import NullPaintable
+                allBinaryGameCanvas.setNonBotPaintableP(NullPaintable.getInstance())
+
+
+            # throws Exception
+            def initMenu(self, allBinaryGameCanvas: AllBinaryGameCanvas) -> None:
+                pass
+
+
+            # throws Exception
+            def updateMenu(self, allBinaryGameCanvas: AllBinaryGameCanvas) -> None:
+                pass
+
+
+            # throws Exception
+            def popupMenu(self, allBinaryGameCanvas: AllBinaryGameCanvas) -> None:
+                pass
+
+
+            def closeMenu(self, allBinaryGameCanvas: AllBinaryGameCanvas) -> None:
+                pass
+        # from org.allbinary.graphics.displayable.event.DisplayChangeEvent import DisplayChangeEvent
+        # from org.allbinary.graphics.paint.NullPaintable import NullPaintable
+
+
+        def _BaseMenuBehavior_instance() -> object:
+            return BaseMenuBehavior()
+
+        lazy_static(BaseMenuBehavior, "instance", _BaseMenuBehavior_instance)
+        return locals()
+
+    jr_module("org.allbinary.game.displayable.canvas.BaseMenuBehavior", _jdefine_BaseMenuBehavior)
+

@@ -1,0 +1,63 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2011 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.logic.system.hardware.components
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.logic.system.hardware.components:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_ComponentFactory():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class ComponentFactory:
+            instance: ComponentFactory = None
+
+            def _init_fields(self) -> None:
+                from org.allbinary.string.CommonStrings import CommonStrings
+                self.VGA: Component = Component("VGA")
+                self.IDE: Component = Component("IDE")
+                self.SCSI: Component = Component("SCSI")
+                self.BRIDGE: Component = Component("bridge")
+                self.ETHERNET: Component = Component("Ethernet")
+                self.USB: Component = Component("USB")
+                self.MULTIMEDIA: Component = Component("Multimedia")
+                self.PCI: Component = Component("PCI")
+                self.RAID: Component = Component("RAID")
+                self.SMBUS: Component = Component("SMBus")
+                self.PIC: Component = Component("PIC")
+                self.Class: Component = Component("Class")
+                self.UNKNOWN: Component = Component(CommonStrings.getInstance().UNKNOWN)
+
+            def __init__(self) -> None:
+                __class__._init_fields(self)
+
+
+            @staticmethod
+            def getInstance() -> ComponentFactory:
+                return ComponentFactory.instance
+        # from org.allbinary.string.CommonStrings import CommonStrings
+        from org.allbinary.logic.system.hardware.components.Component import Component
+
+
+        def _ComponentFactory_instance() -> object:
+            return ComponentFactory()
+
+        lazy_static(ComponentFactory, "instance", _ComponentFactory_instance)
+        return locals()
+
+    jr_module("org.allbinary.logic.system.hardware.components.ComponentFactory", _jdefine_ComponentFactory)
+

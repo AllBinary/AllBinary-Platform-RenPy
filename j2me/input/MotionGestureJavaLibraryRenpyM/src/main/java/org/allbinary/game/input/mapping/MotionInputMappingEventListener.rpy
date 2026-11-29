@@ -1,0 +1,52 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.input.mapping
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.input.mapping:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_MotionInputMappingEventListener():
+
+        from org.allbinary.game.input.mapping.event.InputMappingEventListenerInterface import InputMappingEventListenerInterface
+
+
+        class MotionInputMappingEventListener(InputMappingEventListenerInterface):
+
+
+            def onEvent(self, eventObject: AllBinaryEventObject) -> None:
+                from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
+                from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+                from org.allbinary.logic.util.event.EventStrings import EventStrings
+                ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
+
+
+            # throws Exception
+            def onInputMappingEvent(self, inputMappingEvent: InputMappingEvent) -> None:
+                from org.allbinary.game.input.mapping.event.InputMappingEvent import InputMappingEvent
+                from org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEventFactory import GameKeyCompleteMotionGestureInputEventFactory
+                from org.allbinary.input.motion.button.BasicTouchInputFactory import BasicTouchInputFactory
+                GameKeyCompleteMotionGestureInputEventFactory.getInstance().updateAll()
+                BasicTouchInputFactory.getInstance().updateAll(inputMappingEvent.getInputToGameKeyMapping())
+        # from org.allbinary.game.input.mapping.event.InputMappingEvent import InputMappingEvent
+        # from org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEventFactory import GameKeyCompleteMotionGestureInputEventFactory
+        # from org.allbinary.input.motion.button.BasicTouchInputFactory import BasicTouchInputFactory
+        # from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
+        # from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+        # from org.allbinary.logic.util.event.EventStrings import EventStrings
+        return locals()
+
+    jr_module("org.allbinary.game.input.mapping.MotionInputMappingEventListener", _jdefine_MotionInputMappingEventListener)
+

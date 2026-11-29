@@ -1,0 +1,63 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.configuration.user
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.logic.communication.smtp.configuration.user:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_UserEmailConfigurationMapping():
+
+        from org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
+
+
+        class UserEmailConfigurationMapping(TableMappingInterface):
+
+            def _init_fields(self) -> None:
+                if "userEmailConfigurationInterface" not in vars(self): self.userEmailConfigurationInterface: UserEmailConfigurationInterface = None
+
+
+            def __init__(self, userEmailConfigurationInterface: UserEmailConfigurationInterface) -> None:
+                __class__._init_fields(self)
+                self.userEmailConfigurationInterface = userEmailConfigurationInterface
+
+
+            def toHashMap(self) -> HashMap:
+                from java.util.HashMap import HashMap
+                from org.allbinary.logic.StdUtil import StdUtil
+                hashMap: HashMap = StdUtil.getInstance().createHashMap()
+                return hashMap
+
+
+            # throws Exception
+            def getKey(self) -> object:
+                from org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfigurationData import UserEmailConfigurationData
+                return UserEmailConfigurationData.NAME
+
+
+            # throws Exception
+            def toVector(self) -> BasicArrayList:
+                from org.allbinary.util.BasicArrayList import BasicArrayList
+                from org.allbinary.util.BasicArrayListD import BasicArrayListD
+                vector: BasicArrayList = BasicArrayListD()
+                return vector
+        # from java.util.HashMap import HashMap
+        # from org.allbinary.util.BasicArrayList import BasicArrayList
+        # from org.allbinary.util.BasicArrayListD import BasicArrayListD
+        # from org.allbinary.logic.StdUtil import StdUtil
+        return locals()
+
+    jr_module("org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfigurationMapping", _jdefine_UserEmailConfigurationMapping)
+

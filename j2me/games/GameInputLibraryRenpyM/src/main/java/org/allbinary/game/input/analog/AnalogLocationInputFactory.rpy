@@ -1,0 +1,61 @@
+# Generated Code Do Not Modify
+# package org.allbinary.game.input.analog
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.input.analog:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_AnalogLocationInputFactory():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class AnalogLocationInputFactory:
+            instance: AnalogLocationInputFactory = None
+
+            def _init_fields(self) -> None:
+                from org.allbinary.util.BasicArrayListD import BasicArrayListD
+                self.list_: BasicArrayList = BasicArrayListD()
+
+
+            @staticmethod
+            def getInstance() -> AnalogLocationInputFactory:
+                return AnalogLocationInputFactory.instance
+
+
+            def __init__(self) -> None:
+                __class__._init_fields(self)
+
+
+            def addPlayer(self, playerInputId: int) -> None:
+                from org.allbinary.game.input.analog.AnalogLocationInput import AnalogLocationInput
+                from org.allbinary.game.input.analog.AnalogLocationInput import AnalogLocationInput
+                from org.allbinary.game.input.analog.AnalogLocationInput import AnalogLocationInput
+                analogLocationInput: AnalogLocationInput = AnalogLocationInput.NULL_ANALOG_LOCATION_INPUT
+                if playerInputId < self.list_.size():
+                    analogLocationInput = self.list_.get(playerInputId)
+                if analogLocationInput == AnalogLocationInput.NULL_ANALOG_LOCATION_INPUT:
+                    analogLocationInput = AnalogLocationInput(playerInputId)
+                    self.list_.add(analogLocationInput)
+
+
+            def getInstanceForPlayer(self, playerInputId: int) -> AnalogLocationInput:
+                return self.list_.get(playerInputId)
+
+
+            def getList(self) -> BasicArrayList:
+                from org.allbinary.util.BasicArrayList import BasicArrayList
+                return self.list_
+        # from org.allbinary.util.BasicArrayList import BasicArrayList
+        # from org.allbinary.util.BasicArrayListD import BasicArrayListD
+
+
+        def _AnalogLocationInputFactory_instance() -> object:
+            return AnalogLocationInputFactory()
+
+        lazy_static(AnalogLocationInputFactory, "instance", _AnalogLocationInputFactory_instance)
+        return locals()
+
+    jr_module("org.allbinary.game.input.analog.AnalogLocationInputFactory", _jdefine_AnalogLocationInputFactory)
+

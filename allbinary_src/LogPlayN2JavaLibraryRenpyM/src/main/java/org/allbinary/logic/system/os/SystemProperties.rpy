@@ -1,0 +1,68 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.logic.system.os
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.logic.system.os:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_SystemProperties():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class SystemProperties:
+            instance: SystemProperties = None
+
+            def _init_fields(self) -> None:
+                self.OS_NAME: str = "os.name"
+                self.OS_ARCH: str = "os.arch"
+                self.OS_VERSION: str = "os.version"
+
+
+            @staticmethod
+            def getInstance() -> SystemProperties:
+                return SystemProperties.instance
+
+
+            def __init__(self) -> None:
+                __class__._init_fields(self)
+
+
+            def getName(self) -> str:
+                return self.OS_NAME
+
+
+            def getArch(self) -> str:
+                return self.OS_ARCH
+
+
+            def getVersion(self) -> str:
+                return self.OS_VERSION
+
+
+            def getUserHomePath(self) -> str:
+                raise RuntimeError()
+        # from jsinterop.annotations.JsType import JsType
+
+
+        def _SystemProperties_instance() -> object:
+            return SystemProperties()
+
+        lazy_static(SystemProperties, "instance", _SystemProperties_instance)
+        return locals()
+
+    jr_module("org.allbinary.logic.system.os.SystemProperties", _jdefine_SystemProperties)
+

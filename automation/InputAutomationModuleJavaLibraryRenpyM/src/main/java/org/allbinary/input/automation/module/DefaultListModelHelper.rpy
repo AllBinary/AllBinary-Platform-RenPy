@@ -1,0 +1,65 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.module
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.input.automation.module:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_DefaultListModelHelper():
+
+
+
+        class DefaultListModelHelper:
+
+            def _init_fields(self) -> None:
+                if "defaultListModel" not in vars(self): self.defaultListModel: DefaultListModel = None
+                if "vector" not in vars(self): self.vector: BasicArrayList = None
+
+
+            def __init__(self) -> None:
+                from org.allbinary.util.BasicArrayListD import BasicArrayListD
+                __class__._init_fields(self)
+                self.vector = BasicArrayListD()
+                self.defaultListModel = DefaultListModel()
+
+
+            def initDefaultModelList(self) -> None:
+                self.defaultListModel = DefaultListModel()
+                size: int = self.vector.size()
+                for index in range(0, size):
+                    moduleName: str = self.vector.get(index)
+                    self.defaultListModel.addElement(moduleName)
+
+
+            def getListModel(self) -> ListModel:
+                return self.defaultListModel
+
+
+            def add(self, string: str) -> None:
+                self.vector.add(string)
+
+
+            def remove(self, string: str) -> None:
+                self.vector.remove(string)
+        # from org.allbinary.util.BasicArrayList import BasicArrayList
+        # from org.allbinary.util.BasicArrayListD import BasicArrayListD
+        # from javax.swing.DefaultListModel import DefaultListModel
+        # from javax.swing.ListModel import ListModel
+        # from org.allbinary.logic.StdUtil import StdUtil
+        return locals()
+
+    jr_module("org.allbinary.input.automation.module.DefaultListModelHelper", _jdefine_DefaultListModelHelper)
+

@@ -1,0 +1,45 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.input
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.input:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_ScrollMapLeftGameInputProcessor():
+
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from org.allbinary.game.input.ScrollMapGameInputProcessor import ScrollMapGameInputProcessor
+
+
+        @java_inherited_overloads
+        class ScrollMapLeftGameInputProcessor(ScrollMapGameInputProcessor):
+
+
+            def __init__(self, scrollMapPlayerGameInput: ScrollMapPlayerGameInput) -> None:
+                super().__init__(scrollMapPlayerGameInput)
+
+
+            # throws Exception
+            def processEvent(self, allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent) -> None:
+                from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
+                from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
+                self.scrollMapPlayerGameInput.left()
+        # from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
+        # from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
+        return locals()
+
+    jr_module("org.allbinary.game.input.ScrollMapLeftGameInputProcessor", _jdefine_ScrollMapLeftGameInputProcessor)
+

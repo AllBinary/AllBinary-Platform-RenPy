@@ -1,0 +1,57 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2003 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.input
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.input:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_RTSGameLayerPositionFinder():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+        from org.allbinary.game.input.LayerPositionFinderInterface import LayerPositionFinderInterface
+
+
+        class RTSGameLayerPositionFinder(LayerPositionFinderInterface):
+            instance: RTSGameLayerPositionFinder = None
+
+
+            @staticmethod
+            def getInstance() -> RTSGameLayerPositionFinder:
+                return RTSGameLayerPositionFinder.instance
+
+
+            def __init__(self) -> None:
+                pass
+
+
+            def getLayerInterface(self, geographicMapCellPosition: GeographicMapCellPosition) -> AllBinaryLayer:
+                from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
+                from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
+                from org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory import DropCellPositionHistory
+                return DropCellPositionHistory.getInstance().getLayerInterface(geographicMapCellPosition)
+        # from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
+        # from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
+        # from org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory import DropCellPositionHistory
+
+
+        def _RTSGameLayerPositionFinder_instance() -> object:
+            return RTSGameLayerPositionFinder()
+
+        lazy_static(RTSGameLayerPositionFinder, "instance", _RTSGameLayerPositionFinder_instance)
+        return locals()
+
+    jr_module("org.allbinary.game.input.RTSGameLayerPositionFinder", _jdefine_RTSGameLayerPositionFinder)
+

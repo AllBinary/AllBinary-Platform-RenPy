@@ -1,0 +1,61 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.multiplayer.layer
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.multiplayer.layer:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_MultiPlayerGameLayer():
+
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_bases
+        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
+        from org.allbinary.game.multiplayer.layer.MultiPlayerGameLayerInterface import MultiPlayerGameLayerInterface
+
+
+        @java_inherited_overloads
+        class MultiPlayerGameLayer(*java_bases(CollidableDestroyableDamageableLayer, MultiPlayerGameLayerInterface)):
+
+
+            def __init__(self, remoteInfo: RemoteInfo, groupInterface: list[Group], name: str, layerInfo: Rectangle, viewPosition: ViewPositionBase) -> None:
+                from org.allbinary.game.identification.Group import Group
+                from org.allbinary.graphics.Rectangle import Rectangle
+                from org.allbinary.view.ViewPositionBase import ViewPositionBase
+                super().__init__(groupInterface, name, layerInfo, viewPosition)
+
+
+            def getMultiplayerBehavior(self) -> MultiplayerBehavior:
+                from org.allbinary.game.multiplayer.layer.MultiplayerBehavior import MultiplayerBehavior
+                return MultiplayerBehavior.NULL_MULTIPLAYER_BEHAVIOR
+
+
+            def setPingInfo(self, show: bool) -> None:
+                pass
+
+
+            def setFiring(self, firing: int) -> None:
+                pass
+
+
+            def getFiring(self) -> int:
+                return 0
+        # from org.allbinary.game.identification.Group import Group
+        # from org.allbinary.graphics.Rectangle import Rectangle
+        # from org.allbinary.view.ViewPositionBase import ViewPositionBase
+        return locals()
+
+    jr_module("org.allbinary.game.multiplayer.layer.MultiPlayerGameLayer", _jdefine_MultiPlayerGameLayer)
+

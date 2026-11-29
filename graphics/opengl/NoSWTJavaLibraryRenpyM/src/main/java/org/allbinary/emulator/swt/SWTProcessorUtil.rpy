@@ -1,0 +1,49 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.emulator.swt
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.emulator.swt:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_SWTProcessorUtil():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class SWTProcessorUtil:
+            instance: SWTProcessorUtil = None
+
+            def _init_fields(self) -> None:
+                self.swtProcessor: SWTProcessor = SWTProcessor.getInstance()
+
+            def __init__(self) -> None:
+                __class__._init_fields(self)
+
+
+            @staticmethod
+            def getInstance() -> SWTProcessorUtil:
+                return SWTProcessorUtil.instance
+        from org.allbinary.emulator.swt.SWTProcessor import SWTProcessor
+
+
+        def _SWTProcessorUtil_instance() -> object:
+            return SWTProcessorUtil()
+
+        lazy_static(SWTProcessorUtil, "instance", _SWTProcessorUtil_instance)
+        return locals()
+
+    jr_module("org.allbinary.emulator.swt.SWTProcessorUtil", _jdefine_SWTProcessorUtil)
+

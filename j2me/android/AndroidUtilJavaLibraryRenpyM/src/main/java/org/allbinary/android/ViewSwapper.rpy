@@ -1,0 +1,60 @@
+# Generated Code Do Not Modify
+# package org.allbinary.android
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.android:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_ViewSwapper():
+
+        from android.view.View import View
+
+
+        class ViewSwapper:
+            NULL_VIEW_ARRAY: list[View] = [None] * (0)
+
+            def _init_fields(self) -> None:
+                if "rootViewId" not in vars(self): self.rootViewId: int = 0
+                if "activity" not in vars(self): self.activity: Activity = None
+                self.currentMainViewId: int = -1
+                self.mainViewArray: list[View] = ViewSwapper.NULL_VIEW_ARRAY
+                self.topViewArray: list[View] = ViewSwapper.NULL_VIEW_ARRAY
+
+
+            def __init__(self, activity: Activity, rootViewId: int) -> None:
+                from android.app.Activity import Activity
+                __class__._init_fields(self)
+                self.activity = activity
+                self.rootViewId = rootViewId
+
+
+            def setMainViews(self, viewArray: list[View]) -> None:
+                self.mainViewArray = viewArray
+
+
+            def setTopViewArray(self, topViewArray: list[View]) -> None:
+                self.topViewArray = topViewArray
+
+
+            def setMainView(self, id: int) -> None:
+                from android.view.ViewGroup import ViewGroup
+                viewGroup: ViewGroup = self.activity.findViewById(self.rootViewId)
+                if id != self.currentMainViewId:
+                    for index in range(0, len(self.topViewArray)):
+                        viewGroup.removeView(self.topViewArray[index])
+                    for index in range(0, len(self.mainViewArray)):
+                        if id != self.mainViewArray[index].getId():
+                            viewGroup.removeView(self.mainViewArray[index])
+                    for index in range(0, len(self.mainViewArray)):
+                        if id == self.mainViewArray[index].getId():
+                            viewGroup.addView(self.mainViewArray[index])
+                            self.currentMainViewId = id
+                    for index in range(0, len(self.topViewArray)):
+                        viewGroup.addView(self.topViewArray[index])
+        # from android.app.Activity import Activity
+        # from android.view.ViewGroup import ViewGroup
+        return locals()
+
+    jr_module("org.allbinary.android.ViewSwapper", _jdefine_ViewSwapper)
+

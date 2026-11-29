@@ -1,0 +1,40 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.animation.image
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.animation.image:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_AllBinaryPlatformImageRotationAnimationFactory():
+
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from org.allbinary.animation.image.AllBinaryJ2SEImageRotationAnimationFactory import AllBinaryJ2SEImageRotationAnimationFactory
+
+
+        @java_inherited_overloads
+        class AllBinaryPlatformImageRotationAnimationFactory(AllBinaryJ2SEImageRotationAnimationFactory):
+
+
+            def __init__(self, image: Image, width: int, height: int, angleIncrement: int, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool) -> None:
+                from javax.microedition.lcdui.Image import Image
+                from org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
+                super().__init__(image, width, height, angleIncrement, animationBehaviorFactory, resizeCanvasForRotation)
+        # from javax.microedition.lcdui.Image import Image
+        # from org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
+        return locals()
+
+    jr_module("org.allbinary.animation.image.AllBinaryPlatformImageRotationAnimationFactory", _jdefine_AllBinaryPlatformImageRotationAnimationFactory)
+

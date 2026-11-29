@@ -1,0 +1,41 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.media.graphics.geography.map.racetrack:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_CustomMapGeneratorFactory():
+
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from org.allbinary.media.graphics.geography.map.racetrack.CustomMapGeneratorBaseFactory import CustomMapGeneratorBaseFactory
+
+
+        @java_inherited_overloads
+        class CustomMapGeneratorFactory(CustomMapGeneratorBaseFactory):
+
+            def __init__(self) -> None:
+                super().__init__()
+
+
+            # throws Exception
+            def create(self, raceTrackGeographicMap: RaceTrackGeographicMap) -> CustomMapGeneratorBase:
+                from org.allbinary.media.graphics.geography.map.racetrack.CustomMapGenerator import CustomMapGenerator
+                return CustomMapGenerator(raceTrackGeographicMap)
+        return locals()
+
+    jr_module("org.allbinary.media.graphics.geography.map.racetrack.CustomMapGeneratorFactory", _jdefine_CustomMapGeneratorFactory)
+

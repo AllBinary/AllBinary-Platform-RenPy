@@ -1,0 +1,76 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.view
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.view:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_StaticTileLayerIntoPositionViewPosition():
+
+        from java.lang.JavaRuntimeStatic import java_super_call
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import lazy_static
+        from org.allbinary.view.ViewPosition import ViewPosition
+
+
+        @java_inherited_overloads
+        class StaticTileLayerIntoPositionViewPosition(ViewPosition):
+            tiledLayer: Layer = None
+            layer: AllBinaryLayer = None
+
+
+            def __init__(self) -> None:
+                super().__init__(0, 0, 0)
+
+
+            def getX(self) -> int:
+                return java_super_call(super(), "getX") - StaticTileLayerIntoPositionViewPosition.tiledLayer.getXP()
+
+
+            def getY(self) -> int:
+                return java_super_call(super(), "getY") - StaticTileLayerIntoPositionViewPosition.tiledLayer.getYP()
+
+
+            def getZ(self) -> int:
+                return java_super_call(super(), "getZ") - StaticTileLayerIntoPositionViewPosition.tiledLayer.getZP()
+
+
+            @staticmethod
+            def setTiledLayer(tiledLayer: AllBinaryTiledLayer) -> None:
+                from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
+                StaticTileLayerIntoPositionViewPosition.tiledLayer = tiledLayer
+        # from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
+        # from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
+        # from org.allbinary.layer.Layer import Layer
+        # from org.allbinary.layer.NullLayer import NullLayer
+
+
+        def _StaticTileLayerIntoPositionViewPosition_tiledLayer() -> object:
+            from org.allbinary.layer.Layer import Layer
+            from org.allbinary.layer.NullLayer import NullLayer
+            return NullLayer.getInstance()
+
+        lazy_static(StaticTileLayerIntoPositionViewPosition, "tiledLayer", _StaticTileLayerIntoPositionViewPosition_tiledLayer)
+
+        def _StaticTileLayerIntoPositionViewPosition_layer() -> object:
+            from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
+            return AllBinaryLayer.NULL_ALLBINARY_LAYER
+
+        lazy_static(StaticTileLayerIntoPositionViewPosition, "layer", _StaticTileLayerIntoPositionViewPosition_layer)
+        return locals()
+
+    jr_module("org.allbinary.game.view.StaticTileLayerIntoPositionViewPosition", _jdefine_StaticTileLayerIntoPositionViewPosition)
+

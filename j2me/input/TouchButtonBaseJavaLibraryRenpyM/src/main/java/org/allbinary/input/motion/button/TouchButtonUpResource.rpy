@@ -1,0 +1,49 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.motion.button
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.input.motion.button:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_TouchButtonUpResource():
+
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import lazy_static
+        from org.allbinary.input.motion.button.TouchButtonResource import TouchButtonResource
+
+
+        @java_inherited_overloads
+        class TouchButtonUpResource(TouchButtonResource):
+            instance: TouchButtonResource = None
+
+
+            @staticmethod
+            def getInstance() -> TouchButtonResource:
+                return TouchButtonUpResource.instance
+
+
+            def __init__(self) -> None:
+                super().__init__("/touch_button_up_arrow_64_by_64.png", "/touch_button_up_arrow_hint_64_by_64.png")
+
+
+        def _TouchButtonUpResource_instance() -> object:
+            return TouchButtonUpResource()
+
+        lazy_static(TouchButtonUpResource, "instance", _TouchButtonUpResource_instance)
+        return locals()
+
+    jr_module("org.allbinary.input.motion.button.TouchButtonUpResource", _jdefine_TouchButtonUpResource)
+

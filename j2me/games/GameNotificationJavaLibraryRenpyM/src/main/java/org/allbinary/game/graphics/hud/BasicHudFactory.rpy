@@ -1,0 +1,58 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.graphics.hud
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.graphics.hud:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_BasicHudFactory():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class BasicHudFactory:
+            instance: BasicHudFactory = None
+
+            def _init_fields(self) -> None:
+                self.DIRECTION_EXCEPTION: str = "Only Horizontal Direction is Allowed Currently"
+                self.VERTICAL: int = 0
+                self.HORIZONTAL: int = 1
+                self.BOTTOMLEFT: int = 0
+                self.BOTTOMRIGHT: int = 1
+                self.TOPLEFT: int = 2
+                self.TOPRIGHT: int = 3
+                self.BOTTOMCENTER: int = 4
+                self.TOPCENTER: int = 5
+                self.ABSOLUTE: int = 6
+
+
+            @staticmethod
+            def getInstance() -> BasicHudFactory:
+                return BasicHudFactory.instance
+
+
+            def __init__(self) -> None:
+                __class__._init_fields(self)
+
+
+        def _BasicHudFactory_instance() -> object:
+            return BasicHudFactory()
+
+        lazy_static(BasicHudFactory, "instance", _BasicHudFactory_instance)
+        return locals()
+
+    jr_module("org.allbinary.game.graphics.hud.BasicHudFactory", _jdefine_BasicHudFactory)
+

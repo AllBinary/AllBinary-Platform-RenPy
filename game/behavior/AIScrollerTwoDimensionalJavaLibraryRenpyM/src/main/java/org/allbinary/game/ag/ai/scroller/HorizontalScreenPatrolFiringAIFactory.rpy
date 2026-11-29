@@ -1,0 +1,44 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.ag.ai.scroller
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.ag.ai.scroller:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_HorizontalScreenPatrolFiringAIFactory():
+
+        from org.allbinary.game.ai.ArtificialIntelligenceInterfaceFactoryInterface import ArtificialIntelligenceInterfaceFactoryInterface
+
+
+        class HorizontalScreenPatrolFiringAIFactory(ArtificialIntelligenceInterfaceFactoryInterface):
+
+
+            # throws Exception
+            def getInstance(self, hashtable: ABHashtable[object, object], ownerLayerInterface: AllBinaryLayer, gameInput: GameInput) -> ArtificialIntelligenceInterface:
+                from org.allbinary.game.ag.ai.scroller.HorizontalScreenPatrolAI import HorizontalScreenPatrolAI
+                from org.allbinary.ai.ArtificialIntelligenceInterface import ArtificialIntelligenceInterface
+                from org.allbinary.game.input.GameInput import GameInput
+                from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
+                from org.allbinary.util.ABHashtable import ABHashtable
+                return HorizontalScreenPatrolAI(hashtable, ownerLayerInterface, gameInput)
+        # from org.allbinary.ai.ArtificialIntelligenceInterface import ArtificialIntelligenceInterface
+        # from org.allbinary.game.input.GameInput import GameInput
+        # from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
+        # from org.allbinary.util.ABHashtable import ABHashtable
+        return locals()
+
+    jr_module("org.allbinary.game.ag.ai.scroller.HorizontalScreenPatrolFiringAIFactory", _jdefine_HorizontalScreenPatrolFiringAIFactory)
+

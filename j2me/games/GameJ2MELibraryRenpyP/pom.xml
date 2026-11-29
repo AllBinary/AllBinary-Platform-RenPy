@@ -1,0 +1,192 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.allbinary</groupId>
+  <artifactId>GameJ2MELibraryPOMRenpy</artifactId>
+  <packaging>pom</packaging>
+  <!-- AllBinary Platform Version Start -->
+  <version>1.0.0-SNAPSHOT</version>
+  <!-- AllBinary Platform Version End -->
+
+  <name>GameJ2MELibraryPOMRenpy</name>
+  <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+
+
+    <modules>
+
+        <!--
+        NoGyroSensorLibrary
+
+        -->
+        <!--<module>../../android/AndroidUtilJavaLibraryRenpyM</module>-->
+
+        <module>../../../allbinary_src/security/SimpleCryptLibraryRenpyM</module>
+        <!--
+        <module>../../../../working_thirdparty/security/BouncyCastleDESJavaLibraryRenpyM</module>
+        <module>../../../../working_thirdparty/communication/XmlRpc/XmlRpcJavaLibraryRenpyM</module>
+        -->
+        <module>../../../allbinary_src/TokenizerJavaLibraryRenpyM</module>
+        <module>../../../allbinary_src/security/BasicSecurityJavaLibraryRenpyM</module>
+        <!--<module>../../../replace_these_stub_projects/security/YourCryptFileJavaLibraryRenpyM</module>-->
+        <module>../../../replace_these_stub_projects/security/YourSecurityJavaLibraryRenpyM</module>
+        <module>../../../replace_these_stub_projects/communication/YourXmlRpcJavaLibraryRenpyM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MEOnlyJavaLibraryRenpyM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MECompatibilityJavaLibraryRenpyM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MEJsInteropCompatibilityJavaLibraryRenpyM</module>
+
+        <module>../../DebugJavaLibraryRenpyM</module>             
+        <module>../../ResourceLibraryRenpyM</module>
+        <module>../../ResourceJ2MEJavaLibraryRenpyM</module>
+        <!--<module>../../AndroidResourceLibraryRenpyM</module>-->
+        <!--<module>../../../allbinary_src/hardware/AndroidSystemJavaLibraryRenpyM</module>-->
+
+        <module>../../../game/behavior/ArtificialIntelligenceLibraryRenpyM</module>
+
+        <module>../../media/graphics/PlatformNullImageJavaLibraryRenpyM</module>
+        <module>../../media/graphics/ImageCacheBaseJ2MEJavaLibraryRenpyM</module>
+        <module>../../media/graphics/ImageCacheJ2MEJavaLibraryRenpyM</module>
+        <module>../../../graphics/opengl/OpenGLJ2MENoneJavaLibraryRenpyM</module>
+        <module>../../../graphics/opengl/OpenGLNoneJavaLibraryRenpyM</module>
+        <module>../../../graphics/opengl/OpenGLNoneOtherJavaLibraryRenpyM</module>
+        <module>../../../graphics/opengl/OpenGLNoneOther2JavaLibraryRenpyM</module>
+        <module>../../../graphics/opengl/OpenGLESBaseJ2MEJavaLibraryRenpyM</module>
+
+        <module>../../media/graphics/animation/AnimationLibraryRenpyM</module>
+        <module>../../media/graphics/animation/RotationAnimationJavaLibraryRenpyM</module>
+
+        <module>../../games/GameInputLibraryRenpyM</module>
+
+        <module>../../games/GameScoresBaseJavaLibraryRenpyM</module>
+        <module>../../games/GameScoresBaseJ2MELibraryRenpyM</module>
+
+        <module>../../statistics/ApplicationStatisticsHTMLLibraryRenpyM</module>
+        <!--
+        <module>../../games/GameConfigurationHTMLJavaLibraryRenpyM</module>
+        -->
+        <module>../../games/GameConfigurationJ2MEJavaLibraryRenpyM</module>   
+        <module>../../games/GameConfigurationJavaLibraryRenpyM</module>
+
+        <module>../../games/GameIntermissionLibraryRenpyM</module>
+
+        <module>../../GroupLibraryRenpyM</module>
+
+        <module>../../input/NoSensorJavaLibraryRenpyM</module>
+
+        <module>../../input/AllBinarySensorJavaLibraryRenpyM</module>
+
+        <module>../../input/platform/me/GameInputMEJavaLibraryRenpyM</module>
+        <module>../../input/platform/me/GameInputMEKeyOnlyJavaLibraryRenpyM</module>
+        <module>../../input/platform/me/GameInputMEMotionJavaLibraryRenpyM</module>
+        <module>../../input/platform/pc/GameInputPCBaseJavaLibraryRenpyM</module>
+        <module>../../input/platform/pc/GameInputPCJavaLibraryRenpyM</module>
+        <module>../../input/platform/pc/GameInputPCKeyOnlyJavaLibraryRenpyM</module>
+        <module>../../input/platform/pc/GameInputPCMotionJavaLibraryRenpyM</module>
+        <module>../../input/platform/pc/GameInputSwtJavaLibraryRenpyM</module>
+
+        <module>../../input/AllBinaryGyroSensorJavaLibraryRenpyM</module>
+        <module>../../input/MotionGestureJavaLibraryRenpyM</module>
+        
+        <module>../../input/MotionGestureBaseJavaLibraryRenpyM</module>
+
+        <module>../../games/GameInputPersistanceLibraryRenpyM</module>
+        <module>../../games/GameInputNoPersistanceLibraryRenpyM</module>
+        
+        <module>../../lib/VectorThreeDimensionalLibraryRenpyM</module>
+        <module>../../input/AllBinaryAccelerometerSensorJavaLibraryRenpyM</module>
+        <module>../../input/NoGyroSensorJavaLibraryRenpyM</module>
+        <module>../../input/JSEGyroSensorJavaLibraryRenpyM</module>
+        <!--
+        <module>../../input/android/</module>
+        <module>../../input/platform/android/GameInputAndroidBaseJavaLibraryRenpyM</module>
+        -->
+
+        <module>../../media/sound/BasicPlayerJavaLibraryRenpyM</module>
+        <module>../../media/sound/BasicPlayerMIDP2JavaLibraryRenpyM</module>
+        <module>../../media/sound/NoPlayerJavaLibraryRenpyM</module>
+        <module>../../media/sound/SoundJ2MELibraryRenpyM</module>
+
+        <module>../../media/motion/AllBinaryVibrationJavaLibraryRenpyM</module>
+        <module>../../media/motion/NoVibrateJavaLibraryRenpyM</module>
+        <!--<module>../../media/motion/VibrateAndroidJavaLibraryRenpyM</module>-->
+
+        <module>../../media/graphics/NullCustomUIJavaLibraryRenpyM</module>
+        <module>../../media/graphics/NullCustomUIBaseJavaLibraryRenpyM</module>
+
+        <module>../../media/graphics/FormValidationJavaLibraryRenpyM</module>
+        
+        <module>../../media/graphics/FormJavaLibraryRenpyM</module>
+        <module>../../media/graphics/FormBaseJavaLibraryRenpyM</module>
+        <!--
+        <module>../../media/graphics/FormJMEJavaLibraryRenpyM</module>
+        -->
+        <module>../../../j2me/media/graphics/FormJMEJavaLibraryRenpyM</module>
+
+        <module>../../media/graphics/animation/AnimationResourceJavaLibraryRenpyM</module>
+        <module>../../media/graphics/animation/TransitionAnimationJavaLibraryRenpyM</module>
+        <module>../../media/graphics/animation/NoTransitionAnimationJavaLibraryRenpyM</module>
+        <!--
+        AndroidTransitionAnimationJavaLibraryM
+        -->
+        <module>../../media/graphics/animation/GameAnimationJavaLibraryRenpyM</module>
+        <module>../../games/GameResourceJavaLibraryRenpyM</module>
+        <module>../../games/GameSoundsJavaLibraryRenpyM</module>
+
+        <module>../../input/TouchInputLibraryRenpyP</module>
+
+        <module>../../media/MediaDataRenpyM</module>
+        <module>../../media/sound/NotDeviceSpecificNoMediaMIDP1LibraryRenpyM</module>
+
+        <module>../../../allbinary_src/content/ContentNoneJavaLibraryRenpyM</module>
+        <!--<module>../../../allbinary_src/content/ContentAndroidJavaLibraryRenpyM</module>-->
+
+        <module>../../games/GameConfigurationFormJavaLibraryRenpyM</module>
+
+        <module>../../FullScreenNoneJavaLibraryRenpyM</module>
+        <!--
+        <module>../../FullScreenJavaLibraryRenpyM</module>
+        -->
+
+        <module>../../../physics/VelocityLibraryRenpyM</module>
+
+        <module>../../games/weapon/SoundsBasicWeaponsJavaLibraryRenpyM</module>
+
+        <module>../../lib/TrigJ2MELibraryRenpyM</module>
+
+        <module>../../media/graphics/geography/map/LayerPlacementLibraryRenpyM</module>
+        <module>../../media/graphics/layer/AllBinaryLayerJavaLibraryRenpyM</module>
+
+        <module>../../ScreenCaptureNoneJavaLibraryRenpyM</module>
+        
+        <module>../licensing/GameLicensingNullJavaLibraryRenpyM</module>
+        
+        <module>../../business/advertisement/AllBinaryAdvertisementClientJavaLibraryRenpyM</module>
+        <module>../../business/advertisement/AdvertisementClientNoneJavaLibraryRenpyM</module>
+
+        <module>../GameNotificationJavaLibraryRenpyM</module>
+
+        <module>../../../graphics/opengl/NoSWTJavaLibraryRenpyM</module>
+        <module>../../../graphics/opengl/SWTWithoutJOGLJavaLibraryRenpyM</module>
+        <module>../SWTJavaLibraryRenpyM</module>
+        <module>../GameJ2MELibraryRenpyM</module>
+        
+        <!--
+        <module>../GameJ2MEOptionalLibraryPORenpyM</module>
+        -->
+    
+    </modules>
+
+</project>
+

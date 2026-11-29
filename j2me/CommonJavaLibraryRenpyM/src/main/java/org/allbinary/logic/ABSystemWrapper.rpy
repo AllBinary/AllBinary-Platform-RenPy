@@ -1,0 +1,52 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2026 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.logic
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.logic:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_ABSystemWrapper():
+
+        import time
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class ABSystemWrapper:
+            instance: ABSystemWrapper = None
+
+
+            @staticmethod
+            def getInstance() -> ABSystemWrapper:
+                return ABSystemWrapper.instance
+
+
+            def arraycopy(self, src: object, srcPos: int, dest: object, destPos: int, length: int) -> None:
+                __import__("java.lang.System", fromlist=["System"]).System.arraycopy(src, srcPos, dest, destPos, length)
+
+
+            def currentTimeMillis(self) -> int:
+                return int(time.time() * 1000)
+        # from jsinterop.annotations.JsType import JsType
+
+
+        def _ABSystemWrapper_instance() -> object:
+            return ABSystemWrapper()
+
+        lazy_static(ABSystemWrapper, "instance", _ABSystemWrapper_instance)
+        return locals()
+
+    jr_module("org.allbinary.logic.ABSystemWrapper", _jdefine_ABSystemWrapper)
+

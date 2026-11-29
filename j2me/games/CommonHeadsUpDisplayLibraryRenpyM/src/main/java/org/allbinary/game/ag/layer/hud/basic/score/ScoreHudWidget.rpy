@@ -1,0 +1,58 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.ag.layer.hud.basic.score
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.ag.layer.hud.basic.score:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_ScoreHudWidget():
+
+        from java.lang.JavaRuntimeStatic import java_super_call
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from org.allbinary.game.ag.layer.hud.basic.NumberStringHud import NumberStringHud
+
+
+        @java_inherited_overloads
+        class ScoreHudWidget(NumberStringHud):
+
+
+            # throws Exception
+            @staticmethod
+            def getInstance(maxscore: int, location: int, direction: int) -> ScoreHudWidget:
+                from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
+                return ScoreHudWidget(maxscore, location, direction, 2, BasicColorFactory.getInstance().GREY)
+
+
+            def __init__(self, maxscore: int, location: int, direction: int, bufferZone: int, basicColor: BasicColor) -> None:
+                from org.allbinary.graphics.color.BasicColor import BasicColor
+                super().__init__("Pts ", maxscore, location, direction, bufferZone, basicColor)
+                self.updateMaxHeight = 14
+
+
+            def updateMeasurement(self, graphics: Graphics) -> None:
+                from javax.microedition.lcdui.Font import Font
+                from javax.microedition.lcdui.Graphics import Graphics
+                font: Font = graphics.getFont()
+                self.updateMaxWidth = font.getSize() * 5
+                java_super_call(super(), "updateMeasurement", graphics)
+        # from javax.microedition.lcdui.Font import Font
+        # from javax.microedition.lcdui.Graphics import Graphics
+        # from org.allbinary.graphics.color.BasicColor import BasicColor
+        # from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
+        return locals()
+
+    jr_module("org.allbinary.game.ag.layer.hud.basic.score.ScoreHudWidget", _jdefine_ScoreHudWidget)
+

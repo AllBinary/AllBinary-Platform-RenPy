@@ -1,0 +1,44 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.special
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.layer.special:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_SpecialGameInputInterfaceProcessor():
+
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from org.allbinary.game.input.GameInputProcessor import GameInputProcessor
+
+
+        @java_inherited_overloads
+        class SpecialGameInputInterfaceProcessor(GameInputProcessor):
+            def _java_defaults(self):
+                vars(self).setdefault("specialGameInputInterface", None)
+
+            def _init_fields(self) -> None:
+                if "specialGameInputInterface" not in vars(self): self.specialGameInputInterface: SpecialGameInputInterface = None
+
+
+            def __init__(self, collidableDestroyableDamageableLayer: SpecialGameInputInterface) -> None:
+                __class__._java_defaults(self)
+                super().__init__()
+                __class__._init_fields(self)
+                self.specialGameInputInterface = collidableDestroyableDamageableLayer
+        return locals()
+
+    jr_module("org.allbinary.game.layer.special.SpecialGameInputInterfaceProcessor", _jdefine_SpecialGameInputInterfaceProcessor)
+

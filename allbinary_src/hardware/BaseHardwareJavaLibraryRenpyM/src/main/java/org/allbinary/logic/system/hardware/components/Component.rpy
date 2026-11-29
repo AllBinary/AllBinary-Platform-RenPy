@@ -1,0 +1,44 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.system.hardware.components
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.logic.system.hardware.components:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_Component():
+
+
+
+        class Component:
+
+            def _init_fields(self) -> None:
+                if "name" not in vars(self): self.name: str = None
+
+
+            def __init__(self, componentName: str) -> None:
+                __class__._init_fields(self)
+                self.name = componentName
+
+
+            def toString(self) -> str:
+                return self.name
+
+            def __str__(self) -> str:
+                return self.toString()
+        return locals()
+
+    jr_module("org.allbinary.logic.system.hardware.components.Component", _jdefine_Component)
+

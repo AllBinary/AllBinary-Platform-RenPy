@@ -1,0 +1,65 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.graphics
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.graphics:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_RendererStateFactory():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class RendererStateFactory:
+            instance: RendererStateFactory = None
+
+            def _init_fields(self) -> None:
+                self.loaded: bool = False
+                self.surfaceChanged: bool = False
+
+            def __init__(self) -> None:
+                __class__._init_fields(self)
+
+
+            @staticmethod
+            def getInstance() -> RendererStateFactory:
+                return RendererStateFactory.instance
+
+
+            def setLoaded(self, loaded: bool) -> None:
+                self.loaded = loaded
+
+
+            def isLoaded(self) -> bool:
+                return self.loaded
+
+
+            def setSurfaceChanged(self, initialized: bool) -> None:
+                self.surfaceChanged = initialized
+
+
+            def isSurfaceChanged(self) -> bool:
+                return self.surfaceChanged
+
+
+        def _RendererStateFactory_instance() -> object:
+            return RendererStateFactory()
+
+        lazy_static(RendererStateFactory, "instance", _RendererStateFactory_instance)
+        return locals()
+
+    jr_module("org.allbinary.graphics.RendererStateFactory", _jdefine_RendererStateFactory)
+

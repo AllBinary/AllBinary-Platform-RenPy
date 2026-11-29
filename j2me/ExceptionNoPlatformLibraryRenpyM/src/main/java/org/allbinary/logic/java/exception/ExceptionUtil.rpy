@@ -1,0 +1,54 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2011 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.logic.java.exception
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.logic.java.exception:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_ExceptionUtil():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        #NoPlatform
+        class ExceptionUtil:
+            instance: ExceptionUtil = None
+
+            def _init_fields(self) -> None:
+                self.PRETEND_EXCEPTION: Exception = Exception("Not Really An Exception")
+
+
+            @staticmethod
+            def getInstance() -> ExceptionUtil:
+                return ExceptionUtil.instance
+
+
+            def __init__(self) -> None:
+                __class__._init_fields(self)
+
+
+            def getStackTrace(self, e: BaseException) -> str:
+                raise RuntimeError()
+
+
+        def _ExceptionUtil_instance() -> object:
+            return ExceptionUtil()
+
+        lazy_static(ExceptionUtil, "instance", _ExceptionUtil_instance)
+        return locals()
+
+    jr_module("org.allbinary.logic.java.exception.ExceptionUtil", _jdefine_ExceptionUtil)
+

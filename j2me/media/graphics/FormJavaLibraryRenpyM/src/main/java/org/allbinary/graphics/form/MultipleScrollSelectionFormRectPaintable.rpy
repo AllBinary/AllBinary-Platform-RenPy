@@ -1,0 +1,50 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.form
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.graphics.form:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_MultipleScrollSelectionFormRectPaintable():
+
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from org.allbinary.graphics.paint.Paintable import Paintable
+
+
+        @java_inherited_overloads
+        class MultipleScrollSelectionFormRectPaintable(Paintable):
+            def _java_defaults(self):
+                vars(self).setdefault("multipleScrollSelectionForm", None)
+
+            def _init_fields(self) -> None:
+                if "multipleScrollSelectionForm" not in vars(self): self.multipleScrollSelectionForm: MultipleScrollSelectionHorizontalForm = None
+
+
+            def __init__(self, multipleScrollSelectionForm: MultipleScrollSelectionHorizontalForm) -> None:
+                __class__._java_defaults(self)
+                super().__init__()
+                __class__._init_fields(self)
+                self.multipleScrollSelectionForm = multipleScrollSelectionForm
+
+
+            def paint(self, graphics: Graphics) -> None:
+                from javax.microedition.lcdui.Graphics import Graphics
+                self.multipleScrollSelectionForm.fillRect(graphics)
+        # from javax.microedition.lcdui.Graphics import Graphics
+        return locals()
+
+    jr_module("org.allbinary.graphics.form.MultipleScrollSelectionFormRectPaintable", _jdefine_MultipleScrollSelectionFormRectPaintable)
+

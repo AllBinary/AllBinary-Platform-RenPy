@@ -1,0 +1,55 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.opengles.vbo
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.graphics.opengles.vbo:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_VertexAttributePointerVBOOpenGLProcessor():
+
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import lazy_static
+        from org.allbinary.graphics.threed.min3d.renderer.processor.ObjectThreedOpenGLProcessor import ObjectThreedOpenGLProcessor
+
+
+        @java_inherited_overloads
+        class VertexAttributePointerVBOOpenGLProcessor(ObjectThreedOpenGLProcessor):
+            instance: VertexAttributePointerVBOOpenGLProcessor = None
+
+
+            @staticmethod
+            def getInstance() -> VertexAttributePointerVBOOpenGLProcessor:
+                return VertexAttributePointerVBOOpenGLProcessor.instance
+
+
+            def __init__(self) -> None:
+                super().__init__()
+
+
+            def process(self, gl: GL10, anyType: object) -> None:
+                from javax.microedition.khronos.opengles.GL10 import GL10
+                raise RuntimeError()
+        # from javax.microedition.khronos.opengles.GL10 import GL10
+
+
+        def _VertexAttributePointerVBOOpenGLProcessor_instance() -> object:
+            return VertexAttributePointerVBOOpenGLProcessor()
+
+        lazy_static(VertexAttributePointerVBOOpenGLProcessor, "instance", _VertexAttributePointerVBOOpenGLProcessor_instance)
+        return locals()
+
+    jr_module("org.allbinary.graphics.opengles.vbo.VertexAttributePointerVBOOpenGLProcessor", _jdefine_VertexAttributePointerVBOOpenGLProcessor)
+

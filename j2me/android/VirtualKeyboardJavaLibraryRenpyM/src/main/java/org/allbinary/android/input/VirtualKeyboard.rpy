@@ -1,0 +1,61 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.android.input
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.android.input:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_VirtualKeyboard():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class VirtualKeyboard:
+            NULL_VIRTUAL_KEYBOARD: VirtualKeyboard = None
+
+
+            def onEvent(self, eventObject: AllBinaryEventObject) -> None:
+                from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
+                from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+                from org.allbinary.logic.util.event.EventStrings import EventStrings
+                ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
+
+
+            def onVirtualKeyboardEvent(self, virtualKeyboardEvent: VirtualKeyboardEvent) -> None:
+                from org.allbinary.input.event.VirtualKeyboardEvent import VirtualKeyboardEvent
+                pass
+
+
+            def forceHide(self) -> None:
+                pass
+
+
+            def hide(self) -> None:
+                pass
+        # from org.allbinary.input.event.VirtualKeyboardEvent import VirtualKeyboardEvent
+        # from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
+        # from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+        # from org.allbinary.logic.util.event.EventStrings import EventStrings
+
+
+        def _VirtualKeyboard_NULL_VIRTUAL_KEYBOARD() -> object:
+            return VirtualKeyboard()
+
+        lazy_static(VirtualKeyboard, "NULL_VIRTUAL_KEYBOARD", _VirtualKeyboard_NULL_VIRTUAL_KEYBOARD)
+        return locals()
+
+    jr_module("org.allbinary.android.input.VirtualKeyboard", _jdefine_VirtualKeyboard)
+

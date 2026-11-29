@@ -1,0 +1,54 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http.request
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.logic.communication.http.request:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_AbeHttpRequestInfoData():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class AbeHttpRequestInfoData:
+            instance: AbeHttpRequestInfoData = None
+
+            def _init_fields(self) -> None:
+                self.HTTP_USER_AGENT: str = "HTTP_USER_AGENT"
+                self.REMOTE_ADDRESS: str = "REMOTE_ADDRESS"
+                self.REMOTE_HOST: str = "REMOTE_HOST"
+                self.REMOTE_HOST_BY_ADDRESS: str = "REMOTE_HOST_BY_ADDRESS"
+                self.REMOTE_PORT: str = "REMOTE_PORT"
+                self.REQUEST_FILE_PATH: str = "REQUEST_FILE_PATH"
+
+
+            @staticmethod
+            def getInstance() -> AbeHttpRequestInfoData:
+                return AbeHttpRequestInfoData.instance
+
+
+            def __init__(self) -> None:
+                __class__._init_fields(self)
+
+
+        def _AbeHttpRequestInfoData_instance() -> object:
+            return AbeHttpRequestInfoData()
+
+        lazy_static(AbeHttpRequestInfoData, "instance", _AbeHttpRequestInfoData_instance)
+        return locals()
+
+    jr_module("org.allbinary.logic.communication.http.request.AbeHttpRequestInfoData", _jdefine_AbeHttpRequestInfoData)
+

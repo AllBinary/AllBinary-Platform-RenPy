@@ -1,0 +1,51 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.system.hardware.components.linux
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.logic.system.hardware.components.linux:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_Monitor():
+
+        from java.lang.JavaRuntimeStatic import java_bases
+        from org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface import HardwareComponentInterface
+        from org.allbinary.logic.system.hardware.components.interfaces.MonitorInterface import MonitorInterface
+
+
+        class Monitor(*java_bases(HardwareComponentInterface, MonitorInterface)):
+
+            def _init_fields(self) -> None:
+                if "data" not in vars(self): self.data: str = None
+
+
+            def __init__(self, data: str) -> None:
+                __class__._init_fields(self)
+                self.data = data
+
+
+            def compareTo(self, componentInterface: HardwareComponentInterface) -> bool:
+                return True
+
+
+            def toString(self) -> str:
+                return self.data
+
+            def __str__(self) -> str:
+                return self.toString()
+        return locals()
+
+    jr_module("org.allbinary.logic.system.hardware.components.linux.Monitor", _jdefine_Monitor)
+

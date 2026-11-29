@@ -1,0 +1,52 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.business.user.commerce.money.payment:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_PaymentData():
+
+
+
+        class PaymentData:
+            MIN: int = 4
+            MAX: int = 19
+            ADDNEW: str = "Add New Payment"
+            VIEW: str = "View Payment"
+            SELECT: str = "Select Payment"
+            CHANGE: str = "Change Payment"
+            PAYMENT: str = "PAYMENT"
+            METHOD: str = "PAYMENT_METHOD"
+            ID: str = "PAYMENT_ID"
+            NUMBER: str = "PAYMENT_NUMBER"
+            NAME: str = "PAYMENT_NAME"
+            TYPE: str = "PAYMENT_TYPE"
+            EXPIRATION: str = "PAYMENT_EXPIRATION"
+            TENDERTYPE: str = "PAYMENT_TENDERTYPE"
+            TRANSACTIONTYPE: str = "PAYMENT_TRANSACTIONTYPE"
+            ABA: str = "PAYMENT_ABA"
+            ACCOUNT: str = "PAYMENT_ACCOUNT"
+            ACCOUNTTYPE: str = "PAYMENT_ACCOUNTTYPE"
+            AUTHORIZATIONCODE: str = "PAYMENT_AUTHORIZATIONCODE"
+            CHECKNUMBER: str = "PAYMENT_CHECKNUMBER"
+            CHECKTYPE: str = "PAYMENT_CHECKTYPE"
+            DRIVERSLICENSE: str = "PAYMENT_DRIVERSLICENSE"
+            MAGNETICINKCHECKREADER: str = "PAYMENT_MAGNETICINKCHECKREADER"
+        return locals()
+
+    jr_module("org.allbinary.business.user.commerce.money.payment.PaymentData", _jdefine_PaymentData)
+

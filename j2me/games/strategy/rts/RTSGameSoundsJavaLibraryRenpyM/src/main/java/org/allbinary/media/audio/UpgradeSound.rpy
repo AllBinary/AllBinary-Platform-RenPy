@@ -1,0 +1,51 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2002 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot  
+# Generated Code Do Not Modify
+# package org.allbinary.media.audio
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.media.audio:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_UpgradeSound():
+
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import lazy_static
+        from org.allbinary.media.audio.CompositeSound import CompositeSound
+
+
+        @java_inherited_overloads
+        class UpgradeSound(CompositeSound):
+            soundInterface: Sound = None
+
+
+            def __init__(self) -> None:
+                super().__init__("resource:/wav/upgrade.wav")
+
+
+            @staticmethod
+            def getInstance() -> Sound:
+                from org.allbinary.media.audio.Sound import Sound
+                return UpgradeSound.soundInterface
+        # from org.allbinary.media.audio.Sound import Sound
+
+
+        def _UpgradeSound_soundInterface() -> object:
+            from org.allbinary.media.audio.Sound import Sound
+            return UpgradeSound()
+
+        lazy_static(UpgradeSound, "soundInterface", _UpgradeSound_soundInterface)
+        return locals()
+
+    jr_module("org.allbinary.media.audio.UpgradeSound", _jdefine_UpgradeSound)
+

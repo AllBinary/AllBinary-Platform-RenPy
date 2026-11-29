@@ -1,0 +1,45 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.image
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.image:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_IndexedAnimationToImageArrayUtil():
+
+
+
+        class IndexedAnimationToImageArrayUtil:
+
+
+            # throws Exception
+            @staticmethod
+            def getInstance(width: int, height: int, sequentialAnimationInterface: IndexedAnimation) -> list[Image]:
+                from org.allbinary.image.AnimationFrameToImageUtil import AnimationFrameToImageUtil
+                from javax.microedition.lcdui.Image import Image
+                from org.allbinary.animation.IndexedAnimation import IndexedAnimation
+                size: int = sequentialAnimationInterface.getAnimationSize()
+                imageArray: list[Image] = [None] * (size)
+                for index in range(0, size):
+                    sequentialAnimationInterface.setFrame(index)
+                    imageArray[index] = AnimationFrameToImageUtil.getInstance().getInstanceWH(width, height, sequentialAnimationInterface)
+                return imageArray
+        # from javax.microedition.lcdui.Image import Image
+        # from org.allbinary.animation.IndexedAnimation import IndexedAnimation
+        return locals()
+
+    jr_module("org.allbinary.image.IndexedAnimationToImageArrayUtil", _jdefine_IndexedAnimationToImageArrayUtil)
+

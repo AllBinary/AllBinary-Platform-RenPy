@@ -1,0 +1,42 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.paint
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.graphics.paint:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_StatePaintable():
+
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_bases
+        from org.allbinary.graphics.displayable.StateControlledInterface import StateControlledInterface
+        from org.allbinary.graphics.paint.Paintable import Paintable
+
+
+        @java_inherited_overloads
+        class StatePaintable(*java_bases(Paintable, StateControlledInterface)):
+
+
+            def __init__(self) -> None:
+                super().__init__()
+
+
+            def setState(self, state: int) -> None:
+                pass
+        return locals()
+
+    jr_module("org.allbinary.graphics.paint.StatePaintable", _jdefine_StatePaintable)
+

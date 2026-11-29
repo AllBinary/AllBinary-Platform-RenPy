@@ -1,0 +1,45 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2003 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.input.form
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.input.form:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_NullRTSFormInputFactory():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class NullRTSFormInputFactory:
+            SINGLETON: RTSFormInput = None
+
+
+            @staticmethod
+            def getInstance() -> RTSFormInput:
+                return NullRTSFormInputFactory.SINGLETON
+        # from org.allbinary.game.identification.BasicGroupFactory import BasicGroupFactory
+
+
+        def _NullRTSFormInputFactory_SINGLETON() -> object:
+            from org.allbinary.game.input.form.RTSFormInput import RTSFormInput
+            from org.allbinary.game.identification.BasicGroupFactory import BasicGroupFactory
+            return RTSFormInput(BasicGroupFactory.getInstance().NONE_ARRAY)
+
+        lazy_static(NullRTSFormInputFactory, "SINGLETON", _NullRTSFormInputFactory_SINGLETON)
+        return locals()
+
+    jr_module("org.allbinary.game.input.form.NullRTSFormInputFactory", _jdefine_NullRTSFormInputFactory)
+

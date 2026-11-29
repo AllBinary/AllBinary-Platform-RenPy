@@ -1,0 +1,101 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.advertisement
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.business.advertisement:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_AdvertisementsInterface():
+
+
+
+        # Java interface
+        class AdvertisementsInterface:
+
+
+            def add(self, advertisementInterface: AdvertisementInterface) -> None:
+                raise NotImplementedError()
+
+
+            def get(self, index: int) -> AdvertisementInterface:
+                raise NotImplementedError()
+
+
+            def getCurrentPageNum(self) -> int:
+                raise NotImplementedError()
+
+
+            def getErrorDescription(self) -> str:
+                raise NotImplementedError()
+
+
+            def getErrorNum(self) -> str:
+                raise NotImplementedError()
+
+
+            def getNumberOfPosters(self) -> int:
+                raise NotImplementedError()
+
+
+            def getNumberOfProductsInPage(self) -> int:
+                raise NotImplementedError()
+
+
+            def getStatusCode(self) -> int:
+                raise NotImplementedError()
+
+
+            def getTotalNumberOfProducts(self) -> int:
+                raise NotImplementedError()
+
+
+            def isSearchValid(self) -> bool:
+                raise NotImplementedError()
+
+
+            def setCurrentPageNum(self, currentPageNum: int) -> None:
+                raise NotImplementedError()
+
+
+            def setErrorDescription(self, errorDescription: str) -> None:
+                raise NotImplementedError()
+
+
+            def setErrorNum(self, errorNum: str) -> None:
+                raise NotImplementedError()
+
+
+            def setNumberOfProductsInPage(self, numberOfProductsInPage: int) -> None:
+                raise NotImplementedError()
+
+
+            def setStatusCode(self, statusCode: int) -> None:
+                raise NotImplementedError()
+
+
+            def setTotalNumberOfProducts(self, totalNumberOfProducts: int) -> None:
+                raise NotImplementedError()
+
+
+            def toString(self) -> str:
+                raise NotImplementedError()
+
+            def __str__(self) -> str:
+                return self.toString()
+        return locals()
+
+    jr_module("org.allbinary.business.advertisement.AdvertisementsInterface", _jdefine_AdvertisementsInterface)
+

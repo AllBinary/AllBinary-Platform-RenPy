@@ -1,0 +1,52 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.image.opengles
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.image.opengles:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_OpenGLImageCacheFactory():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        #OpenGLNoneOtherJavaLibrary
+        class OpenGLImageCacheFactory:
+            IMAGE_CACHE: ImageCache = None
+
+
+            @staticmethod
+            def getInstance() -> ImageCache:
+                from org.allbinary.image.ImageCache import ImageCache
+                return OpenGLImageCacheFactory.IMAGE_CACHE
+
+
+            @staticmethod
+            def init() -> None:
+                if OpenGLImageCacheFactory.IMAGE_CACHE is None:
+                    pass
+        # from org.allbinary.image.ImageCache import ImageCache
+
+
+        def _OpenGLImageCacheFactory_IMAGE_CACHE() -> object:
+            from org.allbinary.image.ImageCache import ImageCache
+            return ImageCache.NULL_IMAGE_CACHE
+
+        lazy_static(OpenGLImageCacheFactory, "IMAGE_CACHE", _OpenGLImageCacheFactory_IMAGE_CACHE)
+        return locals()
+
+    jr_module("org.allbinary.image.opengles.OpenGLImageCacheFactory", _jdefine_OpenGLImageCacheFactory)
+

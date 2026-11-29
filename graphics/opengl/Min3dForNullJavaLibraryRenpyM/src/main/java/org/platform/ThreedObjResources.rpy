@@ -1,0 +1,58 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.platform
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.platform:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_ThreedObjResources():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class ThreedObjResources:
+            instance: ThreedObjResources = None
+
+            def _init_fields(self) -> None:
+                from org.allbinary.logic.StdUtil import StdUtil
+                self.hashtable: ABHashtable[object, object] = StdUtil.getInstance().createHashtable()
+
+            def __init__(self) -> None:
+                __class__._init_fields(self)
+
+
+            @staticmethod
+            def getInstance() -> ThreedObjResources:
+                return ThreedObjResources.instance
+
+
+            def get(self, resourceName: str) -> str:
+                resourceName2: str = self.hashtable.get(resourceName)
+                if resourceName2 is not None:
+                    return resourceName2
+                return resourceName
+        # from org.allbinary.logic.StdUtil import StdUtil
+        # from org.allbinary.util.ABHashtable import ABHashtable
+
+
+        def _ThreedObjResources_instance() -> object:
+            return ThreedObjResources()
+
+        lazy_static(ThreedObjResources, "instance", _ThreedObjResources_instance)
+        return locals()
+
+    jr_module("org.platform.ThreedObjResources", _jdefine_ThreedObjResources)
+

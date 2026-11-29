@@ -1,0 +1,42 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package admin.tags
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in admin.tags:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_SpecialItemsTag():
+
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from admin.tags.TableTag import TableTag
+
+
+        @java_inherited_overloads
+        class SpecialItemsTag(TableTag):
+
+
+            def __init__(self) -> None:
+                from admin.taghelpers.SpecialItemsHelperFactory import SpecialItemsHelperFactory
+                from admin.taghelpers.SpecialItemsRequestHelperFactory import SpecialItemsRequestHelperFactory
+                super().__init__()
+                self.setTagHelperFactory(SpecialItemsHelperFactory())
+                self.setTagRequestHelperFactory(SpecialItemsRequestHelperFactory())
+        # from admin.taghelpers.SpecialItemsHelperFactory import SpecialItemsHelperFactory
+        # from admin.taghelpers.SpecialItemsRequestHelperFactory import SpecialItemsRequestHelperFactory
+        return locals()
+
+    jr_module("admin.tags.SpecialItemsTag", _jdefine_SpecialItemsTag)
+

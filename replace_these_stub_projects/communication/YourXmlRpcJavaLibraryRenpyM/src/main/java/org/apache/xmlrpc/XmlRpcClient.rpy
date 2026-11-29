@@ -1,0 +1,58 @@
+# Generated Code Do Not Modify
+# package org.apache.xmlrpc
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.apache.xmlrpc:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_XmlRpcClient():
+
+        from org.apache.xmlrpc.XmlRpcHandler import XmlRpcHandler
+
+
+        class XmlRpcClient(XmlRpcHandler):
+
+            def _init_fields(self) -> None:
+                if "url" not in vars(self): self.url: URL = None
+
+
+            def __init__(self, url: str) -> None:
+                from java.net.URL import URL
+                __class__._init_fields(self)
+                self.url = URL(url)
+
+
+            def getURL(self) -> URL:
+                from java.net.URL import URL
+                return self.url
+
+
+            def setBasicAuthentication(self, user: str, password: str) -> None:
+                pass
+
+
+            # throws XmlRpcException, IOException
+            def execute(self, method: str, params: BasicArrayList) -> object:
+                from org.allbinary.util.BasicArrayList import BasicArrayList
+                from org.allbinary.logic.NullUtil import NullUtil
+                return NullUtil.getInstance().NULL_OBJECT
+
+
+            # throws XmlRpcException, IOException
+            def executeWithCrypt(self, method: str, params: BasicArrayList, cryptInterface: CryptInterface) -> object:
+                from org.allbinary.util.BasicArrayList import BasicArrayList
+                from org.allbinary.init.crypt.jcehelper.CryptInterface import CryptInterface
+                from org.allbinary.logic.NullUtil import NullUtil
+                return NullUtil.getInstance().NULL_OBJECT
+        # from java.io.IOException import IOException
+        # from java.net.MalformedURLException import MalformedURLException
+        # from java.net.URL import URL
+        # from org.allbinary.util.BasicArrayList import BasicArrayList
+        # from org.allbinary.util.BasicArrayListD import BasicArrayListD
+        # from org.allbinary.init.crypt.jcehelper.CryptInterface import CryptInterface
+        # from org.allbinary.logic.NullUtil import NullUtil
+        return locals()
+
+    jr_module("org.apache.xmlrpc.XmlRpcClient", _jdefine_XmlRpcClient)
+

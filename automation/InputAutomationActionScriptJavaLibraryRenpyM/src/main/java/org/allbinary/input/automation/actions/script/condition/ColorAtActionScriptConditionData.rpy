@@ -1,0 +1,42 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.input.automation.actions.script.condition:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_ColorAtActionScriptConditionData():
+
+
+
+        class ColorAtActionScriptConditionData:
+            NAME: str = "COLOR_AT_ACTION_CONDITION_NAME"
+            LOCATION_X: str = "COLOR_AT_ACTION_CONDITION_LOCATION_X"
+            LOCATION_Y: str = "COLOR_AT_ACTION_CONDITION_LOCATION_Y"
+            MIN_RED: str = "COLOR_AT_ACTION_CONDITION_MIN_RED"
+            MAX_RED: str = "COLOR_AT_ACTION_CONDITION_MAX_RED"
+            MIN_GREEN: str = "COLOR_AT_ACTION_CONDITION_MIN_GREEN"
+            MAX_GREEN: str = "COLOR_AT_ACTION_CONDITION_MAX_GREEN"
+            MIN_BLUE: str = "COLOR_AT_ACTION_CONDITION_MIN_BLUE"
+            MAX_BLUE: str = "COLOR_AT_ACTION_CONDITION_MAX_BLUE"
+
+
+            def __init__(self) -> None:
+                pass
+        return locals()
+
+    jr_module("org.allbinary.input.automation.actions.script.condition.ColorAtActionScriptConditionData", _jdefine_ColorAtActionScriptConditionData)
+

@@ -1,0 +1,62 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.ftp.configuration
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.logic.communication.ftp.configuration:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_FtpConfigurationInterface():
+
+
+
+        # Java interface
+        class FtpConfigurationInterface:
+
+
+            def getServer(self) -> str:
+                raise NotImplementedError()
+
+
+            def getPath(self) -> str:
+                raise NotImplementedError()
+
+
+            def getUserName(self) -> str:
+                raise NotImplementedError()
+
+
+            def getPassword(self) -> str:
+                raise NotImplementedError()
+
+
+            def setServer(self, value: str) -> None:
+                raise NotImplementedError()
+
+
+            def setPath(self, value: str) -> None:
+                raise NotImplementedError()
+
+
+            def setUserName(self, value: str) -> None:
+                raise NotImplementedError()
+
+
+            def setPassword(self, value: str) -> None:
+                raise NotImplementedError()
+        return locals()
+
+    jr_module("org.allbinary.logic.communication.ftp.configuration.FtpConfigurationInterface", _jdefine_FtpConfigurationInterface)
+

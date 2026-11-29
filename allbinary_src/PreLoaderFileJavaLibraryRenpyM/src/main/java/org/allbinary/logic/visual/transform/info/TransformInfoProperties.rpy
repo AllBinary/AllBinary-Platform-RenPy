@@ -1,0 +1,91 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.logic.visual.transform.info:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_TransformInfoProperties():
+
+
+
+        class TransformInfoProperties:
+
+            def _init_fields(self) -> None:
+                if "name" not in vars(self): self.name: str = None
+                if "label" not in vars(self): self.label: str = None
+                if "description" not in vars(self): self.description: str = None
+                if "objectFileName" not in vars(self): self.objectFileName: str = None
+                if "objectConfigFileName" not in vars(self): self.objectConfigFileName: str = None
+                if "templateFileName" not in vars(self): self.templateFileName: str = None
+
+
+            def __init__(self, name: str, label: str, description: str, objectFileName: str, objectConfigFileName: str, templateFileName: str) -> None:
+                __class__._init_fields(self)
+                self.name = name
+                self.label = label
+                self.description = description
+                self.objectFileName = objectFileName
+                self.templateFileName = templateFileName
+                self.objectConfigFileName = objectConfigFileName
+
+
+            def setName(self, value: str) -> None:
+                self.name = value
+
+
+            def setDescription(self, value: str) -> None:
+                self.description = value
+
+
+            def setViewFile(self, value: str) -> None:
+                self.objectFileName = value
+
+
+            def setTemplateFile(self, value: str) -> None:
+                self.templateFileName = value
+
+
+            def setObjectConfigFile(self, value: str) -> None:
+                self.objectConfigFileName = value
+
+
+            def getName(self) -> str:
+                return self.name
+
+
+            def getLabel(self) -> str:
+                return self.label
+
+
+            def getDescription(self) -> str:
+                return self.description
+
+
+            def getViewFile(self) -> str:
+                return self.objectFileName
+
+
+            def getTemplateFile(self) -> str:
+                return self.templateFileName
+
+
+            def getObjectConfigFile(self) -> str:
+                return self.objectConfigFileName
+        return locals()
+
+    jr_module("org.allbinary.logic.visual.transform.info.TransformInfoProperties", _jdefine_TransformInfoProperties)
+

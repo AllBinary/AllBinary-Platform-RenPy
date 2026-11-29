@@ -1,0 +1,62 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.logic.visual.transform.info:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_TransformInfoHttpStoreFactory():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+        from org.allbinary.logic.visual.transform.info.TransformInfoFactoryInterface import TransformInfoFactoryInterface
+
+
+        class TransformInfoHttpStoreFactory(TransformInfoFactoryInterface):
+            instance: TransformInfoHttpStoreFactory = None
+
+
+            @staticmethod
+            def getInstance_j0() -> TransformInfoHttpStoreFactory:
+                return TransformInfoHttpStoreFactory.instance
+
+
+            def __init__(self) -> None:
+                pass
+
+
+            # throws Exception
+            def getInstance_j3(self, databaseHashMap: HashMap, propertiesHashMap: HashMap, pageContext: PageContext) -> TransformInfoInterface:
+                from org.allbinary.logic.visual.transform.info.TransformInfoHttpStore import TransformInfoHttpStore
+                from java.util.HashMap import HashMap
+                return TransformInfoHttpStore(databaseHashMap, propertiesHashMap, pageContext)
+
+            def getInstance(self=None, *args):
+                if self is None and not args: return __class__.getInstance_j0()
+                implementation = __class__.__dict__.get("getInstance_j" + str(len(args)))
+                if implementation is not None: return implementation.__get__(self, __class__)(*args)
+                return super().getInstance(*args)
+        # from java.util.HashMap import HashMap
+        # from javax.servlet.jsp.PageContext import PageContext
+
+
+        def _TransformInfoHttpStoreFactory_instance() -> object:
+            return TransformInfoHttpStoreFactory()
+
+        lazy_static(TransformInfoHttpStoreFactory, "instance", _TransformInfoHttpStoreFactory_instance)
+        return locals()
+
+    jr_module("org.allbinary.logic.visual.transform.info.TransformInfoHttpStoreFactory", _jdefine_TransformInfoHttpStoreFactory)
+

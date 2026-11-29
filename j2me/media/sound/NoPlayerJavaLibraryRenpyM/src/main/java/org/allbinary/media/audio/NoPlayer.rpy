@@ -1,0 +1,66 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.audio
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.media.audio:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_NoPlayer():
+
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import lazy_static
+        from org.allbinary.media.audio.BasicPlayer import BasicPlayer
+
+
+        @java_inherited_overloads
+        class NoPlayer(BasicPlayer):
+            NO_PLAYER: NoPlayer = None
+
+
+            def __init__(self) -> None:
+                super().__init__()
+
+
+            def close(self) -> None:
+                pass
+
+
+            def getContentType(self) -> str:
+                from org.allbinary.logic.string.StringUtil import StringUtil
+                return StringUtil.getInstance().NULL_STRING
+
+
+            def getControl(self, controlType: str) -> Control:
+                from org.allbinary.media.audio.NullControl import NullControl
+                from javax.microedition.media.Control import Control
+                return NullControl()
+
+
+            def getControls(self) -> list[Control]:
+                from javax.microedition.media.Control import Control
+                return [None] * (0)
+        # from javax.microedition.media.Control import Control
+        # from org.allbinary.logic.string.StringUtil import StringUtil
+
+
+        def _NoPlayer_NO_PLAYER() -> object:
+            return NoPlayer()
+
+        lazy_static(NoPlayer, "NO_PLAYER", _NoPlayer_NO_PLAYER)
+        return locals()
+
+    jr_module("org.allbinary.media.audio.NoPlayer", _jdefine_NoPlayer)
+

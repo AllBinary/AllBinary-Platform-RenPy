@@ -1,0 +1,73 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.media.image.comparison:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_ImageComparisonResultFrameCacheable():
+
+        from org.allbinary.logic.util.cache.CacheableInterface import CacheableInterface
+
+
+        class ImageComparisonResultFrameCacheable(CacheableInterface):
+
+            def _init_fields(self) -> None:
+                if "frame" not in vars(self): self.frame: int = None
+                if "imageComparisonResult" not in vars(self): self.imageComparisonResult: ImageComparisonResult = None
+
+
+            def __init__(self, imageComparisonResult: ImageComparisonResult, frame: int) -> None:
+                __class__._init_fields(self)
+                self.setImageComparisonResult(imageComparisonResult)
+                self.frame = frame
+
+
+            def getKey(self) -> object:
+                return self.frame
+
+
+            def getFrame(self) -> int:
+                return self.frame
+
+
+            def setFrame(self, frame: int) -> None:
+                self.frame = frame
+
+
+            def getImageComparisonResult(self) -> ImageComparisonResult:
+                return self.imageComparisonResult
+
+
+            def setImageComparisonResult(self, imageComparisonResult: ImageComparisonResult) -> None:
+                self.imageComparisonResult = imageComparisonResult
+
+
+            def toString(self) -> str:
+                from org.allbinary.logic.string.StringMaker import StringMaker
+                stringBuffer: StringMaker = StringMaker()
+                stringBuffer.append(__import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(self)))
+                stringBuffer.append(" Frame: ")
+                stringBuffer.appendlong(self.getFrame())
+                return str(stringBuffer)
+
+            def __str__(self) -> str:
+                return self.toString()
+        # from org.allbinary.logic.string.StringMaker import StringMaker
+        return locals()
+
+    jr_module("org.allbinary.media.image.comparison.ImageComparisonResultFrameCacheable", _jdefine_ImageComparisonResultFrameCacheable)
+

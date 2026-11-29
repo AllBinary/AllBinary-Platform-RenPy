@@ -1,0 +1,66 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.gyro
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.input.gyro:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_OrientationToGameKeyEvent():
+
+
+
+        class OrientationToGameKeyEvent:
+
+            def _init_fields(self) -> None:
+                if "allBinaryGyroSensor" not in vars(self): self.allBinaryGyroSensor: AllBinaryOrientationSensor = None
+                self.MIN: int = 15
+
+
+            def __init__(self) -> None:
+                from org.allbinary.input.gyro.NoGyroSensor import NoGyroSensor
+                from org.allbinary.game.configuration.feature.Features import Features
+                from org.allbinary.game.configuration.feature.SensorFeatureFactory import SensorFeatureFactory
+                __class__._init_fields(self)
+                if Features.getInstance().isFeature(SensorFeatureFactory.getInstance().NO_ORIENTATION):
+                    self.allBinaryGyroSensor = NoGyroSensor()
+                else:
+                    raise Exception("Not Such Feature")
+
+
+            def setAllBinaryGyroSensor(self, allBinaryGyroSensor: AllBinaryOrientationSensor) -> None:
+                self.allBinaryGyroSensor = allBinaryGyroSensor
+
+
+            def getAllBinaryGyroSensor(self) -> AllBinaryOrientationSensor:
+                return self.allBinaryGyroSensor
+
+
+            # throws Exception
+            def process(self) -> None:
+                pass
+
+
+            # throws Exception
+            def updateGameKeyEvents(self, orientation: Orientation, yaw: int, pitch: int, roll: int) -> None:
+                from org.allbinary.logic.math.Orientation import Orientation
+                pass
+        # from org.allbinary.game.configuration.feature.Features import Features
+        # from org.allbinary.game.configuration.feature.SensorFeatureFactory import SensorFeatureFactory
+        # from org.allbinary.logic.math.Orientation import Orientation
+        return locals()
+
+    jr_module("org.allbinary.input.gyro.OrientationToGameKeyEvent", _jdefine_OrientationToGameKeyEvent)
+

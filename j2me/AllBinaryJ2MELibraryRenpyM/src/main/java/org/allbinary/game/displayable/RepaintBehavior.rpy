@@ -1,0 +1,79 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.displayable
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.displayable:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_RepaintBehavior():
+
+        from java.lang.JavaThread import JavaThread
+        import threading
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class RepaintBehavior:
+            instance: RepaintBehavior = None
+
+            def _init_fields(self) -> None:
+                from org.allbinary.logic.communication.log.LogUtil import LogUtil
+                self.logUtil: LogUtil = LogUtil.getInstance()
+                self.NAME: str = "RepaintBehavior"
+
+            def __init__(self) -> None:
+                __class__._init_fields(self)
+
+
+            @staticmethod
+            def getInstance() -> RepaintBehavior:
+                return RepaintBehavior.instance
+
+
+            def repaint(self, canvas: Canvas) -> None:
+                from javax.microedition.lcdui.Canvas import Canvas
+                pass
+
+
+            def onChangeRepaint(self, canvas: Canvas) -> None:
+                from org.allbinary.game.displayable.RepaintRunnable import RepaintRunnable
+                from javax.microedition.lcdui.Canvas import Canvas
+                from org.allbinary.game.configuration.feature.Features import Features
+                from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
+                from org.allbinary.graphics.opengles.OpenGLFeatureFactory import OpenGLFeatureFactory
+                features: Features = Features.getInstance()
+                openGLFeatureFactory: OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()
+                if features.isFeature(openGLFeatureFactory.OPENGL):
+                    DisplayInfoSingleton.getInstance().process()
+                else:
+                    thread: JavaThread = JavaThread(target=RepaintRunnable(canvas).run, name=self.NAME)
+                    thread.start()
+        # from javax.microedition.lcdui.Canvas import Canvas
+        # from org.allbinary.game.configuration.feature.Features import Features
+        # from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
+        # from org.allbinary.graphics.opengles.OpenGLFeatureFactory import OpenGLFeatureFactory
+        # from org.allbinary.logic.communication.log.LogUtil import LogUtil
+        # from org.allbinary.string.CommonStrings import CommonStrings
+        # from org.allbinary.thread.NullRunnable import NullRunnable
+
+
+        def _RepaintBehavior_instance() -> object:
+            return RepaintBehavior()
+
+        lazy_static(RepaintBehavior, "instance", _RepaintBehavior_instance)
+        return locals()
+
+    jr_module("org.allbinary.game.displayable.RepaintBehavior", _jdefine_RepaintBehavior)
+

@@ -1,0 +1,53 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.audio
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.media.audio:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_SoundStrings():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class SoundStrings:
+            instance: SoundStrings = None
+
+            def _init_fields(self) -> None:
+                self.STOP_ALL: str = "stopAll"
+                self.CLOSE_ALL: str = "closeAll"
+                self.SOUND: str = " Sound: "
+                self.INIT_SOUND: str = "Initializing Sound: "
+                self.STOPPING_SOUND: str = "Stopping Sound: "
+                self.CLOSING_SOUND: str = "Closing Sound: "
+
+            def __init__(self) -> None:
+                __class__._init_fields(self)
+
+
+            @staticmethod
+            def getInstance() -> SoundStrings:
+                return SoundStrings.instance
+
+
+        def _SoundStrings_instance() -> object:
+            return SoundStrings()
+
+        lazy_static(SoundStrings, "instance", _SoundStrings_instance)
+        return locals()
+
+    jr_module("org.allbinary.media.audio.SoundStrings", _jdefine_SoundStrings)
+

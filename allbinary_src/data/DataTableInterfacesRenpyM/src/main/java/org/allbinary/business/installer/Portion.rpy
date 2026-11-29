@@ -1,0 +1,49 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.installer
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.business.installer:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_Portion():
+
+
+
+        class Portion:
+
+            def _init_fields(self) -> None:
+                if "current" not in vars(self): self.current: int = None
+                if "total" not in vars(self): self.total: int = None
+
+
+            def __init__(self, hashMap: HashMap) -> None:
+                from java.util.HashMap import HashMap
+                __class__._init_fields(self)
+                self.current = hashMap.get("current")
+                self.total = hashMap.get("total")
+
+
+            def getCurrent(self) -> int:
+                return self.current
+
+
+            def getTotal(self) -> int:
+                return self.total
+        # from java.util.HashMap import HashMap
+        return locals()
+
+    jr_module("org.allbinary.business.installer.Portion", _jdefine_Portion)
+

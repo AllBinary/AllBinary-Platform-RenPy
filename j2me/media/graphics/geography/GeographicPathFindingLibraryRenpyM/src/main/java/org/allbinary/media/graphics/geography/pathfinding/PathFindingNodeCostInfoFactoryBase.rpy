@@ -1,0 +1,54 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.media.graphics.geography.pathfinding:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_PathFindingNodeCostInfoFactoryBase():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+        from org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactoryBaseInterface import PathFindingNodeCostInfoFactoryBaseInterface
+
+
+        class PathFindingNodeCostInfoFactoryBase(PathFindingNodeCostInfoFactoryBaseInterface):
+            NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE: PathFindingNodeCostInfoFactoryBase = None
+
+
+            # throws Exception
+            def create(self, geographicMapInterface: BasicGeographicMap, comingFromGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition, costFromStart: int, costToEnd: int) -> None:
+                from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
+                from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
+                raise RuntimeError()
+
+
+            # throws Exception
+            def getTotalCost(self, geographicMapInterface: BasicGeographicMap, comingFromGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition) -> int:
+                from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
+                from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
+                raise RuntimeError()
+        # from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
+        # from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
+
+
+        def _PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE() -> object:
+            return PathFindingNodeCostInfoFactoryBase()
+
+        lazy_static(PathFindingNodeCostInfoFactoryBase, "NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE", _PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE)
+        return locals()
+
+    jr_module("org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactoryBase", _jdefine_PathFindingNodeCostInfoFactoryBase)
+

@@ -1,0 +1,51 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.util.cache
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.logic.util.cache:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_BaseBasicArrayListCache():
+
+
+
+        class BaseBasicArrayListCache:
+
+            def _init_fields(self) -> None:
+                from org.allbinary.util.BasicArrayListD import BasicArrayListD
+                self.list_: BasicArrayList = BasicArrayListD()
+
+            def __init__(self) -> None:
+                __class__._init_fields(self)
+
+
+            def log(self) -> str:
+                from org.allbinary.logic.string.StringMaker import StringMaker
+                from jsinterop.annotations.JsMethod import JsMethod
+                stringBuffer: StringMaker = StringMaker()
+                stringBuffer.append("S: ")
+                stringBuffer.appendint(self.list_.size())
+                return str(stringBuffer)
+        # from jsinterop.annotations.JsType import JsType
+        # from org.allbinary.logic.string.StringMaker import StringMaker
+        # from org.allbinary.util.BasicArrayList import BasicArrayList
+        # from org.allbinary.util.BasicArrayListD import BasicArrayListD
+        # from jsinterop.annotations.JsMethod import JsMethod
+        # from jsinterop.annotations.JsProperty import JsProperty
+        return locals()
+
+    jr_module("org.allbinary.logic.util.cache.BaseBasicArrayListCache", _jdefine_BaseBasicArrayListCache)
+

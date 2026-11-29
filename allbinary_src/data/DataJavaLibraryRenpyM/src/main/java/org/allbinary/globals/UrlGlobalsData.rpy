@@ -1,0 +1,38 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.globals
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.globals:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_UrlGlobalsData():
+
+
+
+        class UrlGlobalsData:
+            NAME: str = "URLGLOBALS_NAME"
+            WEBAPPPATH: str = "URLGLOBALS_WEBAPPPATH"
+            TESTINGMODE: str = "URLGLOBALS_TESTINGMODE"
+            TESTINGHTMLPATH: str = "URLGLOBALS_TESTINGHTMLPATH"
+            MAINPATH: str = "URLGLOBALS_MAINPATH"
+
+
+            def __init__(self) -> None:
+                pass
+        return locals()
+
+    jr_module("org.allbinary.globals.UrlGlobalsData", _jdefine_UrlGlobalsData)
+

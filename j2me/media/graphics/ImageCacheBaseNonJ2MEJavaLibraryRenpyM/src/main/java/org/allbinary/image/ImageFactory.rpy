@@ -1,0 +1,77 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.image
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.image:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_ImageFactory():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        #ImageCacheBaseAndroidJavaLibrary
+        class ImageFactory:
+            instance: ImageFactory = None
+
+
+            @staticmethod
+            def getInstance() -> ImageFactory:
+                return ImageFactory.instance
+
+
+            # throws Exception
+            def createImageUrl(self, url: str) -> Image:
+                from javax.microedition.lcdui.Image import Image
+                return Image.createImage(url)
+
+
+            # throws Exception
+            def createImage(self, caller: str, width: int, height: int) -> Image:
+                from javax.microedition.lcdui.Image import Image
+                return Image.createImageWH(width, height)
+
+
+            # throws Exception
+            def createImageFromInputStream_j2(self, key: object, inputStream: InputStream) -> Image:
+                from java.io.InputStream import InputStream
+                from javax.microedition.lcdui.Image import Image
+                image: Image = Image.createImageFromInputStream(inputStream)
+                return image
+
+
+            # throws Exception
+            def createImageFromInputStream_j1(self, inputStream: InputStream) -> Image:
+                from java.io.InputStream import InputStream
+                from javax.microedition.lcdui.Image import Image
+                return Image.createImageFromInputStream(inputStream)
+
+            def createImageFromInputStream(self, *args):
+                implementation = __class__.__dict__.get("createImageFromInputStream_j" + str(len(args)))
+                if implementation is not None: return implementation.__get__(self, __class__)(*args)
+                return super().createImageFromInputStream(*args)
+        # from java.io.InputStream import InputStream
+        # from javax.microedition.lcdui.Image import Image
+
+
+        def _ImageFactory_instance() -> object:
+            return ImageFactory()
+
+        lazy_static(ImageFactory, "instance", _ImageFactory_instance)
+        return locals()
+
+    jr_module("org.allbinary.image.ImageFactory", _jdefine_ImageFactory)
+

@@ -1,0 +1,73 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.android.input.api3
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.android.input.api3:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_HideVirtualKeyboardRunnable():
+
+
+
+        class HideVirtualKeyboardRunnable(object):
+
+            def _init_fields(self) -> None:
+                from org.allbinary.logic.communication.log.LogUtil import LogUtil
+                self.logUtil: LogUtil = LogUtil.getInstance()
+                if "activity" not in vars(self): self.activity: Activity = None
+
+
+            def __init__(self, activity: Activity) -> None:
+                from android.app.Activity import Activity
+                __class__._init_fields(self)
+                self.activity = activity
+
+
+            def run(self) -> None:
+                from android.content.Context import Context
+                from android.os.IBinder import IBinder
+                from android.view.View import View
+                from android.view.inputmethod.InputMethodManager import InputMethodManager
+                from org.allbinary.android.activity.ViewCompositeInterface import ViewCompositeInterface
+                from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
+                from org.allbinary.string.CommonStrings import CommonStrings
+                commonStrings: CommonStrings = CommonStrings.getInstance()
+                try:
+                    inputMethodManager: InputMethodManager = self.activity.getSystemService(Context.INPUT_METHOD_SERVICE)
+                    viewCompositeInterface: ViewCompositeInterface = self.activity
+                    if viewCompositeInterface is None:
+                        ForcedLogUtil.log("Activity Null", self)
+                    view: View = viewCompositeInterface.getView()
+                    if view.getWindowToken() is None:
+                        self.logUtil.putF("Unable to hide virtual keyboard as window token is null - This usually happens during loading when the view is not attached to a window", self, commonStrings.RUN)
+                        return
+                    token: IBinder = view.getWindowToken()
+                    inputMethodManager.hideSoftInputFromWindow(token, 0)
+                except Exception as e:
+                    self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
+        # from android.app.Activity import Activity
+        # from android.content.Context import Context
+        # from android.os.IBinder import IBinder
+        # from android.view.View import View
+        # from android.view.inputmethod.InputMethodManager import InputMethodManager
+        # from org.allbinary.android.activity.ViewCompositeInterface import ViewCompositeInterface
+        # from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
+        # from org.allbinary.logic.communication.log.LogUtil import LogUtil
+        # from org.allbinary.string.CommonStrings import CommonStrings
+        return locals()
+
+    jr_module("org.allbinary.android.input.api3.HideVirtualKeyboardRunnable", _jdefine_HideVirtualKeyboardRunnable)
+

@@ -1,0 +1,74 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.system.security.licensing
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.logic.system.security.licensing:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_MobileClientInformation():
+
+        from java.lang.JavaRuntimeStatic import java_super_call
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import lazy_static
+        from org.allbinary.logic.system.security.licensing.AbeClientInformation import AbeClientInformation
+
+
+        @java_inherited_overloads
+        class MobileClientInformation(AbeClientInformation):
+            DESC: str = "Mobile"
+            ANDROID_DESC: str = None
+
+
+            def __init__(self, name: str, version: str, specialName: str, shortName: str) -> None:
+                from org.allbinary.logic.system.security.licensing.PartnerIdentifierFileUtil import PartnerIdentifierFileUtil
+                from org.allbinary.logic.string.StringMaker import StringMaker
+                from org.allbinary.string.CommonSeps import CommonSeps
+                from org.allbinary.string.CommonStrings import CommonStrings
+                super().__init__(name, version, str(StringMaker().append(specialName).append(CommonSeps.getInstance().SPACE).append(PartnerIdentifierFileUtil.getInstance().get())), shortName)
+                string: str = self.getSpecialName()
+                number: str = string[len(string) - 1:]
+                if Integer.getInteger(number) is None:
+                    self.setHardSale(False)
+                commonStrings: CommonStrings = CommonStrings.getInstance()
+                if java_predicate(self, "isHardSale"):
+                    self.logUtil.putF("Use Hard Coded Selling", self, commonStrings.CONSTRUCTOR)
+                else:
+                    self.logUtil.putF("Don't Use Hard Coded Selling", self, commonStrings.CONSTRUCTOR)
+
+
+            def toHashtable(self) -> ABHashtable[object, object]:
+                from org.allbinary.logic.system.security.licensing.registration.RegistrationConfiguration import RegistrationConfiguration
+                from org.allbinary.util.ABHashtable import ABHashtable
+                hashtable: ABHashtable[object, object] = java_super_call(super(), "toHashtable")
+                registrationConfiguration: RegistrationConfiguration = RegistrationConfiguration.getInstance()
+                hashtable.put(registrationConfiguration.NAME, registrationConfiguration.getRegistrationCode())
+                return hashtable
+        # from org.allbinary.logic.string.StringMaker import StringMaker
+        # from org.allbinary.logic.system.security.licensing.registration.RegistrationConfiguration import RegistrationConfiguration
+        # from org.allbinary.string.CommonSeps import CommonSeps
+        # from org.allbinary.string.CommonStrings import CommonStrings
+        # from org.allbinary.util.ABHashtable import ABHashtable
+
+
+        def _MobileClientInformation_ANDROID_DESC() -> object:
+            return "Android" + str(MobileClientInformation.DESC)
+
+        lazy_static(MobileClientInformation, "ANDROID_DESC", _MobileClientInformation_ANDROID_DESC)
+        return locals()
+
+    jr_module("org.allbinary.logic.system.security.licensing.MobileClientInformation", _jdefine_MobileClientInformation)
+

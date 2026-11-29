@@ -1,0 +1,82 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.image
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.media.image:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_ImageRotationUtil():
+
+        import math
+        from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class ImageRotationUtil:
+            instance: ImageRotationUtil = None
+
+
+            @staticmethod
+            def getInstance() -> ImageRotationUtil:
+                return ImageRotationUtil.instance
+
+
+            def __init__(self) -> None:
+                pass
+
+
+            # throws Exception
+            def createRotatedImage(self, originalImage: Image, rotationInDegrees: int) -> Image:
+                from org.allbinary.media.image.ImageCreationUtil import ImageCreationUtil
+                from javax.microedition.lcdui.Image import Image
+                from org.microemu.device.playn.PlaynImmutableImage import PlaynImmutableImage
+                from org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
+                from playn.core.CanvasImage import CanvasImage
+                from playn.core.CanvasSurface import CanvasSurface
+                image: Image = ImageCreationUtil.getInstance().getInstance(originalImage.getWidth(), originalImage.getHeight())
+                if java_predicate(image, "isMutable"):
+                    originalPlayNImage: Image = None
+                    if java_predicate(originalImage, "isMutable"):
+                        originalHTMLImage: PlaynMutableImage = originalImage
+                        originalPlayNImage = originalHTMLImage.getImage()
+                    else:
+                        originalHTMLImage: PlaynImmutableImage = originalImage
+                        originalPlayNImage = originalHTMLImage.getImage()
+                    htmlImage: PlaynMutableImage = image
+                    canvasImage: CanvasImage = htmlImage.getImage()
+                    canvasSurface: CanvasSurface = htmlImage.getCanvasSurface(canvasImage)
+                    canvasSurface.translate(java_divide(originalPlayNImage.width(), 2), java_divide(originalPlayNImage.height(), 2))
+                    canvasSurface.rotate(float(math.radians(rotationInDegrees)))
+                    canvasSurface.drawImage(originalPlayNImage, java_divide(-originalPlayNImage.width(), 2), java_divide(-originalPlayNImage.height(), 2))
+                    return image
+                else:
+                    raise Exception("Not Mutable")
+        # from javax.microedition.lcdui.Image import Image
+        # from org.microemu.device.playn.PlaynImmutableImage import PlaynImmutableImage
+        # from org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
+        # from playn.core.CanvasImage import CanvasImage
+        # from playn.core.CanvasSurface import CanvasSurface
+
+
+        def _ImageRotationUtil_instance() -> object:
+            return ImageRotationUtil()
+
+        lazy_static(ImageRotationUtil, "instance", _ImageRotationUtil_instance)
+        return locals()
+
+    jr_module("org.allbinary.media.image.ImageRotationUtil", _jdefine_ImageRotationUtil)
+

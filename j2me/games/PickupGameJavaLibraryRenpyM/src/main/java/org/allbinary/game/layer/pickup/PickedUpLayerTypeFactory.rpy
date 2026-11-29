@@ -1,0 +1,60 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.pickup
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.layer.pickup:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_PickedUpLayerTypeFactory():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class PickedUpLayerTypeFactory:
+            instance: PickedUpLayerTypeFactory = None
+
+            def _init_fields(self) -> None:
+                from org.allbinary.logic.string.StringUtil import StringUtil
+                self.NONE: PickedUpLayerType = PickedUpLayerType(StringUtil.getInstance().NULL_STRING)
+                self.BEAM: PickedUpLayerType = PickedUpLayerType("BEAM")
+                self.MINE: PickedUpLayerType = PickedUpLayerType("MINE")
+                self.PROJECTILE: PickedUpLayerType = PickedUpLayerType("PROJECTILE")
+                self.ENHANCEMENT: PickedUpLayerType = PickedUpLayerType("Enhancement")
+                self.MORPH: PickedUpLayerType = PickedUpLayerType("Morph")
+                self.PART: PickedUpLayerType = PickedUpLayerType("Part")
+                self.HEAL: PickedUpLayerType = PickedUpLayerType("Heal")
+                self.LIFE: PickedUpLayerType = PickedUpLayerType("Life")
+                self.POINTS: PickedUpLayerType = PickedUpLayerType("Points")
+
+            def __init__(self) -> None:
+                __class__._init_fields(self)
+
+
+            @staticmethod
+            def getInstance() -> PickedUpLayerTypeFactory:
+                return PickedUpLayerTypeFactory.instance
+        # from org.allbinary.logic.string.StringUtil import StringUtil
+        from org.allbinary.game.layer.pickup.PickedUpLayerType import PickedUpLayerType
+
+
+        def _PickedUpLayerTypeFactory_instance() -> object:
+            return PickedUpLayerTypeFactory()
+
+        lazy_static(PickedUpLayerTypeFactory, "instance", _PickedUpLayerTypeFactory_instance)
+        return locals()
+
+    jr_module("org.allbinary.game.layer.pickup.PickedUpLayerTypeFactory", _jdefine_PickedUpLayerTypeFactory)
+

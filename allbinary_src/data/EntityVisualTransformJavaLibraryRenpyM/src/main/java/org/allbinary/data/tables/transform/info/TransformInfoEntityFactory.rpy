@@ -1,0 +1,60 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.data.tables.transform.info
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.data.tables.transform.info:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_TransformInfoEntityFactory():
+
+
+
+        class TransformInfoEntityFactory:
+
+
+            def __init__(self) -> None:
+                pass
+
+
+            @staticmethod
+            def getInstance(transformInfoObjectConfigGeneratorFactoryInterface: TransformInfoObjectConfigGeneratorFactoryInterface, transformInfoObjectConfigAndManipulatorFactoryInterface: TransformInfoObjectConfigAndManipulatorFactoryBase, transformInfoFactoryInterface: TransformInfoFactoryInterface) -> TransformInfoEntity:
+                from org.allbinary.data.tables.transform.info.TransformInfoEntity import TransformInfoEntity
+                from org.allbinary.logic.communication.log.LogUtil import LogUtil
+                from org.allbinary.logic.visual.transform.info.TransformInfoFactoryInterface import TransformInfoFactoryInterface
+                from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactoryBase import TransformInfoObjectConfigAndManipulatorFactoryBase
+                from org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactoryInterface import TransformInfoObjectConfigGeneratorFactoryInterface
+                from org.allbinary.string.CommonStrings import CommonStrings
+                from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+                from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+                logUtil: LogUtil = LogUtil.getInstance()
+                try:
+                    return TransformInfoEntity(transformInfoObjectConfigGeneratorFactoryInterface, transformInfoObjectConfigAndManipulatorFactoryInterface, transformInfoFactoryInterface)
+                except Exception as e:
+                    commonStrings: CommonStrings = CommonStrings.getInstance()
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR):
+                        logUtil.put(commonStrings.EXCEPTION, "TransformInfoEntityFactory", commonStrings.GET_INSTANCE, e)
+                    return None
+        # from org.allbinary.logic.communication.log.LogUtil import LogUtil
+        # from org.allbinary.logic.visual.transform.info.TransformInfoFactoryInterface import TransformInfoFactoryInterface
+        # from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactoryBase import TransformInfoObjectConfigAndManipulatorFactoryBase
+        # from org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactoryInterface import TransformInfoObjectConfigGeneratorFactoryInterface
+        # from org.allbinary.string.CommonStrings import CommonStrings
+        # from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
+        # from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        return locals()
+
+    jr_module("org.allbinary.data.tables.transform.info.TransformInfoEntityFactory", _jdefine_TransformInfoEntityFactory)
+

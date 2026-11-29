@@ -1,0 +1,59 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>AllBinaryPersistenceLibraryPRenpy</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>AllBinaryPersistenceLibraryPRenpy</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+        
+        <!--
+        -->
+        <module>../allbinary_src/cache/AllBinaryCacheLibraryRenpyM</module>
+        <module>../allbinary_src/PermutationsJavaLibraryRenpyM</module>
+        <module>../allbinary_src/logic/BasePreloaderFileJavaLibraryRenpyM</module>
+        <module>../allbinary_src/logic/data/file/FileJavaLibraryRenpyM</module>
+        <module>../allbinary_src/logic/data/file/FileJ2SEJavaLibraryRenpyM</module>
+        <!--<module>../allbinary_src/data/DataJavaLibraryRenpyM</module>-->
+        <!--<module>../allbinary_src/logic/data/file/FileUnamedJavaLibraryRenpyM</module>-->
+        <!--<module>../allbinary_src/logic/data/file/FileAdvancedJavaLibraryRenpyM</module>-->
+        <!--<module>../allbinary_src/PreLoaderJavaLibraryRenpyM</module>-->
+        <!--<module>../allbinary_src/FileInitInfoJavaLibraryRenpyM</module>-->
+        <!--<module>../allbinary_src/PreLoaderFileJavaLibraryRenpyM</module>-->
+        <!--<module>../allbinary_src/PreLoaderLicenseJavaLibraryRenpyM</module>-->
+        <module>../j2me/PCResourceLibraryRenpyM</module>
+        <module>../j2me/ProgressJ2MEJavaLibraryRenpyM</module>
+        <module>../allbinary_src/licensing/ClientInfoBaseJavaLibraryRenpyM</module>
+        <module>../allbinary_src/licensing/RemoteXmlRpcJavaLibraryRenpyM</module>
+        <!--<module>../allbinary_src/licensing/LicenseClientJavaLibraryRenpyM</module>-->
+
+        <!--
+        <module>../allbinary_src/PreLoaderLicenseJavaLibraryRenpyM</module>
+        -->
+    </modules>
+
+</project>
+

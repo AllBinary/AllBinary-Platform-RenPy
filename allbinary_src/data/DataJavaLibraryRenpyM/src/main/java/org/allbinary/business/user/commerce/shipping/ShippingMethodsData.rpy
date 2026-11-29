@@ -1,0 +1,38 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.shipping
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.business.user.commerce.shipping:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_ShippingMethodsData():
+
+
+
+        class ShippingMethodsData:
+            SHIPPINGMETHODSORDERSUMMARIES: str = "SHIPPINGMETHODS_ORDERSUMMARIES"
+            SHIPPINGMETHODORDERSUMMARY: str = "SHIPPINGMETHOD_ORDERSUMMARY"
+            SHIPPINGMETHODS: str = "SHIPPINGMETHODS"
+            NAME: str = "SHIPPINGMETHODS_NAME"
+            SHIPPINGCOST: str = "SHIPPINGMETHOD_SHIPPINGCOST"
+            TAXRATE: str = "SHIPPINGMETHOD_TAXRATE"
+            SUBTOTAL: str = "SHIPPINGMETHOD_SUBTOTAL"
+            TAX: str = "SHIPPINGMETHOD_TAX"
+            TOTAL: str = "SHIPPINGMETHOD_TOTAL"
+        return locals()
+
+    jr_module("org.allbinary.business.user.commerce.shipping.ShippingMethodsData", _jdefine_ShippingMethodsData)
+

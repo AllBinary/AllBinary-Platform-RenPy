@@ -1,0 +1,44 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.animation.image
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.animation.image:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_ImageArraySingletonAnimationInterfaceFactory():
+
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from org.allbinary.animation.SingletonAnimationInterfaceFactory import SingletonAnimationInterfaceFactory
+
+
+        @java_inherited_overloads
+        class ImageArraySingletonAnimationInterfaceFactory(SingletonAnimationInterfaceFactory):
+
+
+            def __init__(self, imageArray: list[Image]) -> None:
+                from org.allbinary.animation.image.ImageArrayAnimation import ImageArrayAnimation
+                from javax.microedition.lcdui.Image import Image
+                from org.allbinary.animation.AnimationBehavior import AnimationBehavior
+                super().__init__(ImageArrayAnimation(imageArray, AnimationBehavior.getInstance()))
+        # from javax.microedition.lcdui.Image import Image
+        # from org.allbinary.animation.Animation import Animation
+        # from org.allbinary.animation.AnimationBehavior import AnimationBehavior
+        # from org.allbinary.animation.IndexedAnimation import IndexedAnimation
+        # from org.allbinary.image.IndexedAnimationToImageArrayUtil import IndexedAnimationToImageArrayUtil
+        return locals()
+
+    jr_module("org.allbinary.animation.image.ImageArraySingletonAnimationInterfaceFactory", _jdefine_ImageArraySingletonAnimationInterfaceFactory)
+

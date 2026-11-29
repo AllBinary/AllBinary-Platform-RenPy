@@ -1,0 +1,66 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.layer:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_AllBinaryTiledLayerFactory():
+
+        from org.allbinary.media.graphics.geography.map.racetrack.AllBinaryTiledLayerFactoryInterface import AllBinaryTiledLayerFactoryInterface
+
+
+        class AllBinaryTiledLayerFactory(AllBinaryTiledLayerFactoryInterface):
+
+
+            # throws Exception
+            def getInstance(self, raceTrackInfo: RaceTrackInfo, raceTrackData: RaceTrackData) -> AllBinaryTiledLayer:
+                from org.allbinary.game.layer.AllBinaryJ2METiledLayer import AllBinaryJ2METiledLayer
+                from javax.microedition.lcdui.game.TiledLayer import TiledLayer
+                from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
+                from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackData import RaceTrackData
+                from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackInfo import RaceTrackInfo
+                from org.allbinary.media.graphics.geography.map.racetrack.TiledLayerFactory import TiledLayerFactory
+                allbinaryTiledLayer: AllBinaryTiledLayer = None
+                tiledLayer: TiledLayer = TiledLayerFactory().getInstance(raceTrackData)
+                allbinaryTiledLayer = AllBinaryJ2METiledLayer(raceTrackData.getId(), tiledLayer, raceTrackData.getMapArray(), int(BasicColorFactory.getInstance().RED))
+                allbinaryTiledLayer.setCells(raceTrackData.getMapArray())
+                return allbinaryTiledLayer
+
+
+            # throws Exception
+            def getMiniInstance(self, raceTrackData: RaceTrackData) -> AllBinaryTiledLayer:
+                from org.allbinary.game.layer.AllBinaryJ2METiledLayer import AllBinaryJ2METiledLayer
+                from javax.microedition.lcdui.game.TiledLayer import TiledLayer
+                from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
+                from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
+                from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackData import RaceTrackData
+                from org.allbinary.media.graphics.geography.map.racetrack.TiledLayerFactory import TiledLayerFactory
+                smallIntegerSingletonFactory: SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
+                tiledLayer: TiledLayer = TiledLayerFactory().getMiniInstance(raceTrackData)
+                allbinaryTiledLayer: AllBinaryTiledLayer = AllBinaryJ2METiledLayer(smallIntegerSingletonFactory.getAt(int(raceTrackData.getId()) + 100 + 1), tiledLayer, raceTrackData.getMapArray(), int(BasicColorFactory.getInstance().RED))
+                allbinaryTiledLayer.setCells(raceTrackData.getMapArray())
+                return allbinaryTiledLayer
+        # from javax.microedition.lcdui.game.TiledLayer import TiledLayer
+        # from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
+        # from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
+        # from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackData import RaceTrackData
+        # from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackInfo import RaceTrackInfo
+        # from org.allbinary.media.graphics.geography.map.racetrack.TiledLayerFactory import TiledLayerFactory
+        return locals()
+
+    jr_module("org.allbinary.game.layer.AllBinaryTiledLayerFactory", _jdefine_AllBinaryTiledLayerFactory)
+

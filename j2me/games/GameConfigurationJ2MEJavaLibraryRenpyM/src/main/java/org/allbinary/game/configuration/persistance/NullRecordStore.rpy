@@ -1,0 +1,43 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.configuration.persistance
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.configuration.persistance:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_NullRecordStore():
+
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import lazy_static
+        from javax.microedition.rms.RecordStore import RecordStore
+
+
+        @java_inherited_overloads
+        class NullRecordStore(RecordStore):
+            NULL_RECORD_STORE: NullRecordStore = None
+
+            def __init__(self) -> None:
+                super().__init__()
+
+
+        def _NullRecordStore_NULL_RECORD_STORE() -> object:
+            return NullRecordStore()
+
+        lazy_static(NullRecordStore, "NULL_RECORD_STORE", _NullRecordStore_NULL_RECORD_STORE)
+        return locals()
+
+    jr_module("org.allbinary.game.configuration.persistance.NullRecordStore", _jdefine_NullRecordStore)
+

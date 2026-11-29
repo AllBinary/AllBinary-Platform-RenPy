@@ -1,0 +1,55 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2002 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.logic.io.file.directory
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.logic.io.file.directory:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_DirectoryFileVisitor():
+
+        from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_bases
+        # from java.io.FileFilter import FileFilter
+        from org.allbinary.logic.util.visitor.VisitorInterface import VisitorInterface
+
+
+        class DirectoryFileVisitor(*java_bases(VisitorInterface, FileFilter)):
+
+
+            def __init__(self) -> None:
+                pass
+
+
+            def accept(self, arg0: File) -> bool:
+                from java.io.File import File
+                return (self.visit(arg0))
+
+
+            def visit(self, anyType: object) -> object:
+                from java.io.File import File
+                file: File = anyType
+                index: int = 1
+                aFile: File = file.getParentFile()
+                while ((aFile := aFile.getParentFile())) is not None:
+                    index += 1
+                if java_predicate(file, "isDirectory") and index < 5:
+                    return True
+                return False
+        # from java.io.File import File
+        return locals()
+
+    jr_module("org.allbinary.logic.io.file.directory.DirectoryFileVisitor", _jdefine_DirectoryFileVisitor)
+

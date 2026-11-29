@@ -1,0 +1,61 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.data.tables.user.address
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.data.tables.user.address:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_StreetAddressesEntityInterface():
+
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from org.allbinary.data.tables.BasicDataTableInterface import BasicDataTableInterface
+
+
+        # Java interface
+        @java_inherited_overloads
+        class StreetAddressesEntityInterface(BasicDataTableInterface):
+
+
+            def remove(self, index: int) -> None:
+                raise NotImplementedError()
+
+
+            def add(self, address: StreetAddress) -> None:
+                from org.allbinary.business.user.address.StreetAddress import StreetAddress
+                raise NotImplementedError()
+
+
+            def update(self, address: StreetAddress) -> None:
+                from org.allbinary.business.user.address.StreetAddress import StreetAddress
+                raise NotImplementedError()
+
+
+            def getLastId(self) -> str:
+                raise NotImplementedError()
+
+
+            def getDefault(self) -> StreetAddress:
+                from org.allbinary.business.user.address.StreetAddress import StreetAddress
+                raise NotImplementedError()
+
+
+            def setDefault(self, value: str) -> None:
+                raise NotImplementedError()
+        # from org.allbinary.business.user.address.StreetAddress import StreetAddress
+        return locals()
+
+    jr_module("org.allbinary.data.tables.user.address.StreetAddressesEntityInterface", _jdefine_StreetAddressesEntityInterface)
+

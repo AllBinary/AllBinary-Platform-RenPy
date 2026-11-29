@@ -1,0 +1,50 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.debug
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.debug:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_DebugInterface():
+
+
+
+        # Java interface
+        class DebugInterface:
+
+
+            def start(self) -> None:
+                raise NotImplementedError()
+
+
+            def stop(self) -> None:
+                raise NotImplementedError()
+
+
+            def getStartTime(self) -> int:
+                raise NotImplementedError()
+
+
+            def getMaxTime(self) -> int:
+                raise NotImplementedError()
+
+
+            def isRunning(self) -> bool:
+                raise NotImplementedError()
+        return locals()
+
+    jr_module("org.allbinary.debug.DebugInterface", _jdefine_DebugInterface)
+

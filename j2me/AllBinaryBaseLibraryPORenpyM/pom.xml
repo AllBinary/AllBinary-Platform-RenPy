@@ -1,0 +1,88 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>AllBinaryBaseLibraryPOMRenpy</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>AllBinaryBaseLibraryPOMRenpy</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+        <module>../CommonJavaLibraryRenpyM</module>
+        <module>../TempBaseJavaLibraryRenpyM</module>
+        
+        <module>../../allbinary_src/LogRenpyM</module>
+        <module>../../allbinary_src/allbinary_src_designpatterns_srcRenpyM</module>
+        <module>../../allbinary_src/data/BaseDataJavaLibraryRenpyM</module>
+        <module>../../allbinary_src/cache/BaseCacheJavaLibraryRenpyM</module>
+        <module>../../allbinary_src/logic/BasePreloaderJavaLibraryRenpyM</module>
+        <module>../../allbinary_src/logic/BasePreloaderJ2MEJavaLibraryRenpyM</module>
+
+        <module>../ExceptionHTMLJavaLibraryRenpyM</module>
+        <module>../J2MEExceptionLibraryRenpyM</module>
+        <module>../../allbinary_src/J2SEExceptionLibraryRenpyM</module>
+        <module>../J2MEUtilJavaLibraryRenpyM</module>
+        <module>../J2MEColorJavaLibraryRenpyM</module>
+        <module>../EventJ2MELibraryRenpyM</module>
+
+        <module>../../allbinary_src/LogNoPlatformJavaLibraryRenpyM</module>
+        <module>../../allbinary_src/LogJ2MEJavaLibraryRenpyM</module>
+        <module>../../allbinary_src/LogJ2SEJavaLibraryRenpyM</module>
+<!--        <module>../../allbinary_src/LogAndroidJavaLibraryRenpyM</module>-->
+        <module>../logging/LoggingNoneRenpyM</module>
+        <module>../logging/LoggingJ2MEAllRenpyM</module>
+        <module>../logging/LoggingJ2MEExceptionRenpyM</module>
+<!--        <module>../logging/LoggingAndroidAllRenpyM</module>-->
+        <!--
+        //While it is a possible dependency option it really does not fit here
+        //as such it is actually build in the final POM builds instead
+        <module>../logging/LoggingRemoteExceptionRenpyM</module>  
+        -->
+        
+        <module>../J2MEWindowingJavaLibraryRenpyM</module>
+        
+        <module>../lib/BaseMathLibraryRenpyM</module>
+        <module>../lib/BasicMathLibraryRenpyM</module>
+        
+        <module>../../allbinary_src/ThreadLibraryRenpyM</module>
+        <module>../../allbinary_src/ThreadHTMLLibraryRenpyM</module>
+        <module>../../replace_these_stub_projects/allbinary_src/NoneOnlyJavaLibraryRenpyM</module>
+        <module>../../allbinary_src/ThreadJ2MELibraryRenpyM</module>
+        <module>../time/TimeJavaLibraryRenpyM</module>
+
+        <module>../statistics/ApplicationStatisticsJ2SELibraryRenpyM</module>
+        <module>../statistics/ApplicationStatisticsJ2MELibraryRenpyM</module>
+        <module>../statistics/ApplicationStatisticsJavaLibraryRenpyM</module>
+
+        <module>../../allbinary_src/logging/BasicLogConfigTypeJavaLibraryRenpyM</module>
+        <module>../../allbinary_src/logging/LogConfigTypeGameClientJavaLibraryRenpyM</module>
+
+        <module>../../allbinary_src/hardware/HardwareLibraryPORenpyM</module>
+
+        <module>../lib/TrigBaseLibraryRenpyM</module>
+
+    </modules>
+
+</project>
+

@@ -1,0 +1,143 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.allbinary</groupId>
+  <artifactId>CombatGameJavaLibraryPOMRenpy</artifactId>
+  <packaging>pom</packaging>
+  <!-- AllBinary Platform Version Start -->
+  <version>1.0.0-SNAPSHOT</version>
+  <!-- AllBinary Platform Version End -->
+
+  <name>CombatGameJavaLibraryPOMRenpy</name>
+  <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+
+        <!--
+
+        -->
+
+        <module>../../games/TickableJavaLibraryRenpyM</module>
+
+        <module>../../games/CommonHeadsUpDisplayLibraryRenpyM</module>
+
+        <module>../../../physics/MovementJavaLibraryRenpyM</module>
+        <!--        -->
+        <module>../../games/PartsJavaLibraryRenpyM</module>
+        <module>../../games/PickupGameJavaLibraryRenpyM</module>
+
+        <module>../../../allbinary_src/licensing/HardCodedLicenseInitInfoJavaLibraryRenpyM</module>
+        <module>../../../allbinary_src/licensing/FileLicenseInitInfoJavaLibraryRenpyM</module>
+        <module>../../../allbinary_src/licensing/ClientInfoLicensingJavaLibraryRenpyM</module>
+
+        <module>../../games/licensing/PartnerJ2MEJavaLibraryRenpyM</module>
+        <module>../../games/licensing/PartnerHTMLJavaLibraryRenpyM</module>
+        <!--<module>../../games/licensing/PartnerAndroidJavaLibraryRenpyM</module>-->
+        <module>../../games/licensing/NoGameLicensingJavaLibraryRenpyM</module>
+        <module>../../games/licensing/GameLicensingOnlyDemoJavaLibraryRenpyM</module>
+        <module>../../games/licensing/GameLicensingOnlyNormalJavaLibraryRenpyM</module>
+        <module>../../games/licensing/GameLicensingBaseJavaLibraryRenpyM</module>
+
+        <!--
+        <module>../../games/GameScoresBaseLibraryRenpyM</module>
+        <module>../../games/GameScoresBaseHTMLLibraryRenpyM</module>
+        <module>../../games/GameScoresBaseJ2MELibraryRenpyM</module>
+        -->
+        <module>../../games/GameScoresLocalJavaLibraryRenpyM</module>
+        <module>../../games/GameScoresRemoteAndLocalJavaLibraryRenpyM</module>
+
+        <module>../../../store/ThirdPartyStoreJavaLibraryRenpyM</module>
+        <module>../../../store/NoThirdPartyStoreJavaLibraryRenpyM</module>
+
+        <module>../../media/graphics/layer/CollisionLayerJavaLibraryRenpyM</module>
+        <module>../../games/CollisionLibraryRenpyM</module>
+
+        <module>../../games/multiplayer/AllBinaryGameClientBaseNullJavaLibraryRenpyM</module>
+
+        <module>../../games/PickupLayerJavaLibraryRenpyM</module>
+
+        <module>../../games/DamageGameJavaLibraryRenpyM</module>
+        <module>../../games/DropJavaLibraryRenpyM</module>
+        <module>../../games/WeaponLayerJavaLibraryRenpyM</module>
+
+        <module>../../games/CombatGameJavaLibraryRenpyM</module>
+        <module>../../games/LifeJavaLibraryRenpyM</module>
+
+        <module>../../games/CommonHeadsUpDisplayCombatGameLibraryRenpyM</module>
+        <module>../../games/LifeOrDeathDataJavaLibraryRenpyM</module>
+
+        <module>../../games/BasicWeaponPartsJavaLibraryRenpyM</module>
+        <module>../../games/weapon/WeaponPropertiesJavaLibraryRenpyM</module>
+
+        <module>../../games/weapon/WeaponMineJavaLibraryRenpyM</module>
+
+        <!--
+        <module>../../media/graphics/effects/fireworks/FireworksJavaLibraryRenpyM</module>
+        -->
+
+        <module>../../media/graphics/geography/map/TerrainEventJavaLibraryRenpyM</module>
+
+<!--
+        <module>../../media/graphics/geography/map/BasicPlatformGeographicMapJavaLibraryRenpyM</module>
+        -->
+
+        <!--
+        <module>../../media/graphics/geography/map/RaceTrackP</module>
+        -->
+
+        <!--
+        XmlRpcJavaLibrary
+        RemoteXmlRpcJavaLibrary
+
+        Since POMs are built before the other libs is it best to handle this differently
+        ../../
+        <module>../../../../work/j2me/games/strategy/rts/RTSGameJavaLibraryP</module>
+        -->
+
+        <module>../../media/graphics/OtherGraphicsMediaLibraryRenpyP</module>
+
+        <module>../../input/NoTouchButtonResourceAnimationJavaLibraryRenpyM</module>
+        <module>../../input/TouchButtonResourceAnimationJavaLibraryRenpyM</module>
+        <module>../../input/TouchButtonResourceOpenGLESAnimationJavaLibraryRenpyM</module>
+
+        <module>../../input/TrackingEventJavaLibraryRenpyM</module>
+        <module>../../../game/behavior/BehaviorLibraryRenpyP</module>
+
+        <module>../../media/sound/OtherSoundMediaLibraryRenpyP</module>
+
+        <module>../../../allbinary_src/licensing/ApplicationConfigurationJavaLibraryRenpyM</module>
+        <module>../../../allbinary_src/licensing/ApplicationConfigurationNoFSJavaLibraryRenpyM</module>
+        <!--<module>../../input/AllBinaryMagneticFieldSensorJavaLibraryRenpyM</module>-->
+        <module>../../android/VirtualKeyboardJavaLibraryRenpyM</module>
+
+    </modules>
+
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+
+
+</dependencies>
+</project>
+

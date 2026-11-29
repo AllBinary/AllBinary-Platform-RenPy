@@ -1,0 +1,59 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package tags.generic.basket
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in tags.generic.basket:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_BasketTag():
+
+        from java.lang.JavaRuntimeStatic import java_super_call
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from tags.StoreValidationTransformTag import StoreValidationTransformTag
+
+
+        @java_inherited_overloads
+        class BasketTag(StoreValidationTransformTag):
+
+
+            def __init__(self) -> None:
+                super().__init__()
+
+
+            # throws JspTagException
+            def doStartTag(self) -> int:
+                from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
+                from org.allbinary.globals.GLOBALS2 import GLOBALS2
+                try:
+                    self.setName("Basic Basket View")
+                    self.setObjectFile("views.generic.basket.ValidationView")
+                    if self.getCommand() is not None:
+                        if self.getCommand().compareTo(GLOBALS2.VIEW) == 0:
+                            pass
+                        else:
+                            raise Exception("No Such View Command: " + str(self.getCommand()))
+                        return java_super_call(super(), "doStartTag")
+                    raise Exception("Command Null")
+                except Exception as e:
+                    AbResponseHandler.sendJspTagRedirect(self.pageContext, e)
+                    return self.SKIP_BODY
+        # from javax.servlet.jsp.JspTagException import JspTagException
+        # from org.allbinary.logic.communication.http.request.AbResponseHandler import AbResponseHandler
+        # from org.allbinary.globals.GLOBALS2 import GLOBALS2
+        return locals()
+
+    jr_module("tags.generic.basket.BasketTag", _jdefine_BasketTag)
+

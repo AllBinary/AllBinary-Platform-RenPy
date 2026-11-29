@@ -1,0 +1,63 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.input.form
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.input.form:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_PrimaryWaypointHelper():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class PrimaryWaypointHelper:
+            instance: PrimaryWaypointHelper = None
+
+            def _init_fields(self) -> None:
+                from org.allbinary.game.layer.NullPathFindingLayer import NullPathFindingLayer
+                self.waypointLayer: PathFindingLayerInterface = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
+
+
+            @staticmethod
+            def getInstance() -> PrimaryWaypointHelper:
+                return PrimaryWaypointHelper.instance
+
+
+            def __init__(self) -> None:
+                __class__._init_fields(self)
+
+
+            def getWaypointLayer(self) -> PathFindingLayerInterface:
+                from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
+                return self.waypointLayer
+
+
+            def setWaypointLayer(self, waypointLayer: WaypointLayer) -> None:
+                from org.allbinary.game.layer.waypoint.WaypointLayer import WaypointLayer
+                self.waypointLayer = waypointLayer
+        # from org.allbinary.game.layer.NullPathFindingLayer import NullPathFindingLayer
+        # from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
+        # from org.allbinary.game.layer.waypoint.WaypointLayer import WaypointLayer
+
+
+        def _PrimaryWaypointHelper_instance() -> object:
+            return PrimaryWaypointHelper()
+
+        lazy_static(PrimaryWaypointHelper, "instance", _PrimaryWaypointHelper_instance)
+        return locals()
+
+    jr_module("org.allbinary.game.input.form.PrimaryWaypointHelper", _jdefine_PrimaryWaypointHelper)
+

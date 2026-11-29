@@ -1,0 +1,55 @@
+# Generated Code Do Not Modify
+# package org.allbinary.thread
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.thread:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_ThreadObjectUtil():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class ThreadObjectUtil:
+            instance: ThreadObjectUtil = None
+
+            def _init_fields(self) -> None:
+                self.NULL_PRIORITY_RUNNABLE: PriorityRunnable = NullPriorityRunnable()
+
+            def __init__(self) -> None:
+                __class__._init_fields(self)
+
+
+            @staticmethod
+            def getInstance() -> ThreadObjectUtil:
+                return ThreadObjectUtil.instance
+
+
+            def notifyObject(self, anyType: object) -> None:
+                pass
+
+
+            # throws Exception
+            def waitObject(self, anyType: object) -> None:
+                pass
+
+
+            # throws Exception
+            def waitObjectFor(self, anyType: object, delay: int) -> None:
+                pass
+
+
+            def processThread(self, runnable: object) -> None:
+                runnable.run()
+        from org.allbinary.thread.NullPriorityRunnable import NullPriorityRunnable
+
+
+        def _ThreadObjectUtil_instance() -> object:
+            return ThreadObjectUtil()
+
+        lazy_static(ThreadObjectUtil, "instance", _ThreadObjectUtil_instance)
+        return locals()
+
+    jr_module("org.allbinary.thread.ThreadObjectUtil", _jdefine_ThreadObjectUtil)
+

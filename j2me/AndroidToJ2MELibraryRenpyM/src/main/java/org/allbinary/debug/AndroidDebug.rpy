@@ -1,0 +1,74 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.debug
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.debug:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_AndroidDebug():
+
+        import time
+        from org.allbinary.debug.DebugInterface import DebugInterface
+
+
+        class AndroidDebug(DebugInterface):
+
+            def _init_fields(self) -> None:
+                self.startTime: int = 9223372036854775807
+                self.running: bool = False
+                self.bufferSize: int = 32 * 1024 * 1024
+
+            def __init__(self) -> None:
+                __class__._init_fields(self)
+
+
+            def start(self) -> None:
+                from android.os.Debug import Debug
+                self.setStartTime(int(time.time() * 1000))
+                Debug.startMethodTracing("trace", self.bufferSize)
+                self.setRunning(True)
+
+
+            def stop(self) -> None:
+                from android.os.Debug import Debug
+                self.startTime = 9223372036854775807
+                Debug.stopMethodTracing()
+                self.setRunning(False)
+
+
+            def getMaxTime(self) -> int:
+                return 120000
+
+
+            def setStartTime(self, startTime: int) -> None:
+                self.startTime = startTime
+
+
+            def getStartTime(self) -> int:
+                return self.startTime
+
+
+            def setRunning(self, running: bool) -> None:
+                self.running = running
+
+
+            def isRunning(self) -> bool:
+                return self.running
+        # from android.os.Debug import Debug
+        return locals()
+
+    jr_module("org.allbinary.debug.AndroidDebug", _jdefine_AndroidDebug)
+

@@ -1,0 +1,53 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.html
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.logic.visual.dhtml.html:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_HtmlTags():
+
+
+
+        class HtmlTags:
+
+            def _init_fields(self) -> None:
+                if "htmlTagVector" not in vars(self): self.htmlTagVector: BasicArrayList = None
+
+
+            def __init__(self) -> None:
+                from org.allbinary.util.BasicArrayListD import BasicArrayListD
+                __class__._init_fields(self)
+                self.htmlTagVector = BasicArrayListD()
+
+
+            def get(self, index: int) -> HtmlTag:
+                return self.htmlTagVector.get(index)
+
+
+            def add(self, htmlTag: HtmlTag) -> None:
+                self.htmlTagVector.add(htmlTag)
+
+
+            def size(self) -> int:
+                return self.htmlTagVector.size()
+        # from org.allbinary.util.BasicArrayList import BasicArrayList
+        # from org.allbinary.util.BasicArrayListD import BasicArrayListD
+        # from org.allbinary.logic.StdUtil import StdUtil
+        return locals()
+
+    jr_module("org.allbinary.logic.visual.dhtml.html.HtmlTags", _jdefine_HtmlTags)
+

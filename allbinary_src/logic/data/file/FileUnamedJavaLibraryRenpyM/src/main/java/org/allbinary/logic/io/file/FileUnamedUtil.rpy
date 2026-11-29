@@ -1,0 +1,57 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.logic.io.file
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.logic.io.file:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_FileUnamedUtil():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class FileUnamedUtil:
+            instance: FileUnamedUtil = None
+
+            def _init_fields(self) -> None:
+                from org.allbinary.string.CommonSeps import CommonSeps
+                self.commonSeps: CommonSeps = CommonSeps.getInstance()
+
+            def __init__(self) -> None:
+                __class__._init_fields(self)
+
+
+            @staticmethod
+            def getInstance() -> FileUnamedUtil:
+                return FileUnamedUtil.instance
+
+
+            def process(self, string: str) -> str:
+                simplifiedString: str = string.lower()
+                simplifiedString = simplifiedString.replace(self.commonSeps.SPACE, self.commonSeps.UNDERSCORE)
+                simplifiedString = simplifiedString.replace(self.commonSeps.DASH, self.commonSeps.UNDERSCORE)
+                return simplifiedString
+        # from org.allbinary.string.CommonSeps import CommonSeps
+
+
+        def _FileUnamedUtil_instance() -> object:
+            return FileUnamedUtil()
+
+        lazy_static(FileUnamedUtil, "instance", _FileUnamedUtil_instance)
+        return locals()
+
+    jr_module("org.allbinary.logic.io.file.FileUnamedUtil", _jdefine_FileUnamedUtil)
+

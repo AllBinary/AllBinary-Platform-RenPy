@@ -1,0 +1,94 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.globals
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.globals:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_GLOBALS2():
+
+
+
+        class GLOBALS2:
+            GETCURRENTLOCATION: str = "Get Current Location"
+            GETCURRENTHOMELOCATION: str = "Get Current Home Location"
+            GENERATEALLSTORES: str = "Generate All Stores"
+            LICENSEAGREEMENT: str = "License Agreement"
+            CREATEDATABASES: str = "Create Databases"
+            VIEWNAME: str = "VIEW_NAME"
+            SETSHIPPINGTYPE: str = "Set Shipping Type"
+            VIEWSUMMARY: str = "View Summary"
+            SET: str = "Set"
+            SELECT: str = "Select"
+            SELECTNEW: str = "Select New"
+            SELECTEXISTING: str = "Select Existing"
+            PROCESS: str = "Process"
+            LOGINSUCCESS: str = "Login Successful"
+            LOGINFAILED: str = "Login Failed"
+            NONE: str = "None"
+            TOP: str = "Top"
+            LEFT: str = "Left"
+            RIGHT: str = "Right"
+            BACK: str = "Back"
+            BOTTOM: str = "Bottom"
+            FRONT: str = "Front"
+            AUTHORIZE: str = "Authorize"
+            AUTHORIZEANDEVALBODY: str = "Authorize AND EVAL BODY"
+            AUTHORIZEANDEVALBODYONERROR: str = "Authorize AND EVAL BODY On Error"
+            AUTHORIZEORDEREVALBODYONERROR: str = "Authorize Order Eval On Error"
+            AUTHORIZEFORMEVALBODYONERROR: str = "Authorize Form Eval On Error"
+            AUTHORIZEORDERANDSKIPBODY: str = "Authorize Order Skip"
+            AUTHORIZEORDERANDEVALBODY: str = "Authorize Order Eval"
+            EDITPRICING: str = "Edit Pricing"
+            UPDATEPRICING: str = "Update Pricing"
+            SETPAYMENTMETHOD: str = "Set Payment Method"
+            BACKUP: str = "Backup"
+            RESTORE: str = "Restore"
+            SUMMARY: str = "Summary"
+            DESCRIPTION: str = "Description"
+            IMG: str = "img"
+            HREF: str = "href"
+            KEYWORD: str = "keyword"
+            TYPE: str = "TYPE"
+            DATA: str = "DATA"
+            NUM: str = "NUM"
+            PRICE: str = "PRICE"
+            REGISTER: str = "Register"
+            CHECKOUT: str = "Checkout"
+            ADMINCOMMAND: str = "AdminCommand"
+            PROCESSBODYIFNOTAUTHENTICATED: str = "Not Authenticated"
+            PROCESSBODYIFAUTHENTICATED: str = "Authenticated"
+            PROCESSTRANSACTION: str = "Process Transaction"
+            NEWPASSWORD: str = "New Password"
+            CHANGEPASSWORD: str = "Change Password"
+            JDBCDRIVER: str = "Jdbc Driver"
+            WEBAPPPATH: str = "Webapp Path"
+            AMOUNTVALUE: str = "Amount Value"
+            GETORDERIDFROMSESSION: str = "Get Order Id From Session"
+            SETUPPAYMENTMETHODS: str = "Setup Payment Methods"
+            CANCELSTOREFRONT: str = "Cancel Store Front"
+            ADJUST: str = "Adjust"
+            ISASUBSET: str = "Is a Subset"
+            NOTASUBSET: str = "Not a Subset"
+            GENERATE: str = "Generate"
+            VIEW: str = "View"
+            EDIT: str = "Edit"
+            NEW: str = "New"
+            SEARCH: str = "Search"
+        return locals()
+
+    jr_module("org.allbinary.globals.GLOBALS2", _jdefine_GLOBALS2)
+

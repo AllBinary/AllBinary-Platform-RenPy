@@ -1,0 +1,52 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.layer:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_LinePathAnimation():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class LinePathAnimation:
+            instance: LinePathAnimation = None
+
+
+            @staticmethod
+            def getInstance() -> LinePathAnimation:
+                return LinePathAnimation.instance
+
+
+            def paint(self, graphics: Graphics, point: GPoint, nextPoint: GPoint, tiledLayer: Layer) -> None:
+                from javax.microedition.lcdui.Graphics import Graphics
+                from org.allbinary.graphics.GPoint import GPoint
+                from org.allbinary.layer.Layer import Layer
+                graphics.drawLine(nextPoint.getX(), nextPoint.getY(), point.getX(), point.getY())
+        # from javax.microedition.lcdui.Graphics import Graphics
+        # from org.allbinary.graphics.GPoint import GPoint
+        # from org.allbinary.layer.Layer import Layer
+
+
+        def _LinePathAnimation_instance() -> object:
+            return LinePathAnimation()
+
+        lazy_static(LinePathAnimation, "instance", _LinePathAnimation_instance)
+        return locals()
+
+    jr_module("org.allbinary.game.layer.LinePathAnimation", _jdefine_LinePathAnimation)
+

@@ -1,0 +1,50 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.displayable.canvas
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.displayable.canvas:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_EndGamePaintable():
+
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from org.allbinary.graphics.paint.Paintable import Paintable
+
+
+        @java_inherited_overloads
+        class EndGamePaintable(Paintable):
+            def _java_defaults(self):
+                vars(self).setdefault("gameCanvas", None)
+
+            def _init_fields(self) -> None:
+                if "gameCanvas" not in vars(self): self.gameCanvas: AllBinaryGameCanvas = None
+
+
+            def __init__(self, gameCanvas: AllBinaryGameCanvas) -> None:
+                __class__._java_defaults(self)
+                super().__init__()
+                __class__._init_fields(self)
+                self.gameCanvas = gameCanvas
+
+
+            def paint(self, graphics: Graphics) -> None:
+                from javax.microedition.lcdui.Graphics import Graphics
+                self.gameCanvas.paintGameOver(graphics)
+        # from javax.microedition.lcdui.Graphics import Graphics
+        return locals()
+
+    jr_module("org.allbinary.game.displayable.canvas.EndGamePaintable", _jdefine_EndGamePaintable)
+

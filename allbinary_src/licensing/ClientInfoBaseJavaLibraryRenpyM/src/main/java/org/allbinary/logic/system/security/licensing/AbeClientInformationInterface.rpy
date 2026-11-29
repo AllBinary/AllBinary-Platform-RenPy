@@ -1,0 +1,93 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.system.security.licensing
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.logic.system.security.licensing:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_AbeClientInformationInterface():
+
+
+
+        # Java interface
+        class AbeClientInformationInterface:
+
+
+            def init(self) -> None:
+                raise NotImplementedError()
+
+
+            def getOperatingSystemInterface(self) -> GenericOperatingSystem:
+                from org.allbinary.logic.system.os.GenericOperatingSystem import GenericOperatingSystem
+                raise NotImplementedError()
+
+
+            def getName(self) -> str:
+                raise NotImplementedError()
+
+
+            def getSpecialName(self) -> str:
+                raise NotImplementedError()
+
+
+            def getVersion(self) -> str:
+                raise NotImplementedError()
+
+
+            def getLicenseId(self) -> str:
+                raise NotImplementedError()
+
+
+            def getLicenseServers(self) -> BasicArrayList:
+                from org.allbinary.util.BasicArrayList import BasicArrayList
+                raise NotImplementedError()
+
+
+            def getLicenseServer(self, index: int) -> str:
+                raise NotImplementedError()
+
+
+            def getNumberOfLicenseServers(self) -> int:
+                raise NotImplementedError()
+
+
+            def toHashtable(self) -> ABHashtable[object, object]:
+                from org.allbinary.util.ABHashtable import ABHashtable
+                raise NotImplementedError()
+
+
+            def isSameId(self, alicenseId: str) -> bool:
+                raise NotImplementedError()
+
+
+            def isLargerOrDifferentServerList(self, vector: BasicArrayList) -> bool:
+                from org.allbinary.util.BasicArrayList import BasicArrayList
+                raise NotImplementedError()
+
+
+            def isHardSale(self) -> bool:
+                raise NotImplementedError()
+
+
+            def toShortString(self) -> str:
+                raise NotImplementedError()
+        # from org.allbinary.logic.system.os.GenericOperatingSystem import GenericOperatingSystem
+        # from org.allbinary.util.ABHashtable import ABHashtable
+        # from org.allbinary.util.BasicArrayList import BasicArrayList
+        return locals()
+
+    jr_module("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface", _jdefine_AbeClientInformationInterface)
+

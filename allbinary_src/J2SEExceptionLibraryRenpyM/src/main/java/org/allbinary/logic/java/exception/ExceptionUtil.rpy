@@ -1,0 +1,71 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2011 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.logic.java.exception
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.logic.java.exception:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_ExceptionUtil():
+
+        import traceback
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        #ActualPlatform
+        class ExceptionUtil:
+            instance: ExceptionUtil = None
+            PRETEND_EXCEPTION: Exception = None
+
+            def _init_fields(self) -> None:
+                self.NONE: str = "No Stack Trace"
+
+
+            @staticmethod
+            def getInstance() -> ExceptionUtil:
+                return ExceptionUtil.instance
+
+
+            def __init__(self) -> None:
+                __class__._init_fields(self)
+
+
+            def getStackTrace(self, e: BaseException) -> str:
+                from java.io.ByteArrayOutputStream import ByteArrayOutputStream
+                from java.io.PrintStream import PrintStream
+                if e is not None:
+                    byteArrayOutputStream: ByteArrayOutputStream = ByteArrayOutputStream()
+                    printStream: PrintStream = PrintStream(byteArrayOutputStream)
+                    printStream.print("".join(traceback.format_exception(e)))
+                    output: str = str(byteArrayOutputStream)
+                    return str(output)
+                return self.NONE
+        # from java.io.ByteArrayOutputStream import ByteArrayOutputStream
+        # from java.io.PrintStream import PrintStream
+
+
+        def _ExceptionUtil_instance() -> object:
+            return ExceptionUtil()
+
+        lazy_static(ExceptionUtil, "instance", _ExceptionUtil_instance)
+
+        def _ExceptionUtil_PRETEND_EXCEPTION() -> object:
+            return Exception("Not Really An Exception")
+
+        lazy_static(ExceptionUtil, "PRETEND_EXCEPTION", _ExceptionUtil_PRETEND_EXCEPTION)
+        return locals()
+
+    jr_module("org.allbinary.logic.java.exception.ExceptionUtil", _jdefine_ExceptionUtil)
+

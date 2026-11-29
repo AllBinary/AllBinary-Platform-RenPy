@@ -1,0 +1,55 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.android.input.api1
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.android.input.api1:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_VirtualKeyboardAPI1():
+
+        from java.lang.JavaRuntimeStatic import java_super_call
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_bases
+        from org.allbinary.android.input.VirtualKeyboard import VirtualKeyboard
+        from org.allbinary.input.event.VirtualKeyboardEventListenerInterface import VirtualKeyboardEventListenerInterface
+
+
+        @java_inherited_overloads
+        class VirtualKeyboardAPI1(*java_bases(VirtualKeyboard, VirtualKeyboardEventListenerInterface)):
+            MIN_API: int = 1
+            MAX_API: int = 2
+
+
+            def __init__(self, activity: Activity) -> None:
+                from android.app.Activity import Activity
+                super().__init__()
+
+
+            def onVirtualKeyboardEvent(self, virtualKeyboardEvent: VirtualKeyboardEvent) -> None:
+                from org.allbinary.input.event.VirtualKeyboardEvent import VirtualKeyboardEvent
+                java_super_call(super(), "onVirtualKeyboardEvent", virtualKeyboardEvent)
+
+
+            def onEvent(self, eventObject: AllBinaryEventObject) -> None:
+                from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+                java_super_call(super(), "onEvent", eventObject)
+        # from android.app.Activity import Activity
+        # from org.allbinary.input.event.VirtualKeyboardEvent import VirtualKeyboardEvent
+        # from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+        return locals()
+
+    jr_module("org.allbinary.android.input.api1.VirtualKeyboardAPI1", _jdefine_VirtualKeyboardAPI1)
+

@@ -1,0 +1,86 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package views.admin.payment.gateways
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in views.admin.payment.gateways:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_SelectNewValidationView():
+
+        from java.lang.JavaRuntimeStatic import java_super_call
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_bases
+        from org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
+        from views.business.context.modules.storefront.HttpStoreComponentView import HttpStoreComponentView
+
+
+        @java_inherited_overloads
+        class SelectNewValidationView(*java_bases(HttpStoreComponentView, ValidationComponentInterface)):
+
+
+            def __init__(self, transformInfoInterface: TransformInfoInterface) -> None:
+                from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
+                super().__init__(transformInfoInterface)
+
+
+            def isValid(self) -> bool:
+                return True
+
+
+            def toValidationInfoDoc(self) -> Document:
+                from org.w3c.dom.Document import Document
+                return None
+
+
+            def toValidationInfoNode(self, document: Document) -> Node:
+                from org.w3c.dom.Document import Document
+                from org.w3c.dom.Node import Node
+                return None
+
+
+            # throws Exception
+            def validationInfo(self) -> str:
+                raise Exception("validationInfo")
+
+
+            def toXmlDoc(self) -> Document:
+                from org.w3c.dom.Document import Document
+                return None
+
+
+            def toXmlNode(self, document: Document) -> Node:
+                from org.w3c.dom.Document import Document
+                from org.w3c.dom.Node import Node
+                return None
+
+
+            # throws Exception
+            def view(self) -> str:
+                from views.admin.payment.gateways.SelectNewView import SelectNewView
+                return SelectNewView(self.getTransformInfoInterface()).view()
+
+
+            # throws Exception
+            def getTransformInfoInterface(self) -> TransformInfoInterface:
+                from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
+                return java_super_call(super(), "getTransformInfoInterface")
+        # from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
+        # from org.w3c.dom.Document import Document
+        # from org.w3c.dom.Node import Node
+        return locals()
+
+    jr_module("views.admin.payment.gateways.SelectNewValidationView", _jdefine_SelectNewValidationView)
+

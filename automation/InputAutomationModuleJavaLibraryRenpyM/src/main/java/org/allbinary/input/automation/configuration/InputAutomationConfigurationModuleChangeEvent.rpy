@@ -1,0 +1,49 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.configuration
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.input.automation.configuration:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_InputAutomationConfigurationModuleChangeEvent():
+
+
+
+        class InputAutomationConfigurationModuleChangeEvent:
+
+            def _init_fields(self) -> None:
+                if "inputAutomationModuleConfiguration" not in vars(self): self.inputAutomationModuleConfiguration: InputAutomationModuleConfiguration = None
+
+
+            def __init__(self, inputAutomationModuleConfiguration: InputAutomationModuleConfiguration) -> None:
+                from org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration import InputAutomationModuleConfiguration
+                __class__._init_fields(self)
+                self.setInputAutomationModuleConfiguration(inputAutomationModuleConfiguration)
+
+
+            def getInputAutomationModuleConfiguration(self) -> InputAutomationModuleConfiguration:
+                from org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration import InputAutomationModuleConfiguration
+                return self.inputAutomationModuleConfiguration
+
+
+            def setInputAutomationModuleConfiguration(self, inputAutomationModuleConfiguration: InputAutomationModuleConfiguration) -> None:
+                from org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration import InputAutomationModuleConfiguration
+                self.inputAutomationModuleConfiguration = inputAutomationModuleConfiguration
+        # from org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration import InputAutomationModuleConfiguration
+        return locals()
+
+    jr_module("org.allbinary.input.automation.configuration.InputAutomationConfigurationModuleChangeEvent", _jdefine_InputAutomationConfigurationModuleChangeEvent)
+

@@ -1,0 +1,51 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.physics.movement
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.physics.movement:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_Movement():
+
+        from org.allbinary.physics.movement.MovementInterface import MovementInterface
+
+
+        class Movement(MovementInterface):
+
+
+            def __init__(self) -> None:
+                pass
+
+
+            def init(self, speedBasicDecimal: BasicDecimal, angle: int, otherAngle: int) -> None:
+                from org.allbinary.logic.math.BasicDecimal import BasicDecimal
+                pass
+
+
+            # throws Exception
+            def process(self, layer: AllBinaryGameLayer) -> None:
+                from org.allbinary.game.layer.AllBinaryGameLayer import AllBinaryGameLayer
+                pass
+
+
+            def stop(self) -> None:
+                pass
+        # from org.allbinary.game.layer.AllBinaryGameLayer import AllBinaryGameLayer
+        # from org.allbinary.logic.math.BasicDecimal import BasicDecimal
+        return locals()
+
+    jr_module("org.allbinary.physics.movement.Movement", _jdefine_Movement)
+

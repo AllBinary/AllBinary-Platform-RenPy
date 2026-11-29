@@ -1,0 +1,66 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_TsUtil():
+
+        from java.lang.JavaMonitor import java_monitor, java_wait
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        #TempBase
+        class TsUtil:
+            instance: TsUtil = None
+
+
+            @staticmethod
+            def getInstance() -> TsUtil:
+                return TsUtil.instance
+
+
+            def longBitsToDouble(self, bits: int) -> float:
+                return Double.longBitsToDouble(bits)
+
+
+            def intBitsToFloat(self, bits: int) -> float:
+                return Float.intBitsToFloat(bits)
+
+
+            def hashCode(self, anyType: object) -> int:
+                return hash(anyType)
+
+
+            # throws InterruptedException
+            def waitFor(self, any: object, timeoutMillis: int) -> None:
+                anyType: object = any
+                java_wait(anyType, timeoutMillis)
+
+
+            def compareTo(self, a: str, b: str) -> int:
+                return ((a > b) - (a < b))
+
+
+        def _TsUtil_instance() -> object:
+            return TsUtil()
+
+        lazy_static(TsUtil, "instance", _TsUtil_instance)
+        return locals()
+
+    jr_module("org.allbinary.TsUtil", _jdefine_TsUtil)
+

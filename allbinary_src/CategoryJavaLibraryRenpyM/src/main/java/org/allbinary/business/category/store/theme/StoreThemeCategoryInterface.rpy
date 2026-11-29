@@ -1,0 +1,50 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.category.store.theme
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.business.category.store.theme:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_StoreThemeCategoryInterface():
+
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_bases
+        from org.allbinary.business.category.CategoryInterface import CategoryInterface
+        from org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
+        from org.allbinary.logic.control.validate.ValidationInterface import ValidationInterface
+        from org.allbinary.logic.visual.transform.info.CompositeTransformInfoInterface import CompositeTransformInfoInterface
+
+
+        # Java interface
+        @java_inherited_overloads
+        class StoreThemeCategoryInterface(*java_bases(CategoryInterface, TableMappingInterface, ValidationInterface, CompositeTransformInfoInterface)):
+
+
+            def addTheme(self, themeValidation: ThemeValidation) -> None:
+                from org.allbinary.logic.visual.theme.ThemeValidation import ThemeValidation
+                raise NotImplementedError()
+
+
+            def getThemes(self) -> BasicArrayList:
+                from org.allbinary.util.BasicArrayList import BasicArrayList
+                raise NotImplementedError()
+        # from org.allbinary.util.BasicArrayList import BasicArrayList
+        # from org.allbinary.util.BasicArrayListD import BasicArrayListD
+        # from org.allbinary.logic.visual.theme.ThemeValidation import ThemeValidation
+        return locals()
+
+    jr_module("org.allbinary.business.category.store.theme.StoreThemeCategoryInterface", _jdefine_StoreThemeCategoryInterface)
+

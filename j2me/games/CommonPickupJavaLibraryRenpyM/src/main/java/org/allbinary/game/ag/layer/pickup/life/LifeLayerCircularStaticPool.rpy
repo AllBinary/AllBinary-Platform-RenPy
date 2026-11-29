@@ -1,0 +1,54 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.ag.layer.pickup.life
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.ag.layer.pickup.life:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_LifeLayerCircularStaticPool():
+
+        from java.lang.JavaRuntimeStatic import java_super_call
+        from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from org.allbinary.layer.AllBinaryLayerCircularPool import AllBinaryLayerCircularPool
+
+
+        @java_inherited_overloads
+        class LifeLayerCircularStaticPool(AllBinaryLayerCircularPool):
+
+
+            def __init__(self, allbinaryLayerFactoryInterface: AllBinaryLayerFactoryInterface, total: int) -> None:
+                from org.allbinary.layer.AllBinaryLayerFactoryInterface import AllBinaryLayerFactoryInterface
+                super().__init__()
+                java_super_call(super(), "initAllBinaryLayerCircularPool", allbinaryLayerFactoryInterface, total)
+
+
+            # throws Exception
+            def visit(self, sourceLayerInterface: AllBinaryLayer) -> None:
+                from org.allbinary.game.ag.life.Life import Life
+                from org.allbinary.game.ag.life.LifeInterfaceCompositeInterface import LifeInterfaceCompositeInterface
+                from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
+                lifeLayer: LifeLayer = self.getNextInstance()
+                lifeInterfaceCompositeInterface: LifeInterfaceCompositeInterface = sourceLayerInterface
+                lifeInterface: Life = lifeInterfaceCompositeInterface.getLifeInterface()
+                lifeLayer.visit(lifeInterface)
+        # from org.allbinary.game.ag.life.Life import Life
+        # from org.allbinary.game.ag.life.LifeInterfaceCompositeInterface import LifeInterfaceCompositeInterface
+        # from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
+        # from org.allbinary.layer.AllBinaryLayerFactoryInterface import AllBinaryLayerFactoryInterface
+        return locals()
+
+    jr_module("org.allbinary.game.ag.layer.pickup.life.LifeLayerCircularStaticPool", _jdefine_LifeLayerCircularStaticPool)
+

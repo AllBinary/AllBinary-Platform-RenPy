@@ -1,0 +1,54 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.context.modules.storefront.statistics
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.business.context.modules.storefront.statistics:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_StoreFrontStatisticsInterface():
+
+
+
+        # Java interface
+        class StoreFrontStatisticsInterface:
+
+
+            def getAdvertisements(self) -> StoreFrontAdvertisementsStatisticsInterface:
+                from org.allbinary.business.context.modules.storefront.statistics.advertisements.StoreFrontAdvertisementsStatisticsInterface import StoreFrontAdvertisementsStatisticsInterface
+                raise NotImplementedError()
+
+
+            def getUsers(self) -> StoreFrontUsersStatisticsInterface:
+                from org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsInterface import StoreFrontUsersStatisticsInterface
+                raise NotImplementedError()
+
+
+            def getInventory(self) -> StoreFrontInventoryStatisticsInterface:
+                from org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatisticsInterface import StoreFrontInventoryStatisticsInterface
+                raise NotImplementedError()
+
+
+            def getOrders(self) -> StoreFrontOrdersHistoryStatisticsInterface:
+                from org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatisticsInterface import StoreFrontOrdersHistoryStatisticsInterface
+                raise NotImplementedError()
+        # from org.allbinary.business.context.modules.storefront.statistics.advertisements.StoreFrontAdvertisementsStatisticsInterface import StoreFrontAdvertisementsStatisticsInterface
+        # from org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatisticsInterface import StoreFrontInventoryStatisticsInterface
+        # from org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatisticsInterface import StoreFrontOrdersHistoryStatisticsInterface
+        # from org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsInterface import StoreFrontUsersStatisticsInterface
+        return locals()
+
+    jr_module("org.allbinary.business.context.modules.storefront.statistics.StoreFrontStatisticsInterface", _jdefine_StoreFrontStatisticsInterface)
+

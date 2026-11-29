@@ -1,0 +1,31 @@
+# Generated Code Do Not Modify
+# package org.allbinary.device
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.device:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_OpenGLESNullGraphicsFactory():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class OpenGLESNullGraphicsFactory:
+            instance: OpenGLESGraphics = None
+
+
+            @staticmethod
+            def getInstance() -> OpenGLESGraphics:
+                return OpenGLESNullGraphicsFactory.instance
+
+
+        def _OpenGLESNullGraphicsFactory_instance() -> object:
+            from org.allbinary.device.OpenGLESGraphics import OpenGLESGraphics
+            return OpenGLESGraphics()
+
+        lazy_static(OpenGLESNullGraphicsFactory, "instance", _OpenGLESNullGraphicsFactory_instance)
+        return locals()
+
+    jr_module("org.allbinary.device.OpenGLESNullGraphicsFactory", _jdefine_OpenGLESNullGraphicsFactory)
+

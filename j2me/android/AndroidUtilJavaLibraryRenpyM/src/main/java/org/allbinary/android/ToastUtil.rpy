@@ -1,0 +1,75 @@
+# Generated Code Do Not Modify
+# package org.allbinary.android
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.android:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_ToastUtil():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class ToastUtil:
+            instance: ToastUtil = None
+            #A member class instead of a local class using the method parameters since most of the converted languages do not have local classes.
+            class MakeToast(object):
+
+                def _init_fields(self) -> None:
+                    if "context" not in vars(self): self.context: Context = None
+                    if "string" not in vars(self): self.string: str = None
+                    if "time" not in vars(self): self.time: int = 0
+
+
+                def __init__(self, context: Context, string: str, time: int) -> None:
+                    from android.content.Context import Context
+                    __class__._init_fields(self)
+                    self.context = context
+                    self.string = string
+                    self.time = time
+
+
+                def run(self) -> None:
+                    from android.widget.Toast import Toast
+                    from org.allbinary.logic.communication.log.LogUtil import LogUtil
+                    from org.allbinary.string.CommonStrings import CommonStrings
+                    logUtil: LogUtil = LogUtil.getInstance()
+                    try:
+                        Toast.makeText(self.context, self.string, self.time).show()
+                    except Exception as e:
+                        commonStrings: CommonStrings = CommonStrings.getInstance()
+                        logUtil.put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
+
+            def _init_fields(self) -> None:
+                from org.allbinary.logic.communication.log.LogUtil import LogUtil
+                self.logUtil: LogUtil = LogUtil.getInstance()
+
+            def __init__(self) -> None:
+                __class__._init_fields(self)
+
+
+            @staticmethod
+            def getInstance() -> ToastUtil:
+                return ToastUtil.instance
+
+
+            def makeToast(self, view: View, context: Context, message: str, time: int) -> None:
+                from android.content.Context import Context
+                from android.view.View import View
+                view.post(ToastUtil.MakeToast(context, message, time))
+        # from android.content.Context import Context
+        # from android.view.View import View
+        # from android.widget.Toast import Toast
+        # from org.allbinary.logic.communication.log.LogUtil import LogUtil
+        # from org.allbinary.string.CommonStrings import CommonStrings
+
+
+        def _ToastUtil_instance() -> object:
+            return ToastUtil()
+
+        lazy_static(ToastUtil, "instance", _ToastUtil_instance)
+        return locals()
+
+    jr_module("org.allbinary.android.ToastUtil", _jdefine_ToastUtil)
+

@@ -1,0 +1,76 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.displayable
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.graphics.displayable:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_GameTickDisplayInfoSingleton():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class GameTickDisplayInfoSingleton:
+            instance: GameTickDisplayInfoSingleton = None
+
+            def _init_fields(self) -> None:
+                self.displayInfoSingleton: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
+                self.lastWidth: int = self.displayInfoSingleton.getLastWidth()
+                self.lastHeight: int = self.displayInfoSingleton.getLastHeight()
+                self.lastHalfWidth: int = self.displayInfoSingleton.getLastHalfWidth()
+                self.lastHalfHeight: int = self.displayInfoSingleton.getLastHalfHeight()
+
+            def __init__(self) -> None:
+                __class__._init_fields(self)
+
+
+            @staticmethod
+            def getInstance() -> GameTickDisplayInfoSingleton:
+                return GameTickDisplayInfoSingleton.instance
+
+
+            def update(self) -> None:
+                self.lastWidth = self.displayInfoSingleton.getLastWidth()
+                self.lastHeight = self.displayInfoSingleton.getLastHeight()
+                self.lastHalfWidth = self.displayInfoSingleton.getLastHalfWidth()
+                self.lastHalfHeight = self.displayInfoSingleton.getLastHalfHeight()
+
+
+            def getLastWidth(self) -> int:
+                return self.lastWidth
+
+
+            def getLastHeight(self) -> int:
+                return self.lastHeight
+
+
+            def getLastHalfWidth(self) -> int:
+                return self.lastHalfWidth
+
+
+            def getLastHalfHeight(self) -> int:
+                return self.lastHalfHeight
+        from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
+
+
+        def _GameTickDisplayInfoSingleton_instance() -> object:
+            return GameTickDisplayInfoSingleton()
+
+        lazy_static(GameTickDisplayInfoSingleton, "instance", _GameTickDisplayInfoSingleton_instance)
+        return locals()
+
+    jr_module("org.allbinary.graphics.displayable.GameTickDisplayInfoSingleton", _jdefine_GameTickDisplayInfoSingleton)
+

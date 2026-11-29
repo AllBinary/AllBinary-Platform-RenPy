@@ -1,0 +1,64 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_J2SEUtil():
+
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        #J2SEForJ2ME
+        class J2SEUtil:
+            instance: J2SEUtil = None
+
+
+            @staticmethod
+            def getInstance() -> J2SEUtil:
+                return J2SEUtil.instance
+
+
+            def getHashMapAsArray(self, hashMap: HashMap[object, object]) -> list[object]:
+                from java.util.HashMap import HashMap
+                objectArray: list[object] = hashMap.keySet().toArray()
+                return objectArray
+
+
+            def getMapAsArray(self, map: Map[object, object]) -> list[object]:
+                from java.util.Map import Map
+                objectArray: list[object] = map.keySet().toArray()
+                return objectArray
+
+
+            def getSetAsArray(self, set: Set[str]) -> list[object]:
+                from java.util.Set import Set
+                objectArray: list[object] = set.toArray()
+                return objectArray
+        # from java.util.HashMap import HashMap
+        # from java.util.Map import Map
+        # from java.util.Set import Set
+
+
+        def _J2SEUtil_instance() -> object:
+            return J2SEUtil()
+
+        lazy_static(J2SEUtil, "instance", _J2SEUtil_instance)
+        return locals()
+
+    jr_module("org.allbinary.J2SEUtil", _jdefine_J2SEUtil)
+

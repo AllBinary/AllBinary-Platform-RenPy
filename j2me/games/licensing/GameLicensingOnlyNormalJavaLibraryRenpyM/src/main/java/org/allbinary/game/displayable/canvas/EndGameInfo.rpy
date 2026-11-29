@@ -1,0 +1,66 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.displayable.canvas
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.displayable.canvas:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_EndGameInfo():
+
+
+
+        class EndGameInfo:
+
+            def _init_fields(self) -> None:
+                from org.allbinary.logic.string.StringUtil import StringUtil
+                self.NORMAL_GAME_OVER: str = "Game Over"
+                self.NORMAL_GAME_OVER_WIN: str = "You Won"
+                self.gameOverStr: str = StringUtil.getInstance().EMPTY_STRING
+                self.winStr: str = self.gameOverStr
+
+
+            def __init__(self) -> None:
+                __class__._init_fields(self)
+
+
+            def update(self, gameInfo: GameInfo, myCanvas: MyCanvas) -> None:
+                from org.allbinary.game.GameInfo import GameInfo
+                from org.allbinary.graphics.displayable.MyCanvas import MyCanvas
+                self.setGameOverStr(self.NORMAL_GAME_OVER)
+                self.setWinStr(self.NORMAL_GAME_OVER_WIN)
+
+
+            def getGameOverStr(self) -> str:
+                return self.gameOverStr
+
+
+            def setGameOverStr(self, gameOverStr: str) -> None:
+                self.gameOverStr = gameOverStr
+
+
+            def getWinStr(self) -> str:
+                return self.winStr
+
+
+            def setWinStr(self, winStr: str) -> None:
+                self.winStr = winStr
+        # from org.allbinary.game.GameInfo import GameInfo
+        # from org.allbinary.graphics.displayable.MyCanvas import MyCanvas
+        # from org.allbinary.logic.string.StringUtil import StringUtil
+        return locals()
+
+    jr_module("org.allbinary.game.displayable.canvas.EndGameInfo", _jdefine_EndGameInfo)
+

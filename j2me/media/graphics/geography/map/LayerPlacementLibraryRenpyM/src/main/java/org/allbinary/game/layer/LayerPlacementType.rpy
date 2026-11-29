@@ -1,0 +1,45 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.game.layer:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_LayerPlacementType():
+
+
+
+        class LayerPlacementType:
+
+            def _init_fields(self) -> None:
+                if "type_" not in vars(self): self.type_: int = 0
+
+
+            def __init__(self, type_: int) -> None:
+                __class__._init_fields(self)
+                self.type_ = type_
+
+
+            def getType(self) -> int:
+                return self.type_
+
+
+            def setType(self, type_: int) -> None:
+                self.type_ = type_
+        return locals()
+
+    jr_module("org.allbinary.game.layer.LayerPlacementType", _jdefine_LayerPlacementType)
+

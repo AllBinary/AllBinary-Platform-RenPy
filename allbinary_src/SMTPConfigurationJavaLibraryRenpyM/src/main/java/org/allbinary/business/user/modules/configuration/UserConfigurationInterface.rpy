@@ -1,0 +1,63 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.modules.configuration
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.business.user.modules.configuration:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_UserConfigurationInterface():
+
+
+
+        # Java interface
+        class UserConfigurationInterface:
+
+
+            def getUserEmailConfigurationInterface(self) -> UserEmailConfigurationInterface:
+                from org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfigurationInterface import UserEmailConfigurationInterface
+                raise NotImplementedError()
+
+
+            def setUserEmailConfigurationInterface(self, userEmailConfigurationInterface: UserEmailConfigurationInterface) -> None:
+                from org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfigurationInterface import UserEmailConfigurationInterface
+                raise NotImplementedError()
+
+
+            def getTimeCreated(self) -> TimeCreated:
+                from org.allbinary.business.time.created.TimeCreated import TimeCreated
+                raise NotImplementedError()
+
+
+            def getTimeLastModified(self) -> TimeLastModified:
+                from org.allbinary.business.time.modified.TimeLastModified import TimeLastModified
+                raise NotImplementedError()
+
+
+            def setTimeCreated(self, timeCreated: TimeCreated) -> None:
+                from org.allbinary.business.time.created.TimeCreated import TimeCreated
+                raise NotImplementedError()
+
+
+            def setTimeLastModified(self, timeLastModified: TimeLastModified) -> None:
+                from org.allbinary.business.time.modified.TimeLastModified import TimeLastModified
+                raise NotImplementedError()
+        # from org.allbinary.business.time.created.TimeCreated import TimeCreated
+        # from org.allbinary.business.time.modified.TimeLastModified import TimeLastModified
+        # from org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfigurationInterface import UserEmailConfigurationInterface
+        return locals()
+
+    jr_module("org.allbinary.business.user.modules.configuration.UserConfigurationInterface", _jdefine_UserConfigurationInterface)
+
