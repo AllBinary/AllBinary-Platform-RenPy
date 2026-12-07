@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.game.layer.unit:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_UnitWaypointBehavior():
 
@@ -373,6 +373,7 @@ init -100 python in org.allbinary.game.layer.unit:
         # from org.allbinary.util.BasicArrayList import BasicArrayList
         # from org.allbinary.util.BasicArrayListD import BasicArrayListD
         # from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
+        jr_publish("org.allbinary.game.layer.unit.UnitWaypointBehavior", locals())
         from org.allbinary.game.layer.unit.UnitWaypointStrings import UnitWaypointStrings
         return locals()
 

@@ -4,7 +4,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.media.image:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_BufferedImageUtil2():
 
@@ -50,6 +50,7 @@ init -100 python in org.allbinary.media.image:
                 return bufferedImage
         # from java.awt.Graphics2D import Graphics2D
         # from java.awt.image.BufferedImage import BufferedImage
+        jr_publish("org.allbinary.media.image.BufferedImageUtil2", locals())
         from org.allbinary.media.image.ImageUtil import ImageUtil
 
 

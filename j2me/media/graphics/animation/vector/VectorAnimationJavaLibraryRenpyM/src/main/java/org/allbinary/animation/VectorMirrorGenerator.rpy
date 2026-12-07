@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.animation:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_VectorMirrorGenerator():
 
@@ -98,6 +98,7 @@ init -100 python in org.allbinary.animation:
         # from org.allbinary.string.CommonStrings import CommonStrings
         # from org.allbinary.util.BasicArrayList import BasicArrayList
         # from org.allbinary.util.BasicArrayListS import BasicArrayListS
+        jr_publish("org.allbinary.animation.VectorMirrorGenerator", locals())
         from org.allbinary.animation.VectorAnimationUtil import VectorAnimationUtil
 
 

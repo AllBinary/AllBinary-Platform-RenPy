@@ -23,6 +23,8 @@ init -100 python in org.allbinary.data.tables.user.commerce.money.payment.gatewa
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         import datetime
+        from java.util.Calendar import Calendar
+        from java.util.Date import Date
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
         from org.allbinary.data.tables.user.commerce.money.payment.gateway.PaymentGatewayEntityInterface import PaymentGatewayEntityInterface
@@ -66,7 +68,7 @@ init -100 python in org.allbinary.data.tables.user.commerce.money.payment.gatewa
                     vector: BasicArrayList = BasicArrayListD()
                     vector.add(PaymentGatewayIdGenerator().getNext())
                     vector.addAllList(PaymentGatewayEncryptedMapping(paymentGatewayInterface).toVector())
-                    calendar: datetime.datetime = datetime.datetime.now()
+                    calendar: datetime.datetime = Calendar.getInstance()
                     time: str = str(str(int(calendar.getTimeInMillis())))
                     vector.add(time)
                     vector.add(time)
@@ -89,7 +91,7 @@ init -100 python in org.allbinary.data.tables.user.commerce.money.payment.gatewa
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
                 try:
-                    calendar: datetime.datetime = datetime.datetime.now()
+                    calendar: datetime.datetime = Calendar.getInstance()
                     time: str = str(str(int(calendar.getTimeInMillis())))
                     paymentGatewayInterface.setLastModified(time)
                     whereKeyValuePairs: HashMap = StdUtil.getInstance().createHashMap()

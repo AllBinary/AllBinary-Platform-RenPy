@@ -65,7 +65,7 @@ init -100 python in org.allbinary.media.image:
                 else:
                     originalHTMLImage: PlaynImmutableImage = image
                     originalPlayNImage = originalHTMLImage.getImage()
-                scaledImage: Image = Image.createImage(width, height)
+                scaledImage: Image = Image.createImageWH(width, height)
                 htmlImage: PlaynMutableImage = scaledImage
                 canvasImage: CanvasImage = htmlImage.getImage()
                 canvasSurface: CanvasSurface = htmlImage.getCanvasSurface(canvasImage)

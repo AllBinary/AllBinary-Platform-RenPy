@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.math:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_AngleIncrementInfo():
 
@@ -87,6 +87,7 @@ init -100 python in org.allbinary.math:
         # from jsinterop.annotations.JsProperty import JsProperty
         # from jsinterop.annotations.JsMethod import JsMethod
         # from jsinterop.annotations.JsConstructor import JsConstructor
+        jr_publish("org.allbinary.math.AngleIncrementInfo", locals())
         from org.allbinary.math.FrameUtil import FrameUtil
         return locals()
 

@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.game.layer:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_WaypointPathRunnableBase():
 
@@ -94,6 +94,7 @@ init -100 python in org.allbinary.game.layer:
                 pass
         # from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
         # from org.allbinary.math.LayerDistanceUtil import LayerDistanceUtil
+        jr_publish("org.allbinary.game.layer.WaypointPathRunnableBase", locals())
         from org.allbinary.game.layer.NullPathFindingLayer import NullPathFindingLayer
         return locals()
 

@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.media.image:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_ImageRotationUtil():
 
@@ -86,6 +86,7 @@ init -100 python in org.allbinary.media.image:
         # from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         # from org.microemu.device.j2se.J2SEImmutableImage import J2SEImmutableImage
         # from org.microemu.device.j2se.J2SEMutableImage import J2SEMutableImage
+        jr_publish("org.allbinary.media.image.ImageRotationUtil", locals())
         from org.allbinary.media.image.ImageJ2SERotationUtil import ImageJ2SERotationUtil
 
 

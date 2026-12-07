@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.media.graphics.geography.map.event:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_GeographicMapCellPositionEventUtil():
 
@@ -50,6 +50,7 @@ init -100 python in org.allbinary.media.graphics.geography.map.event:
                 self.geographicMapCellPositionEventHandler.fireRemoveEvent(self.geographicMapCellPositionEvent)
         # from org.allbinary.graphics.CellPositionFactory import CellPositionFactory
         # from org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking import GeographicMapCellPositionTracking
+        jr_publish("org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEventUtil", locals())
         from org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEventHandler import GeographicMapCellPositionEventHandler
         return locals()
 

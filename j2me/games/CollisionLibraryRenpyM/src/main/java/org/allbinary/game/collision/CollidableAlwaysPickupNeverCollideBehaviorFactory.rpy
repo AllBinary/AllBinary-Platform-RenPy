@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.game.collision:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_CollidableAlwaysPickupNeverCollideBehaviorFactory():
 
@@ -47,6 +47,7 @@ init -100 python in org.allbinary.game.collision:
 
             def createBehavior(self) -> CollidableBaseBehavior:
                 return self.instance
+        jr_publish("org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehaviorFactory", locals())
         from org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehavior import CollidableAlwaysPickupNeverCollideBehavior
 
 

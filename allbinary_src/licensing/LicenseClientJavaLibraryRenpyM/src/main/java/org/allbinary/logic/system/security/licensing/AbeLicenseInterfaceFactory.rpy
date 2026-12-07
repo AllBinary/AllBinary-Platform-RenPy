@@ -22,6 +22,8 @@ init -100 python in org.allbinary.logic.system.security.licensing:
 
         from java.lang.JavaRuntimeStatic import java_predicate
         import datetime
+        from java.util.Calendar import Calendar
+        from java.util.Date import Date
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -81,7 +83,7 @@ init -100 python in org.allbinary.logic.system.security.licensing:
 
             def isTimeToGetKey(self) -> bool:
                 from org.allbinary.logic.system.security.licensing.AbeNoLicense import AbeNoLicense
-                calendar: datetime.datetime = datetime.datetime.now()
+                calendar: datetime.datetime = Calendar.getInstance()
                 currentTime: int = calendar.getTimeInMillis()
                 if self.abeLicenseInterface is None or self.abeLicenseInterface == AbeNoLicense.getInstance() or not (java_predicate(self.abeLicenseInterface, "hasKey")) or self.isCheck() or currentTime - self.checkPeriod > self.time:
                     self.abeLicenseInterface = None

@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.thread:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_ThreadPool():
 
@@ -171,8 +171,11 @@ init -100 python in org.allbinary.thread:
         # from org.allbinary.util.BasicArrayList import BasicArrayList
         # from org.allbinary.util.BasicArrayListD import BasicArrayListD
         # from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
+        jr_publish("org.allbinary.thread.ThreadPool", locals())
         from org.allbinary.thread.NullRunnable import NullRunnable
+        jr_publish("org.allbinary.thread.ThreadPool", locals())
         from org.allbinary.thread.ThreadPoolStrings import ThreadPoolStrings
+        jr_publish("org.allbinary.thread.ThreadPool", locals())
         from org.allbinary.thread.ThreadObjectUtil import ThreadObjectUtil
 
 

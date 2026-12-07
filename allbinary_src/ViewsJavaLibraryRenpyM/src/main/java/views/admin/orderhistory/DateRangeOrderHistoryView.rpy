@@ -23,6 +23,8 @@ init -100 python in views.admin.orderhistory:
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         import datetime
+        from java.util.Calendar import Calendar
+        from java.util.Date import Date
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
         from org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
@@ -225,7 +227,7 @@ init -100 python in views.admin.orderhistory:
                         isValid = False
                     if self.dateType is not None:
                         if ((self.dateType > OrderHistoryData.TYPELONG) - (self.dateType < OrderHistoryData.TYPELONG)) == 0:
-                            calendar: datetime.datetime = datetime.datetime.now()
+                            calendar: datetime.datetime = Calendar.getInstance()
                             currentTime: int = calendar.getTimeInMillis()
                             rangeDate: str = StringUtil.getInstance().EMPTY_STRING
                             if ((self.command > self.VIEWORDERSINLASTHOUR) - (self.command < self.VIEWORDERSINLASTHOUR)) == 0:
@@ -247,7 +249,7 @@ init -100 python in views.admin.orderhistory:
                             time: str = str(str(int(currentTime)))
                             self.toDate = time
                         elif ((self.dateType > OrderHistoryData.TYPECAESAR) - (self.dateType < OrderHistoryData.TYPECAESAR)) == 0:
-                            calendar: datetime.datetime = datetime.datetime.now()
+                            calendar: datetime.datetime = Calendar.getInstance()
                             TimeUtil.getInstance().setCalendar(calendar, self.fromYear, self.fromMonth, self.fromDay, self.fromHour)
                             self.fromDate = str(int(calendar.getTimeInMillis()))
                             TimeUtil.getInstance().setCalendar(calendar, self.toYear, self.toMonth, self.toDay, self.toHour)

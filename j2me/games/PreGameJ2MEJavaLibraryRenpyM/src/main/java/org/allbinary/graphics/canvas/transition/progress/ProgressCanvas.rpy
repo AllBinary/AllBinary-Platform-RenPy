@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.graphics.canvas.transition.progress:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_ProgressCanvas():
 
@@ -280,7 +280,9 @@ init -100 python in org.allbinary.graphics.canvas.transition.progress:
         # from org.allbinary.midlet.AllBinaryMidlet import AllBinaryMidlet
         # from org.allbinary.thread.PathFindingThreadPool import PathFindingThreadPool
         # from org.allbinary.thread.ThreadPool import ThreadPool
+        jr_publish("org.allbinary.graphics.canvas.transition.progress.ProgressCanvas", locals())
         from org.allbinary.graphics.canvas.transition.progress.ProgressPaintable import ProgressPaintable
+        jr_publish("org.allbinary.graphics.canvas.transition.progress.ProgressCanvas", locals())
         from org.allbinary.graphics.canvas.transition.progress.ProgressEndListener import ProgressEndListener
         return locals()
 

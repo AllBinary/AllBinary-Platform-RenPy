@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.animation.transition.shake:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_ShakeEventFactory():
 
@@ -43,6 +43,7 @@ init -100 python in org.allbinary.animation.transition.shake:
 
             def init(self) -> None:
                 pass
+        jr_publish("org.allbinary.animation.transition.shake.ShakeEventFactory", locals())
         from org.allbinary.animation.transition.shake.ShakeEvent import ShakeEvent
 
 

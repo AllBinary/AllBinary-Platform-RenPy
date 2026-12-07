@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.game.input:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_GameKeyMappingFactory():
 
@@ -75,6 +75,7 @@ init -100 python in org.allbinary.game.input:
             def setGameKey(self, gameKey: GameKey) -> None:
                 self.intKeyToGameKey[gameKey.getId()] = gameKey
         # from org.allbinary.logic.NullUtil import NullUtil
+        jr_publish("org.allbinary.game.input.GameKeyMappingFactory", locals())
         from org.allbinary.game.input.InputFactory import InputFactory
 
 

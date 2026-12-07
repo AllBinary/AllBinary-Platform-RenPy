@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.game.ag.layer.weapon.mine:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_MineCountedPickedUpLayerInterfaceFactory():
 
@@ -87,6 +87,7 @@ init -100 python in org.allbinary.game.ag.layer.weapon.mine:
         # from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
         # from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
         # from org.allbinary.util.ABHashtable import ABHashtable
+        jr_publish("org.allbinary.game.ag.layer.weapon.mine.MineCountedPickedUpLayerInterfaceFactory", locals())
         from org.allbinary.game.ag.layer.weapon.mine.MineLayerCircularStaticPool import MineLayerCircularStaticPool
 
 

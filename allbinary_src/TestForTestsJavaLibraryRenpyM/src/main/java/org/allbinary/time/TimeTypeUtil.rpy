@@ -10,6 +10,8 @@ init -100 python in org.allbinary.time:
 
         from java.lang.JavaRuntimeStatic import java_predicate
         import datetime
+        from java.util.Calendar import Calendar
+        from java.util.Date import Date
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -35,7 +37,7 @@ init -100 python in org.allbinary.time:
 
 
             def getHourOfDay_j0(self) -> int:
-                calendar: datetime.datetime = datetime.datetime.now()
+                calendar: datetime.datetime = Calendar.getInstance()
                 return calendar.get(Calendar.HOUR_OF_DAY)
 
 
@@ -44,7 +46,7 @@ init -100 python in org.allbinary.time:
 
 
             def getHourOfDay_j1(self, timeInMillis: int) -> int:
-                calendar: datetime.datetime = datetime.datetime.now()
+                calendar: datetime.datetime = Calendar.getInstance()
                 calendar.setTimeInMillis(timeInMillis)
                 return calendar.get(Calendar.HOUR_OF_DAY)
 

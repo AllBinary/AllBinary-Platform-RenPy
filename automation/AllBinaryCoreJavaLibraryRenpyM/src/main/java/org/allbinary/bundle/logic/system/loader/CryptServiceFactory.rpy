@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.bundle.logic.system.loader:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_CryptServiceFactory():
 
@@ -52,6 +52,7 @@ init -100 python in org.allbinary.bundle.logic.system.loader:
         # from org.osgi.framework.ServiceRegistration import ServiceRegistration
         # from org.allbinary.logic.communication.log.LogUtil import LogUtil
         # from org.allbinary.string.CommonStrings import CommonStrings
+        jr_publish("org.allbinary.bundle.logic.system.loader.CryptServiceFactory", locals())
         from org.allbinary.bundle.logic.system.loader.CryptService import CryptService
         return locals()
 

@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.logic.io.path:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_PathUtil():
 
@@ -134,6 +134,7 @@ init -100 python in org.allbinary.logic.io.path:
         # from org.allbinary.logic.io.file.FilePathData import FilePathData
         # from org.allbinary.logic.string.StringUtil import StringUtil
         # from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
+        jr_publish("org.allbinary.logic.io.path.PathUtil", locals())
         from org.allbinary.logic.io.path.AbPathData import AbPathData
 
 

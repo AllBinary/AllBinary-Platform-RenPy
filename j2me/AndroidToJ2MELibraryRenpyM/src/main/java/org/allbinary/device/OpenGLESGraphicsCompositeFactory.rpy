@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.device:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_OpenGLESGraphicsCompositeFactory():
 
@@ -44,6 +44,7 @@ init -100 python in org.allbinary.device:
 
             def get(self) -> OpenGLESGraphicsFactory:
                 return self.openGLESGraphicsFactory
+        jr_publish("org.allbinary.device.OpenGLESGraphicsCompositeFactory", locals())
         from org.allbinary.device.OpenGLESGraphicsFactory import OpenGLESGraphicsFactory
 
 

@@ -16,12 +16,14 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.logic.communication.sql:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_AbSqlTableUtil():
 
         from java.lang.JavaRuntimeStatic import java_divide
         import datetime
+        from java.util.Calendar import Calendar
+        from java.util.Date import Date
         import threading
         from java.lang.StringBuffer import StringBuilder
         from java.lang.JavaRuntimeStatic import lazy_static
@@ -115,7 +117,7 @@ init -100 python in org.allbinary.logic.communication.sql:
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
                 try:
-                    calendar: datetime.datetime = datetime.datetime.now()
+                    calendar: datetime.datetime = Calendar.getInstance()
                     timeLong: int = int(calendar.getTimeInMillis())
                     time: str = str(timeLong)
                     stringBuffer: StringMaker = StringMaker()
@@ -291,6 +293,7 @@ init -100 python in org.allbinary.logic.communication.sql:
         # from org.allbinary.globals.URLGLOBALS import URLGLOBALS
         # from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         # from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        jr_publish("org.allbinary.logic.communication.sql.AbSqlTableUtil", locals())
         from org.allbinary.logic.communication.sql.SqlStrings import SqlStrings
 
 

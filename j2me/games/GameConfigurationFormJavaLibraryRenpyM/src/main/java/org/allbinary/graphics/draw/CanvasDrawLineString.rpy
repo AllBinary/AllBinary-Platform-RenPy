@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.graphics.draw:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_CanvasDrawLineString():
 
@@ -59,6 +59,7 @@ init -100 python in org.allbinary.graphics.draw:
         # from javax.microedition.lcdui.Graphics import Graphics
         # from org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
         # from org.allbinary.graphics.font.UpdateMyFontProcessor import UpdateMyFontProcessor
+        jr_publish("org.allbinary.graphics.draw.CanvasDrawLineString", locals())
         from org.allbinary.graphics.draw.DrawStringUtil import DrawStringUtil
 
 

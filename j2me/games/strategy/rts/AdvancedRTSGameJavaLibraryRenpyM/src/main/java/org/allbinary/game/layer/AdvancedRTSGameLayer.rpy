@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.game.layer:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_AdvancedRTSGameLayer():
 
@@ -324,6 +324,7 @@ init -100 python in org.allbinary.game.layer:
         # from org.allbinary.media.graphics.geography.map.GeographicMapDirectionUtil import GeographicMapDirectionUtil
         # from org.allbinary.util.BasicArrayList import BasicArrayList
         # from org.allbinary.view.ViewPositionBase import ViewPositionBase
+        jr_publish("org.allbinary.game.layer.AdvancedRTSGameLayer", locals())
         from org.allbinary.game.layer.NullPathFindingLayer import NullPathFindingLayer
         return locals()
 

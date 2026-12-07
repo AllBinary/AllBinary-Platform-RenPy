@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.graphics.j2me.workarea.tools:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_GraphicItemFactory():
 
@@ -85,6 +85,7 @@ init -100 python in org.allbinary.graphics.j2me.workarea.tools:
         # from org.allbinary.logic.StdUtil import StdUtil
         # from org.allbinary.util.BasicArrayList import BasicArrayList
         # from org.w3c.dom.Node import Node
+        jr_publish("org.allbinary.graphics.j2me.workarea.tools.GraphicItemFactory", locals())
         from org.allbinary.graphics.j2me.workarea.tools.SelectionToolFactory import SelectionToolFactory
 
 

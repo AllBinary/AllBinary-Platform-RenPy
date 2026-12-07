@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.logic.system.hardware.components:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_ComponentFactory():
 
@@ -50,6 +50,7 @@ init -100 python in org.allbinary.logic.system.hardware.components:
             def getInstance() -> ComponentFactory:
                 return ComponentFactory.instance
         # from org.allbinary.string.CommonStrings import CommonStrings
+        jr_publish("org.allbinary.logic.system.hardware.components.ComponentFactory", locals())
         from org.allbinary.logic.system.hardware.components.Component import Component
 
 

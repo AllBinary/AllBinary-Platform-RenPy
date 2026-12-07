@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.media.graphics.geography.map:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_GeographicMapCellHistoryProgress():
 
@@ -61,6 +61,7 @@ init -100 python in org.allbinary.media.graphics.geography.map:
                         self.totalVisitedArray[index] = totalVisited
                 return isProgressing
         # from org.allbinary.logic.NullUtil import NullUtil
+        jr_publish("org.allbinary.media.graphics.geography.map.GeographicMapCellHistoryProgress", locals())
         from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
         return locals()
 

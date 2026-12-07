@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.game.input.event:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_GameKeyEventHandler():
 
@@ -81,8 +81,11 @@ init -100 python in org.allbinary.game.input.event:
         # from org.allbinary.logic.communication.log.LogUtil import LogUtil
         # from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
         # from org.allbinary.string.CommonStrings import CommonStrings
+        jr_publish("org.allbinary.game.input.event.GameKeyEventHandler", locals())
         from org.allbinary.game.input.event.PressGameKeyEventHandler import PressGameKeyEventHandler
+        jr_publish("org.allbinary.game.input.event.GameKeyEventHandler", locals())
         from org.allbinary.game.input.event.UpGameKeyEventHandler import UpGameKeyEventHandler
+        jr_publish("org.allbinary.game.input.event.GameKeyEventHandler", locals())
         from org.allbinary.game.input.event.DownGameKeyEventHandler import DownGameKeyEventHandler
 
 

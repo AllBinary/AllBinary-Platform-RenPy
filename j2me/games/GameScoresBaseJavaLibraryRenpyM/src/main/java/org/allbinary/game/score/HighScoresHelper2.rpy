@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.game.score:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_HighScoresHelper2():
 
@@ -69,6 +69,7 @@ init -100 python in org.allbinary.game.score:
                     index += 1
                 self.setSelectedHighScores(highScores)
         # from org.allbinary.util.CircularIndexUtil import CircularIndexUtil
+        jr_publish("org.allbinary.game.score.HighScoresHelper2", locals())
         from org.allbinary.game.score.NullHighScoresSingletonFactory import NullHighScoresSingletonFactory
         return locals()
 

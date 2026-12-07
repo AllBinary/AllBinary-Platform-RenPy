@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.logic.communication.http:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_AcceptableResponseUtil():
 
@@ -60,6 +60,7 @@ init -100 python in org.allbinary.logic.communication.http:
         # from org.allbinary.util.BasicArrayListD import BasicArrayListD
         # from org.allbinary.TsUtil import TsUtil
         # from org.allbinary.logic.StdUtil import StdUtil
+        jr_publish("org.allbinary.logic.communication.http.AcceptableResponseUtil", locals())
         from org.allbinary.logic.communication.http.AcceptableResponseFactory import AcceptableResponseFactory
 
 

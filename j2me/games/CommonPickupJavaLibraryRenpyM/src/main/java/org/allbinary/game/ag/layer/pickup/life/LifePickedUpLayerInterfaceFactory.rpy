@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.game.ag.layer.pickup.life:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_LifePickedUpLayerInterfaceFactory():
 
@@ -74,7 +74,9 @@ init -100 python in org.allbinary.game.ag.layer.pickup.life:
         # from org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactoryInterface import PickedUpLayerInterfaceFactoryInterface
         # from org.allbinary.game.layer.pickup.PickedUpLayerTypeFactory import PickedUpLayerTypeFactory
         # from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
+        jr_publish("org.allbinary.game.ag.layer.pickup.life.LifePickedUpLayerInterfaceFactory", locals())
         from org.allbinary.game.ag.layer.pickup.life.LifeLayerCircularStaticPool import LifeLayerCircularStaticPool
+        jr_publish("org.allbinary.game.ag.layer.pickup.life.LifePickedUpLayerInterfaceFactory", locals())
         from org.allbinary.game.ag.layer.pickup.life.LifeLayerFactory import LifeLayerFactory
 
 

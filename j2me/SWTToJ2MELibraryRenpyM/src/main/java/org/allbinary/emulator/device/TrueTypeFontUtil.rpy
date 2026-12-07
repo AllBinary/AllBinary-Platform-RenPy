@@ -138,7 +138,7 @@ init -100 python in org.allbinary.emulator.device:
                 cellsPerRow5: int = self.CELLS_PER_ROW * 5
                 cellsPerRow6: int = self.CELLS_PER_ROW * 6
                 cellsPerRow7: int = self.CELLS_PER_ROW * 7
-                image: Image = Image.createImage(self.textureSize, self.textureSize)
+                image: Image = Image.createImageWH(self.textureSize, self.textureSize)
                 graphics: Graphics = image.getGraphics()
                 graphics.setColor(int(basicColor))
                 biggestHeight: int = 0

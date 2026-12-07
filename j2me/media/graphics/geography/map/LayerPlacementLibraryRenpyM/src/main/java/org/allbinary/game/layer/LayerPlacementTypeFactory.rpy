@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.game.layer:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_LayerPlacementTypeFactory():
 
@@ -42,6 +42,7 @@ init -100 python in org.allbinary.game.layer:
             def getInstance() -> LayerPlacementTypeFactory:
                 return LayerPlacementTypeFactory.instance
         # from org.allbinary.direction.DirectionFactory import DirectionFactory
+        jr_publish("org.allbinary.game.layer.LayerPlacementTypeFactory", locals())
         from org.allbinary.game.layer.LayerPlacementType import LayerPlacementType
 
 

@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.media.graphics.geography.map:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_SimpleGeographicMap():
 
@@ -102,6 +102,7 @@ init -100 python in org.allbinary.media.graphics.geography.map:
         # from org.allbinary.graphics.color.BasicColor import BasicColor
         # from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
         # from org.allbinary.string.CommonStrings import CommonStrings
+        jr_publish("org.allbinary.media.graphics.geography.map.SimpleGeographicMap", locals())
         from org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory import GeographicMapCellTypeFactory
         return locals()
 

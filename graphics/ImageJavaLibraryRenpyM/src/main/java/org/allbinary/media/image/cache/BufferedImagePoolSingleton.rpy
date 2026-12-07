@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.media.image.cache:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_BufferedImagePoolSingleton():
 
@@ -60,6 +60,7 @@ init -100 python in org.allbinary.media.image.cache:
         # from org.allbinary.logic.util.cache.PoolInterfaceFactory import PoolInterfaceFactory
         # from org.allbinary.logic.util.cache.PoolTypeFactory import PoolTypeFactory
         # from org.allbinary.string.CommonStrings import CommonStrings
+        jr_publish("org.allbinary.media.image.cache.BufferedImagePoolSingleton", locals())
         from org.allbinary.media.image.cache.BufferedImageCacheableFactory import BufferedImageCacheableFactory
 
 

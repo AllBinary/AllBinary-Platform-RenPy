@@ -23,6 +23,8 @@ init -100 python in org.allbinary.business.user.commerce.inventory.order:
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         import datetime
+        from java.util.Calendar import Calendar
+        from java.util.Date import Date
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.business.user.commerce.inventory.order.Order import Order
         from org.allbinary.business.user.commerce.inventory.order.OrderHistoryInterface import OrderHistoryInterface
@@ -295,10 +297,10 @@ init -100 python in org.allbinary.business.user.commerce.inventory.order:
                 hashMap.put(OrderHistoryData.SHIPPEDDATE, self.shipDate)
                 hashMap.put(OrderHistoryData.TRANSDATE, self.transDate)
                 hashMap.put(OrderHistoryData.CANCELDATE, self.cancelDate)
-                hashMap.put(OrderHistoryData.ORDERDATEFORMATTED, str(datetime.datetime(int(int(self.orderDate)))))
-                hashMap.put(OrderHistoryData.SHIPPEDDATEFORMATTED, str(datetime.datetime(int(int(self.shipDate)))))
-                hashMap.put(OrderHistoryData.TRANSDATEFORMATTED, str(datetime.datetime(int(int(self.transDate)))))
-                hashMap.put(OrderHistoryData.CANCELDATEFORMATTED, str(datetime.datetime(int(int(self.cancelDate)))))
+                hashMap.put(OrderHistoryData.ORDERDATEFORMATTED, str(Date(int(int(self.orderDate)))))
+                hashMap.put(OrderHistoryData.SHIPPEDDATEFORMATTED, str(Date(int(int(self.shipDate)))))
+                hashMap.put(OrderHistoryData.TRANSDATEFORMATTED, str(Date(int(int(self.transDate)))))
+                hashMap.put(OrderHistoryData.CANCELDATEFORMATTED, str(Date(int(int(self.cancelDate)))))
                 hashMap.put(OrderHistoryData.STATUS, self.status)
                 hashMap.put(OrderHistoryData.SUBTOTAL, str(self.subTotal))
                 hashMap.put(OrderHistoryData.TOTAL, str(self.total))

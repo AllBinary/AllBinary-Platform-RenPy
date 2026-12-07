@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.graphics.threed:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_SWTJOGLProcessor():
 
@@ -128,6 +128,7 @@ init -100 python in org.allbinary.graphics.threed:
                 raise RuntimeError()
         # from javax.microedition.lcdui.Font import Font
         # from javax.microedition.midlet.MIDlet import MIDlet
+        jr_publish("org.allbinary.graphics.threed.SWTJOGLProcessor", locals())
         from org.allbinary.graphics.threed.GLHolder import GLHolder
 
 

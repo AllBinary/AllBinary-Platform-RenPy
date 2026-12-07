@@ -21,6 +21,8 @@ init -100 python in org.allbinary.logic.control.workflow.request:
     def _jdefine_BasicWorkFlow():
 
         import datetime
+        from java.util.Calendar import Calendar
+        from java.util.Date import Date
 
 
         class BasicWorkFlow:
@@ -101,7 +103,7 @@ init -100 python in org.allbinary.logic.control.workflow.request:
                 values.add(self.workFlowName)
                 values.add(self.storeName)
                 values.add(XmlDocumentHelper.toString(self.workFlowDoc))
-                calendar: datetime.datetime = datetime.datetime.now()
+                calendar: datetime.datetime = Calendar.getInstance()
                 time: str = str(str(int(calendar.getTimeInMillis())))
                 values.add(time)
                 values.add(time)
@@ -120,7 +122,7 @@ init -100 python in org.allbinary.logic.control.workflow.request:
                 hashMap.put(WorkFlowData.getInstance().NAME, self.workFlowName)
                 hashMap.put(StoreFrontData.getInstance().NAME, self.storeName)
                 hashMap.put(WorkFlowData.getInstance().DATA, XmlDocumentHelper.toString(self.workFlowDoc))
-                calendar: datetime.datetime = datetime.datetime.now()
+                calendar: datetime.datetime = Calendar.getInstance()
                 time: str = str(str(int(calendar.getTimeInMillis())))
                 hashMap.put(EntryData.getInstance().LASTMODIFIED, time)
                 return hashMap

@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.media.image:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_ImageScaleUtil():
 
@@ -90,8 +90,11 @@ init -100 python in org.allbinary.media.image:
         # from java.awt.image.BufferedImage import BufferedImage
         # from javax.microedition.lcdui.Image import Image
         # from org.allbinary.image.ImageCache import ImageCache
+        jr_publish("org.allbinary.media.image.ImageScaleUtil", locals())
         from org.allbinary.media.image.ImageUtil import ImageUtil
+        jr_publish("org.allbinary.media.image.ImageScaleUtil", locals())
         from org.allbinary.media.image.ImageJ2SEUtil import ImageJ2SEUtil
+        jr_publish("org.allbinary.media.image.ImageScaleUtil", locals())
         from org.allbinary.media.image.ImageCreationUtil import ImageCreationUtil
 
 

@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.game.state:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_RaceGameStateFactory():
 
@@ -42,6 +42,7 @@ init -100 python in org.allbinary.game.state:
                     RaceGameStateFactory.instance = RaceGameStateFactory()
                 return RaceGameStateFactory.instance
         # from org.allbinary.logic.NullUtil import NullUtil
+        jr_publish("org.allbinary.game.state.RaceGameStateFactory", locals())
         from org.allbinary.game.state.GameStateFactory import GameStateFactory
 
 

@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.osgi.framework:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_NullServiceReferenceFactory():
 
@@ -36,6 +36,7 @@ init -100 python in org.osgi.framework:
             @staticmethod
             def getInstance() -> NullServiceReferenceFactory:
                 return NullServiceReferenceFactory.instance
+        jr_publish("org.osgi.framework.NullServiceReferenceFactory", locals())
         from org.osgi.framework.NullServiceReference import NullServiceReference
 
 

@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.input.event:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_VirtualKeyboardEventHandler():
 
@@ -77,6 +77,7 @@ init -100 python in org.allbinary.input.event:
         # from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
         # from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
         # from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
+        jr_publish("org.allbinary.input.event.VirtualKeyboardEventHandler", locals())
         from org.allbinary.input.event.VirtualKeyboardEvent import VirtualKeyboardEvent
 
 

@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.logic.system.security.crypt.jcehelper:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_AbCrypt():
 
@@ -87,6 +87,7 @@ init -100 python in org.allbinary.logic.system.security.crypt.jcehelper:
         # from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         # from org.allbinary.string.CommonStrings import CommonStrings
         # from org.bouncycastle.jce.provider.BouncyCastleProvider import BouncyCastleProvider
+        jr_publish("org.allbinary.logic.system.security.crypt.jcehelper.AbCrypt", locals())
         from org.allbinary.logic.system.security.crypt.jcehelper.BaseSecretComposite import BaseSecretComposite
         return locals()
 

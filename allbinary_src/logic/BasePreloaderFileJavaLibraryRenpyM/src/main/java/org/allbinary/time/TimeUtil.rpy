@@ -21,6 +21,8 @@ init -100 python in org.allbinary.time:
     def _jdefine_TimeUtil():
 
         import datetime
+        from java.util.Calendar import Calendar
+        from java.util.Date import Date
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -76,7 +78,7 @@ init -100 python in org.allbinary.time:
         lazy_static(TimeUtil, "instance", _TimeUtil_instance)
 
         def _TimeUtil_calendar() -> object:
-            return datetime.datetime.now()
+            return Calendar.getInstance()
 
         lazy_static(TimeUtil, "calendar", _TimeUtil_calendar)
         return locals()

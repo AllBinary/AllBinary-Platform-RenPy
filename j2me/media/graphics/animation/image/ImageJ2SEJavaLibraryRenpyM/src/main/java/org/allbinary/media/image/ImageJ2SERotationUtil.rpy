@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.media.image:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_ImageJ2SERotationUtil():
 
@@ -108,7 +108,9 @@ init -100 python in org.allbinary.media.image:
         # from java.awt.Graphics2D import Graphics2D
         # from java.awt.Image import Image
         # from java.awt.image.BufferedImage import BufferedImage
+        jr_publish("org.allbinary.media.image.ImageJ2SERotationUtil", locals())
         from org.allbinary.media.image.ImageUtil import ImageUtil
+        jr_publish("org.allbinary.media.image.ImageJ2SERotationUtil", locals())
         from org.allbinary.media.image.ImageJ2SEUtil import ImageJ2SEUtil
 
 

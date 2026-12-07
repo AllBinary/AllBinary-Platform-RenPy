@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.game.collision:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_CollisionTypeFactory():
 
@@ -39,6 +39,7 @@ init -100 python in org.allbinary.game.collision:
             @staticmethod
             def getInstance() -> CollisionTypeFactory:
                 return CollisionTypeFactory.SINGLETON
+        jr_publish("org.allbinary.game.collision.CollisionTypeFactory", locals())
         from org.allbinary.game.collision.CollisionType import CollisionType
 
 

@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.game.ag.layer.hud.basic:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_PlayerGameNotificationHud():
 
@@ -210,7 +210,9 @@ init -100 python in org.allbinary.game.ag.layer.hud.basic:
         # from org.allbinary.time.GameTickTimeDelayHelperFactory import GameTickTimeDelayHelperFactory
         # from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
         # from org.allbinary.util.CircularIndexUtil import CircularIndexUtil
+        jr_publish("org.allbinary.game.ag.layer.hud.basic.PlayerGameNotificationHud", locals())
         from org.allbinary.game.ag.layer.hud.basic.SetAndRemoveProcessor import SetAndRemoveProcessor
+        jr_publish("org.allbinary.game.ag.layer.hud.basic.PlayerGameNotificationHud", locals())
         from org.allbinary.game.ag.layer.hud.basic.NextUnremoveableProcessor import NextUnremoveableProcessor
         return locals()
 

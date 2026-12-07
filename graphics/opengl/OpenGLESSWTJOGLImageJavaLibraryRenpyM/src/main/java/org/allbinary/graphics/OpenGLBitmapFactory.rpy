@@ -4,7 +4,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.graphics:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_OpenGLBitmapFactory():
 
@@ -36,7 +36,7 @@ init -100 python in org.allbinary.graphics:
             def createBitmap_j3(self, width: int, height: int, config: OpenGLBitmapConfig) -> OpenGLBitmap:
                 from org.allbinary.graphics.OpenGLBitmap import OpenGLBitmap
                 from javax.microedition.lcdui.Image import Image
-                return OpenGLBitmap(Image.createImage(width, height))
+                return OpenGLBitmap(Image.createImageWH(width, height))
 
 
             # throws Exception
@@ -62,6 +62,7 @@ init -100 python in org.allbinary.graphics:
         # from javax.microedition.lcdui.Image import Image
         # from org.allbinary.image.ImageFactory import ImageFactory
         # from org.allbinary.platform.graphics.PlatformBitmapBase import PlatformBitmapBase
+        jr_publish("org.allbinary.graphics.OpenGLBitmapFactory", locals())
         from org.allbinary.graphics.OpenGLBitmapConfig import OpenGLBitmapConfig
 
 

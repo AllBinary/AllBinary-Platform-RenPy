@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.game.layer.pickup:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_PickedUpLayerTypeFactory():
 
@@ -47,6 +47,7 @@ init -100 python in org.allbinary.game.layer.pickup:
             def getInstance() -> PickedUpLayerTypeFactory:
                 return PickedUpLayerTypeFactory.instance
         # from org.allbinary.logic.string.StringUtil import StringUtil
+        jr_publish("org.allbinary.game.layer.pickup.PickedUpLayerTypeFactory", locals())
         from org.allbinary.game.layer.pickup.PickedUpLayerType import PickedUpLayerType
 
 

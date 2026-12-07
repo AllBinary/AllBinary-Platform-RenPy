@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.globals:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_FREEBLISKET_PATH_GLOBALS():
 
@@ -79,6 +79,7 @@ init -100 python in org.allbinary.globals:
                 stringBuffer.delete(0, stringBuffer.length())
         # from org.allbinary.logic.io.path.AbPathData import AbPathData
         # from org.allbinary.logic.string.StringMaker import StringMaker
+        jr_publish("org.allbinary.globals.FREEBLISKET_PATH_GLOBALS", locals())
         from org.allbinary.globals.PATH_GLOBALS import PATH_GLOBALS
 
 

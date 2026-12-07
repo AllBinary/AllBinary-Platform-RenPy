@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.logic.util.cache:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_CachePolicyFactory():
 
@@ -42,6 +42,7 @@ init -100 python in org.allbinary.logic.util.cache:
             @staticmethod
             def getInstance() -> CachePolicyFactory:
                 return CachePolicyFactory.instance
+        jr_publish("org.allbinary.logic.util.cache.CachePolicyFactory", locals())
         from org.allbinary.logic.util.cache.CachePolicy import CachePolicy
 
 

@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.util:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_HashtableUtil():
 
@@ -72,6 +72,7 @@ init -100 python in org.allbinary.util:
                 return list_
         # from java.util.Enumeration import Enumeration
         # from jsinterop.annotations.JsType import JsType
+        jr_publish("org.allbinary.util.HashtableUtil", locals())
         from org.allbinary.util.EnumerationUtil import EnumerationUtil
 
 

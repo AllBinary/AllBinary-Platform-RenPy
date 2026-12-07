@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.android.input.motion:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_AnalogControllerHelper():
 
@@ -72,6 +72,7 @@ init -100 python in org.allbinary.android.input.motion:
                     collidableDestroyableDamageableLayer.down()
         # from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
         # from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
+        jr_publish("org.allbinary.android.input.motion.AnalogControllerHelper", locals())
         from org.allbinary.android.input.motion.AnalogControllerConfigurationFactory import AnalogControllerConfigurationFactory
         return locals()
 

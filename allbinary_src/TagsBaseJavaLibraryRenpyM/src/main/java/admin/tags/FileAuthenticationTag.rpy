@@ -24,6 +24,8 @@ init -100 python in admin.tags:
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
         import datetime
+        from java.util.Calendar import Calendar
+        from java.util.Date import Date
         from tags.CustomTagSupport import CustomTagSupport
 
 
@@ -165,7 +167,7 @@ init -100 python in admin.tags:
                     if self.role is not None:
                         timeCreated: int = self.weblisketSession.getCreationTime()
                         sessionTimout: int = self.role.getSessionTimeout()
-                        calendar: datetime.datetime = datetime.datetime.now()
+                        calendar: datetime.datetime = Calendar.getInstance()
                         timeFirst: int = calendar.getTimeInMillis() - sessionTimout
                         if timeFirst > timeCreated:
                             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATION):
@@ -196,7 +198,7 @@ init -100 python in admin.tags:
                     timeCreated: int = self.weblisketSession.getCreationTime()
                     lastAccess: int = self.weblisketSession.getLastAccessedTime()
                     timePassed: int = self.role.getSessionInactivityTimeout()
-                    calendar: datetime.datetime = datetime.datetime.now()
+                    calendar: datetime.datetime = Calendar.getInstance()
                     timeFirst: int = calendar.getTimeInMillis() - lastAccess
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATION):
                         stringBuffer: StringMaker = StringMaker()

@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.logic.system.security.licensing:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_LockedFeatureNotificationUtil():
 
@@ -68,6 +68,7 @@ init -100 python in org.allbinary.logic.system.security.licensing:
         # from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
         # from org.allbinary.media.audio.ErrorSound import ErrorSound
         # from org.allbinary.media.audio.PrimaryPlayerQueueFactory import PrimaryPlayerQueueFactory
+        jr_publish("org.allbinary.logic.system.security.licensing.LockedFeatureNotificationUtil", locals())
         from org.allbinary.logic.system.security.licensing.LicenseStrings import LicenseStrings
 
 

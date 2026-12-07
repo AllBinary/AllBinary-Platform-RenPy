@@ -4,7 +4,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.media.audio.music:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_MusicManager():
 
@@ -163,6 +163,7 @@ init -100 python in org.allbinary.media.audio.music:
         # from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
         # from org.allbinary.util.BasicArrayList import BasicArrayList
         # from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
+        jr_publish("org.allbinary.media.audio.music.MusicManager", locals())
         from org.allbinary.media.audio.music.MusicStrings import MusicStrings
         return locals()
 

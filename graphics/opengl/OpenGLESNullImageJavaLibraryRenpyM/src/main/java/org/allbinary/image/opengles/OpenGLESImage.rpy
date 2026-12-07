@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.image.opengles:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_OpenGLESImage():
 
@@ -93,8 +93,11 @@ init -100 python in org.allbinary.image.opengles:
         # from org.allbinary.string.CommonStrings import CommonStrings
         # from org.allbinary.util.BasicArrayList import BasicArrayList
         # from org.allbinary.util.BasicArrayListD import BasicArrayListD
+        jr_publish("org.allbinary.image.opengles.OpenGLESImage", locals())
         from org.allbinary.image.opengles.OpenGLESImageProperties import OpenGLESImageProperties
+        jr_publish("org.allbinary.image.opengles.OpenGLESImage", locals())
         from org.allbinary.image.opengles.OpenGLESImageProcessor import OpenGLESImageProcessor
+        jr_publish("org.allbinary.image.opengles.OpenGLESImage", locals())
         from org.allbinary.image.opengles.OpenGLESImageTranslate import OpenGLESImageTranslate
 
 

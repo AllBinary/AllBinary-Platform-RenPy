@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.image:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_ImageCacheBase():
 
@@ -160,6 +160,7 @@ init -100 python in org.allbinary.image:
         # from org.allbinary.util.BasicArrayListD import BasicArrayListD
         # from org.allbinary.logic.StdUtil import StdUtil
         # from org.allbinary.util.ABHashtable import ABHashtable
+        jr_publish("org.allbinary.image.ImageCacheBase", locals())
         from org.allbinary.image.ImageFactory import ImageFactory
         return locals()
 

@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.game.input.mapping:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_PersistentInputMapping():
 
@@ -174,6 +174,7 @@ init -100 python in org.allbinary.game.input.mapping:
         # from org.allbinary.util.ABHashtable import ABHashtable
         # from org.allbinary.util.BasicArrayList import BasicArrayList
         # from org.allbinary.util.EnumerationUtil import EnumerationUtil
+        jr_publish("org.allbinary.game.input.mapping.PersistentInputMapping", locals())
         from org.allbinary.game.input.mapping.InputToGameKeyMapping import InputToGameKeyMapping
 
 

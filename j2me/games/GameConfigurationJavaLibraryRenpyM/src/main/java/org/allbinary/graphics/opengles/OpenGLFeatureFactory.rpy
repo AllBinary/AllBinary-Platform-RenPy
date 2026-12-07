@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.graphics.opengles:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_OpenGLFeatureFactory():
 
@@ -58,6 +58,7 @@ init -100 python in org.allbinary.graphics.opengles:
 
             def __init__(self) -> None:
                 __class__._init_fields(self)
+        jr_publish("org.allbinary.graphics.opengles.OpenGLFeatureFactory", locals())
         from org.allbinary.graphics.opengles.OpenGLFeature import OpenGLFeature
 
 

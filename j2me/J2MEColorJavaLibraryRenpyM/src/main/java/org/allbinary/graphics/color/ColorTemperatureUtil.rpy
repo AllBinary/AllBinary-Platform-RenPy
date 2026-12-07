@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.graphics.color:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_ColorTemperatureUtil():
 
@@ -55,6 +55,7 @@ init -100 python in org.allbinary.graphics.color:
                 elif thirdTemp > 700:
                     basicColor = self.basicColorFactory.ORANGE
                 return basicColor
+        jr_publish("org.allbinary.graphics.color.ColorTemperatureUtil", locals())
         from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
 
 

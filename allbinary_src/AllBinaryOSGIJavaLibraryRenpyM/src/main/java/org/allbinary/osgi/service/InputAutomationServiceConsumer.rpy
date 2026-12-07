@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.osgi.service:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_InputAutomationServiceConsumer():
 
@@ -99,6 +99,7 @@ init -100 python in org.allbinary.osgi.service:
         # from org.allbinary.osgi.OSGIServiceInterface import OSGIServiceInterface
         # from org.allbinary.osgi.OSGIServiceVisitorInterface import OSGIServiceVisitorInterface
         # from org.allbinary.string.CommonStrings import CommonStrings
+        jr_publish("org.allbinary.osgi.service.InputAutomationServiceConsumer", locals())
         from org.allbinary.osgi.service.OSGIServiceUtil import OSGIServiceUtil
         return locals()
 

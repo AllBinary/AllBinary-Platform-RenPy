@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.media.image:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_ImageCopyUtil():
 
@@ -89,6 +89,7 @@ init -100 python in org.allbinary.media.image:
         # from org.allbinary.graphics.color.BasicColorSetUtil import BasicColorSetUtil
         # from org.allbinary.string.CommonStrings import CommonStrings
         # from org.allbinary.logic.communication.log.LogUtil import LogUtil
+        jr_publish("org.allbinary.media.image.ImageCopyUtil", locals())
         from org.allbinary.media.image.ImageCreationUtil import ImageCreationUtil
 
 

@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.media.graphics.geography.pathfinding:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_PathFindingInfo():
 
@@ -72,6 +72,7 @@ init -100 python in org.allbinary.media.graphics.geography.pathfinding:
                 return self.pathFindingNodeCostInfoFactoryInterface
         # from org.allbinary.util.BasicArrayList import BasicArrayList
         # from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
+        jr_publish("org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo", locals())
         from org.allbinary.media.graphics.geography.pathfinding.GeographicPathFinderBase import GeographicPathFinderBase
 
 

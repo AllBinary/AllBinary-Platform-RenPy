@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.logic.communication.log:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_LogUtil():
 
@@ -72,6 +72,7 @@ init -100 python in org.allbinary.logic.communication.log:
                 print(self.LOG_SUCCESS, end="")
                 print(message)
         # from org.allbinary.string.CommonStrings import CommonStrings
+        jr_publish("org.allbinary.logic.communication.log.LogUtil", locals())
         from org.allbinary.logic.communication.log.LogFormatUtil import LogFormatUtil
 
 

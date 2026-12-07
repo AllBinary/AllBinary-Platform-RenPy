@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.logic.math:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_BasicDecimal():
 
@@ -145,6 +145,7 @@ init -100 python in org.allbinary.logic.math:
 
             def getScaledFactorValue(self) -> int:
                 return self.factorValue
+        jr_publish("org.allbinary.logic.math.BasicDecimal", locals())
         from org.allbinary.logic.math.ScaleFactorFactory import ScaleFactorFactory
 
 

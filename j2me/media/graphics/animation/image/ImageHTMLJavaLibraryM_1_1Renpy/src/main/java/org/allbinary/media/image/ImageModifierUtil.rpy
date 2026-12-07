@@ -148,7 +148,7 @@ init -100 python in org.allbinary.media.image:
                 from javax.microedition.lcdui.Image import Image
                 from org.allbinary.graphics.Anchor import Anchor
                 try:
-                    image2: Image = Image.createImage(image3.width(), image3.height())
+                    image2: Image = Image.createImageWH(image3.width(), image3.height())
                     graphics: Graphics = image2.getGraphics()
                     graphics.drawImage(image, 0, 0, Anchor.TOP_LEFT)
                     imageArray[index] = image2

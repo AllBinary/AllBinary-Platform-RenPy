@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.animation:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_SVGAsJSONSimpleLoader():
 
@@ -245,6 +245,7 @@ init -100 python in org.allbinary.animation:
         # from org.json.me.JSONArray import JSONArray
         # from org.json.me.JSONException import JSONException
         # from org.json.me.JSONObject import JSONObject
+        jr_publish("org.allbinary.animation.SVGAsJSONSimpleLoader", locals())
         from org.allbinary.animation.ShapeTypeFactory import ShapeTypeFactory
 
 

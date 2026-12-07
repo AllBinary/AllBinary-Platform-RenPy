@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.graphics.form:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_ScrollCurrentSelectionForm():
 
@@ -204,6 +204,7 @@ init -100 python in org.allbinary.graphics.form:
         # from org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
         # from org.allbinary.graphics.font.UpdateMyFontProcessor import UpdateMyFontProcessor
         # from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
+        jr_publish("org.allbinary.graphics.form.ScrollCurrentSelectionForm", locals())
         from org.allbinary.graphics.form.ItemIndexDx import ItemIndexDx
         return locals()
 

@@ -21,6 +21,8 @@ init -100 python in org.allbinary.business.user.commerce.inventory.item.download
     def _jdefine_DownloadableItemView():
 
         import datetime
+        from java.util.Calendar import Calendar
+        from java.util.Date import Date
         from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 
 
@@ -60,7 +62,7 @@ init -100 python in org.allbinary.business.user.commerce.inventory.item.download
                     self.logUtil.putF(self.commonStrings.START, self, "toXmlNode")
                 hashMap: HashMap = self.downloadableItem.toHashMap()
                 totalTime: int = int(self.downloadableItem.getValidTime())
-                calendar: datetime.datetime = datetime.datetime.now()
+                calendar: datetime.datetime = Calendar.getInstance()
                 year: int = calendar.get(Calendar.YEAR)
                 month: int = calendar.get(Calendar.MONTH)
                 day: int = calendar.get(Calendar.DAY_OF_MONTH)

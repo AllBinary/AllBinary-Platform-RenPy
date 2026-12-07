@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.animation:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_VectorExplosionAnimationFactory():
 
@@ -59,6 +59,7 @@ init -100 python in org.allbinary.animation:
                 return self.basicColor
         # from org.allbinary.graphics.color.BasicColor import BasicColor
         # from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
+        jr_publish("org.allbinary.animation.VectorExplosionAnimationFactory", locals())
         from org.allbinary.animation.VectorExplosionGenerator import VectorExplosionGenerator
         return locals()
 

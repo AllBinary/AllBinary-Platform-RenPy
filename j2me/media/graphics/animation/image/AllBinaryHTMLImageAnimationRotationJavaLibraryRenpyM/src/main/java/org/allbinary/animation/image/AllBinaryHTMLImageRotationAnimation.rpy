@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.animation.image:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_AllBinaryHTMLImageRotationAnimation():
 
@@ -150,6 +150,7 @@ init -100 python in org.allbinary.animation.image:
         # from org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
         # from playn.core.CanvasImage import CanvasImage
         # from playn.core.CanvasSurface import CanvasSurface
+        jr_publish("org.allbinary.animation.image.AllBinaryHTMLImageRotationAnimation", locals())
         from org.allbinary.animation.image.AlphaBaseProcessor import AlphaBaseProcessor
         return locals()
 

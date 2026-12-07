@@ -16,11 +16,13 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.business.user.commerce.inventory.item:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_BasicItem():
 
         import datetime
+        from java.util.Calendar import Calendar
+        from java.util.Date import Date
         from org.allbinary.business.user.commerce.inventory.item.ItemInterface import ItemInterface
 
 
@@ -435,7 +437,7 @@ init -100 python in org.allbinary.business.user.commerce.inventory.item:
                 hashMap.put(self.basicItemData.SMALLIMAGE, self.smallImage)
                 hashMap.put(self.basicItemData.MEDIUMIMAGE, self.mediumImage)
                 hashMap.put(self.basicItemData.LARGEIMAGE, self.largeImage)
-                calendar: datetime.datetime = datetime.datetime.now()
+                calendar: datetime.datetime = Calendar.getInstance()
                 time: str = str(int(calendar.getTimeInMillis()))
                 hashMap.put(EntryData.getInstance().LASTMODIFIED, time)
                 hashMap.put(self.basicItemData.PRICE, str(self.price))
@@ -476,7 +478,7 @@ init -100 python in org.allbinary.business.user.commerce.inventory.item:
                 values.add(self.getSmallImage())
                 values.add(self.getMediumImage())
                 values.add(self.getLargeImage())
-                calendar: datetime.datetime = datetime.datetime.now()
+                calendar: datetime.datetime = Calendar.getInstance()
                 time: str = str(int(calendar.getTimeInMillis()))
                 values.add(time)
                 values.add(time)
@@ -510,6 +512,7 @@ init -100 python in org.allbinary.business.user.commerce.inventory.item:
         # from org.allbinary.string.CommonStrings import CommonStrings
         # from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         # from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        jr_publish("org.allbinary.business.user.commerce.inventory.item.BasicItem", locals())
         from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
         return locals()
 

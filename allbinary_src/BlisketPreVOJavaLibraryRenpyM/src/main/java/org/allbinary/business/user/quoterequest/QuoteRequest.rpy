@@ -21,6 +21,8 @@ init -100 python in org.allbinary.business.user.quoterequest:
     def _jdefine_QuoteRequest():
 
         import datetime
+        from java.util.Calendar import Calendar
+        from java.util.Date import Date
 
 
         class QuoteRequest:
@@ -144,7 +146,7 @@ init -100 python in org.allbinary.business.user.quoterequest:
                 values.add(self.budget)
                 values.add(self.timeFrame)
                 values.add(self.comments)
-                calendar: datetime.datetime = datetime.datetime.now()
+                calendar: datetime.datetime = Calendar.getInstance()
                 time: str = str(str(int(calendar.getTimeInMillis())))
                 values.add(time)
                 values.add(time)
@@ -165,7 +167,7 @@ init -100 python in org.allbinary.business.user.quoterequest:
                 values.put(quoteRequestData.BUDGET, self.budget)
                 values.put(quoteRequestData.TIMEFRAME, self.timeFrame)
                 values.put(quoteRequestData.COMMENTS, self.comments)
-                calendar: datetime.datetime = datetime.datetime.now()
+                calendar: datetime.datetime = Calendar.getInstance()
                 time: str = str(str(int(calendar.getTimeInMillis())))
                 values.put(EntryData.getInstance().LASTMODIFIED, time)
                 return values

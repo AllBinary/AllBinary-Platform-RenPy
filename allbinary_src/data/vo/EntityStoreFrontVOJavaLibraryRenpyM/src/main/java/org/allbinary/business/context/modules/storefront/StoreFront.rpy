@@ -23,6 +23,8 @@ init -100 python in org.allbinary.business.context.modules.storefront:
         from java.lang.JavaRuntimeStatic import java_predicate
         from java.lang.JavaRuntimeStatic import java_divide
         import datetime
+        from java.util.Calendar import Calendar
+        from java.util.Date import Date
         from java.lang.JavaRuntimeStatic import lazy_static
         from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
 
@@ -837,7 +839,7 @@ init -100 python in org.allbinary.business.context.modules.storefront:
                 dataVector.add(str(self.testFtpPath))
                 dataVector.add(self.testFtpUserName)
                 dataVector.add(self.testFtpPassword)
-                calendar: datetime.datetime = datetime.datetime.now()
+                calendar: datetime.datetime = Calendar.getInstance()
                 time: str = str(str(int(calendar.getTimeInMillis())))
                 dataVector.add(time)
                 dataVector.add(time)
@@ -879,7 +881,7 @@ init -100 python in org.allbinary.business.context.modules.storefront:
                 dataHashMap.put(storeFrontData.TESTFTPPATH, str(self.testFtpPath))
                 dataHashMap.put(storeFrontData.TESTFTPUSERNAME, self.testFtpUserName)
                 dataHashMap.put(storeFrontData.TESTFTPPASSWORD, self.testFtpPassword)
-                calendar: datetime.datetime = datetime.datetime.now()
+                calendar: datetime.datetime = Calendar.getInstance()
                 time: str = str(str(int(calendar.getTimeInMillis())))
                 dataHashMap.put(EntryData.getInstance().LASTMODIFIED, time)
                 return dataHashMap

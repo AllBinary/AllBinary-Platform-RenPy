@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.graphics.displayable:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_MyCanvas():
 
@@ -259,7 +259,9 @@ init -100 python in org.allbinary.graphics.displayable:
         # from org.allbinary.util.BasicArrayList import BasicArrayList
         # from org.allbinary.logic.StdUtil import StdUtil
         # from org.allbinary.util.ABStack import ABStack
+        jr_publish("org.allbinary.graphics.displayable.MyCanvas", locals())
         from org.allbinary.graphics.displayable.CanvasStrings import CanvasStrings
+        jr_publish("org.allbinary.graphics.displayable.MyCanvas", locals())
         from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
         return locals()
 

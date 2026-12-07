@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.game.layer.weapon:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_WeaponLayer():
 
@@ -295,6 +295,7 @@ init -100 python in org.allbinary.game.layer.weapon:
         # from org.allbinary.physics.movement.Movement import Movement
         # from org.allbinary.view.ViewPosition import ViewPosition
         # from org.allbinary.view.ViewPositionBase import ViewPositionBase
+        jr_publish("org.allbinary.game.layer.weapon.WeaponLayer", locals())
         from org.allbinary.game.layer.weapon.CollidableWeaponBehavior import CollidableWeaponBehavior
         return locals()
 

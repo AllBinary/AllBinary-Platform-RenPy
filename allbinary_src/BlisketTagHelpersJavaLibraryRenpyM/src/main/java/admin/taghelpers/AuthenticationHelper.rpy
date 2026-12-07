@@ -24,6 +24,8 @@ init -100 python in admin.taghelpers:
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
         import datetime
+        from java.util.Calendar import Calendar
+        from java.util.Date import Date
         from admin.taghelpers.TagHelper import TagHelper
 
 
@@ -108,7 +110,7 @@ init -100 python in admin.taghelpers:
                 if self.role is not None:
                     timeCreated: int = self.weblisketSession.getCreationTime()
                     sessionTimout: int = self.role.getSessionTimeout()
-                    calendar: datetime.datetime = datetime.datetime.now()
+                    calendar: datetime.datetime = Calendar.getInstance()
                     timeFirst: int = calendar.getTimeInMillis() - sessionTimout
                     if timeFirst > timeCreated:
                         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATION):
@@ -135,7 +137,7 @@ init -100 python in admin.taghelpers:
                     timeCreated: int = self.weblisketSession.getCreationTime()
                     lastAccess: int = self.weblisketSession.getLastAccessedTime()
                     inactivityAllowed: int = self.role.getSessionInactivityTimeout()
-                    calendar: datetime.datetime = datetime.datetime.now()
+                    calendar: datetime.datetime = Calendar.getInstance()
                     timeFirst: int = calendar.getTimeInMillis() - lastAccess
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATION):
                         stringBuffer: StringMaker = StringMaker()
@@ -287,7 +289,7 @@ init -100 python in admin.taghelpers:
             def outputSessionInfo(self) -> str:
                 from org.allbinary.logic.string.StringMaker import StringMaker
                 try:
-                    calendar: datetime.datetime = datetime.datetime.now()
+                    calendar: datetime.datetime = Calendar.getInstance()
                     timeCreated: int = self.weblisketSession.getCreationTime()
                     stringBuffer: StringMaker = StringMaker()
                     lastAccess: int = self.weblisketSession.getLastAccessedTime()

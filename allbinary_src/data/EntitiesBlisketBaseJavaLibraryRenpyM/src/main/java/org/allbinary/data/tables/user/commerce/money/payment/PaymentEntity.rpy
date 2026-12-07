@@ -24,6 +24,8 @@ init -100 python in org.allbinary.data.tables.user.commerce.money.payment:
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         import datetime
+        from java.util.Calendar import Calendar
+        from java.util.Date import Date
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
         from org.allbinary.data.tables.user.commerce.money.payment.PaymentEntityInterface import PaymentEntityInterface
@@ -178,7 +180,7 @@ init -100 python in org.allbinary.data.tables.user.commerce.money.payment:
                     random: int = random.Random().nextInt(SuperCrypt.KEYMAX)
                     vector.add(SuperCrypt(random).encrypt(paymentInterface.getNumber()))
                     vector.add(str(int(random)))
-                    calendar: datetime.datetime = datetime.datetime.now()
+                    calendar: datetime.datetime = Calendar.getInstance()
                     time: str = str(str(int(calendar.getTimeInMillis())))
                     vector.add(time)
                     java_super_call(super(), "insert", vector)

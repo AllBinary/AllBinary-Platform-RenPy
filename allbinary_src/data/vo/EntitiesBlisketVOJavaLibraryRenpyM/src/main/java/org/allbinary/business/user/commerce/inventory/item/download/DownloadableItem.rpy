@@ -21,6 +21,8 @@ init -100 python in org.allbinary.business.user.commerce.inventory.item.download
     def _jdefine_DownloadableItem():
 
         import datetime
+        from java.util.Calendar import Calendar
+        from java.util.Date import Date
 
 
         class DownloadableItem:
@@ -129,7 +131,7 @@ init -100 python in org.allbinary.business.user.commerce.inventory.item.download
             def toVector(self) -> BasicArrayList:
                 from org.allbinary.util.BasicArrayList import BasicArrayList
                 from org.allbinary.util.BasicArrayListD import BasicArrayListD
-                calendar: datetime.datetime = datetime.datetime.now()
+                calendar: datetime.datetime = Calendar.getInstance()
                 time: str = str(int(calendar.getTimeInMillis()))
                 values: BasicArrayList = BasicArrayListD()
                 values.add(self.getId())
@@ -180,7 +182,7 @@ init -100 python in org.allbinary.business.user.commerce.inventory.item.download
                 values.put(DownloadItemData.SIZE, str(self.getSize()))
                 values.put(DownloadItemData.VALID_TIME, str(self.getValidTime()))
                 values.put(DownloadItemData.RETRIES, self.getRetries())
-                calendar: datetime.datetime = datetime.datetime.now()
+                calendar: datetime.datetime = Calendar.getInstance()
                 time: str = str(str(int(calendar.getTimeInMillis())))
                 values.put(EntryData.getInstance().LASTMODIFIED, time)
                 return values

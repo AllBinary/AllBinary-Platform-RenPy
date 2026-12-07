@@ -22,6 +22,8 @@ init -100 python in admin.taghelpers:
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         import datetime
+        from java.util.Calendar import Calendar
+        from java.util.Date import Date
         from admin.taghelpers.ModifyTable import ModifyTable
 
 
@@ -90,7 +92,7 @@ init -100 python in admin.taghelpers:
                 values.put(SpecialItemData.START_TIME, self.startTime)
                 values.put(SpecialItemData.END_TIME, self.endTime)
                 values.put(self.basicItemData.PRICE, self.price)
-                calendar: datetime.datetime = datetime.datetime.now()
+                calendar: datetime.datetime = Calendar.getInstance()
                 time: str = str(str(int(calendar.getTimeInMillis())))
                 values.put(EntryData.getInstance().LASTMODIFIED, time)
                 return values
@@ -103,7 +105,7 @@ init -100 python in admin.taghelpers:
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
                 try:
-                    calendar: datetime.datetime = datetime.datetime.now()
+                    calendar: datetime.datetime = Calendar.getInstance()
                     time: str = str(str(int(calendar.getTimeInMillis())))
                     values: BasicArrayList = BasicArrayListD()
                     values.add(self.id)

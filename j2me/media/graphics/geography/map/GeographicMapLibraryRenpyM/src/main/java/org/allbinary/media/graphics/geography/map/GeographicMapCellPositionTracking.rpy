@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.media.graphics.geography.map:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_GeographicMapCellPositionTracking():
 
@@ -73,7 +73,9 @@ init -100 python in org.allbinary.media.graphics.geography.map:
                 return self.currentGeographicMapCellPosition
         # from org.allbinary.game.displayable.canvas.AllBinaryGameCanvasInterface import AllBinaryGameCanvasInterface
         # from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
+        jr_publish("org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking", locals())
         from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
+        jr_publish("org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking", locals())
         from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
         return locals()
 

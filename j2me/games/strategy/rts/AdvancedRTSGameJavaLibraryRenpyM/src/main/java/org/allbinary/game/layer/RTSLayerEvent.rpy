@@ -15,7 +15,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.game.layer:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_RTSLayerEvent():
 
@@ -57,6 +57,7 @@ init -100 python in org.allbinary.game.layer:
             def setRtsLayer(self, rtsLayer: PathFindingLayerInterface) -> None:
                 self.rtsLayer = rtsLayer
         # from org.allbinary.logic.string.StringMaker import StringMaker
+        jr_publish("org.allbinary.game.layer.RTSLayerEvent", locals())
         from org.allbinary.game.layer.NullPathFindingLayer import NullPathFindingLayer
         return locals()
 

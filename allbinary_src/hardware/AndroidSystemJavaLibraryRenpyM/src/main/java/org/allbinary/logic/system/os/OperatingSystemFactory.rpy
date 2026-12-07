@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.logic.system.os:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_OperatingSystemFactory():
 
@@ -80,6 +80,7 @@ init -100 python in org.allbinary.logic.system.os:
         # from org.allbinary.logic.communication.log.LogUtil import LogUtil
         # from org.allbinary.logic.string.StringMaker import StringMaker
         # from org.allbinary.string.CommonStrings import CommonStrings
+        jr_publish("org.allbinary.logic.system.os.OperatingSystemFactory", locals())
         from org.allbinary.logic.system.os.NoOperatingSystem import NoOperatingSystem
 
 

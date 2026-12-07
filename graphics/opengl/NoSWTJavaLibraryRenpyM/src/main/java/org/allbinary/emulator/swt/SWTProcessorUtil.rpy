@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.emulator.swt:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_SWTProcessorUtil():
 
@@ -36,6 +36,7 @@ init -100 python in org.allbinary.emulator.swt:
             @staticmethod
             def getInstance() -> SWTProcessorUtil:
                 return SWTProcessorUtil.instance
+        jr_publish("org.allbinary.emulator.swt.SWTProcessorUtil", locals())
         from org.allbinary.emulator.swt.SWTProcessor import SWTProcessor
 
 

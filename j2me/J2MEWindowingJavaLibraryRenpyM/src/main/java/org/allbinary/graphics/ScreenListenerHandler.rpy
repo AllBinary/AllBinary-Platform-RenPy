@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.graphics:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_ScreenListenerHandler():
 
@@ -48,6 +48,7 @@ init -100 python in org.allbinary.graphics:
 
             def fire(self) -> None:
                 self.screenListenerInterface.onFullScreenDisplay()
+        jr_publish("org.allbinary.graphics.ScreenListenerHandler", locals())
         from org.allbinary.graphics.ScreenEmptyListener import ScreenEmptyListener
 
 

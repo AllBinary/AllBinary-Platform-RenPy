@@ -21,6 +21,8 @@ init -100 python in org.allbinary.time:
     def _jdefine_TimeStampUtil():
 
         import datetime
+        from java.util.Calendar import Calendar
+        from java.util.Date import Date
         from java.lang.JavaRuntimeStatic import lazy_static
 
 

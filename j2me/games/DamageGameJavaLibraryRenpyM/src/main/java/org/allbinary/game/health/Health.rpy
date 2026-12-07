@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.game.health:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_Health():
 
@@ -125,6 +125,7 @@ init -100 python in org.allbinary.game.health:
         # from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
         # from org.allbinary.logic.string.StringMaker import StringMaker
         # from org.allbinary.string.CommonSeps import CommonSeps
+        jr_publish("org.allbinary.game.health.Health", locals())
         from org.allbinary.game.health.NullHealthListener import NullHealthListener
 
 

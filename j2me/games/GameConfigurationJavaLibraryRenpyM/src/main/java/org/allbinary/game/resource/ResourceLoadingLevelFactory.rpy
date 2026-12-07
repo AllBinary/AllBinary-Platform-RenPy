@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.game.resource:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_ResourceLoadingLevelFactory():
 
@@ -49,6 +49,7 @@ init -100 python in org.allbinary.game.resource:
                     if level == self.RESOURCE_LOADING_LEVEL_ARRAY[index].getLevel():
                         return self.RESOURCE_LOADING_LEVEL_ARRAY[index].getName()
                 return str(level)
+        jr_publish("org.allbinary.game.resource.ResourceLoadingLevelFactory", locals())
         from org.allbinary.game.resource.ResourceLoadingLevel import ResourceLoadingLevel
 
 

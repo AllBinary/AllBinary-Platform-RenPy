@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.input.gyro:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_SingleSensorGameUpdateProcessor():
 
@@ -49,7 +49,9 @@ init -100 python in org.allbinary.input.gyro:
             def sendNotifications(self, anyType: object) -> None:
                 pass
         # from org.allbinary.canvas.Processor import Processor
+        jr_publish("org.allbinary.input.gyro.SingleSensorGameUpdateProcessor", locals())
         from org.allbinary.input.gyro.AccelerometerSensorUpdateProcessor import AccelerometerSensorUpdateProcessor
+        jr_publish("org.allbinary.input.gyro.SingleSensorGameUpdateProcessor", locals())
         from org.allbinary.input.gyro.GyroSensorUpdateProcessor import GyroSensorUpdateProcessor
         return locals()
 

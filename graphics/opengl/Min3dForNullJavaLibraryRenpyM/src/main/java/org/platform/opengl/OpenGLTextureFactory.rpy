@@ -4,7 +4,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.platform.opengl:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_OpenGLTextureFactory():
 
@@ -40,6 +40,7 @@ init -100 python in org.platform.opengl:
                 raise RuntimeError()
         # from javax.microedition.khronos.opengles.GL10 import GL10
         # from javax.microedition.lcdui.Image import Image
+        jr_publish("org.platform.opengl.OpenGLTextureFactory", locals())
         from org.platform.opengl.OpenGLGLUUtils import OpenGLGLUUtils
 
 

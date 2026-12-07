@@ -22,6 +22,8 @@ init -100 python in org.allbinary.business.user.modules:
 
         from java.lang.JavaRuntimeStatic import java_predicate
         import datetime
+        from java.util.Calendar import Calendar
+        from java.util.Date import Date
         from org.allbinary.business.user.UserInterface import UserInterface
 
 
@@ -402,7 +404,7 @@ init -100 python in org.allbinary.business.user.modules:
                 values.add(self.permissions)
                 values.addAllList(self.password.toVector(self.secret))
                 values.add(self.enable_field)
-                calendar: datetime.datetime = datetime.datetime.now()
+                calendar: datetime.datetime = Calendar.getInstance()
                 time: str = str(str(int(calendar.getTimeInMillis())))
                 values.add(time)
                 values.add(time)
@@ -441,7 +443,7 @@ init -100 python in org.allbinary.business.user.modules:
                 values.put(UserData.PERMISSIONS, self.permissions)
                 values.putAll(self.password.toHashMap(self.secret))
                 values.put(EntryData.getInstance().ENABLE, self.enable_field)
-                calendar: datetime.datetime = datetime.datetime.now()
+                calendar: datetime.datetime = Calendar.getInstance()
                 time: str = str(str(int(calendar.getTimeInMillis())))
                 values.put(EntryData.getInstance().LASTMODIFIED, time)
                 return values

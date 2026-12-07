@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.business.user.role:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_UserRoleFactory():
 
@@ -85,7 +85,9 @@ init -100 python in org.allbinary.business.user.role:
         # from org.allbinary.business.user.modules.admin.store.web.workflow.editor.WorkflowEditorWebStoreAdminUserFactory import WorkflowEditorWebStoreAdminUserFactory
         # from org.allbinary.business.user.modules.customer.subscriber.SubscriberUserFactory import SubscriberUserFactory
         # from org.allbinary.business.user.modules.customer.wholesale.WholesaleUserFactory import WholesaleUserFactory
+        jr_publish("org.allbinary.business.user.role.UserRoleFactory", locals())
         from org.allbinary.business.user.role.BasicUserRoleFactory import BasicUserRoleFactory
+        jr_publish("org.allbinary.business.user.role.UserRoleFactory", locals())
         from org.allbinary.business.user.role.UserRoleB import UserRoleB
 
 

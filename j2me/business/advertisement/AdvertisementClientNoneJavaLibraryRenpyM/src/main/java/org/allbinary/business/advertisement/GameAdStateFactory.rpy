@@ -4,7 +4,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.business.advertisement:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_GameAdStateFactory():
 
@@ -45,6 +45,7 @@ init -100 python in org.allbinary.business.advertisement:
                 return False
         # from org.allbinary.game.GameAdState import GameAdState
         # from org.allbinary.logic.system.SoftwareInformation import SoftwareInformation
+        jr_publish("org.allbinary.business.advertisement.GameAdStateFactory", locals())
         from org.allbinary.business.advertisement.AppNameLicensingAdConfiguration import AppNameLicensingAdConfiguration
 
 

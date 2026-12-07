@@ -4,7 +4,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.logic.util.cache:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_CacheTypeFactory():
 
@@ -29,6 +29,7 @@ init -100 python in org.allbinary.logic.util.cache:
             def getInstance() -> CacheTypeFactory:
                 return CacheTypeFactory.instance
         # from org.allbinary.logic.string.StringUtil import StringUtil
+        jr_publish("org.allbinary.logic.util.cache.CacheTypeFactory", locals())
         from org.allbinary.logic.util.cache.CacheType import CacheType
 
 

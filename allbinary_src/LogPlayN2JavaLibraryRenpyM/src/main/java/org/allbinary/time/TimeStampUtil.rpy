@@ -21,6 +21,8 @@ init -100 python in org.allbinary.time:
     def _jdefine_TimeStampUtil():
 
         import datetime
+        from java.util.Calendar import Calendar
+        from java.util.Date import Date
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -41,7 +43,7 @@ init -100 python in org.allbinary.time:
             def getAsString(self) -> str:
                 from com.google.gwt.i18n.client.DateTimeFormat import DateTimeFormat
                 simpleDataFormat: DateTimeFormat = DateTimeFormat.getFormat("yyyy-MM-dd HH:mm:ss.SSS")
-                date: datetime.datetime = datetime.datetime()
+                date: datetime.datetime = Date()
                 return simpleDataFormat.format(date)
         # from com.google.gwt.i18n.client.DateTimeFormat import DateTimeFormat
         # from java.util.Date import Date

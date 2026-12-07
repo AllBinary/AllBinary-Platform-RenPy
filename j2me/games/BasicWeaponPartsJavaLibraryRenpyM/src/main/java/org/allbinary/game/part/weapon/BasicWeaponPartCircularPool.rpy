@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.game.part.weapon:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_BasicWeaponPartCircularPool():
 
@@ -56,6 +56,7 @@ init -100 python in org.allbinary.game.part.weapon:
         # from org.allbinary.game.score.ScoreableInterface import ScoreableInterface
         # from org.allbinary.graphics.RelativeRelationship import RelativeRelationship
         # from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
+        jr_publish("org.allbinary.game.part.weapon.BasicWeaponPartCircularPool", locals())
         from org.allbinary.game.part.weapon.BasicWeaponPart import BasicWeaponPart
 
 

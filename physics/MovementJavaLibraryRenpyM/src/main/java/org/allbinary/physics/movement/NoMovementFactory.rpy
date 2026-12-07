@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.physics.movement:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_NoMovementFactory():
 
@@ -40,6 +40,7 @@ init -100 python in org.allbinary.physics.movement:
 
             def getMovmentInstance(self) -> Movement:
                 return self.movement
+        jr_publish("org.allbinary.physics.movement.NoMovementFactory", locals())
         from org.allbinary.physics.movement.Movement import Movement
 
 

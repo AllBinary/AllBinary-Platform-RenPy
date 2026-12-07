@@ -4,7 +4,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.graphics:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_OpenGLBitmapFactory():
 
@@ -66,6 +66,7 @@ init -100 python in org.allbinary.graphics:
         # from java.io.IOException import IOException
         # from org.allbinary.platform.graphics.PlatformBitmapBase import PlatformBitmapBase
         # from org.microemu.android.device.AndroidImageInterface import AndroidImageInterface
+        jr_publish("org.allbinary.graphics.OpenGLBitmapFactory", locals())
         from org.allbinary.graphics.OpenGLBitmapConfig import OpenGLBitmapConfig
 
 

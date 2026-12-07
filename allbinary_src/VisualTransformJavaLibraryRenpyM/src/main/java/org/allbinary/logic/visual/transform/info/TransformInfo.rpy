@@ -21,6 +21,8 @@ init -100 python in org.allbinary.logic.visual.transform.info:
     def _jdefine_TransformInfo():
 
         import datetime
+        from java.util.Calendar import Calendar
+        from java.util.Date import Date
         from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
 
 
@@ -388,7 +390,7 @@ init -100 python in org.allbinary.logic.visual.transform.info:
                 hashMap.put(transformInfoData.TEMPLATE, self.template)
                 hashMap.put(transformInfoData.DATAFILENAME, self.dataFileName)
                 hashMap.put(transformInfoData.DATA, Encoder.encode(list(self.data.encode())))
-                calendar: datetime.datetime = datetime.datetime.now()
+                calendar: datetime.datetime = Calendar.getInstance()
                 time: str = str(str(int(calendar.getTimeInMillis())))
                 hashMap.put(EntryData.getInstance().LASTMODIFIED, time)
                 return hashMap
@@ -409,7 +411,7 @@ init -100 python in org.allbinary.logic.visual.transform.info:
                 vector.add(self.template)
                 vector.add(self.dataFileName)
                 vector.add(Encoder.encode(list(self.data.encode())))
-                calendar: datetime.datetime = datetime.datetime.now()
+                calendar: datetime.datetime = Calendar.getInstance()
                 time: str = str(str(int(calendar.getTimeInMillis())))
                 vector.add(time)
                 vector.add(time)

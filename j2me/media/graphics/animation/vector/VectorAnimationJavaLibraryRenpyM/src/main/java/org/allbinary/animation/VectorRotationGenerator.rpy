@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.animation:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_VectorRotationGenerator():
 
@@ -103,6 +103,7 @@ init -100 python in org.allbinary.animation:
         # from org.allbinary.util.BasicArrayList import BasicArrayList
         # from org.allbinary.util.BasicArrayListS import BasicArrayListS
         # from org.allbinary.vector.VectorInfo import VectorInfo
+        jr_publish("org.allbinary.animation.VectorRotationGenerator", locals())
         from org.allbinary.animation.VectorAnimationUtil import VectorAnimationUtil
 
 

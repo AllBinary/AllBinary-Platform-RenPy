@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.animation:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_NullAnimationFactory():
 
@@ -68,6 +68,7 @@ init -100 python in org.allbinary.animation:
                 pass
         # from javax.microedition.lcdui.Graphics import Graphics
         # from org.allbinary.media.ScaleProperties import ScaleProperties
+        jr_publish("org.allbinary.animation.NullAnimationFactory", locals())
         from org.allbinary.animation.Animation import Animation
 
 

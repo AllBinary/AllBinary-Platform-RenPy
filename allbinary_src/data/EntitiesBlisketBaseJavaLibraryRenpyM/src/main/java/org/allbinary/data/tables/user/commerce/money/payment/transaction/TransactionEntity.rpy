@@ -23,6 +23,8 @@ init -100 python in org.allbinary.data.tables.user.commerce.money.payment.transa
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         import datetime
+        from java.util.Calendar import Calendar
+        from java.util.Date import Date
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
         from org.allbinary.data.tables.user.commerce.money.payment.transaction.TransactionEntityInterface import TransactionEntityInterface
@@ -78,7 +80,7 @@ init -100 python in org.allbinary.data.tables.user.commerce.money.payment.transa
                     values.add(orderNumber)
                     values.add(userName)
                     values.addAllList(paymentTransactionInterface.toVector())
-                    calendar: datetime.datetime = datetime.datetime.now()
+                    calendar: datetime.datetime = Calendar.getInstance()
                     time: str = str(str(int(calendar.getTimeInMillis())))
                     values.add(time)
                     values.add(time)

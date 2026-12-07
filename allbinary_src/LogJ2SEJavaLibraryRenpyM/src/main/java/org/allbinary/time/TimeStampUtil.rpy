@@ -16,11 +16,13 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.time:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_TimeStampUtil():
 
         import datetime
+        from java.util.Calendar import Calendar
+        from java.util.Date import Date
 
         class SimpleDateFormat:
             def __init__(self, pattern: str) -> None:
@@ -32,6 +34,7 @@ init -100 python in org.allbinary.time:
                     pattern = pattern.replace("%f", f"{value.microsecond:06d}"[:3])
                 return value.strftime(pattern)
 
+        jr_publish("org.allbinary.time.TimeStampUtil", locals())
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -53,7 +56,7 @@ init -100 python in org.allbinary.time:
 
 
             def getAsString(self) -> str:
-                calendar: datetime.datetime = datetime.datetime.now()
+                calendar: datetime.datetime = Calendar.getInstance()
                 date: datetime.datetime = calendar
                 return self.simpleDataFormat.format(date)
         # from java.text.SimpleDateFormat import SimpleDateFormat

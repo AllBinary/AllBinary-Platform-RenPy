@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.game.terrain:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_TerrainEvent():
 
@@ -64,6 +64,7 @@ init -100 python in org.allbinary.game.terrain:
                 self.basicTerrainInfo = basicTerrainInfo
         # from org.allbinary.logic.NullUtil import NullUtil
         # from org.allbinary.logic.string.StringMaker import StringMaker
+        jr_publish("org.allbinary.game.terrain.TerrainEvent", locals())
         from org.allbinary.game.terrain.BasicTerrainInfo import BasicTerrainInfo
         return locals()
 

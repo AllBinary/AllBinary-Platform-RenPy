@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.logic.communication.log.config.type:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_LogConfigTypeFactory():
 
@@ -110,6 +110,7 @@ init -100 python in org.allbinary.logic.communication.log.config.type:
                 PreLogUtil.put("FreeBlisket", self, CommonStrings.getInstance().CONSTRUCTOR)
         # from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         # from org.allbinary.string.CommonStrings import CommonStrings
+        jr_publish("org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory", locals())
         from org.allbinary.logic.communication.log.config.type.LogConfigType import LogConfigType
 
 

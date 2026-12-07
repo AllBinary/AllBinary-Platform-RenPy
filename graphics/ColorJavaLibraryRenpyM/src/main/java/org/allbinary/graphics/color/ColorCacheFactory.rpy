@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.graphics.color:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_ColorCacheFactory():
 
@@ -59,6 +59,7 @@ init -100 python in org.allbinary.graphics.color:
         # from org.allbinary.logic.util.cache.CachePolicyFactory import CachePolicyFactory
         # from org.allbinary.logic.util.cache.CacheTypeFactory import CacheTypeFactory
         # from org.allbinary.string.CommonStrings import CommonStrings
+        jr_publish("org.allbinary.graphics.color.ColorCacheFactory", locals())
         from org.allbinary.graphics.color.ColorCacheableFactory import ColorCacheableFactory
 
 

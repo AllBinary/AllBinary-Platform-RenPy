@@ -11,6 +11,8 @@ init -100 python in org.allbinary.time:
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
         import datetime
+        from java.util.Calendar import Calendar
+        from java.util.Date import Date
         from org.allbinary.time.TimeTypeUtil import TimeTypeUtil
 
 
@@ -37,7 +39,7 @@ init -100 python in org.allbinary.time:
 
             @staticmethod
             def millisForHourLocal(hour: int) -> int:
-                cal: datetime.datetime = datetime.datetime.now()
+                cal: datetime.datetime = Calendar.getInstance()
                 cal.set(Calendar.HOUR_OF_DAY, hour)
                 cal.set(Calendar.MINUTE, 0)
                 cal.set(Calendar.SECOND, 0)

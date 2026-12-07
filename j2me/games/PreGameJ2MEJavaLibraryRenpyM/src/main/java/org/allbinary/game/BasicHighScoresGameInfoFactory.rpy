@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.game:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_BasicHighScoresGameInfoFactory():
 
@@ -37,9 +37,13 @@ init -100 python in org.allbinary.game:
             @staticmethod
             def getInstance() -> BasicHighScoresGameInfoFactory:
                 return BasicHighScoresGameInfoFactory.SINGLETON
+        jr_publish("org.allbinary.game.BasicHighScoresGameInfoFactory", locals())
         from org.allbinary.game.GameInfo import GameInfo
+        jr_publish("org.allbinary.game.BasicHighScoresGameInfoFactory", locals())
         from org.allbinary.game.GameTypeFactory import GameTypeFactory
+        jr_publish("org.allbinary.game.BasicHighScoresGameInfoFactory", locals())
         from org.allbinary.game.GameMode import GameMode
+        jr_publish("org.allbinary.game.BasicHighScoresGameInfoFactory", locals())
         from org.allbinary.game.PlayerTypesFactory import PlayerTypesFactory
 
 

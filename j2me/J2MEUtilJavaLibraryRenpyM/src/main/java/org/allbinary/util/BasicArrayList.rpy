@@ -4,7 +4,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.util:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_BasicArrayList():
 
@@ -269,6 +269,7 @@ init -100 python in org.allbinary.util:
         # from jsinterop.annotations.JsMethod import JsMethod
         # from jsinterop.annotations.JsConstructor import JsConstructor
         # from jsinterop.annotations.JsProperty import JsProperty
+        jr_publish("org.allbinary.util.BasicArrayList", locals())
         from org.allbinary.util.ArrayUtil import ArrayUtil
         return locals()
 

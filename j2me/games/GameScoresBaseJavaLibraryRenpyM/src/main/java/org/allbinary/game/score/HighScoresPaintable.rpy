@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.game.score:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_HighScoresPaintable():
 
@@ -131,6 +131,7 @@ init -100 python in org.allbinary.game.score:
         # from org.allbinary.graphics.font.UpdateMyFontProcessor import UpdateMyFontProcessor
         # from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
         # from org.allbinary.util.BasicArrayList import BasicArrayList
+        jr_publish("org.allbinary.game.score.HighScoresPaintable", locals())
         from org.allbinary.game.score.NullHighScoresSingletonFactory import NullHighScoresSingletonFactory
         return locals()
 

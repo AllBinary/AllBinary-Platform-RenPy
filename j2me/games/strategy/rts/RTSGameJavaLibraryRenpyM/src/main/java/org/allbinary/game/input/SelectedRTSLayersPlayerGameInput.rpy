@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.game.input:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_SelectedRTSLayersPlayerGameInput():
 
@@ -316,6 +316,7 @@ init -100 python in org.allbinary.game.input:
         # from org.allbinary.media.audio.ErrorSound import ErrorSound
         # from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
         # from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
+        jr_publish("org.allbinary.game.input.SelectedRTSLayersPlayerGameInput", locals())
         from org.allbinary.game.input.InputFactory import InputFactory
         return locals()
 

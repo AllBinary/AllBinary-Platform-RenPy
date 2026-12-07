@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.game.graphics.hud:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_BasicHud():
 
@@ -270,6 +270,7 @@ init -100 python in org.allbinary.game.graphics.hud:
         # from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
         # from org.allbinary.logic.util.event.EventStrings import EventStrings
         # from org.allbinary.string.CommonStrings import CommonStrings
+        jr_publish("org.allbinary.game.graphics.hud.BasicHud", locals())
         from org.allbinary.game.graphics.hud.HudGraphicsPosition import HudGraphicsPosition
         return locals()
 

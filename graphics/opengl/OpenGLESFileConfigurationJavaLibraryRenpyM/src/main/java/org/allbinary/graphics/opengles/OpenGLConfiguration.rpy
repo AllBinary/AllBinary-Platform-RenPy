@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.graphics.opengles:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_OpenGLConfiguration():
 
@@ -310,6 +310,7 @@ init -100 python in org.allbinary.graphics.opengles:
         # from org.allbinary.game.configuration.feature.MainFeatureFactory import MainFeatureFactory
         # from org.allbinary.logic.NullUtil import NullUtil
         # from org.allbinary.logic.io.NullCloseable import NullCloseable
+        jr_publish("org.allbinary.graphics.opengles.OpenGLConfiguration", locals())
         from org.allbinary.graphics.opengles.OpenGLFeatureFactory import OpenGLFeatureFactory
 
 

@@ -68,12 +68,23 @@ repository="$(sed -n 's:.*<localRepository>\([^<]*\)</localRepository>.*:\1:p' "
 [ -n "$repository" ] || repository="$(cygpath -m "${USERPROFILE:-$HOME}")/.m2/repository"
 repository="$(cygpath -u "$repository")"
 
-# groupId artifactId version of each Ren'Py dependency of a pom (not in comments, not test scope)
+# groupId artifactId version of each Ren'Py dependency of a pom (not in comments, not test scope).
+# Tier 3: a groupId ${project.groupId} (most AllBinary poms) is the pom's own groupId (or its parent's); before, the folder
+# ${project/groupId} was looked up (and ${project.version} as 1.0.0-SNAPSHOT), so those dependencies were reported "not in the
+# local repository" and only the ones Maven unpacked (direct and non-optional transitive) were in the check.
 pom_dependencies() {
     perl -0777 -ne '
         s/<!--.*?-->//gs;
         s/<build>.*?<\/build>//gs;
         s/<dependencyManagement>.*?<\/dependencyManagement>//gs;
+        my $own = $_;
+        $own =~ s/<dependencies>.*?<\/dependencies>//gs;
+        my ($parent_group) = $own =~ /<parent>.*?<groupId>\s*([^<]*?)\s*<\/groupId>.*?<\/parent>/s;
+        $own =~ s/<parent>.*?<\/parent>//gs;
+        my ($project_group) = $own =~ /<groupId>\s*([^<]*?)\s*<\/groupId>/;
+        $project_group = $parent_group unless defined $project_group && $project_group ne "";
+        $project_group = "org.allbinary" unless defined $project_group && $project_group ne "" && $project_group !~ /\$/;
+        my ($project_version) = $own =~ /<version>\s*([^<]*?)\s*<\/version>/;
         while (/<dependency>(.*?)<\/dependency>/gs) {
             my $d = $1;
             my ($g) = $d =~ /<groupId>\s*([^<]*?)\s*<\/groupId>/;
@@ -82,7 +93,9 @@ pom_dependencies() {
             my ($s) = $d =~ /<scope>\s*([^<]*?)\s*<\/scope>/;
             next if defined $s && $s eq "test";
             next unless defined $a && $a =~ /Renpy$/;
-            $g = "org.allbinary" unless defined $g && $g ne "";
+            $g = $project_group if defined $g && $g =~ /^\$\{(project|pom)\.groupId\}$/;
+            $g = "org.allbinary" unless defined $g && $g ne "" && $g !~ /\$/;
+            $v = $project_version if defined $v && $v =~ /^\$\{(project|pom)\.version\}$/ && defined $project_version;
             $v = "1.0.0-SNAPSHOT" unless defined $v && $v ne "" && $v !~ /\$/;
             print "$g $a $v\n";
         }' "$1"

@@ -16,7 +16,7 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.business.user.commerce.money.payment.gateway.transaction:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_PaymentTransactionKeysFactory():
 
@@ -116,6 +116,7 @@ init -100 python in org.allbinary.business.user.commerce.money.payment.gateway.t
             @staticmethod
             def getInstance() -> PaymentTransactionKeysFactory:
                 return PaymentTransactionKeysFactory.instance
+        jr_publish("org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionKeysFactory", locals())
         from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionKeys import PaymentTransactionKeys
 
 
