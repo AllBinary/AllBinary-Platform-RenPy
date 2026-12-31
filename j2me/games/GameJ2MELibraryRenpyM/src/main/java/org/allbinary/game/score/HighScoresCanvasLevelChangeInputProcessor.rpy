@@ -20,7 +20,9 @@ init -100 python in org.allbinary.game.score:
 
     def _jdefine_HighScoresCanvasLevelChangeInputProcessor():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         import threading
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
@@ -75,24 +77,21 @@ init -100 python in org.allbinary.game.score:
 
 
             def update(self) -> None:
-                with self._lock:
-                    return __class__.__dict__["_update_unlocked"].__get__(self, __class__)()
-
-            def _update_unlocked(self) -> None:
                 from javax.microedition.lcdui.Canvas import Canvas
                 from org.allbinary.game.input.event.GameKeyEventUtil import GameKeyEventUtil
                 from org.allbinary.util.BasicArrayList import BasicArrayList
-                list_: BasicArrayList = self.getGameKeyEventList()
-                size: int = list_.size()
-                for index in range(0, size):
-                    anyType: object = list_.objectArray[index]
-                    key: int = GameKeyEventUtil.getKey(anyType)
-                    if key == Canvas.RIGHT:
-                        self.getHighScoresCanvas().getGameInfo().nextGameLevel()
-                    elif key == Canvas.LEFT:
-                        self.getHighScoresCanvas().getGameInfo().previousGameLevel()
-                    self.getHighScoresCanvas().executeUpdate()
-                list_.clear()
+                with java_monitor(self.lockObject):
+                    list_: BasicArrayList = self.getGameKeyEventList()
+                    size: int = list_.size()
+                    for index in range(0, size):
+                        anyType: object = list_.objectArray[index]
+                        key: int = GameKeyEventUtil.getKey(anyType)
+                        if key == Canvas.RIGHT:
+                            self.getHighScoresCanvas().getGameInfo().nextGameLevel()
+                        elif key == Canvas.LEFT:
+                            self.getHighScoresCanvas().getGameInfo().previousGameLevel()
+                        self.getHighScoresCanvas().executeUpdate()
+                    list_.clear()
 
 
             def paint(self, graphics: Graphics) -> None:
@@ -100,7 +99,7 @@ init -100 python in org.allbinary.game.score:
                 self.myFontProcessor.process(graphics)
                 width: int = self.displayInfoSingleton.getLastWidth()
                 topScoresWidth: int = (graphics.getFont().stringWidth(self.INSTRUCTIONS) >> 1)
-                graphics.drawString(self.INSTRUCTIONS, (int(width) >> (int(1) & 31)) - topScoresWidth, self.fontHeight * 2, self.anchor)
+                graphics.drawString(self.INSTRUCTIONS, (_jw if (_jw := (int(width) >> (int(1) & 31)) - topScoresWidth) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if (_jw := self.fontHeight * 2) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.anchor)
         # from javax.microedition.lcdui.Canvas import Canvas
         # from javax.microedition.lcdui.Font import Font
         # from javax.microedition.lcdui.Graphics import Graphics

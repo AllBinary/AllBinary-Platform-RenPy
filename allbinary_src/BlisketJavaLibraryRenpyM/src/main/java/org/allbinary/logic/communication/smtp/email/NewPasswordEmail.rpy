@@ -20,6 +20,7 @@ init -100 python in org.allbinary.logic.communication.smtp.email:
 
     def _jdefine_NewPasswordEmail():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         class NewPasswordEmail:
@@ -62,8 +63,8 @@ init -100 python in org.allbinary.logic.communication.smtp.email:
                 try:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
                         self.logUtil.putF("notifyStoreAdmin", self, "notifyStoreAdmin")
-                    emailSubject: str = "New Password For User: " + str(self.userInterface.getUserName())
-                    emailBody: str = "New Password: " + self.newPassword
+                    emailSubject: str = "New Password For User: " + (_js if (_js := self.userInterface.getUserName()) is not None else "null")
+                    emailBody: str = "New Password: " + (self.newPassword if self.newPassword is not None else "null")
                     basicEmailInfo: BasicEmailInfo = AdminEmailInfo(emailSubject, emailBody)
                     emailInfo: EmailInfo = EmailInfo(basicEmailInfo)
                     adminUserEmailEventHandler: UserEmailEventHandler = AdminUserEmailEventHandlerSingletons.getInstance().getInstance(self.abeClientInformation, UserEmailEventNameData.NEWPASSWORD)
@@ -87,7 +88,7 @@ init -100 python in org.allbinary.logic.communication.smtp.email:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
                         self.logUtil.putF("Email User", self, "notifyUser()")
                     subject: str = "New Password"
-                    body: str = "New Password: " + self.newPassword
+                    body: str = "New Password: " + (self.newPassword if self.newPassword is not None else "null")
                     basicEmailInfo: BasicEmailInfo = AdminEmailInfo(subject, body)
                     emailInfo: EmailInfo = EmailInfo(basicEmailInfo)
                     userEmailEventHandler: UserEmailEventHandler = UserEmailEventHandlerSingletons.getInstance().getInstance(self.abeClientInformation, UserEmailEventNameData.NEWPASSWORD, self.userInterface)

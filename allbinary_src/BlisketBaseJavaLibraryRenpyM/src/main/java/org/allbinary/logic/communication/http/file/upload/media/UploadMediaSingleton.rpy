@@ -20,10 +20,15 @@ init -100 python in org.allbinary.logic.communication.http.file.upload.media:
 
     def _jdefine_UploadMediaSingleton():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         import threading
+        from java.lang.JavaRuntimeStatic import lazy_static
 
 
         class UploadMediaSingleton:
+            CLASS_LOCK_OBJECT: SynchObject = None
             uploadMedia: UploadMediaSingleton = None
             _lock = threading.RLock()
 
@@ -76,14 +81,10 @@ init -100 python in org.allbinary.logic.communication.http.file.upload.media:
 
             @staticmethod
             def getInstance() -> UploadMediaSingleton:
-                with UploadMediaSingleton._lock:
-                    return UploadMediaSingleton._getInstance_unlocked()
-
-            @staticmethod
-            def _getInstance_unlocked() -> UploadMediaSingleton:
-                if UploadMediaSingleton.uploadMedia is None:
-                    UploadMediaSingleton.uploadMedia = UploadMediaSingleton()
-                return UploadMediaSingleton.uploadMedia
+                with java_monitor(UploadMediaSingleton.CLASS_LOCK_OBJECT):
+                    if UploadMediaSingleton.uploadMedia is None:
+                        UploadMediaSingleton.uploadMedia = UploadMediaSingleton()
+                    return UploadMediaSingleton.uploadMedia
 
 
             def isReaderSupported(self, mediaFileType: str) -> bool:
@@ -114,7 +115,7 @@ init -100 python in org.allbinary.logic.communication.http.file.upload.media:
                 from java.util.HashMap import HashMap
                 if hashMap.containsKey(mediaFileType):
                     mediaType: str = hashMap.get(mediaFileType)
-                    if ((mediaType > aMediaType) - (mediaType < aMediaType)) == 0:
+                    if java_compare_to(mediaType, aMediaType) == 0:
                         return True
                     else:
                         return False
@@ -136,6 +137,14 @@ init -100 python in org.allbinary.logic.communication.http.file.upload.media:
         # from org.allbinary.string.CommonStrings import CommonStrings
         # from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         # from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        # from org.allbinary.thread.SynchObject import SynchObject
+
+
+        def _UploadMediaSingleton_CLASS_LOCK_OBJECT() -> object:
+            from org.allbinary.thread.SynchObject import SynchObject
+            return SynchObject()
+
+        lazy_static(UploadMediaSingleton, "CLASS_LOCK_OBJECT", _UploadMediaSingleton_CLASS_LOCK_OBJECT)
         return locals()
 
     jr_module("org.allbinary.logic.communication.http.file.upload.media.UploadMediaSingleton", _jdefine_UploadMediaSingleton)

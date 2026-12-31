@@ -9,6 +9,8 @@ init -100 python in org.apache.commons.fileupload:
     def _jdefine_FileItemUtil():
 
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -32,7 +34,7 @@ init -100 python in org.apache.commons.fileupload:
             # throws Exception
             # Java overloaded method with the same parameter count: Python keeps the last definition
             def getString_j1_1(self, byteArray: list[int]) -> str:
-                return bytes(byteArray, self.DEFAULT_CHARSET).decode()
+                return java_new_string(byteArray, self.DEFAULT_CHARSET)
 
 
             # throws Exception
@@ -41,7 +43,7 @@ init -100 python in org.apache.commons.fileupload:
                 return str(self.getBytes(fileItem), self.DEFAULT_CHARSET)
 
             def getString(self, *args):
-                if len(args) == 1 and True and (args[0] is None or isinstance(args[0], list)):
+                if len(args) == 1 and True and (args[0] is None or (isinstance(args[0], list) and (len(args[0]) == 0 or not isinstance(args[0][0], (str, float))))):
                     return __class__.__dict__["getString_j1_1"].__get__(self, __class__)(*args)
                 if len(args) == 1:
                     return __class__.__dict__["getString_j1_2"].__get__(self, __class__)(*args)
@@ -63,7 +65,7 @@ init -100 python in org.apache.commons.fileupload:
                     inputStream = fileItem.openStream()
                     outputStream = ByteArrayOutputStream()
                     if java_predicate(fileItem, "isFormField"):
-                        self.logUtil.putF("FileItemStream FieldName: " + str(fileItem.getFieldName()), self, "write()")
+                        self.logUtil.putF("FileItemStream FieldName: " + (_js if (_js := fileItem.getFieldName()) is not None else "null"), self, "write()")
                     else:
                         stringBuffer: StringMaker = StringMaker()
                         stringBuffer.append("Uploaded File FieldName: ")

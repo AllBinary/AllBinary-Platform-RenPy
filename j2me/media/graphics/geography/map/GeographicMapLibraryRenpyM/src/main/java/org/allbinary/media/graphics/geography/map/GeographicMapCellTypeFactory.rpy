@@ -20,6 +20,9 @@ init -100 python in org.allbinary.media.graphics.geography.map:
 
     def _jdefine_GeographicMapCellTypeFactory():
 
+        import math
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_fmax, java_fmin
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -38,6 +41,26 @@ init -100 python in org.allbinary.media.graphics.geography.map:
             @staticmethod
             def getInstance() -> GeographicMapCellTypeFactory:
                 return GeographicMapCellTypeFactory.instance
+
+
+            @staticmethod
+            def getOrCreate(type_: int) -> GeographicMapCellType:
+                registry: GeographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance()
+                return registry.resolveType(type_)
+
+
+            def resolveType(self, type_: int) -> GeographicMapCellType:
+                from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
+                if type_ < 0:
+                    raise ValueError("Negative geographic cell type")
+                previous: list[GeographicMapCellType] = self.geographicMapCellTypeArray
+                if type_ >= len(previous):
+                    expanded: list[GeographicMapCellType] = [None] * (max(((((type_ + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((len(previous) * 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
+                    __import__("java.lang.System", fromlist=["System"]).System.arraycopy(previous, 0, expanded, 0, len(previous))
+                    self.geographicMapCellTypeArray = expanded
+                if self.geographicMapCellTypeArray[type_] is None:
+                    return GeographicMapCellType(type_, 0)
+                return self.geographicMapCellTypeArray[type_]
 
 
             def get(self, type_: int) -> GeographicMapCellType:

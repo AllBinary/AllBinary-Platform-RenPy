@@ -20,6 +20,8 @@ init -100 python in org.allbinary.data.tree.dom:
 
     def _jdefine_StoreUriResolver():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         # from javax.xml.transform.URIResolver import URIResolver
 
 
@@ -83,7 +85,7 @@ init -100 python in org.allbinary.data.tree.dom:
                 from org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
                 from org.allbinary.globals.URLGLOBALS import URLGLOBALS
                 try:
-                    return str(URLGLOBALS.getMainPath() + FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH) + "{Store Name if Any}/{import url}"
+                    return (_js if (_js := URLGLOBALS.getMainPath()) is not None else "null") + (_js if (_js := FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH) is not None else "null") + "{Store Name if Any}/{import url}"
                 except Exception as e:
                     return "StoreUriResolver - Does not work without webapp path should be changed"
 
@@ -107,6 +109,10 @@ init -100 python in org.allbinary.data.tree.dom:
         # from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         jr_publish("org.allbinary.data.tree.dom.StoreUriResolver", locals())
         from org.allbinary.data.tree.dom.URIResolverStrings import URIResolverStrings
+
+        # java.lang classes the module uses (Cython resolves module names when it compiles)
+        jr_publish("org.allbinary.data.tree.dom.StoreUriResolver", locals())
+        from typing import Any
         return locals()
 
     jr_module("org.allbinary.data.tree.dom.StoreUriResolver", _jdefine_StoreUriResolver)

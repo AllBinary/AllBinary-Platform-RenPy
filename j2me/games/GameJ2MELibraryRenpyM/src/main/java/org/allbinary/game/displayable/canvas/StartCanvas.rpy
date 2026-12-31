@@ -20,9 +20,12 @@ init -100 python in org.allbinary.game.displayable.canvas:
 
     def _jdefine_StartCanvas():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         import threading
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.canvas.RunnableCanvas import RunnableCanvas
@@ -316,7 +319,7 @@ init -100 python in org.allbinary.game.displayable.canvas:
                 from org.allbinary.logic.string.StringMaker import StringMaker
                 try:
                     gameKey: GameKey = self.inputToGameKeyMapping.getInstanceForCanvas(self, keyCode)
-                    if gameKey != self.NONE:
+                    if gameKey is not self.NONE:
                         gameKeyEvent: GameKeyEvent = self.gameKeyEventFactory.getInstanceForInput(self, gameKey)
                         DownGameKeyEventHandler.getInstance().fireEvent(gameKeyEvent)
                     else:
@@ -332,7 +335,7 @@ init -100 python in org.allbinary.game.displayable.canvas:
                 from org.allbinary.logic.string.StringMaker import StringMaker
                 try:
                     gameKey: GameKey = self.inputToGameKeyMapping.getInstanceForCanvas(self, keyCode)
-                    if gameKey != self.NONE:
+                    if gameKey is not self.NONE:
                         gameKeyEvent: GameKeyEvent = self.gameKeyEventFactory.getInstanceForInput(self, gameKey)
                         UpGameKeyEventHandler.getInstance().fireEvent(gameKeyEvent)
                     else:
@@ -342,27 +345,21 @@ init -100 python in org.allbinary.game.displayable.canvas:
 
 
             def pause(self) -> None:
-                with self._lock:
-                    return __class__.__dict__["_pause_unlocked"].__get__(self, __class__)()
-
-            def _pause_unlocked(self) -> None:
-                self.close()
-                self.setPaused(True)
+                with java_monitor(self.lockObject):
+                    self.close()
+                    self.setPaused(True)
 
 
             def unPause(self) -> None:
-                with self._lock:
-                    return __class__.__dict__["_unPause_unlocked"].__get__(self, __class__)()
-
-            def _unPause_unlocked(self) -> None:
-                self.open()
-                self.setPaused(False)
+                with java_monitor(self.lockObject):
+                    self.open()
+                    self.setPaused(False)
 
 
             def isPausable(self) -> bool:
                 from org.allbinary.game.displayable.canvas.NullWaitGameRunnable import NullWaitGameRunnable
                 from org.allbinary.graphics.opengles.CurrentDisplayableFactory import CurrentDisplayableFactory
-                if CurrentDisplayableFactory.getInstance().getUsedRunnable() == NullWaitGameRunnable.getInstance():
+                if CurrentDisplayableFactory.getInstance().getUsedRunnable() is NullWaitGameRunnable.getInstance():
                     return True
                 else:
                     return False
@@ -415,17 +412,14 @@ init -100 python in org.allbinary.game.displayable.canvas:
 
 
             def processGameOver(self) -> None:
-                with self._lock:
-                    return __class__.__dict__["_processGameOver_unlocked"].__get__(self, __class__)()
-
-            def _processGameOver_unlocked(self) -> None:
-                self.logUtil.putF("Not Implemented since not a game", self, "setGameOver")
+                with java_monitor(self.lockObject):
+                    self.logUtil.putF("Not Implemented since not a game", self, "setGameOver")
 
 
             def demoStateChange(self) -> None:
                 from org.allbinary.game.score.HighScores import HighScores
                 from org.allbinary.game.score.NullHighScoresSingletonFactory import NullHighScoresSingletonFactory
-                newState: int = self.state + 1
+                newState: int = (_jw if (_jw := self.state + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 if newState > 2:
                     newState = 0
                 elif newState == 2:
@@ -433,7 +427,7 @@ init -100 python in org.allbinary.game.displayable.canvas:
                         newState = 0
                     else:
                         highScores: HighScores = self.highScoresHelper.getNextHighScores()
-                        if highScores == NullHighScoresSingletonFactory.getInstance():
+                        if highScores is NullHighScoresSingletonFactory.getInstance():
                             newState = 0
                         else:
                             self.getRealHighScoresPaintable().setHighScores(highScores)

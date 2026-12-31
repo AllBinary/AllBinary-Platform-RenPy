@@ -20,6 +20,8 @@ init -100 python in org.allbinary.logic.communication.http.file.upload:
 
     def _jdefine_HttpFileUploadUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -49,7 +51,7 @@ init -100 python in org.allbinary.logic.communication.http.file.upload:
                     if isinstance(anyType, FileItem):
                         return True
                     else:
-                        raise Exception("Object Not Instance Of FileItem but is: " + str(ClassUtil.viewAll(anyType, CommonSeps.getInstance().NEW_LINE)))
+                        raise Exception("Object Not Instance Of FileItem but is: " + java_str(ClassUtil.viewAll(anyType, CommonSeps.getInstance().NEW_LINE)))
                 return False
 
 

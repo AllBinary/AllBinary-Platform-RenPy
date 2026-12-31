@@ -20,9 +20,10 @@ init -100 python in org.allbinary.business.user.quoterequest:
 
     def _jdefine_QuoteRequest():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         import datetime
         from java.util.Calendar import Calendar
-        from java.util.Date import Date
 
 
         class QuoteRequest:
@@ -62,7 +63,7 @@ init -100 python in org.allbinary.business.user.quoterequest:
                 self.setTimeFrame(request.getParameter(quoteRequestData.TIMEFRAME))
                 self.setComments(request.getParameter(quoteRequestData.COMMENTS))
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
-                    self.logUtil.putF("Created with: " + str(self.toHashMap()), self, self.commonStrings.CONSTRUCTOR)
+                    self.logUtil.putF("Created with: " + java_str(self.toHashMap()), self, self.commonStrings.CONSTRUCTOR)
 
 
             def _constructor1(self, hashMap: HashMap) -> None:
@@ -81,7 +82,7 @@ init -100 python in org.allbinary.business.user.quoterequest:
                 self.setTimeFrame(hashMap.get(quoteRequestData.TIMEFRAME))
                 self.setComments(hashMap.get(quoteRequestData.COMMENTS))
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
-                    self.logUtil.putF("Created with: " + str(self.toHashMap()), self, self.commonStrings.CONSTRUCTOR)
+                    self.logUtil.putF("Created with: " + java_str(self.toHashMap()), self, self.commonStrings.CONSTRUCTOR)
 
 
             def isValid(self) -> bool:
@@ -146,8 +147,8 @@ init -100 python in org.allbinary.business.user.quoterequest:
                 values.add(self.budget)
                 values.add(self.timeFrame)
                 values.add(self.comments)
-                calendar: datetime.datetime = Calendar.getInstance()
-                time: str = str(str(int(calendar.getTimeInMillis())))
+                calendar: Calendar = Calendar.getInstance()
+                time: str = java_new_string(str(int(calendar.getTimeInMillis())))
                 values.add(time)
                 values.add(time)
                 return values
@@ -167,8 +168,8 @@ init -100 python in org.allbinary.business.user.quoterequest:
                 values.put(quoteRequestData.BUDGET, self.budget)
                 values.put(quoteRequestData.TIMEFRAME, self.timeFrame)
                 values.put(quoteRequestData.COMMENTS, self.comments)
-                calendar: datetime.datetime = Calendar.getInstance()
-                time: str = str(str(int(calendar.getTimeInMillis())))
+                calendar: Calendar = Calendar.getInstance()
+                time: str = java_new_string(str(int(calendar.getTimeInMillis())))
                 values.put(EntryData.getInstance().LASTMODIFIED, time)
                 return values
 

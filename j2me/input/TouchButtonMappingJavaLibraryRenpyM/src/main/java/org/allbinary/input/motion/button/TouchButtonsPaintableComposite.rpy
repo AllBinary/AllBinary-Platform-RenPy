@@ -22,6 +22,8 @@ init -100 python in org.allbinary.input.motion.button:
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.game.input.CompleteMotionGestureInputEventListenerInterface import CompleteMotionGestureInputEventListenerInterface
         from org.allbinary.graphics.paint.ProcessPaintable import ProcessPaintable
@@ -91,11 +93,11 @@ init -100 python in org.allbinary.input.motion.button:
                     gameKeyCompleteMotionGestureInputEvent: GameKeyCompleteMotionGestureInputEvent = completeMotionGestureInputEvent
                     gameKey: GameKey = gameKeyCompleteMotionGestureInputEvent.getGameKey()
                     motionGestureInput: MotionGestureInput = completeMotionGestureInputEvent.getMotionGestureInput()
-                    if motionGestureInput == touchMotionGestureFactory.RELEASED:
+                    if motionGestureInput is touchMotionGestureFactory.RELEASED:
                         self.logUtil.putF(self.RELEASE, self, self.METHOD_NAME)
                         self.released = True
                         return
-                    if motionGestureInput == TouchMotionGestureFactory.getInstance().NO_MOTION and not (java_predicate(self.timeHelper, "isTimeTNT")):
+                    if motionGestureInput is TouchMotionGestureFactory.getInstance().NO_MOTION and not (java_predicate(self.timeHelper, "isTimeTNT")):
                         self.logUtil.putF(self.FAST_REPEAT, self, self.METHOD_NAME)
                         return
                     if not (self.released):

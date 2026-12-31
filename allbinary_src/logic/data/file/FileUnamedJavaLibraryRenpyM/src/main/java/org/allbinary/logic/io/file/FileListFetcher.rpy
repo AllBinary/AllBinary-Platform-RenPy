@@ -21,6 +21,7 @@ init -100 python in org.allbinary.logic.io.file:
     def _jdefine_FileListFetcher():
 
         from java.lang.System import System
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         import traceback
         from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -49,7 +50,7 @@ init -100 python in org.allbinary.logic.io.file:
                     return files
                 except Exception as e:
                     traceback.print_exception(e)
-                    print("Error: " + str(e) + "\nMsg: " + str(e))
+                    print("Error: " + java_str(e) + "\nMsg: " + (_js if (_js := str(e)) is not None else "null"))
                 return None
 
 
@@ -70,7 +71,7 @@ init -100 python in org.allbinary.logic.io.file:
                     return files
                 except Exception as e:
                     traceback.print_exception(e)
-                    print("Error: " + str(e) + "\nMsg: " + str(e))
+                    print("Error: " + java_str(e) + "\nMsg: " + (_js if (_js := str(e)) is not None else "null"))
                 return None
 
 
@@ -89,7 +90,7 @@ init -100 python in org.allbinary.logic.io.file:
                     return files
                 except Exception as e:
                     traceback.print_exception(e)
-                    print("Error: " + str(e) + "\nMsg: " + str(e))
+                    print("Error: " + java_str(e) + "\nMsg: " + (_js if (_js := str(e)) is not None else "null"))
                 return None
 
 
@@ -107,7 +108,7 @@ init -100 python in org.allbinary.logic.io.file:
                     return files
                 except Exception as e:
                     traceback.print_exception(e)
-                    print("Error: " + str(e) + "\nMsg: " + str(e))
+                    print("Error: " + java_str(e) + "\nMsg: " + (_js if (_js := str(e)) is not None else "null"))
                 return None
 
             def getFiles(self, *args):
@@ -137,7 +138,7 @@ init -100 python in org.allbinary.logic.io.file:
                     return files
                 except Exception as e:
                     traceback.print_exception(e)
-                    print("Error: " + str(e) + "\nMsg: " + str(e))
+                    print("Error: " + java_str(e) + "\nMsg: " + (_js if (_js := str(e)) is not None else "null"))
                 return None
 
 
@@ -156,7 +157,7 @@ init -100 python in org.allbinary.logic.io.file:
                     return files
                 except Exception as e:
                     traceback.print_exception(e)
-                    print("Error: " + str(e) + "\nMsg: " + str(e))
+                    print("Error: " + java_str(e) + "\nMsg: " + (_js if (_js := str(e)) is not None else "null"))
                 return None
 
             def getTrackedFiles(self, *args):
@@ -180,7 +181,7 @@ init -100 python in org.allbinary.logic.io.file:
                     return files
                 except Exception as e:
                     traceback.print_exception(e)
-                    print("Error: " + str(e) + "\nMsg: " + str(e))
+                    print("Error: " + java_str(e) + "\nMsg: " + (_js if (_js := str(e)) is not None else "null"))
                 return None
         # from org.allbinary.logic.io.file.directory.DirectoryBooleanFileVisitor import DirectoryBooleanFileVisitor
         # from org.allbinary.logic.io.file.directory.DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor import DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor

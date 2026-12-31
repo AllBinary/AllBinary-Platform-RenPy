@@ -20,6 +20,7 @@ init -100 python in org.allbinary.business.category:
 
     def _jdefine_CategoryView():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 
 
@@ -67,7 +68,7 @@ init -100 python in org.allbinary.business.category:
                         categoryPropertiesInterface = categoryInterface.getProperties()
                     else:
                         isImpl: str = InterfaceUtil.viewAll(type(anyType), CommonSeps.getInstance().NEW_LINE)
-                        raise Exception("CategoryView found unknown object.\n" + "Show Testing:" + isImpl)
+                        raise Exception("CategoryView found unknown object.\n" + "Show Testing:" + (isImpl if isImpl is not None else "null"))
                     childCategoryNode: Node = CategoryPropertiesView(categoryPropertiesInterface).toXmlNode(document)
                     node.appendChild(childCategoryNode)
                 return node

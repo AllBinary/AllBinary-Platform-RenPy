@@ -20,8 +20,11 @@ init -100 python in org.allbinary.game.input.event:
 
     def _jdefine_UpGameKeyEventHandlerBase():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         import threading
         from org.allbinary.logic.util.event.handler.BasicEventHandler import BasicEventHandler
 
@@ -63,13 +66,10 @@ init -100 python in org.allbinary.game.input.event:
 
 
             def removeListener(self, eventListenerInterface: EventListenerInterface) -> None:
-                with self._lock:
-                    return __class__.__dict__["_removeListener_unlocked"].__get__(self, __class__)(eventListenerInterface)
-
-            def _removeListener_unlocked(self, eventListenerInterface: EventListenerInterface) -> None:
                 from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
-                self.list_.remove(eventListenerInterface)
-                java_super_call(super(), "removeListener", eventListenerInterface)
+                with java_monitor(self.lockObject):
+                    self.list_.remove(eventListenerInterface)
+                    java_super_call(super(), "removeListener", eventListenerInterface)
 
 
             # throws Exception
@@ -78,7 +78,7 @@ init -100 python in org.allbinary.game.input.event:
                 from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
                 from org.allbinary.logic.util.event.EventStrings import EventStrings
                 index = self.list_.size()
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     try:
                         playerGameInput: PlayerGameInput = self.list_.objectArray[index]
                         playerGameInput.onUpGameKeyEvent(eventObject)

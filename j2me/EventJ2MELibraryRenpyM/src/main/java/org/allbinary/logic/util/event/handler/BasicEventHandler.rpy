@@ -20,6 +20,8 @@ init -100 python in org.allbinary.logic.util.event.handler:
 
     def _jdefine_BasicEventHandler():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from org.allbinary.logic.util.event.handler.BasicEventHandlerInterface import BasicEventHandlerInterface
 
 
@@ -29,6 +31,7 @@ init -100 python in org.allbinary.logic.util.event.handler:
                 from org.allbinary.logic.communication.log.LogUtil import LogUtil
                 from org.allbinary.logic.util.event.EventStrings import EventStrings
                 from org.allbinary.string.CommonStrings import CommonStrings
+                self.lockObject: object = object()
                 self.logUtil: LogUtil = LogUtil.getInstance()
                 self.commonStrings: CommonStrings = CommonStrings.getInstance()
                 self.eventStrings: EventStrings = EventStrings.getInstance()
@@ -109,7 +112,7 @@ init -100 python in org.allbinary.logic.util.event.handler:
                         self.process(eventObject, eventListenerInterface)
                     except Exception as e:
                         self.logUtil.put(self.commonStrings.EXCEPTION, self, self.eventStrings.FIRE_EVENT, e)
-                    index += 1
+                    index = index + 1 if index != 2147483647 else -2147483648
 
 
             # throws Exception
@@ -142,7 +145,7 @@ init -100 python in org.allbinary.logic.util.event.handler:
                         stringBuffer.append(str(eventListenerInterface))
                     except Exception as e:
                         self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.TOSTRING, e)
-                    index += 1
+                    index = index + 1 if index != 2147483647 else -2147483648
                 return str(stringBuffer)
 
             def __str__(self) -> str:

@@ -20,6 +20,8 @@ init -100 python in org.allbinary.logic.system.security.licensing.client:
 
     def _jdefine_AbeLicenseClient():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         import threading
 
 
@@ -29,6 +31,8 @@ init -100 python in org.allbinary.logic.system.security.licensing.client:
             def _init_fields(self) -> None:
                 from org.allbinary.logic.communication.log.LogUtil import LogUtil
                 from org.allbinary.string.CommonStrings import CommonStrings
+                from org.allbinary.thread.SynchObject import SynchObject
+                self.lockObject: SynchObject = SynchObject()
                 self.logUtil: LogUtil = LogUtil.getInstance()
                 self.commonStrings: CommonStrings = CommonStrings.getInstance()
                 self.MINSERVERS: int = 3
@@ -40,10 +44,6 @@ init -100 python in org.allbinary.logic.system.security.licensing.client:
 
             # throws Exception
             def get(self, abeClientInformation: AbeClientInformationInterface) -> AbeLicenseInterface:
-                with self._lock:
-                    return __class__.__dict__["_get_unlocked"].__get__(self, __class__)(abeClientInformation)
-
-            def _get_unlocked(self, abeClientInformation: AbeClientInformationInterface) -> AbeLicenseInterface:
                 from org.allbinary.logic.system.security.licensing.client.XmlRpcAbeLicenseRetrievalClient import XmlRpcAbeLicenseRetrievalClient
                 from org.allbinary.business.init.LicenseInitInfo import LicenseInitInfo
                 from org.allbinary.business.init.LicenseInitInfoUtil import LicenseInitInfoUtil
@@ -52,29 +52,30 @@ init -100 python in org.allbinary.logic.system.security.licensing.client:
                 from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
                 from org.allbinary.logic.system.security.licensing.AbeLicenseInterface import AbeLicenseInterface
                 from org.allbinary.util.BasicArrayList import BasicArrayList
-                try:
-                    self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.GET)
-                    xmlRpcAbeLicenseClient: XmlRpcAbeClient = XmlRpcAbeLicenseRetrievalClient(abeClientInformation)
-                    abeLicenseInterface: AbeLicenseInterface = xmlRpcAbeLicenseClient.get(None)
-                    licenseId: str = abeLicenseInterface.getLicenseId()
-                    servers: BasicArrayList = abeLicenseInterface.getServers()
-                    isNewLicenseId: bool = False
-                    isBetterServerList: bool = False
-                    stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
-                    if stringValidationUtil.isEmpty(abeClientInformation.getLicenseId()) and not (abeClientInformation.isSameId(licenseId)):
-                        isNewLicenseId = True
-                    if servers.size() >= self.MINSERVERS and abeClientInformation.isLargerOrDifferentServerList(servers):
-                        isBetterServerList = True
-                    if isBetterServerList or isNewLicenseId:
-                        initInfo: LicenseInitInfo = LicenseInitInfoUtil.getInstance().read()
-                        initInfo.setLicenseId(licenseId)
-                        initInfo.setServerList(servers)
-                        LicenseInitInfoUtil.getInstance().write(initInfo)
-                        abeClientInformation.init()
-                    self.logUtil.putF(self.commonStrings.END, self, self.commonStrings.GET)
-                    return abeLicenseInterface
-                except Exception as e:
-                    raise e
+                with java_monitor(self.lockObject):
+                    try:
+                        self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.GET)
+                        xmlRpcAbeLicenseClient: XmlRpcAbeClient = XmlRpcAbeLicenseRetrievalClient(abeClientInformation)
+                        abeLicenseInterface: AbeLicenseInterface = xmlRpcAbeLicenseClient.get(None)
+                        licenseId: str = abeLicenseInterface.getLicenseId()
+                        servers: BasicArrayList = abeLicenseInterface.getServers()
+                        isNewLicenseId: bool = False
+                        isBetterServerList: bool = False
+                        stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
+                        if stringValidationUtil.isEmpty(abeClientInformation.getLicenseId()) and not (abeClientInformation.isSameId(licenseId)):
+                            isNewLicenseId = True
+                        if servers.size() >= self.MINSERVERS and abeClientInformation.isLargerOrDifferentServerList(servers):
+                            isBetterServerList = True
+                        if isBetterServerList or isNewLicenseId:
+                            initInfo: LicenseInitInfo = LicenseInitInfoUtil.getInstance().read()
+                            initInfo.setLicenseId(licenseId)
+                            initInfo.setServerList(servers)
+                            LicenseInitInfoUtil.getInstance().write(initInfo)
+                            abeClientInformation.init()
+                        self.logUtil.putF(self.commonStrings.END, self, self.commonStrings.GET)
+                        return abeLicenseInterface
+                    except Exception as e:
+                        raise e
         # from org.allbinary.business.init.LicenseInitInfo import LicenseInitInfo
         # from org.allbinary.business.init.LicenseInitInfoUtil import LicenseInitInfoUtil
         # from org.allbinary.logic.communication.log.LogUtil import LogUtil
@@ -83,6 +84,7 @@ init -100 python in org.allbinary.logic.system.security.licensing.client:
         # from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
         # from org.allbinary.logic.system.security.licensing.AbeLicenseInterface import AbeLicenseInterface
         # from org.allbinary.string.CommonStrings import CommonStrings
+        # from org.allbinary.thread.SynchObject import SynchObject
         # from org.allbinary.util.BasicArrayList import BasicArrayList
         return locals()
 

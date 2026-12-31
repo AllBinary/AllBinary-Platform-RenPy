@@ -20,6 +20,7 @@ init -100 python in org.allbinary.logic.communication.log:
 
     def _jdefine_LogData():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         class LogData:
@@ -28,7 +29,7 @@ init -100 python in org.allbinary.logic.communication.log:
                 from org.allbinary.logic.io.path.AbPathData import AbPathData
                 self.MAX: int = 5000000
                 self.extension: str = "log"
-                self.backupFileExt: str = str(AbPathData.getInstance().EXTENSION_SEP) + "bak" + str(AbPathData.getInstance().EXTENSION_SEP) + "txt"
+                self.backupFileExt: str = java_str(AbPathData.getInstance().EXTENSION_SEP) + "bak" + java_str(AbPathData.getInstance().EXTENSION_SEP) + "txt"
                 self.ALLBINARY: str = "allbinary"
                 self.NAME: str = "LOG_NAME"
                 self.DESCRIPTION: str = "LOG_DESCRIPTION"

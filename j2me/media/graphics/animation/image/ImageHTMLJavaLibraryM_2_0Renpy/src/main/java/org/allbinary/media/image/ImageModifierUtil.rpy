@@ -23,6 +23,8 @@ init -100 python in org.allbinary.media.image:
         from java.lang.JavaRuntimeStatic import java_new_inner
         from java.lang.JavaRuntimeStatic import java_predicate
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from playn.core.Callback import Callback
 
 
@@ -53,7 +55,7 @@ init -100 python in org.allbinary.media.image:
                     from org.microemu.device.ResourceCallbackStrings import ResourceCallbackStrings
                     logUtil: LogUtil = LogUtil.getInstance()
                     resourceCallbackStrings: ResourceCallbackStrings = self.imageModifierUtil.resourceCallbackStrings
-                    logUtil.putF(str(resourceCallbackStrings.DONE) + self.image.getName(), self, resourceCallbackStrings.HANDLE_IMAGE)
+                    logUtil.putF((resourceCallbackStrings.DONE if resourceCallbackStrings.DONE is not None else "null") + (_js if (_js := self.image.getName()) is not None else "null"), self, resourceCallbackStrings.HANDLE_IMAGE)
                     self.imageModifierUtil.copy(self.imageArray, self.index, self.image, self.image3)
 
 
@@ -114,28 +116,28 @@ init -100 python in org.allbinary.media.image:
             def setAlpha2(self, originalImage: Image, image: Image, imageIndex: int, alpha: float) -> None:
                 from javax.microedition.lcdui.Image import Image
                 from org.microemu.device.playn.PlaynImage import PlaynImage
-                from playn.core.Canvas import Canvas
+                from playn.core.CoreCanvas import CoreCanvas
                 from playn.core.CoreImage import CoreImage
                 from playn.core.ImageImpl import ImageImpl
                 htmlImage: PlaynImage = image
                 canvasImage: ImageImpl = htmlImage.getImage()
                 originalPlaynImage: CoreImage = (originalImage).getImage()
-                canvas: Canvas = self.playnUtil.getCanvas(canvasImage)
+                canvas: CoreCanvas = self.playnUtil.getCanvas(canvasImage)
                 canvas.clear()
                 canvas.setAlpha(alpha)
-                canvas.draw(originalPlaynImage, 0, 0)
+                canvas.draw(originalPlaynImage, 0.0, 0.0)
 
 
             def setAlpha3(self, image: Image, alpha: float) -> None:
                 from javax.microedition.lcdui.Image import Image
                 from org.microemu.device.playn.PlaynImage import PlaynImage
-                from playn.core.Canvas import Canvas
+                from playn.core.CoreCanvas import CoreCanvas
                 from playn.core.ImageImpl import ImageImpl
                 alphaF: float = alpha
                 alphaFloat: float = alphaF / 255.0
                 htmlImage: PlaynImage = image
                 canvasImage: ImageImpl = htmlImage.getImage()
-                canvas: Canvas = self.playnUtil.getCanvas(canvasImage)
+                canvas: CoreCanvas = self.playnUtil.getCanvas(canvasImage)
                 canvas.setAlpha(alphaFloat)
 
 
@@ -162,7 +164,7 @@ init -100 python in org.allbinary.media.image:
                         callback: Callback = java_new_inner(self, ImageModifierUtil.ImageCopyCallback, self, imageArray, index, image, image3)
                         image3.addCallback(callback)
                 else:
-                    self.logUtil.putF(self.resourceCallbackStrings.NULL + java_predicate(image, "isMutable"), self, self.resourceCallbackStrings.HANDLE_IMAGE)
+                    self.logUtil.putF((self.resourceCallbackStrings.NULL if self.resourceCallbackStrings.NULL is not None else "null") + java_str(java_predicate(image, "isMutable")), self, self.resourceCallbackStrings.HANDLE_IMAGE)
 
 
             def copy(self, imageArray: list[Image], index: int, image: Image, image3: CoreImage) -> None:
@@ -176,7 +178,7 @@ init -100 python in org.allbinary.media.image:
                     graphics.drawImage(image, 0, 0, Anchor.TOP_LEFT)
                     imageArray[index] = image2
                 except Exception as e:
-                    self.logUtil.putF(self.commonStrings.EXCEPTION_LABEL + self.resourceCallbackStrings.DONE, self, self.resourceCallbackStrings.HANDLE_IMAGE)
+                    self.logUtil.putF((self.commonStrings.EXCEPTION_LABEL if self.commonStrings.EXCEPTION_LABEL is not None else "null") + (self.resourceCallbackStrings.DONE if self.resourceCallbackStrings.DONE is not None else "null"), self, self.resourceCallbackStrings.HANDLE_IMAGE)
 
 
             def reset(self) -> None:
@@ -192,7 +194,7 @@ init -100 python in org.allbinary.media.image:
         # from org.allbinary.logic.string.StringMaker import StringMaker
         # from org.microemu.device.playn.PlaynImage import PlaynImage
         # from org.microemu.device.ResourceCallbackStrings import ResourceCallbackStrings
-        # from playn.core.Canvas import Canvas
+        # from playn.core.CoreCanvas import CoreCanvas
         # from playn.core.CoreImage import CoreImage
         # from playn.core.ImageImpl import ImageImpl
         # from playn.html.HTMLPlaynUtil import HTMLPlaynUtil

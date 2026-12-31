@@ -22,6 +22,7 @@ init -100 python in org.allbinary.game.combat.canvas:
 
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.game.displayable.canvas.AllBinaryGameCanvas import AllBinaryGameCanvas
         from org.allbinary.layer.BasicLayerProcessor import BasicLayerProcessor
 
@@ -65,18 +66,18 @@ init -100 python in org.allbinary.game.combat.canvas:
                 gameFeatureFactory: GameFeatureFactory = GameFeatureFactory.getInstance()
                 if features.isFeature(gameFeatureFactory.DROPPED_ITEMS) and features.isFeature(gameFeatureFactory.DROPPED_ITEMS_FROM_DEATH):
                     CombatGameCanvas.basicLayerProcessor = [None] * (2)
-                    CombatGameCanvas.basicLayerProcessor[0] = DestroyedLayerProcessor.getInstance()
-                    CombatGameCanvas.basicLayerProcessor[1] = DropLayerProcessor.getInstance()
+                    CombatGameCanvas.basicLayerProcessor.__setitem__(0, DestroyedLayerProcessor.getInstance())
+                    CombatGameCanvas.basicLayerProcessor.__setitem__(1, DropLayerProcessor.getInstance())
                 else:
                     CombatGameCanvas.basicLayerProcessor = [None] * (1)
-                    CombatGameCanvas.basicLayerProcessor[0] = DestroyedLayerProcessor.getInstance()
+                    CombatGameCanvas.basicLayerProcessor.__setitem__(0, DestroyedLayerProcessor.getInstance())
 
 
             # throws Exception
             def processPlayingGame(self) -> None:
                 java_super_call(super(), "processPlayingGame")
                 index = len(CombatGameCanvas.basicLayerProcessor)
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     CombatGameCanvas.basicLayerProcessor[index].process(self.gameLayerManager)
 
 
@@ -86,7 +87,7 @@ init -100 python in org.allbinary.game.combat.canvas:
                 from org.allbinary.game.layer.identification.GroupLayerManagerListener import GroupLayerManagerListener
                 java_super_call(super(), "cleanupGame")
                 index = len(CombatGameCanvas.basicLayerProcessor)
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     CombatGameCanvas.basicLayerProcessor[index].getList().clear()
                 GroupLayerManagerListener.getInstance().clear()
                 GroupLayerManagerListener.getInstance().log()

@@ -21,6 +21,7 @@ init -100 python in org.allbinary.animation.image:
     def _jdefine_PooledImageArrayRotationAnimationFactory():
 
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.animation.AnimationInterfaceFactoryInterface import AnimationInterfaceFactoryInterface
 
 
@@ -40,7 +41,7 @@ init -100 python in org.allbinary.animation.image:
                 from org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
                 from org.allbinary.game.configuration.GameConfigurationCentral import GameConfigurationCentral
                 from org.allbinary.math.AngleFactory import AngleFactory
-                totalAngle: int = int(AngleFactory.getInstance().TOTAL_ANGLE)
+                totalAngle: int = AngleFactory.getInstance().TOTAL_ANGLE
                 angleIncrement: int = (java_divide(totalAngle, GameConfigurationCentral.getInstance().getGameControlFidelity()))
                 return PooledImageArrayRotationAnimationFactory(image, image.getWidth(), image.getHeight(), -image.getWidth() >> 2, -image.getHeight() >> 2, angleIncrement, animationBehaviorFactory)
 
@@ -52,7 +53,7 @@ init -100 python in org.allbinary.animation.image:
                 from org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
                 from org.allbinary.game.configuration.GameConfigurationCentral import GameConfigurationCentral
                 from org.allbinary.math.AngleFactory import AngleFactory
-                totalAngle: int = int(AngleFactory.getInstance().TOTAL_ANGLE)
+                totalAngle: int = AngleFactory.getInstance().TOTAL_ANGLE
                 angleIncrement: int = (java_divide(totalAngle, GameConfigurationCentral.getInstance().getGameControlFidelity()))
                 return PooledImageArrayRotationAnimationFactory(image, image.getWidth(), image.getHeight(), dx, dy, angleIncrement, animationBehaviorFactory)
 
@@ -65,7 +66,7 @@ init -100 python in org.allbinary.animation.image:
                 from org.allbinary.media.image.ImageToRotationImageArrayUtil import ImageToRotationImageArrayUtil
                 __class__._init_fields(self)
                 self.animationBehaviorFactory = animationBehaviorFactory
-                totalAngle: int = int(AngleFactory.getInstance().TOTAL_ANGLE)
+                totalAngle: int = AngleFactory.getInstance().TOTAL_ANGLE
                 imageArray: list[Image] = ImageToRotationImageArrayUtil.getInstance().generate(image, angleIncrement, totalAngle)
                 self.allBinaryImageRotationAnimationInfo = ImageArrayRotationAnimationInfo(imageArray, angleIncrement, totalAngle, dx, dy)
 

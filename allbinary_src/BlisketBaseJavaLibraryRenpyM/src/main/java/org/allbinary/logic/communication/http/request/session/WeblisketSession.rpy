@@ -20,6 +20,8 @@ init -100 python in org.allbinary.logic.communication.http.request.session:
 
     def _jdefine_WeblisketSession():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface import WeblisketSessionInterface
 
 
@@ -33,7 +35,7 @@ init -100 python in org.allbinary.logic.communication.http.request.session:
                     __class__.__jconstructor2(self, *args)
 
             def __jconstructor2(self, *args) -> None:
-                if True and not isinstance(args[0], (str, list, int, float)) and (args[1] is None or any(base.__name__ == "PageContext" for base in type(args[1]).__mro__)):
+                if True and (args[0] is None or any(base.__name__ == "HashMap" for base in type(args[0]).__mro__)) and (args[1] is None or any(base.__name__ == "PageContext" for base in type(args[1]).__mro__)):
                     __class__._constructor2_1(self, *args)
                 else:
                     __class__._constructor2_2(self, *args)
@@ -83,7 +85,7 @@ init -100 python in org.allbinary.logic.communication.http.request.session:
             def setRole(self, aRole: UserRole) -> None:
                 from org.allbinary.business.user.role.UserRole import UserRole
                 from org.allbinary.business.user.role.UserRoleData import UserRoleData
-                self.session.setAttribute(str(UserRoleData.NAME), aRole)
+                self.session.setAttribute(UserRoleData.NAME, aRole)
 
 
             def setAttempts(self, value: int) -> None:
@@ -146,7 +148,7 @@ init -100 python in org.allbinary.logic.communication.http.request.session:
                 from org.allbinary.business.user.role.UserRole import UserRole
                 from org.allbinary.business.user.role.UserRoleB import UserRoleB
                 from org.allbinary.business.user.role.UserRoleData import UserRoleData
-                userRole: UserRole = self.session.getAttribute(str(UserRoleData.NAME))
+                userRole: UserRole = self.session.getAttribute(UserRoleData.NAME)
                 if userRole is not None:
                     return UserRoleB.getRole(userRole.getBasicUserRole().getRole())
                 else:
@@ -191,7 +193,7 @@ init -100 python in org.allbinary.logic.communication.http.request.session:
                 from org.allbinary.business.user.role.UserRoleData import UserRoleData
                 self.session.removeAttribute(WeblisketSessionData.AUTHENTICATED)
                 self.session.removeAttribute(WeblisketSessionData.TIMEOUT)
-                self.session.removeAttribute(str(UserRoleData.NAME))
+                self.session.removeAttribute(UserRoleData.NAME)
                 self.session.removeAttribute(UserData.USERNAME)
 
 

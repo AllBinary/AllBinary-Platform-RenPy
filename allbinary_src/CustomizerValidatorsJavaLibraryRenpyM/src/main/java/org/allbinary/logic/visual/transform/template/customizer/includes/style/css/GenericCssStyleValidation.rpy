@@ -21,6 +21,8 @@ init -100 python in org.allbinary.logic.visual.transform.template.customizer.inc
     def _jdefine_GenericCssStyleValidation():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
         from org.allbinary.logic.control.validate.Validation import Validation
@@ -86,7 +88,7 @@ init -100 python in org.allbinary.logic.visual.transform.template.customizer.inc
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
                         self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.IS_VALID)
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                        self.logUtil.putF("End: " + str(isValid), self, self.commonStrings.IS_VALID)
+                        self.logUtil.putF("End: " + java_str(isValid), self, self.commonStrings.IS_VALID)
                     return isValid
                 except Exception as e:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
@@ -125,7 +127,7 @@ init -100 python in org.allbinary.logic.visual.transform.template.customizer.inc
                 from org.allbinary.logic.visual.transform.template.customizer.bodies.BodyData import BodyData
                 from org.w3c.dom.Document import Document
                 from org.w3c.dom.Node import Node
-                node: Node = ModDomHelper.createNameValueNodes(document, BodyData.getInstance().NAME, StringUtil.getInstance().EMPTY_STRING)
+                node: Node = getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, BodyData.getInstance().NAME, StringUtil.getInstance().EMPTY_STRING)
                 return node
         # from java.util.HashMap import HashMap
         # from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper

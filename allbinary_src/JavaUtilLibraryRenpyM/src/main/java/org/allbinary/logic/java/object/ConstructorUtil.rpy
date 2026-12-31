@@ -20,6 +20,8 @@ init -100 python in org.allbinary.logic.java.anyType:
 
     def _jdefine_ConstructorUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
         class ConstructorUtil:
@@ -52,7 +54,7 @@ init -100 python in org.allbinary.logic.java.anyType:
                     classes: list[type] = constructor.getParameterTypes()
                     for index in range(0, len(classes)):
                         stringBuffer.append(commonSeps.SPACE)
-                        stringBuffer.append(classes[index].getName())
+                        stringBuffer.append(__import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(classes[index]))
                         stringBuffer.append(commonSeps.COLON)
                         stringBuffer.appendint(index)
                     stringBuffer.append(lineBreak)

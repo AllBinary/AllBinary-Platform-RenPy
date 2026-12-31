@@ -16,10 +16,11 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.logic.java.help:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_JavaHelpUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -52,7 +53,7 @@ init -100 python in org.allbinary.logic.java.help:
                 try:
                     helpSetURI: URI = File(filePath).toURI()
                     helpSetURL: URL = helpSetURI.toURL()
-                    return self.getHelpSet(helpSetURL)
+                    return (getattr(self, "getHelpSet_j1_2", self.getHelpSet) if type(self).__name__ == "JavaHelpUtil" else self.getHelpSet)(helpSetURL)
                 except Exception as e:
                     self.logUtil.put(self.commonStrings.EXCEPTION, JavaHelpUtil.getInstance(), "set", e)
                     return None
@@ -82,7 +83,7 @@ init -100 python in org.allbinary.logic.java.help:
                     helpBroker: HelpBroker = helpSet.createHelpBroker()
                     helpBroker.setLocation(self.point)
                     helpBroker.setSize(self.dimension)
-                    DisplayHelpFromSource(helpBroker).actionPerformed(self.contextSensitiveHelpActionEvent)
+                    CSH.DisplayHelpFromSource(helpBroker).actionPerformed(self.contextSensitiveHelpActionEvent)
                     self.logUtil.putF("CSH Action", JavaHelpUtil.getInstance(), "show")
                 except Exception as e:
                     self.logUtil.put(self.commonStrings.EXCEPTION, JavaHelpUtil.getInstance(), "show", e)
@@ -92,7 +93,7 @@ init -100 python in org.allbinary.logic.java.help:
             def main(args: list[str]) -> None:
                 try:
                     javaHelpUtil: JavaHelpUtil = JavaHelpUtil.getInstance()
-                    javaHelpUtil.show(javaHelpUtil.getHelpSet("G:/mnt/bc/mydev/working/automation/InputAutomationJavaApplication/AllBinaryInputAutomationHelp/AllBinaryInputAutomation.hs"))
+                    javaHelpUtil.show((getattr(javaHelpUtil, "getHelpSet_j1_1", javaHelpUtil.getHelpSet) if type(javaHelpUtil).__name__ == "JavaHelpUtil" else javaHelpUtil.getHelpSet)("G:/mnt/bc/mydev/working/automation/InputAutomationJavaApplication/AllBinaryInputAutomationHelp/AllBinaryInputAutomation.hs"))
                 except Exception as e:
                     pass
         # from java.awt.Point import Point
@@ -113,6 +114,9 @@ init -100 python in org.allbinary.logic.java.help:
             return JavaHelpUtil()
 
         lazy_static(JavaHelpUtil, "instance", _JavaHelpUtil_instance)
+        # java.lang classes the module uses (Cython resolves module names when it compiles)
+        jr_publish("org.allbinary.logic.java.help.JavaHelpUtil", locals())
+        from java.net.URI import URI
         return locals()
 
     jr_module("org.allbinary.logic.java.help.JavaHelpUtil", _jdefine_JavaHelpUtil)

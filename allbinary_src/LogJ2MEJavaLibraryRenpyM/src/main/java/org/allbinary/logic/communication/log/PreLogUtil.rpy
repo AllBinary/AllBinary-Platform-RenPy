@@ -21,6 +21,8 @@ init -100 python in org.allbinary.logic.communication.log:
     def _jdefine_PreLogUtil():
 
         from java.lang.System import System
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
         #ActualPlatform
@@ -44,10 +46,10 @@ init -100 python in org.allbinary.logic.communication.log:
                 from org.allbinary.string.CommonStrings import CommonStrings
                 className: str = CommonStrings.getInstance().EMPTY
                 if __import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(anyType)) is not None:
-                    className = str(__import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(anyType)))
+                    className = java_new_string(__import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(anyType)))
                 message: str = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
-                print(PreLogUtil.LOG_SUCCESS, end="")
-                print(message)
+                print((PreLogUtil.LOG_SUCCESS if PreLogUtil.LOG_SUCCESS is not None else "null"), end="")
+                print((message if message is not None else "null"))
 
 
             @staticmethod
@@ -60,8 +62,8 @@ init -100 python in org.allbinary.logic.communication.log:
             def putSE(specialMessage: str, className: str, functionName: str, exception: object) -> None:
                 from org.allbinary.logic.communication.log.LogFormatUtil import LogFormatUtil
                 message: str = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
-                print(PreLogUtil.LOG_SUCCESS, end="")
-                print(message)
+                print((PreLogUtil.LOG_SUCCESS if PreLogUtil.LOG_SUCCESS is not None else "null"), end="")
+                print((message if message is not None else "null"))
 
 
             @staticmethod

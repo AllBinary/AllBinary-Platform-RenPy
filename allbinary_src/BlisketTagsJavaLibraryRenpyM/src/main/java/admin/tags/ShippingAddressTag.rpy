@@ -23,6 +23,7 @@ init -100 python in admin.tags:
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from admin.tags.TableTag import TableTag
 
 
@@ -101,10 +102,10 @@ init -100 python in admin.tags:
                 try:
                     if java_predicate(self, "isEnabled"):
                         if self.getCommand() is not None:
-                            if self.getCommand().compareTo(ShippingAddressData.SELECT) == 0:
+                            if java_compare_to(self.getCommand(), ShippingAddressData.SELECT) == 0:
                                 self.set()
                                 return self.EVAL_BODY_INCLUDE
-                            elif self.getCommand().compareTo(ShippingAddressData.SETTOBILLINGADDRESS) == 0:
+                            elif java_compare_to(self.getCommand(), ShippingAddressData.SETTOBILLINGADDRESS) == 0:
                                 self.setToBillingAddress()
                             else:
                                 return java_super_call(super(), "doStartTag")

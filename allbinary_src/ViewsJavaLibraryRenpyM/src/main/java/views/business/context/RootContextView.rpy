@@ -21,6 +21,7 @@ init -100 python in views.business.context:
     def _jdefine_RootContextView():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.logic.visual.transform.template.TransformTemplateInterface import TransformTemplateInterface
         from views.business.context.modules.storefront.HttpStoreComponentView import HttpStoreComponentView
@@ -44,7 +45,7 @@ init -100 python in views.business.context:
                 super().__init__(transformInfoInterface)
                 __class__._init_fields(self)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("View Name: " + transformInfoInterface.getName(), self, "RootContextView()")
+                    self.logUtil.putF("View Name: " + (_js if (_js := transformInfoInterface.getName()) is not None else "null"), self, "RootContextView()")
 
 
             # throws Exception
@@ -55,7 +56,7 @@ init -100 python in views.business.context:
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
                 try:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                        self.logUtil.putF("View Name: " + self.getTransformInfoInterface().getName(), self, "view()")
+                        self.logUtil.putF("View Name: " + (_js if (_js := self.getTransformInfoInterface().getName()) is not None else "null"), self, "view()")
                     viewName: str = self.getName()
                     componentInterface: TransformInterface = TransformFactory.getInstance().getInstance(self.abeClientInformation, viewName, self.getTransformInfoInterface())
                     return componentInterface.view()
@@ -83,7 +84,7 @@ init -100 python in views.business.context:
                     transformInfoInterface: TransformInfo = componentsVector.get(0)
                     viewName: str = transformInfoInterface.getName()
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                        self.logUtil.putF("Root Template With View Name: " + viewName, self, "getName()")
+                        self.logUtil.putF("Root Template With View Name: " + (viewName if viewName is not None else "null"), self, "getName()")
                     if StringValidationUtil.getInstance().isEmpty(viewName):
                         raise Exception("Template View Not Set - No View Name")
                     return viewName

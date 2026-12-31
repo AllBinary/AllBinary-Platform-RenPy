@@ -20,6 +20,7 @@ init -100 python in org.allbinary.logic.communication.log:
 
     def _jdefine_PreLogUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         #ActualPlatform
@@ -40,12 +41,13 @@ init -100 python in org.allbinary.logic.communication.log:
             @staticmethod
             def putOE(specialMessage: str, anyType: object, functionName: str, exception: object) -> None:
                 from org.allbinary.logic.communication.log.LogFormatUtil import LogFormatUtil
+                from android.util.Log import Log
                 className: str = PreLogUtil.LABEL
                 actualClassName: str = __import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(anyType))
                 if actualClassName is not None:
                     className = actualClassName
                 message: str = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
-                android.util.Log.i(PreLogUtil.LABEL, message)
+                Log.i(PreLogUtil.LABEL, message)
 
 
             @staticmethod
@@ -57,10 +59,12 @@ init -100 python in org.allbinary.logic.communication.log:
             @staticmethod
             def putSE(specialMessage: str, className: str, functionName: str, exception: object) -> None:
                 from org.allbinary.logic.communication.log.LogFormatUtil import LogFormatUtil
+                from android.util.Log import Log
                 message: str = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
-                android.util.Log.i(className, message)
+                Log.i(className, message)
         # from org.allbinary.logic.NullUtil import NullUtil
         # from org.allbinary.logic.communication.log.LogFormatUtil import LogFormatUtil
+        # from android.util.Log import Log
         return locals()
 
     jr_module("org.allbinary.logic.communication.log.PreLogUtil", _jdefine_PreLogUtil)

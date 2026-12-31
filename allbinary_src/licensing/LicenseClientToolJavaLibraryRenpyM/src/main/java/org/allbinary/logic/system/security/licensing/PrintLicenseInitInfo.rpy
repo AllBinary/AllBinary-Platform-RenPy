@@ -21,6 +21,7 @@ init -100 python in org.allbinary.logic.system.security.licensing:
     def _jdefine_PrintLicenseInitInfo():
 
         from java.lang.System import System
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         import traceback
 
 
@@ -31,7 +32,7 @@ init -100 python in org.allbinary.logic.system.security.licensing:
             def __init__(self, options: list[str]) -> None:
                 from org.allbinary.business.init.LicenseInitInfoUtil import LicenseInitInfoUtil
                 from org.allbinary.globals.PATH_GLOBALS import PATH_GLOBALS
-                LicenseInitInfoUtil.getInstance().setFilePath(PrintLicenseInitInfo.PATH + PATH_GLOBALS.getInstance().INIT_PATH)
+                LicenseInitInfoUtil.getInstance().setFilePath((PrintLicenseInitInfo.PATH if PrintLicenseInitInfo.PATH is not None else "null") + (_js if (_js := PATH_GLOBALS.getInstance().INIT_PATH) is not None else "null"))
 
 
             # throws Exception
@@ -43,7 +44,7 @@ init -100 python in org.allbinary.logic.system.security.licensing:
                 if FileFactory.getInstance().isFile(licenseInitInfoUtil.getFilePath()):
                     return licenseInitInfoUtil.read()
                 else:
-                    print("No Licence File at: " + str(licenseInitInfoUtil.getFilePath()))
+                    print("No Licence File at: " + (_js if (_js := licenseInitInfoUtil.getFilePath()) is not None else "null"))
                     return LicenseInitInfo()
 
 
@@ -52,13 +53,13 @@ init -100 python in org.allbinary.logic.system.security.licensing:
                 from org.allbinary.util.BasicArrayList import BasicArrayList
                 try:
                     licenseInitInfo: LicenseInitInfo = self.getLicenseInitInfo()
-                    print("License ID: " + str(licenseInitInfo.getLicenseId()))
+                    print("License ID: " + (_js if (_js := licenseInitInfo.getLicenseId()) is not None else "null"))
                     list_: BasicArrayList = licenseInitInfo.getServerList()
                     size: int = list_.size()
                     for index in range(0, size):
-                        print("Lic Serv: " + str(list_.get(index)))
+                        print("Lic Serv: " + java_str(list_.get(index)))
                 except Exception as e:
-                    print("Error: " + str(e), end="")
+                    print("Error: " + java_str(e), end="")
                     traceback.print_exception(e)
 
 

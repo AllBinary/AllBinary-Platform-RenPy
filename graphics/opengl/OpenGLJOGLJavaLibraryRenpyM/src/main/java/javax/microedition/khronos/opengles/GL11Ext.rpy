@@ -9,6 +9,7 @@ init -100 python in javax.microedition.khronos.opengles:
     def _jdefine_GL11Ext():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from javax.microedition.khronos.opengles.GL import GL
 
 
@@ -50,6 +51,7 @@ init -100 python in javax.microedition.khronos.opengles:
 
 
             def glDrawTexfvOES_j1(self, coords: FloatBuffer) -> None:
+                from java.nio.FloatBuffer import FloatBuffer
                 raise NotImplementedError()
 
             def glDrawTexfvOES(self, *args):
@@ -67,6 +69,7 @@ init -100 python in javax.microedition.khronos.opengles:
 
 
             def glDrawTexivOES_j1(self, coords: IntBuffer) -> None:
+                from java.nio.IntBuffer import IntBuffer
                 raise NotImplementedError()
 
             def glDrawTexivOES(self, *args):
@@ -84,6 +87,7 @@ init -100 python in javax.microedition.khronos.opengles:
 
 
             def glDrawTexsvOES_j1(self, coords: ShortBuffer) -> None:
+                from java.nio.ShortBuffer import ShortBuffer
                 raise NotImplementedError()
 
             def glDrawTexsvOES(self, *args):
@@ -101,6 +105,7 @@ init -100 python in javax.microedition.khronos.opengles:
 
 
             def glDrawTexxvOES_j1(self, coords: IntBuffer) -> None:
+                from java.nio.IntBuffer import IntBuffer
                 raise NotImplementedError()
 
             def glDrawTexxvOES(self, *args):
@@ -123,6 +128,7 @@ init -100 python in javax.microedition.khronos.opengles:
 
             # Java overloaded method with the same parameter count: Python keeps the last definition
             def glMatrixIndexPointerOES_j4_1(self, size: int, type_: int, stride: int, pointer: Buffer) -> None:
+                from java.nio.Buffer import Buffer
                 raise NotImplementedError()
 
 
@@ -142,6 +148,7 @@ init -100 python in javax.microedition.khronos.opengles:
 
             # Java overloaded method with the same parameter count: Python keeps the last definition
             def glWeightPointerOES_j4_1(self, size: int, type_: int, stride: int, pointer: Buffer) -> None:
+                from java.nio.Buffer import Buffer
                 raise NotImplementedError()
 
 

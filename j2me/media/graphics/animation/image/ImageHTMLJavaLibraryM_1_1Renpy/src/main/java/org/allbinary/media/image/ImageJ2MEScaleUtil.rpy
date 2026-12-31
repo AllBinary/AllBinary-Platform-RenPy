@@ -21,6 +21,7 @@ init -100 python in org.allbinary.media.image:
     def _jdefine_ImageJ2MEScaleUtil():
 
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -46,7 +47,7 @@ init -100 python in org.allbinary.media.image:
                 from javax.microedition.lcdui.Image import Image
                 scaledImages: list[Image] = [None] * (len(images))
                 index = len(images)
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     scaledImages[index] = self.scale(images[index], width, height)
                 return scaledImages
 
@@ -58,7 +59,8 @@ init -100 python in org.allbinary.media.image:
                 from org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
                 from playn.core.CanvasImage import CanvasImage
                 from playn.core.CanvasSurface import CanvasSurface
-                originalPlayNImage: Image = None
+                from playn.core.CoreImage import CoreImage
+                originalPlayNImage: CoreImage = None
                 if java_predicate(image, "isMutable"):
                     originalHTMLImage: PlaynMutableImage = image
                     originalPlayNImage = originalHTMLImage.getImage()
@@ -77,6 +79,7 @@ init -100 python in org.allbinary.media.image:
         # from org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
         # from playn.core.CanvasImage import CanvasImage
         # from playn.core.CanvasSurface import CanvasSurface
+        # from playn.core.CoreImage import CoreImage
 
 
         def _ImageJ2MEScaleUtil_instance() -> object:

@@ -9,6 +9,8 @@ init -100 python in org.allbinary.graphics.opengles:
     def _jdefine_OpenGLUtil():
 
         from java.lang.JavaMonitor import java_monitor, java_wait
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         import threading
         from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -56,7 +58,7 @@ init -100 python in org.allbinary.graphics.opengles:
                 try:
                     if not (self.created):
                         self.created = True
-                        PreLogUtil.put(str(CommonLabels.getInstance().START_LABEL) + str(OpenGLCapabilities.getInstance()), self, self.renderStrings.ON_SURFACE_CREATED)
+                        PreLogUtil.put((_js if (_js := CommonLabels.getInstance().START_LABEL) is not None else "null") + (_js if (_js := str(OpenGLCapabilities.getInstance())) is not None else "null"), self, self.renderStrings.ON_SURFACE_CREATED)
                 except Exception as e:
                     self.logUtil.put(self.commonStrings.EXCEPTION, self, self.renderStrings.ON_SURFACE_CREATED, e)
 
@@ -99,7 +101,7 @@ init -100 python in org.allbinary.graphics.opengles:
             def addImage(self, image: Image) -> Image:
                 from javax.microedition.lcdui.Image import Image
                 encapsulateImage: Image = self.preResourceImageUtil.encapsulate(image)
-                if encapsulateImage != image:
+                if encapsulateImage is not image:
                     with java_monitor(self.anyType):
                         self.list_.add(encapsulateImage)
                     return encapsulateImage

@@ -21,6 +21,9 @@ init -100 python in org.allbinary:
     def _jdefine_TsUtil():
 
         from java.lang.JavaMonitor import java_monitor, java_wait
+        from java.lang.JavaBoxes import Float
+        from java.lang.JavaBoxes import Double
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -34,7 +37,7 @@ init -100 python in org.allbinary:
                 return TsUtil.instance
 
 
-            def longBitsToDouble(self, bits: int) -> float:
+            def longBitsToDouble(self, bits: long) -> float:
                 return Double.longBitsToDouble(bits)
 
 
@@ -47,13 +50,13 @@ init -100 python in org.allbinary:
 
 
             # throws InterruptedException
-            def waitFor(self, any: object, timeoutMillis: int) -> None:
+            def waitFor(self, any: object, timeoutMillis: long) -> None:
                 anyType: object = any
                 java_wait(anyType, timeoutMillis)
 
 
             def compareTo(self, a: str, b: str) -> int:
-                return ((a > b) - (a < b))
+                return java_compare_to(a, b)
 
 
         def _TsUtil_instance() -> object:

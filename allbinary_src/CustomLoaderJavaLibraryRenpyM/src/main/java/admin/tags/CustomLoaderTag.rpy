@@ -21,6 +21,7 @@ init -100 python in admin.tags:
     def _jdefine_CustomLoaderTag():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from tags.CustomTagSupport import CustomTagSupport
 
 
@@ -87,7 +88,7 @@ init -100 python in admin.tags:
                         self.logUtil.putF(self.commonStrings.START, self, self.tagStrings.DO_START_TAG)
                     if self.command is not None:
                         self.propertiesHashMap = StdUtil.getInstance().createHashMap()
-                        if ((self.command > GLOBALS2.SET) - (self.command < GLOBALS2.SET)) == 0:
+                        if java_compare_to(self.command, GLOBALS2.SET) == 0:
                             self.setCustomLoaderWebappPath()
                     return self.SKIP_BODY
                 except LicensingException as e:

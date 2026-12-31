@@ -20,6 +20,8 @@ init -100 python in org.allbinary.data.tree.dom:
 
     def _jdefine_DomNodeHelper():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
         class DomNodeHelper:
@@ -75,11 +77,13 @@ init -100 python in org.allbinary.data.tree.dom:
                 from org.w3c.dom.NodeList import NodeList
                 stringBuffer: StringMaker = StringMaker()
                 nodeList: NodeList = node.getChildNodes()
-                for index in range(0, nodeList.getLength()):
+                index = 0
+                while index < nodeList.getLength():
                     nodeTextNode: Node = nodeList.item(index)
                     if nodeTextNode.getNodeType() == Node.TEXT_NODE:
                         if nodeTextNode is not None:
                             stringBuffer.append(nodeTextNode.getNodeValue())
+                    index += 1
                 return str(stringBuffer)
         # from org.allbinary.logic.string.StringMaker import StringMaker
         # from org.allbinary.logic.string.StringUtil import StringUtil

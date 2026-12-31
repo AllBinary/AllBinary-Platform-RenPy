@@ -21,6 +21,7 @@ init -100 python in org.allbinary.graphics.form:
     def _jdefine_HorizontalFormProcessor():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.canvas.Processor import Processor
 
 
@@ -43,7 +44,7 @@ init -100 python in org.allbinary.graphics.form:
             # throws Exception
             def process(self) -> None:
                 self.scrollCurrentSelectionForm.processHorizontalForm()
-                self.scrollCurrentSelectionForm.processor = Processor.getInstance()
+                setattr(self.scrollCurrentSelectionForm, "processor", Processor.getInstance())
         return locals()
 
     jr_module("org.allbinary.graphics.form.HorizontalFormProcessor", _jdefine_HorizontalFormProcessor)

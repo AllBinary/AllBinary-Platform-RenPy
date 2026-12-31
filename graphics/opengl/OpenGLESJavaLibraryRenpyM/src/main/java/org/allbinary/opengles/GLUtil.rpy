@@ -23,6 +23,7 @@ init -100 python in org.allbinary.opengles:
         import math
         from java.lang.JavaRuntimeStatic import java_predicate
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -30,6 +31,7 @@ init -100 python in org.allbinary.opengles:
             instance: GLUtil = None
 
             def _init_fields(self) -> None:
+                from java.nio.ByteBuffer import ByteBuffer
                 self.BYTES_PER_FLOAT: int = 4
                 self.NULL_FLOAT_BUFFER: FloatBuffer = ByteBuffer.allocateDirect(0).asFloatBuffer()
 
@@ -43,7 +45,10 @@ init -100 python in org.allbinary.opengles:
 
 
             def makeFloatBuffer3(self, p_a: float, p_b: float, p_c: float) -> FloatBuffer:
-                b: ByteBuffer = ByteBuffer.allocateDirect(3 * self.BYTES_PER_FLOAT)
+                from java.nio.ByteBuffer import ByteBuffer
+                from java.nio.ByteOrder import ByteOrder
+                from java.nio.FloatBuffer import FloatBuffer
+                b: ByteBuffer = ByteBuffer.allocateDirect((_jw if (_jw := 3 * self.BYTES_PER_FLOAT) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 b.order(ByteOrder.nativeOrder())
                 buffer: FloatBuffer = b.asFloatBuffer()
                 buffer.put(p_a)
@@ -54,7 +59,10 @@ init -100 python in org.allbinary.opengles:
 
 
             def makeFloatBuffer4(self, p_a: float, p_b: float, p_c: float, p_d: float) -> FloatBuffer:
-                b: ByteBuffer = ByteBuffer.allocateDirect(4 * self.BYTES_PER_FLOAT)
+                from java.nio.ByteBuffer import ByteBuffer
+                from java.nio.ByteOrder import ByteOrder
+                from java.nio.FloatBuffer import FloatBuffer
+                b: ByteBuffer = ByteBuffer.allocateDirect((_jw if (_jw := 4 * self.BYTES_PER_FLOAT) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 b.order(ByteOrder.nativeOrder())
                 buffer: FloatBuffer = b.asFloatBuffer()
                 buffer.put(p_a)
@@ -66,6 +74,9 @@ init -100 python in org.allbinary.opengles:
 
 
             def makeFloatBuffer(self, byteBuffer: ByteBuffer) -> FloatBuffer:
+                from java.nio.ByteBuffer import ByteBuffer
+                from java.nio.ByteOrder import ByteOrder
+                from java.nio.FloatBuffer import FloatBuffer
                 b: ByteBuffer = ByteBuffer.allocateDirect(byteBuffer.limit() * self.BYTES_PER_FLOAT)
                 b.order(ByteOrder.nativeOrder())
                 buffer: FloatBuffer = b.asFloatBuffer()
@@ -80,6 +91,7 @@ init -100 python in org.allbinary.opengles:
 
 
             def position(self, buffer: Buffer, newPosition: int) -> Buffer:
+                from java.nio.Buffer import Buffer
                 return buffer.position(newPosition)
 
 

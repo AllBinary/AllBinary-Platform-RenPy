@@ -20,6 +20,8 @@ init -100 python in admin.taghelpers:
 
     def _jdefine_AuthenticationHelperUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -53,9 +55,9 @@ init -100 python in admin.taghelpers:
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
-                    self.logUtil.putF(str(CommonLabels.getInstance().START) + filePath, self, "isAuthorized()")
+                    self.logUtil.putF((_js if (_js := CommonLabels.getInstance().START) is not None else "null") + (filePath if filePath is not None else "null"), self, "isAuthorized()")
                 endIndex: int = HttpRequestUtil.getInstance().getLastSeparatorIndex(filePath)
-                fullPath: AbPath = AbPath(str(URLGLOBALS.getWebappPath()) + filePath[0:endIndex], StringUtil.getInstance().EMPTY_STRING)
+                fullPath: AbPath = AbPath((_js if (_js := URLGLOBALS.getWebappPath()) is not None else "null") + (_js if (_js := java_substring(filePath, 0, endIndex)) is not None else "null"), StringUtil.getInstance().EMPTY_STRING)
                 downloadFilePermissions: HttpFilePermissions = HttpFilePermissions(fullPath)
                 userRoles: BasicArrayList = downloadFilePermissions.getUserRoles()
                 userRole: UserRole = authenticationHelper.getRole()
@@ -66,7 +68,7 @@ init -100 python in admin.taghelpers:
                     return True
                 else:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                        self.logUtil.putF("Not Authorized: " + str(basicUserRole), self, "isAuthorized()")
+                        self.logUtil.putF("Not Authorized: " + (_js if (_js := str(basicUserRole)) is not None else "null"), self, "isAuthorized()")
                     return False
         # from org.allbinary.util.BasicArrayList import BasicArrayList
         # from org.allbinary.util.BasicArrayListD import BasicArrayListD

@@ -23,6 +23,7 @@ init -100 python in admin.tags:
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from admin.tags.TableTag import TableTag
 
 
@@ -75,7 +76,7 @@ init -100 python in admin.tags:
                 except LicensingException as e:
                     raise e
                 except Exception as e:
-                    error: str = "Failed to set Order status to: " + self.status
+                    error: str = "Failed to set Order status to: " + (self.status if self.status is not None else "null")
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
                         self.logUtil.put(self.commonStrings.EXCEPTION, self, "setOrderStatus()", e)
                     return error
@@ -90,7 +91,7 @@ init -100 python in admin.tags:
                     if java_predicate(self, "isEnabled"):
                         if self.getCommand() is not None:
                             self.getPropertiesHashMap().put(OrderHistoryData.STATUS, self.status)
-                            if self.getCommand().compareTo(OrderHistoryData.SETSTATUS) == 0:
+                            if java_compare_to(self.getCommand(), OrderHistoryData.SETSTATUS) == 0:
                                 self.pageContext.getOut().print_(self.setOrderStatus())
                             else:
                                 return java_super_call(super(), "doStartTag")

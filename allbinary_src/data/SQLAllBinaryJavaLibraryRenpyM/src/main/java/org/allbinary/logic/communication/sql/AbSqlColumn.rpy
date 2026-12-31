@@ -21,6 +21,8 @@ init -100 python in org.allbinary.logic.communication.sql:
     def _jdefine_AbSqlColumn():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from org.allbinary.logic.communication.sql.AbSqlTable import AbSqlTable
 
 
@@ -84,7 +86,7 @@ init -100 python in org.allbinary.logic.communication.sql:
                     return largestAsString
                 except Exception as e:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                        self.logUtil.put(str(self.FAILED_SQL_STATEMENT) + sqlStatement, self, self.METHOD_GET_LARGETS_INTEGER_IN_COLUMN, e)
+                        self.logUtil.put((self.FAILED_SQL_STATEMENT if self.FAILED_SQL_STATEMENT is not None else "null") + (sqlStatement if sqlStatement is not None else "null"), self, self.METHOD_GET_LARGETS_INTEGER_IN_COLUMN, e)
                     return self.INVALID_RESULT
 
 
@@ -116,7 +118,7 @@ init -100 python in org.allbinary.logic.communication.sql:
                     return column
                 except Exception as e:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                        self.logUtil.put(str(self.FAILED_SQL_STATEMENT) + sqlStatement, self, self.METHOD_GET_COLUMN, e)
+                        self.logUtil.put((self.FAILED_SQL_STATEMENT if self.FAILED_SQL_STATEMENT is not None else "null") + (sqlStatement if sqlStatement is not None else "null"), self, self.METHOD_GET_COLUMN, e)
                     return column
 
 
@@ -155,7 +157,7 @@ init -100 python in org.allbinary.logic.communication.sql:
                     return column
                 except Exception as e:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                        self.logUtil.put(str(self.FAILED_SQL_STATEMENT) + sqlStatement, self, self.METHOD_GET_COLUMN_WHERE, e)
+                        self.logUtil.put((self.FAILED_SQL_STATEMENT if self.FAILED_SQL_STATEMENT is not None else "null") + (sqlStatement if sqlStatement is not None else "null"), self, self.METHOD_GET_COLUMN_WHERE, e)
                     return column
         # from java.sql.ResultSet import ResultSet
         # from org.allbinary.util.BasicArrayList import BasicArrayList

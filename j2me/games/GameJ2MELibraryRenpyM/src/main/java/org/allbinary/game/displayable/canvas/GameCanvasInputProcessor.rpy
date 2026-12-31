@@ -21,6 +21,8 @@ init -100 python in org.allbinary.game.displayable.canvas:
     def _jdefine_GameCanvasInputProcessor():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from org.allbinary.game.input.InputProcessor import InputProcessor
 
 
@@ -71,7 +73,7 @@ init -100 python in org.allbinary.game.displayable.canvas:
                 from org.allbinary.logic.string.StringMaker import StringMaker
                 try:
                     gameKey: GameKey = self.inputToGameKeyMapping.getInstanceForCanvas(self.allBinaryGameCanvas, keyCode)
-                    if gameKey != self.NONE:
+                    if gameKey is not self.NONE:
                         gameKeyEvent: GameKeyEvent = self.gameKeyEventFactory.getInstanceForInput(self.allBinaryGameCanvas, gameKey)
                         self.downGameKeyEventHandler.fireEvent(gameKeyEvent)
                         self.downGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent)
@@ -97,7 +99,7 @@ init -100 python in org.allbinary.game.displayable.canvas:
                 from org.allbinary.logic.string.StringMaker import StringMaker
                 try:
                     gameKey: GameKey = self.inputToGameKeyMapping.getInstanceForCanvas(canvas, keyCode)
-                    if gameKey != self.NONE:
+                    if gameKey is not self.NONE:
                         gameKeyEventSourceInterface: GameKeyEventSourceInterface = canvas
                         gameKeyEvent: GameKeyEvent = self.gameKeyEventFactory.getInstanceForInput(gameKeyEventSourceInterface, gameKey)
                         self.upGameKeyEventHandler.fireEvent(gameKeyEvent)

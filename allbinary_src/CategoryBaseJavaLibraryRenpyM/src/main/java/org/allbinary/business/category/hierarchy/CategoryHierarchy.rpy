@@ -20,6 +20,9 @@ init -100 python in org.allbinary.business.category.hierarchy:
 
     def _jdefine_CategoryHierarchy():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
         from org.allbinary.business.category.hierarchy.CategoryHierarchyInterface import CategoryHierarchyInterface
 
 
@@ -66,7 +69,7 @@ init -100 python in org.allbinary.business.category.hierarchy:
                 from org.allbinary.logic.string.StringUtil import StringUtil
                 __class__._init_fields(self)
                 levelString: str = StringUtil.getInstance().getNonNull(categoryPropertiesHashMap.get(CategoryData.getInstance().LEVEL))
-                self.level = int(str(levelString))
+                self.level = int(int(levelString))
                 self.setRoot(rootCategoryInterface)
                 self.setParent(parentCategoryInterface)
 
@@ -76,7 +79,7 @@ init -100 python in org.allbinary.business.category.hierarchy:
 
 
             def getLevelString(self) -> str:
-                return str(self.level)
+                return java_str(self.level)
 
 
             def setLevel(self, level: int) -> None:

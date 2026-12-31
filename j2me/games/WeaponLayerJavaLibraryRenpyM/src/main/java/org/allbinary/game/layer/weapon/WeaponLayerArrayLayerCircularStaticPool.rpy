@@ -20,6 +20,7 @@ init -100 python in org.allbinary.game.layer.weapon:
 
     def _jdefine_WeaponLayerArrayLayerCircularStaticPool():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -30,7 +31,7 @@ init -100 python in org.allbinary.game.layer.weapon:
                 from org.allbinary.util.CircularIndexUtil import CircularIndexUtil
                 self.MAX: int = 5
                 self.circularIndexUtil: CircularIndexUtil = CircularIndexUtil.createInstance(self.MAX)
-                self.WEAPONLAYER_ARRAY: list[list[WeaponLayer]] = [None] * (self.MAX * 2)
+                self.WEAPONLAYER_ARRAY: list[list[WeaponLayer]] = [None] * (((((self.MAX * 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 self.TWO_WEAPONLAYER_ARRAY: list[list[WeaponLayer]] = [None] * (self.MAX)
                 self.THREE_WEAPONLAYER_ARRAY: list[list[WeaponLayer]] = [None] * (self.MAX)
 

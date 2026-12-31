@@ -20,6 +20,7 @@ init -100 python in org.allbinary.game.part:
 
     def _jdefine_CountedLayerInterfaceFactoryPart():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
@@ -72,7 +73,7 @@ init -100 python in org.allbinary.game.part:
                 from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
                 from org.allbinary.util.ABHashtable import ABHashtable
                 if self.total > 0:
-                    self.setTotal(self.total - 1)
+                    self.setTotal((_jw if (_jw := self.total - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                     return self.getCountedPickedUpLayerInterfaceFactory().getNextInstance(hashtable, x, y, z)
                 else:
                     raise Exception("No more left. Could use a listener to automatically remove")

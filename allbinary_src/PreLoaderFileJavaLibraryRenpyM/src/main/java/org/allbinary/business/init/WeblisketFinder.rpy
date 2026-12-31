@@ -21,6 +21,9 @@ init -100 python in org.allbinary.business.init:
     def _jdefine_WeblisketFinder():
 
         from java.lang.System import System
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -53,7 +56,7 @@ init -100 python in org.allbinary.business.init:
                 from org.allbinary.util.BasicArrayList import BasicArrayList
                 try:
                     self.logUtil.putF(self.commonStrings.START, self, "findAll")
-                    return self.subDirectory.search(WeblisketFinder.KEY, AbFile.createAbFile(path))
+                    return (getattr(self.subDirectory, "search_j2_2", self.subDirectory.search) if type(self.subDirectory).__name__ == "SubDirectory" else self.subDirectory.search)(WeblisketFinder.KEY, AbFile.createAbFile(path))
                 except Exception as e:
                     self.logUtil.put(self.commonStrings.EXCEPTION, self, "findAll", e)
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR):
@@ -70,7 +73,7 @@ init -100 python in org.allbinary.business.init:
                     end: int = filePath.find(WeblisketFinder.KEY)
                     if end < 0:
                         return None
-                    return filePath[0:end]
+                    return java_substring(filePath, 0, end)
                 except Exception as e:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR):
                         self.logUtil.put(self.commonStrings.EXCEPTION, self, "getInstallationPath", e)
@@ -84,7 +87,7 @@ init -100 python in org.allbinary.business.init:
                 from org.allbinary.util.BasicArrayList import BasicArrayList
                 stringUtil: StringUtil = StringUtil.getInstance()
                 vector: BasicArrayList = WeblisketFinder.getInstance().findAll(stringUtil.EMPTY_STRING)
-                print(vector.size())
+                print(str(vector.size()))
         # from org.allbinary.logic.communication.log.LogUtil import LogUtil
         # from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         # from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes

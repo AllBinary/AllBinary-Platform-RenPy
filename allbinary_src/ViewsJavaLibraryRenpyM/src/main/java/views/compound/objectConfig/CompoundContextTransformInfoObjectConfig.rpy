@@ -21,6 +21,8 @@ init -100 python in views.compound.objectConfig:
     def _jdefine_CompoundContextTransformInfoObjectConfig():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from org.allbinary.logic.visual.transform.info.objectConfig.GenericStoreTransformInfoObjectConfig import GenericStoreTransformInfoObjectConfig
 
 
@@ -122,7 +124,7 @@ init -100 python in views.compound.objectConfig:
                     replace: Replace = Replace(templateKey, templateValue)
                     rootView = replace.all(rootView)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("End: Result of a compound view: " + rootView, self, "get()")
+                    self.logUtil.putF("End: Result of a compound view: " + (rootView if rootView is not None else "null"), self, "get()")
                 return rootView
 
 
@@ -132,10 +134,10 @@ init -100 python in views.compound.objectConfig:
                 from java.io.InputStream import InputStream
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-                completeTemplateViewBytes: list[int] = self.get().getBytes()
+                completeTemplateViewBytes: list[int] = java_get_bytes(self.get())
                 bais: ByteArrayInputStream = ByteArrayInputStream(completeTemplateViewBytes)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("Template: " + bytes(completeTemplateViewBytes).decode(), self, "createInputStream()")
+                    self.logUtil.putF("Template: " + (_js if (_js := java_new_string(completeTemplateViewBytes)) is not None else "null"), self, "createInputStream()")
                 return bais
         # from java.io.ByteArrayInputStream import ByteArrayInputStream
         # from java.io.InputStream import InputStream

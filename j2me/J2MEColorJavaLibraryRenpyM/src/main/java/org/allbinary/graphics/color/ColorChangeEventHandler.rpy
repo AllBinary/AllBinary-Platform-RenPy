@@ -20,7 +20,9 @@ init -100 python in org.allbinary.graphics.color:
 
     def _jdefine_ColorChangeEventHandler():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         import threading
         from java.lang.JavaRuntimeStatic import lazy_static
         from org.allbinary.logic.util.event.handler.BasicEventHandler import BasicEventHandler
@@ -28,6 +30,7 @@ init -100 python in org.allbinary.graphics.color:
 
         @java_inherited_overloads
         class ColorChangeEventHandler(BasicEventHandler):
+            CLASS_LOCK_OBJECT: object = None
             eventHandler: ColorChangeEventHandler = None
             _lock = threading.RLock()
 
@@ -38,13 +41,14 @@ init -100 python in org.allbinary.graphics.color:
 
             @staticmethod
             def getInstance() -> ColorChangeEventHandler:
-                with ColorChangeEventHandler._lock:
-                    return ColorChangeEventHandler._getInstance_unlocked()
+                with java_monitor(ColorChangeEventHandler.CLASS_LOCK_OBJECT):
+                    return ColorChangeEventHandler.eventHandler
 
-            @staticmethod
-            def _getInstance_unlocked() -> ColorChangeEventHandler:
-                return ColorChangeEventHandler.eventHandler
 
+        def _ColorChangeEventHandler_CLASS_LOCK_OBJECT() -> object:
+            return object()
+
+        lazy_static(ColorChangeEventHandler, "CLASS_LOCK_OBJECT", _ColorChangeEventHandler_CLASS_LOCK_OBJECT)
 
         def _ColorChangeEventHandler_eventHandler() -> object:
             return ColorChangeEventHandler()

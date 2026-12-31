@@ -21,6 +21,7 @@ init -100 python in org.allbinary.logic.math:
     def _jdefine_PrimitiveLongUtil():
 
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         class PrimitiveLongUtil:
@@ -42,7 +43,7 @@ init -100 python in org.allbinary.logic.math:
                 from org.allbinary.logic.communication.log.LogUtil import LogUtil
                 from org.allbinary.string.CommonStrings import CommonStrings
                 primitiveLongUtil: PrimitiveLongUtil = PrimitiveLongUtil(powerOfTen, NullUtil.getInstance().NULL_OBJECT)
-                if powerOfTen % 10 != 0:
+                if (powerOfTen % 10 if powerOfTen >= 0 else -(-powerOfTen % 10)) != 0:
                     logUtil: LogUtil = LogUtil.getInstance()
                     commonStrings: CommonStrings = CommonStrings.getInstance()
                     logUtil.put(commonStrings.EXCEPTION, primitiveLongUtil, commonStrings.CONSTRUCTOR, Exception("Max must be power of 10"))
@@ -54,7 +55,7 @@ init -100 python in org.allbinary.logic.math:
                 __class__._init_fields(self)
                 self.maxDigits = MathUtil.getInstance().getTotalDigits(powerOfTen)
                 self.powerOfTen = powerOfTen
-                self.maxValue = (powerOfTen * 10) - 1
+                self.maxValue = (_jw if (_jw := (powerOfTen * 10) - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 self.charArray = ['\0'] * (self.maxDigits)
 
 
@@ -69,14 +70,14 @@ init -100 python in org.allbinary.logic.math:
                 div: int = self.powerOfTen
                 lastValue: int = 0
                 while div >= 1:
-                    digit: int = int((value - lastValue) / div)
+                    digit: int = java_idiv(((_jw if (_jw := value - lastValue) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)), div)
                     if digit >= 0 and digit < 10:
                         if digit == 0 and index == 0:
                             pass
                         else:
-                            self.charArray[((index := index + 1) - 1)] = self.primitiveLongSingleton.NUMBER_CHAR_ARRAY[digit]
-                        lastValue += digit * div
-                    div = int(div / 10)
+                            self.charArray[((index := index + 1) - 1 if index < 1073741823 else ((index := index + 1) - 1 if index != 2147483647 else (index := -2147483648) + 4294967295))] = self.primitiveLongSingleton.NUMBER_CHAR_ARRAY[digit]
+                        lastValue = (_jw if (_jw := lastValue + digit * div) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                    div = java_idiv(div, 10)
                 self.setCurrentTotalDigits(index)
                 return self.charArray
 

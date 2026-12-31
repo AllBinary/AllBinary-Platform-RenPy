@@ -21,6 +21,8 @@ init -100 python in org.allbinary.game.layer.resources:
     def _jdefine_GameGraphicsResourceUtil():
 
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -39,7 +41,7 @@ init -100 python in org.allbinary.game.layer.resources:
             @staticmethod
             def getInstance() -> GameGraphicsResourceUtil:
                 from org.allbinary.logic.NullUtil import NullUtil
-                if GameGraphicsResourceUtil.instance == NullUtil.getInstance().NULL_OBJECT:
+                if GameGraphicsResourceUtil.instance is NullUtil.getInstance().NULL_OBJECT:
                     GameGraphicsResourceUtil.instance = GameGraphicsResourceUtil()
                 return GameGraphicsResourceUtil.instance
 
@@ -88,11 +90,11 @@ init -100 python in org.allbinary.game.layer.resources:
                 if features.isFeature(graphicsFeatureFactory.VECTOR_GRAPHICS):
                     pass
                 elif features.isFeature(graphicsFeatureFactory.IMAGE_GRAPHICS):
-                    if graphicsFeature == graphicsFeatureFactory.IMAGE_TO_ARRAY_GRAPHICS or graphicsFeature == graphicsFeatureFactory.IMAGE_ROTATION_ON_THE_FLY:
+                    if graphicsFeature is graphicsFeatureFactory.IMAGE_TO_ARRAY_GRAPHICS or graphicsFeature is graphicsFeatureFactory.IMAGE_ROTATION_ON_THE_FLY:
                         pass
-                    elif graphicsFeature == graphicsFeatureFactory.SPRITE_FULL_GRAPHICS:
+                    elif graphicsFeature is graphicsFeatureFactory.SPRITE_FULL_GRAPHICS:
                         stringBuffer.append(self.SPRITE)
-                    elif graphicsFeature == graphicsFeatureFactory.SPRITE_QUARTER_ROTATION_GRAPHICS:
+                    elif graphicsFeature is graphicsFeatureFactory.SPRITE_QUARTER_ROTATION_GRAPHICS:
                         stringBuffer.append(self.QUARTER)
                         stringBuffer.append(self.SPRITE)
                     else:

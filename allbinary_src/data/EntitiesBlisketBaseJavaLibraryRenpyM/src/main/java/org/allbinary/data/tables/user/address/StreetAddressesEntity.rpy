@@ -22,9 +22,10 @@ init -100 python in org.allbinary.data.tables.user.address:
 
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         import datetime
         from java.util.Calendar import Calendar
-        from java.util.Date import Date
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
         from org.allbinary.data.tables.user.address.StreetAddressesEntityInterface import StreetAddressesEntityInterface
@@ -106,8 +107,8 @@ init -100 python in org.allbinary.data.tables.user.address:
                     values.add(address.getState())
                     values.add(address.getCode())
                     values.add(address.getCountry())
-                    calendar: datetime.datetime = Calendar.getInstance()
-                    time: str = str(str(int(calendar.getTimeInMillis())))
+                    calendar: Calendar = Calendar.getInstance()
+                    time: str = java_new_string(str(int(calendar.getTimeInMillis())))
                     values.add(time)
                     java_super_call(super(), "insert", values)
                     self.setDefault(self.getLastId())

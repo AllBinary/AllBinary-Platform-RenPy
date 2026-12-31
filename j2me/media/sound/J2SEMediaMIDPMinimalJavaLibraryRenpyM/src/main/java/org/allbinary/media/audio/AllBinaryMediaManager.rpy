@@ -20,11 +20,16 @@ init -100 python in org.allbinary.media.audio:
 
     def _jdefine_AllBinaryMediaManager():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
         import threading
+        from java.lang.JavaRuntimeStatic import lazy_static
 
 
         #J2SEMediaMIDPMinimalJavaLibrary
         class AllBinaryMediaManager:
+            CLASS_LOCK_OBJECT: SynchObject = None
             THIS: str = "AllBinaryMediaManagerPC"
             CREATE_PLAYER: str = "createPlayer"
             _lock = threading.RLock()
@@ -92,7 +97,7 @@ init -100 python in org.allbinary.media.audio:
                 from org.allbinary.logic.NullUtil import NullUtil
                 from org.allbinary.logic.communication.log.LogUtil import LogUtil
                 from org.allbinary.string.CommonStrings import CommonStrings
-                if resource.startswith(Manager.TONE_DEVICE_LOCATOR):
+                if resource is not None and Manager.TONE_DEVICE_LOCATOR is not None and resource.startswith(Manager.TONE_DEVICE_LOCATOR):
                     return AllBinaryMediaManager.createPlayerFromInputStream(ByteArrayInputStream(NullUtil.getInstance().NULL_BYTE_ARRAY), AudioContentTypeDataFactory.getInstance().MIME_AUDIO_TONE.getName())
                 elif Features.getInstance().isFeature(GameFeatureFactory.getInstance().SOUND):
                     try:
@@ -120,13 +125,9 @@ init -100 python in org.allbinary.media.audio:
             # throws MediaException
             @staticmethod
             def playTone(frequency: int, time: int, volume: int) -> None:
-                with AllBinaryMediaManager._lock:
-                    return AllBinaryMediaManager._playTone_unlocked(frequency, time, volume)
-
-            @staticmethod
-            def _playTone_unlocked(frequency: int, time: int, volume: int) -> None:
                 from javax.microedition.media.MediaException import MediaException
-                raise MediaException("No Impl")
+                with java_monitor(AllBinaryMediaManager.CLASS_LOCK_OBJECT):
+                    raise MediaException("No Impl")
 
 
             @staticmethod
@@ -148,6 +149,14 @@ init -100 python in org.allbinary.media.audio:
         # from org.allbinary.logic.NullUtil import NullUtil
         # from org.allbinary.logic.communication.log.LogUtil import LogUtil
         # from org.allbinary.string.CommonStrings import CommonStrings
+        # from org.allbinary.thread.SynchObject import SynchObject
+
+
+        def _AllBinaryMediaManager_CLASS_LOCK_OBJECT() -> object:
+            from org.allbinary.thread.SynchObject import SynchObject
+            return SynchObject()
+
+        lazy_static(AllBinaryMediaManager, "CLASS_LOCK_OBJECT", _AllBinaryMediaManager_CLASS_LOCK_OBJECT)
         return locals()
 
     jr_module("org.allbinary.media.audio.AllBinaryMediaManager", _jdefine_AllBinaryMediaManager)

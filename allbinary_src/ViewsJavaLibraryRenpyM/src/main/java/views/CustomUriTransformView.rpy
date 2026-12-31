@@ -20,6 +20,8 @@ init -100 python in views:
 
     def _jdefine_CustomUriTransformView():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from org.allbinary.logic.visual.transform.TransformInterface import TransformInterface
 
 
@@ -44,7 +46,7 @@ init -100 python in views:
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
                 __class__._init_fields(self)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("View Name: " + transformInfoInterface.getName(), self, self.commonStrings.CONSTRUCTOR)
+                    self.logUtil.putF("View Name: " + (_js if (_js := transformInfoInterface.getName()) is not None else "null"), self, self.commonStrings.CONSTRUCTOR)
                 self.setTransformInfoInterface(transformInfoInterface)
                 self.setTransformDocumentInterface(TransformDocumentFactory.getInstance())
 

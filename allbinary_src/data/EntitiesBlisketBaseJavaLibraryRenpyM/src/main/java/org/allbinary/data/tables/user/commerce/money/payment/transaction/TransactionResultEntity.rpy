@@ -22,9 +22,10 @@ init -100 python in org.allbinary.data.tables.user.commerce.money.payment.transa
 
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         import datetime
         from java.util.Calendar import Calendar
-        from java.util.Date import Date
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
         from org.allbinary.data.tables.user.commerce.money.payment.transaction.TransactionResultEntityInterface import TransactionResultEntityInterface
@@ -34,12 +35,12 @@ init -100 python in org.allbinary.data.tables.user.commerce.money.payment.transa
         class TransactionResultEntity(*java_bases(AbSqlBean, TransactionResultEntityInterface)):
             def _java_defaults(self):
                 vars(self).setdefault("logUtil", None)
-                vars(self).setdefault("tableName", None)
+                vars(self).setdefault("tableName_pTransactionResultEntity", None)
 
             def _init_fields(self) -> None:
                 from org.allbinary.logic.communication.log.LogUtil import LogUtil
                 self.logUtil: LogUtil = LogUtil.getInstance()
-                self.tableName: str = "vresults"
+                self.tableName_pTransactionResultEntity: str = "vresults"
 
 
             def __init__(self) -> None:
@@ -47,7 +48,7 @@ init -100 python in org.allbinary.data.tables.user.commerce.money.payment.transa
                 from org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
                 super().__init__(UserDbInitInfo())
                 __class__._init_fields(self)
-                self.setTableName(self.tableName)
+                self.setTableName(self.tableName_pTransactionResultEntity)
 
 
             def remove(self, userName: str, orderNumber: str) -> None:
@@ -80,7 +81,7 @@ init -100 python in org.allbinary.data.tables.user.commerce.money.payment.transa
                     values.add(orderNumber)
                     values.add(userName)
                     values.addAllList(transactionResultInterface.getValues())
-                    calendar: datetime.datetime = Calendar.getInstance()
+                    calendar: Calendar = Calendar.getInstance()
                     time: str = str(int(calendar.getTimeInMillis()))
                     values.add(time)
                     values.add(time)
@@ -126,7 +127,7 @@ init -100 python in org.allbinary.data.tables.user.commerce.money.payment.transa
                 from org.allbinary.logic.string.StringMaker import StringMaker
                 paymentTransactionKeysFactory: PaymentTransactionKeysFactory = PaymentTransactionKeysFactory.getInstance()
                 stringBuffer: StringMaker = StringMaker()
-                stringBuffer.append(self.sqlStrings.CREATE_TABLE).append(self.tableName).append(self.sqlStrings.START).append(OrderData.ID).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(UserData.USERNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
+                stringBuffer.append(self.sqlStrings.CREATE_TABLE).append(self.tableName_pTransactionResultEntity).append(self.sqlStrings.START).append(OrderData.ID).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(UserData.USERNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
                 stringBuffer.append(str(paymentTransactionKeysFactory.RESULT)).append(self.sqlTypeStrings.MAX_INT_NOT_NULL).append(str(paymentTransactionKeysFactory.PNREF)).append(self.sqlTypeStrings.TWELVE_CHAR_COLUMN_NOT_NULL)
                 stringBuffer.append(str(paymentTransactionKeysFactory.RESPMSG)).append(self.sqlTypeStrings.BLOB_NOT_NULL).append(str(paymentTransactionKeysFactory.AUTHCODE)).append(self.sqlTypeStrings.SIX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.AVSADDR)).append(self.sqlTypeStrings.ONE_CHAR_COLUMN_NOT_NULL)
                 stringBuffer.append(str(paymentTransactionKeysFactory.AVSZIP)).append(self.sqlTypeStrings.ONE_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.ORIGRESULT)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.STATUS)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)

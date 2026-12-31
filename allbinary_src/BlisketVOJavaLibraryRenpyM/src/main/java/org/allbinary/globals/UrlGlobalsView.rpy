@@ -20,6 +20,7 @@ init -100 python in org.allbinary.globals:
 
     def _jdefine_UrlGlobalsView():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 
 
@@ -42,7 +43,7 @@ init -100 python in org.allbinary.globals:
                 from org.w3c.dom.Node import Node
                 hashMap: HashMap = StdUtil.getInstance().createHashMap()
                 hashMap.put(UrlGlobalsData.WEBAPPPATH, URLGLOBALS.getWebappPath())
-                node: Node = ModDomHelper.createNameValueNodes(document, UrlGlobalsData.NAME, hashMap)
+                node: Node = getattr(ModDomHelper, "createNameValueNodes_j3_2", ModDomHelper.createNameValueNodes)(document, UrlGlobalsData.NAME, hashMap)
                 return node
         # from java.util.HashMap import HashMap
         # from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper

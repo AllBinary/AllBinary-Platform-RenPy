@@ -23,6 +23,7 @@ init -100 python in org.allbinary.media.image:
         import math
         from java.lang.JavaRuntimeStatic import java_predicate
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -47,9 +48,10 @@ init -100 python in org.allbinary.media.image:
                 from org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
                 from playn.core.CanvasImage import CanvasImage
                 from playn.core.CanvasSurface import CanvasSurface
+                from playn.core.CoreImage import CoreImage
                 image: Image = ImageCreationUtil.getInstance().getInstance(originalImage.getWidth(), originalImage.getHeight())
                 if java_predicate(image, "isMutable"):
-                    originalPlayNImage: Image = None
+                    originalPlayNImage: CoreImage = None
                     if java_predicate(originalImage, "isMutable"):
                         originalHTMLImage: PlaynMutableImage = originalImage
                         originalPlayNImage = originalHTMLImage.getImage()
@@ -60,7 +62,7 @@ init -100 python in org.allbinary.media.image:
                     canvasImage: CanvasImage = htmlImage.getImage()
                     canvasSurface: CanvasSurface = htmlImage.getCanvasSurface(canvasImage)
                     canvasSurface.translate(java_divide(originalPlayNImage.width(), 2), java_divide(originalPlayNImage.height(), 2))
-                    canvasSurface.rotate(float(math.radians(rotationInDegrees)))
+                    canvasSurface.rotate(math.radians(rotationInDegrees))
                     canvasSurface.drawImage(originalPlayNImage, java_divide(-originalPlayNImage.width(), 2), java_divide(-originalPlayNImage.height(), 2))
                     return image
                 else:
@@ -70,6 +72,7 @@ init -100 python in org.allbinary.media.image:
         # from org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
         # from playn.core.CanvasImage import CanvasImage
         # from playn.core.CanvasSurface import CanvasSurface
+        # from playn.core.CoreImage import CoreImage
 
 
         def _ImageRotationUtil_instance() -> object:

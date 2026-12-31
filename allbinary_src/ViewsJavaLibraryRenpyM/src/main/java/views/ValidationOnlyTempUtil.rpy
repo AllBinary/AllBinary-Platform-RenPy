@@ -20,6 +20,7 @@ init -100 python in views:
 
     def _jdefine_ValidationOnlyTempUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -51,7 +52,7 @@ init -100 python in views:
                 commonStrings: CommonStrings = CommonStrings.getInstance()
                 try:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                        self.logUtil.putF("View Name: " + validationComponentInterface.getTransformInfoInterface().getName(), self, "view()")
+                        self.logUtil.putF("View Name: " + (_js if (_js := validationComponentInterface.getTransformInfoInterface().getName()) is not None else "null"), self, "view()")
                     return StringUtil.getInstance().EMPTY_STRING
                 except Exception as e:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):

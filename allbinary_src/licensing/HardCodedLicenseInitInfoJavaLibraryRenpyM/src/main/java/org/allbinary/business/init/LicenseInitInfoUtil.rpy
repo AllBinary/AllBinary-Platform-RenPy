@@ -20,6 +20,8 @@ init -100 python in org.allbinary.business.init:
 
     def _jdefine_LicenseInitInfoUtil():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         import threading
         from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -29,6 +31,8 @@ init -100 python in org.allbinary.business.init:
             _lock = threading.RLock()
 
             def _init_fields(self) -> None:
+                from org.allbinary.thread.SynchObject import SynchObject
+                self.lockObject: SynchObject = SynchObject()
                 self.INITFILENAME: str = "licenseinitdata.dat"
                 self.ABOUT: str = "about"
                 self.PRIVACY_POLICY: str = "privacy_policy"
@@ -41,11 +45,8 @@ init -100 python in org.allbinary.business.init:
 
 
             def setFilePath(self, filePath: str) -> None:
-                with self._lock:
-                    return __class__.__dict__["_setFilePath_unlocked"].__get__(self, __class__)(filePath)
-
-            def _setFilePath_unlocked(self, filePath: str) -> None:
-                pass
+                with java_monitor(self.lockObject):
+                    pass
 
 
             def __init__(self) -> None:
@@ -54,33 +55,25 @@ init -100 python in org.allbinary.business.init:
 
             # throws Exception
             def write(self, initData: LicenseInitInfo) -> None:
-                with self._lock:
-                    return __class__.__dict__["_write_unlocked"].__get__(self, __class__)(initData)
-
-            def _write_unlocked(self, initData: LicenseInitInfo) -> None:
-                pass
+                with java_monitor(self.lockObject):
+                    pass
 
 
             # throws Exception
             def read(self) -> LicenseInitInfo:
-                with self._lock:
-                    return __class__.__dict__["_read_unlocked"].__get__(self, __class__)()
-
-            def _read_unlocked(self) -> LicenseInitInfo:
-                return self.readAgain(0)
+                with java_monitor(self.lockObject):
+                    return self.readAgain(0)
 
 
             # throws Exception
             def readAgain(self, initializeCounter: int) -> LicenseInitInfo:
-                with self._lock:
-                    return __class__.__dict__["_readAgain_unlocked"].__get__(self, __class__)(initializeCounter)
-
-            def _readAgain_unlocked(self, initializeCounter: int) -> LicenseInitInfo:
                 from org.allbinary.business.init.LicenseInitInfo import LicenseInitInfo
-                licenseInitInfo: LicenseInitInfo = LicenseInitInfo()
-                licenseInitInfo.clearServers()
-                licenseInitInfo.addServer(self.OFFICIAL_ALLBINARY_SERVICES_SERVER)
-                return licenseInitInfo
+                with java_monitor(self.lockObject):
+                    licenseInitInfo: LicenseInitInfo = LicenseInitInfo()
+                    licenseInitInfo.clearServers()
+                    licenseInitInfo.addServer(self.OFFICIAL_ALLBINARY_SERVICES_SERVER)
+                    return licenseInitInfo
+        # from org.allbinary.thread.SynchObject import SynchObject
 
 
         def _LicenseInitInfoUtil_instance() -> object:

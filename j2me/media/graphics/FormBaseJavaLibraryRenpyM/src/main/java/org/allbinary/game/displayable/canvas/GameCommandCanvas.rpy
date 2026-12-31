@@ -22,6 +22,8 @@ init -100 python in org.allbinary.game.displayable.canvas:
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.graphics.displayable.MyCanvas import MyCanvas
         from org.allbinary.graphics.displayable.event.DisplayChangeEventListener import DisplayChangeEventListener
@@ -102,7 +104,7 @@ init -100 python in org.allbinary.game.displayable.canvas:
                 self.foregroundColor = int(self.foregroundBasicColor)
                 self.backgroundColor = int(self.backgroundBasicColor)
                 self.initCommands(cmdListener)
-                if cmdListener != NullCommandListener.NULL_COMMAND_LISTENER:
+                if cmdListener is not NullCommandListener.NULL_COMMAND_LISTENER:
                     try:
                         self.initMenu()
                         self.repaintProcessor.process()
@@ -161,7 +163,7 @@ init -100 python in org.allbinary.game.displayable.canvas:
                 from org.allbinary.util.BasicArrayListD import BasicArrayListD
                 form: ScrollSelectionForm = self.createForm()
                 self.menuForm = form
-                if form != ScrollSelectionFormNoneFactory.getInstance():
+                if form is not ScrollSelectionFormNoneFactory.getInstance():
                     self.setMenuInputProcessor(ImmediateCommandFormInputProcessor(BasicArrayListD(), -1, self, form))
                     self.menuPaintable = FormPaintable(form)
                 self.repaintBehavior.onChangeRepaint(self)
@@ -185,7 +187,7 @@ init -100 python in org.allbinary.game.displayable.canvas:
             def createRectangle(self, size: int) -> Rectangle:
                 from org.allbinary.graphics.PointFactory import PointFactory
                 from org.allbinary.graphics.Rectangle import Rectangle
-                height: int = size * self.fontHeight
+                height: int = (_jw if (_jw := size * self.fontHeight) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 startY: int = (java_divide(self.displayInfo.getLastHeight() * 2, 3)) - height
                 pointFactory: PointFactory = PointFactory.getInstance()
                 rectangle: Rectangle = Rectangle(pointFactory.createXY(30, startY), self.displayInfo.getLastWidth() - 30, startY)
@@ -256,7 +258,7 @@ init -100 python in org.allbinary.game.displayable.canvas:
                 from org.allbinary.logic.string.StringMaker import StringMaker
                 try:
                     gameKey: GameKey = self.inputToGameKeyMapping.getInstanceForCanvas(self, keyCode)
-                    if gameKey != self.gameKeyFactory.NONE:
+                    if gameKey is not self.gameKeyFactory.NONE:
                         gameKeyEvent: GameKeyEvent = self.gameKeyEventFactory.getInstanceForInput(self, gameKey)
                         self.downGameKeyEventHandler.fireEvent(gameKeyEvent)
                         self.downGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent)
@@ -272,7 +274,7 @@ init -100 python in org.allbinary.game.displayable.canvas:
                 from org.allbinary.logic.string.StringMaker import StringMaker
                 try:
                     gameKey: GameKey = self.inputToGameKeyMapping.getInstanceForCanvas(self, keyCode)
-                    if gameKey != self.gameKeyFactory.NONE:
+                    if gameKey is not self.gameKeyFactory.NONE:
                         gameKeyEvent: GameKeyEvent = self.gameKeyEventFactory.getInstanceForInput(self, gameKey)
                         self.upGameKeyEventHandler.fireEvent(gameKeyEvent)
                         self.upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent)

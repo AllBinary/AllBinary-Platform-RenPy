@@ -16,11 +16,12 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.logic.system.security.crypt.jcehelper:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_SecretComposite():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.logic.system.security.crypt.jcehelper.BaseSecretComposite import BaseSecretComposite
 
 
@@ -71,6 +72,10 @@ init -100 python in org.allbinary.logic.system.security.crypt.jcehelper:
         # from javax.crypto.Cipher import Cipher
         # from javax.crypto.SecretKey import SecretKey
         # from org.allbinary.logic.java.byteutil.ByteUtil import ByteUtil
+
+        # java.lang classes the module uses (Cython resolves module names when it compiles)
+        jr_publish("org.allbinary.logic.system.security.crypt.jcehelper.SecretComposite", locals())
+        from javax.crypto.Cipher import Cipher
         return locals()
 
     jr_module("org.allbinary.logic.system.security.crypt.jcehelper.SecretComposite", _jdefine_SecretComposite)

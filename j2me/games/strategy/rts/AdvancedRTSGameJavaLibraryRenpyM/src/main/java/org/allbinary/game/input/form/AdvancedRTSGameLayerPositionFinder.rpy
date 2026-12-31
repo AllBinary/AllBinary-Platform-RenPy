@@ -20,6 +20,7 @@ init -100 python in org.allbinary.game.input.form:
 
     def _jdefine_AdvancedRTSGameLayerPositionFinder():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
         from org.allbinary.game.input.LayerPositionFinderInterface import LayerPositionFinderInterface
 
@@ -43,7 +44,7 @@ init -100 python in org.allbinary.game.input.form:
                 from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
                 from org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory import DropCellPositionHistory
                 layerInterface: AllBinaryLayer = DropCellPositionHistory.getInstance().getLayerInterface(geographicMapCellPosition)
-                if layerInterface == AllBinaryLayer.NULL_ALLBINARY_LAYER:
+                if layerInterface is AllBinaryLayer.NULL_ALLBINARY_LAYER:
                     layerInterface = WaypointCellPositionHistory.getInstance().getLayerInterface(geographicMapCellPosition)
                 return layerInterface
         # from org.allbinary.game.layer.waypoint.WaypointCellPositionHistory import WaypointCellPositionHistory

@@ -21,6 +21,8 @@ init -100 python in org.allbinary.business.category.properties.root.store.theme:
     def _jdefine_RootStoreThemeCategoryProperties():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from org.allbinary.business.category.properties.root.store.RootStoreCategoryProperties import RootStoreCategoryProperties
 
 
@@ -86,8 +88,8 @@ init -100 python in org.allbinary.business.category.properties.root.store.theme:
                 stringBuffer.append(FREEBLISKET_PATH_GLOBALS.getInstance().THEMEPATH)
                 abPath: AbPath = AbPath(str(stringBuffer), StringUtil.getInstance().EMPTY_STRING)
                 httpServletRequest: HttpServletRequest = transformInfoHttpStoreInterface.getPageContext().getRequest()
-                self.webAppAbPath = AbPath(str(httpServletRequest.getContextPath()) + str(abPath), StringUtil.getInstance().EMPTY_STRING)
-                self.setRootFilePath(AbPath(str(URLGLOBALS.getMainPath()) + str(abPath), StringUtil.getInstance().EMPTY_STRING))
+                self.webAppAbPath = AbPath(java_str(httpServletRequest.getContextPath()) + (_js if (_js := str(abPath)) is not None else "null"), StringUtil.getInstance().EMPTY_STRING)
+                self.setRootFilePath(AbPath((_js if (_js := URLGLOBALS.getMainPath()) is not None else "null") + (_js if (_js := str(abPath)) is not None else "null"), StringUtil.getInstance().EMPTY_STRING))
         # from java.util.HashMap import HashMap
         # from javax.servlet.http.HttpServletRequest import HttpServletRequest
         # from org.allbinary.business.context.modules.storefront.StoreFrontFactory import StoreFrontFactory

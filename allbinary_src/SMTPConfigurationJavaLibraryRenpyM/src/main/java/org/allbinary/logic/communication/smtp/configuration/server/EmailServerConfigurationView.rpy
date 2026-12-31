@@ -20,6 +20,7 @@ init -100 python in org.allbinary.logic.communication.smtp.configuration.server:
 
     def _jdefine_EmailServerConfigurationView():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 
 
@@ -74,7 +75,7 @@ init -100 python in org.allbinary.logic.communication.smtp.configuration.server:
                 from org.w3c.dom.Node import Node
                 emailConfigurationMapping: EmailServerConfigurationMapping = EmailServerConfigurationMapping(self.emailServerConfigurationInterface)
                 hashMap: HashMap = emailConfigurationMapping.toHashMap()
-                node: Node = ModDomHelper.createNodeWithValueNodes(document, EmailServerConfigurationData.NAME, hashMap)
+                node: Node = getattr(ModDomHelper, "createNodeWithValueNodes_j3_1", ModDomHelper.createNodeWithValueNodes)(document, EmailServerConfigurationData.NAME, hashMap)
                 return node
         # from java.util.HashMap import HashMap
         # from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper

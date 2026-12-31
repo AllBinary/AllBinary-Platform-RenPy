@@ -20,6 +20,7 @@ init -100 python in org.allbinary.graphics.displayable.screen:
 
     def _jdefine_FullScreenPaintableFactory():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -27,8 +28,8 @@ init -100 python in org.allbinary.graphics.displayable.screen:
             instance: FullScreenPaintableFactory = None
 
             def _init_fields(self) -> None:
-                from org.allbinary.graphics.paint.NullPaintable import NullPaintable
-                self.paintable: Paintable = NullPaintable.getInstance()
+                from org.allbinary.game.paint.FullScreenPaintable import FullScreenPaintable
+                self.paintable: Paintable = FullScreenPaintable.getInstance()
 
             def __init__(self) -> None:
                 __class__._init_fields(self)
@@ -37,7 +38,7 @@ init -100 python in org.allbinary.graphics.displayable.screen:
             @staticmethod
             def getInstance() -> FullScreenPaintableFactory:
                 return FullScreenPaintableFactory.instance
-        # from org.allbinary.graphics.paint.NullPaintable import NullPaintable
+        # from org.allbinary.game.paint.FullScreenPaintable import FullScreenPaintable
         # from org.allbinary.graphics.paint.Paintable import Paintable
 
 

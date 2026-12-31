@@ -20,6 +20,8 @@ init -100 python in org.allbinary.business.user.commerce.money.payment.gateway:
 
     def _jdefine_PaymentGatewayPageData():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -45,7 +47,7 @@ init -100 python in org.allbinary.business.user.commerce.money.payment.gateway:
             def __init__(self, location: str, paymentMethod: str) -> None:
                 from org.allbinary.logic.string.StringMaker import StringMaker
                 __class__._init_fields(self)
-                paymentMethodString: str = str(PaymentGatewayPageData.NAME) + paymentMethod
+                paymentMethodString: str = (PaymentGatewayPageData.NAME if PaymentGatewayPageData.NAME is not None else "null") + (paymentMethod if paymentMethod is not None else "null")
                 stringBuffer: StringMaker = StringMaker()
                 stringBuffer.append(location)
                 stringBuffer.append("MakePayment")
@@ -102,12 +104,12 @@ init -100 python in org.allbinary.business.user.commerce.money.payment.gateway:
         lazy_static(PaymentGatewayPageData, "NAME", _PaymentGatewayPageData_NAME)
 
         def _PaymentGatewayPageData_PAYMENTOPTIONS() -> object:
-            return "PaymentOptions" + str(PaymentGatewayPageData.EXTENSION)
+            return "PaymentOptions" + (PaymentGatewayPageData.EXTENSION if PaymentGatewayPageData.EXTENSION is not None else "null")
 
         lazy_static(PaymentGatewayPageData, "PAYMENTOPTIONS", _PaymentGatewayPageData_PAYMENTOPTIONS)
 
         def _PaymentGatewayPageData_STARTCHECKOUT() -> object:
-            return "StartCheckout" + str(PaymentGatewayPageData.EXTENSION)
+            return "StartCheckout" + (PaymentGatewayPageData.EXTENSION if PaymentGatewayPageData.EXTENSION is not None else "null")
 
         lazy_static(PaymentGatewayPageData, "STARTCHECKOUT", _PaymentGatewayPageData_STARTCHECKOUT)
         return locals()

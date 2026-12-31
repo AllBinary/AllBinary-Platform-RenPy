@@ -20,7 +20,9 @@ init -100 python in org.allbinary.game.displayable.canvas:
 
     def _jdefine_NoMenuInputProcessor():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         import threading
         from java.lang.JavaRuntimeStatic import lazy_static
         from org.allbinary.game.displayable.canvas.BasicMenuInputProcessor import BasicMenuInputProcessor
@@ -44,21 +46,15 @@ init -100 python in org.allbinary.game.displayable.canvas:
 
 
             def onDownGameKeyEvent(self, gameKeyEvent: GameKeyEvent) -> None:
-                with self._lock:
-                    return __class__.__dict__["_onDownGameKeyEvent_unlocked"].__get__(self, __class__)(gameKeyEvent)
-
-            def _onDownGameKeyEvent_unlocked(self, gameKeyEvent: GameKeyEvent) -> None:
                 from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
-                pass
+                with java_monitor(self.lockObject):
+                    pass
 
 
             def onUpGameKeyEvent(self, gameKeyEvent: GameKeyEvent) -> None:
-                with self._lock:
-                    return __class__.__dict__["_onUpGameKeyEvent_unlocked"].__get__(self, __class__)(gameKeyEvent)
-
-            def _onUpGameKeyEvent_unlocked(self, gameKeyEvent: GameKeyEvent) -> None:
                 from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
-                pass
+                with java_monitor(self.lockObject):
+                    pass
 
 
             def onMotionGestureEvent(self, motionGestureEvent: MotionGestureEvent) -> None:

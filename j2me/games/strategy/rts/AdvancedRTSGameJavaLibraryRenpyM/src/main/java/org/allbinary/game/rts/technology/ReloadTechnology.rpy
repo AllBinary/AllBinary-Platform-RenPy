@@ -20,6 +20,7 @@ init -100 python in org.allbinary.game.rts.technology:
 
     def _jdefine_ReloadTechnology():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.game.layer.RTSInterface import RTSInterface
 
 
@@ -68,7 +69,7 @@ init -100 python in org.allbinary.game.rts.technology:
 
 
             def getUpgradeCost(self) -> int:
-                return (self.getLevel() * self.getLevel()) * 1000
+                return (_jw if (_jw := (self.getLevel() * self.getLevel()) * 1000) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 
             def isUpgradeable(self) -> bool:
@@ -80,9 +81,9 @@ init -100 python in org.allbinary.game.rts.technology:
 
             def upgrade(self) -> None:
                 from org.allbinary.game.rts.technology.UnitTechnologySingletonFactory import UnitTechnologySingletonFactory
-                self.level += 1
+                self.level = self.level + 1 if self.level != 2147483647 else -2147483648
                 unitTechnologySingletonFactory: UnitTechnologySingletonFactory = UnitTechnologySingletonFactory.getInstance()
-                unitTechnologySingletonFactory.setReload(unitTechnologySingletonFactory.getReload() + (self.getLevel() * 10))
+                unitTechnologySingletonFactory.setReload(unitTechnologySingletonFactory.getReload() + ((_jw if (_jw := self.getLevel() * 10) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
 
 
             def isSelfUpgradeable(self) -> bool:

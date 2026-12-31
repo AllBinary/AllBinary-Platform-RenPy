@@ -20,15 +20,15 @@ init -100 python in org.allbinary.time:
 
     def _jdefine_TimeUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         import datetime
         from java.util.Calendar import Calendar
-        from java.util.Date import Date
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
         class TimeUtil:
             instance: TimeUtil = None
-            calendar: datetime.datetime = None
+            calendar: Calendar = None
 
 
             @staticmethod
@@ -36,7 +36,7 @@ init -100 python in org.allbinary.time:
                 return TimeUtil.instance
 
 
-            def setCalendar(self, calendar: datetime.datetime, yearString: str, monthString: str, dayString: str, hourString: str) -> None:
+            def setCalendar(self, calendar: Calendar, yearString: str, monthString: str, dayString: str, hourString: str) -> None:
                 year: int = int(int(yearString))
                 month: int = int(int(monthString))
                 day: int = int(int(dayString))
@@ -44,7 +44,7 @@ init -100 python in org.allbinary.time:
                 calendar.set(year, month, day, hour, 0)
 
 
-            def setCalendarWithTime(self, calendar: datetime.datetime, yearString: str, monthString: str, dayString: str, hourString: str, minuteString: str, secondString: str) -> None:
+            def setCalendarWithTime(self, calendar: Calendar, yearString: str, monthString: str, dayString: str, hourString: str, minuteString: str, secondString: str) -> None:
                 year: int = int(int(yearString))
                 month: int = int(int(monthString))
                 day: int = int(int(dayString))
@@ -54,7 +54,7 @@ init -100 python in org.allbinary.time:
                 calendar.set(year, month, day, hour, minute, second)
 
 
-            def setExpirationCalendar(self, calendar: datetime.datetime, yearsString: str, monthsString: str, daysString: str, hoursString: str, minutesString: str, secondsString: str) -> None:
+            def setExpirationCalendar(self, calendar: Calendar, yearsString: str, monthsString: str, daysString: str, hoursString: str, minutesString: str, secondsString: str) -> None:
                 year: int = calendar.get(Calendar.YEAR) + int(int(yearsString))
                 month: int = calendar.get(Calendar.MONTH) + int(int(monthsString))
                 day: int = calendar.get(Calendar.DAY_OF_MONTH) + int(int(daysString))
@@ -68,7 +68,7 @@ init -100 python in org.allbinary.time:
                 time: int = TimeUtil.calendar.getTimeInMillis()
                 self.setExpirationCalendar(TimeUtil.calendar, yearString, monthString, dayString, hourString, minuteString, secondString)
                 timeDelta: int = TimeUtil.calendar.getTimeInMillis()
-                return timeDelta - time
+                return (_jw if (_jw := timeDelta - time) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000)
         # from java.util.Calendar import Calendar
 
 

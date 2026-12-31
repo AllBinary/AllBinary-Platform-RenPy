@@ -20,6 +20,7 @@ init -100 python in org.allbinary.input.automation.module.configuration:
 
     def _jdefine_InputAutomationModuleConfiguration():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         class InputAutomationModuleConfiguration:
@@ -88,7 +89,7 @@ init -100 python in org.allbinary.input.automation.module.configuration:
                     else:
                         self.logUtil.putF("Class Node Null", self, self.commonStrings.INIT)
                 else:
-                    self.logUtil.putF(str(InputAutomationData.NAME) + " Node Has No Children", self, "Contructor")
+                    self.logUtil.putF((InputAutomationData.NAME if InputAutomationData.NAME is not None else "null") + " Node Has No Children", self, "Contructor")
 
 
             def init_j1(self, abeClientInformation: AbeClientInformationInterface) -> None:
@@ -96,8 +97,8 @@ init -100 python in org.allbinary.input.automation.module.configuration:
                 from org.allbinary.logic.system.loader.AbeFactory import AbeFactory
                 from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
                 try:
-                    self.logUtil.putF("Name: " + self.getName(), self, self.commonStrings.INIT)
-                    self.logUtil.putF("ClassName: " + self.className, self, self.commonStrings.INIT)
+                    self.logUtil.putF("Name: " + (_js if (_js := self.getName()) is not None else "null"), self, self.commonStrings.INIT)
+                    self.logUtil.putF("ClassName: " + (self.className if self.className is not None else "null"), self, self.commonStrings.INIT)
                     self.setInputAutomationModuleInterface(AbeFactory.getInstance().getInstance().getInstance(abeClientInformation, self.getClassName()))
                 except Exception as e:
                     self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.INIT, e)
@@ -127,7 +128,7 @@ init -100 python in org.allbinary.input.automation.module.configuration:
 
 
             def setName(self, name: str) -> None:
-                self.logUtil.putF("Name: " + name, self, "setName")
+                self.logUtil.putF("Name: " + (name if name is not None else "null"), self, "setName")
                 self.name = name
 
 
@@ -136,7 +137,7 @@ init -100 python in org.allbinary.input.automation.module.configuration:
 
 
             def setClassName(self, className: str) -> None:
-                self.logUtil.putF("ClassName : " + className, self, "setClassName")
+                self.logUtil.putF("ClassName : " + (className if className is not None else "null"), self, "setClassName")
                 self.className = className
 
 
@@ -147,7 +148,7 @@ init -100 python in org.allbinary.input.automation.module.configuration:
 
             def setInputAutomationModuleInterface(self, inputAutomationModuleInterface: InputAutomationModuleFactoryInterface) -> None:
                 from org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface import InputAutomationModuleFactoryInterface
-                self.logUtil.putF("InputAutomationModuleFactoryInterface : " + str(inputAutomationModuleInterface), self, "setInputAutomationModuleInterface")
+                self.logUtil.putF("InputAutomationModuleFactoryInterface : " + java_str(inputAutomationModuleInterface), self, "setInputAutomationModuleInterface")
                 self.inputAutomationModuleInterface = inputAutomationModuleInterface
                 self.setName(self.inputAutomationModuleInterface.getName())
         # from javax.xml.bind.annotation.XmlAccessType import XmlAccessType

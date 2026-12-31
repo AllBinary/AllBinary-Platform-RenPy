@@ -21,6 +21,7 @@ init -100 python in org.allbinary.game.ag.layer.pickup:
     def _jdefine_FallingPickupLayer():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.game.layer.pickup.PickupLayer import PickupLayer
         from org.allbinary.game.tick.TickableInterface import TickableInterface
@@ -43,7 +44,7 @@ init -100 python in org.allbinary.game.ag.layer.pickup:
 
             def processTick(self, allBinaryLayerManager: AllBinaryLayerManager) -> None:
                 from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-                self.setPosition(self.x, self.y + 1, self.z)
+                self.setPosition(self.x, (_jw if (_jw := self.y + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.z)
 
 
             def implmentsTickableInterface(self) -> bool:

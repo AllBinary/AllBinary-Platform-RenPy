@@ -20,6 +20,7 @@ init -100 python in org.allbinary.business.user.commerce.inventory.item:
 
     def _jdefine_ItemFactoryUnused():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         class ItemFactoryUnused:
@@ -52,7 +53,7 @@ init -100 python in org.allbinary.business.user.commerce.inventory.item:
 
             @staticmethod
             def getInstance(*args):
-                if len(args) == 1 and True and not isinstance(args[0], (str, list, int, float)):
+                if len(args) == 1 and True and (args[0] is None or any(base.__name__ == "HashMap" for base in type(args[0]).__mro__)):
                     return ItemFactoryUnused.getInstance_j1_1(*args)
                 if len(args) == 1:
                     return ItemFactoryUnused.getInstance_j1_2(*args)

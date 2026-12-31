@@ -20,6 +20,7 @@ init -100 python in org.allbinary.input.automation.module.generic:
 
     def _jdefine_GenericConfigData():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -37,17 +38,17 @@ init -100 python in org.allbinary.input.automation.module.generic:
 
 
         def _GenericConfigData_MODULE_RELATIVE_PATH() -> object:
-            return str(GenericConfigData.RELATIVE_PATH + GenericConfigData.CONFIG_PATH) + "allbinary/input/automation/module/"
+            return (GenericConfigData.RELATIVE_PATH if GenericConfigData.RELATIVE_PATH is not None else "null") + (GenericConfigData.CONFIG_PATH if GenericConfigData.CONFIG_PATH is not None else "null") + "allbinary/input/automation/module/"
 
         lazy_static(GenericConfigData, "MODULE_RELATIVE_PATH", _GenericConfigData_MODULE_RELATIVE_PATH)
 
         def _GenericConfigData_GAME_MODULE_RELATIVE_PATH() -> object:
-            return str(GenericConfigData.MODULE_RELATIVE_PATH) + "game/"
+            return (GenericConfigData.MODULE_RELATIVE_PATH if GenericConfigData.MODULE_RELATIVE_PATH is not None else "null") + "game/"
 
         lazy_static(GenericConfigData, "GAME_MODULE_RELATIVE_PATH", _GenericConfigData_GAME_MODULE_RELATIVE_PATH)
 
         def _GenericConfigData_MMO_GAME_MODULE_RELATIVE_PATH() -> object:
-            return str(GenericConfigData.GAME_MODULE_RELATIVE_PATH) + "mmog/"
+            return (GenericConfigData.GAME_MODULE_RELATIVE_PATH if GenericConfigData.GAME_MODULE_RELATIVE_PATH is not None else "null") + "mmog/"
 
         lazy_static(GenericConfigData, "MMO_GAME_MODULE_RELATIVE_PATH", _GenericConfigData_MMO_GAME_MODULE_RELATIVE_PATH)
         return locals()

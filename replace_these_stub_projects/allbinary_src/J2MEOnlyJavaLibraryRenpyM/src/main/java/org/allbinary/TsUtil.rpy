@@ -22,6 +22,9 @@ init -100 python in org.allbinary:
 
         from java.lang.JavaMonitor import java_monitor, java_wait
         from java.lang.JavaRuntimeStatic import java_equals
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
         import gc
         import threading
         from java.lang.JavaRuntimeStatic import lazy_static
@@ -43,7 +46,7 @@ init -100 python in org.allbinary:
 
 
             # throws InterruptedException
-            def waitFor(self, any: object, timeoutMillis: int) -> None:
+            def waitFor(self, any: object, timeoutMillis: long) -> None:
                 anyType: object = any
                 java_wait(anyType, timeoutMillis)
 
@@ -64,7 +67,7 @@ init -100 python in org.allbinary:
 
 
             def compareTo(self, a: str, b: str) -> int:
-                return ((a > b) - (a < b))
+                return java_compare_to(a, b)
 
 
             def equalIgnoreCase(self, a: str, b: str) -> bool:
@@ -84,7 +87,7 @@ init -100 python in org.allbinary:
 
 
             def getByteArray(self, string: str) -> list[int]:
-                return list(string.encode())
+                return java_get_bytes(string)
 
 
             def isItemListener(self, owner: Displayable) -> bool:
@@ -101,7 +104,7 @@ init -100 python in org.allbinary:
 
 
             def gc(self) -> None:
-                gc.collect()
+                __import__("java.lang.System", fromlist=["System"]).System.gc()
         # from javax.microedition.lcdui.Displayable import Displayable
         # from javax.microedition.lcdui.Form import Form
         # from javax.microedition.rms.InvalidRecordIDException import InvalidRecordIDException

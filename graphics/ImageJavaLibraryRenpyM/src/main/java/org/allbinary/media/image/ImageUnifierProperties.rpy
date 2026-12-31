@@ -20,6 +20,7 @@ init -100 python in org.allbinary.media.image:
 
     def _jdefine_ImageUnifierProperties():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         class ImageUnifierProperties:
@@ -35,11 +36,11 @@ init -100 python in org.allbinary.media.image:
 
 
             def getWidth(self) -> int:
-                return int(self.getColumns()) * int(self.getImageUnifierCell().getWidth())
+                return (_jw if (_jw := int(self.getColumns()) * int(self.getImageUnifierCell().getWidth())) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 
             def getHeight(self) -> int:
-                return int(self.getRows()) * int(self.getImageUnifierCell().getHeight())
+                return (_jw if (_jw := int(self.getRows()) * int(self.getImageUnifierCell().getHeight())) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 
             def getRows(self) -> int:

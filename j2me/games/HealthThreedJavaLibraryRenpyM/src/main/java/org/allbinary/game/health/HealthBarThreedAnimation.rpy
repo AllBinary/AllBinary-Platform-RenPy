@@ -23,6 +23,7 @@ init -100 python in org.allbinary.game.health:
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.game.health.HealthBarAnimation import HealthBarAnimation
 
 
@@ -30,14 +31,14 @@ init -100 python in org.allbinary.game.health:
         class HealthBarThreedAnimation(HealthBarAnimation):
             def _java_defaults(self):
                 vars(self).setdefault("rectangle", None)
-                vars(self).setdefault("basicColorFactory", None)
+                vars(self).setdefault("basicColorFactory_pHealthBarThreedAnimation", None)
                 vars(self).setdefault("object3dProcessor", None)
 
             def _init_fields(self) -> None:
                 from org.allbinary.graphics.threed.min3d.renderer.Object3dProcessorUtil import Object3dProcessorUtil
                 from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
                 if "rectangle" not in vars(self): self.rectangle: Rectangle = None
-                self.basicColorFactory: BasicColorFactory = BasicColorFactory.getInstance()
+                self.basicColorFactory_pHealthBarThreedAnimation: BasicColorFactory = BasicColorFactory.getInstance()
                 self.object3dProcessor: Object3dProcessor = Object3dProcessorUtil.getInstance().getInstanceObject3dProcessor()
 
 
@@ -47,9 +48,9 @@ init -100 python in org.allbinary.game.health:
                 from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
                 super().__init__(layerInterface, location)
                 __class__._init_fields(self)
-                self.basicColor = self.basicColorFactory.GREEN
+                self.basicColor = self.basicColorFactory_pHealthBarThreedAnimation.GREEN
                 self.colorP = int(self.basicColor)
-                self.rectangle = Rectangle(0, 0, 1, 1, self.basicColor)
+                self.rectangle = Rectangle(0.0, 0.0, 1, 1, self.basicColor)
                 self.rectangle.setDoubleSidedEnabled(True)
                 self.rectangle.setNormalsEnabled(False)
                 self.rectangle.setTexturesEnabled(False)
@@ -60,7 +61,7 @@ init -100 python in org.allbinary.game.health:
                 colorBufferList: ColorBufferList = self.rectangle.getVertices().getColor4BufferList()
                 size: int = colorBufferList.size()
                 index = size
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     colorBufferList.set(index, self.basicColor)
 
 
@@ -68,19 +69,19 @@ init -100 python in org.allbinary.game.health:
                 from min3d.core.Number3dBufferList import Number3dBufferList
                 number3dBufferList: Number3dBufferList = self.rectangle.getVertices().getPointsOnFacesNumber3dBufferList()
                 width: int = self.x2
-                height: int = self.thickness * 2
+                height: int = (_jw if (_jw := self.thickness * 2) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 segsH: int = 1
                 segsW: int = 1
                 row: int = 0
                 col: int = 0
-                w: float = float(int(width / segsW))
-                h: float = float(int(height / segsH))
+                w: float = float(java_idiv(width, segsW))
+                h: float = float(java_idiv(height, segsH))
                 width5: float = float(width) / 2.0
                 height5: float = float(height) / 2.0
                 index: int = 0
                 for row in range(0, segsH + 1):
                     for col in range(0, segsW + 1):
-                        number3dBufferList.set(((index := index + 1) - 1), float(col) * w - width5, float(row) * h - height5, 0.0)
+                        number3dBufferList.set(((index := index + 1) - 1 if index < 1073741823 else ((index := index + 1) - 1 if index != 2147483647 else (index := -2147483648) + 4294967295)), float(col) * w - width5, float(row) * h - height5, 0.0)
 
 
             def onHealthChange(self, newX2: int) -> None:

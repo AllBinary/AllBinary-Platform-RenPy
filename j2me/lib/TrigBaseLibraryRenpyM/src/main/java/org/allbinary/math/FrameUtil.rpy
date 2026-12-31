@@ -21,6 +21,7 @@ init -100 python in org.allbinary.math:
     def _jdefine_FrameUtil():
 
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -41,12 +42,12 @@ init -100 python in org.allbinary.math:
 
             def getFrameForAngle(self, angle: int, angleIncrement: int) -> int:
                 from jsinterop.annotations.JsMethod import JsMethod
-                return int(self.adjustAngleToFrameAngle(angle) / angleIncrement)
+                return java_idiv(self.adjustAngleToFrameAngle(angle), angleIncrement)
 
 
             def getFrameAngle(self, frame: int, angleIncrement: int) -> int:
                 from jsinterop.annotations.JsMethod import JsMethod
-                frameAngle: int = angleIncrement * frame - 90
+                frameAngle: int = (_jw if (_jw := angleIncrement * frame - 90) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 return self.adjustAngleToFrameAngle(frameAngle)
 
 
@@ -55,13 +56,13 @@ init -100 python in org.allbinary.math:
                 from jsinterop.annotations.JsMethod import JsMethod
                 angleFactory: AngleFactory = AngleFactory.getInstance()
                 if currentAngle > 359:
-                    currentAngle = (currentAngle - angleFactory.TOTAL_ANGLE)
+                    currentAngle = ((_jw if (_jw := currentAngle - angleFactory.TOTAL_ANGLE) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                     while currentAngle > 359:
-                        currentAngle = (currentAngle - angleFactory.TOTAL_ANGLE)
+                        currentAngle = ((_jw if (_jw := currentAngle - angleFactory.TOTAL_ANGLE) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 if currentAngle < 0:
-                    currentAngle = (currentAngle + angleFactory.TOTAL_ANGLE)
+                    currentAngle = ((_jw if (_jw := currentAngle + angleFactory.TOTAL_ANGLE) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                     while currentAngle < 0:
-                        currentAngle = (currentAngle + angleFactory.TOTAL_ANGLE)
+                        currentAngle = ((_jw if (_jw := currentAngle + angleFactory.TOTAL_ANGLE) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 return currentAngle
         # from jsinterop.annotations.JsType import JsType
         # from jsinterop.annotations.JsMethod import JsMethod

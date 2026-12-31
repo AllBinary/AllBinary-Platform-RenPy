@@ -22,6 +22,8 @@ init -100 python in org.allbinary.logic.visual.transform.template.customizer.inc
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
         from org.allbinary.logic.control.validate.Validation import Validation
@@ -74,7 +76,7 @@ init -100 python in org.allbinary.logic.visual.transform.template.customizer.inc
                 from org.allbinary.logic.visual.dhtml.style.StylesValidationFactory import StylesValidationFactory
                 super().__init__()
                 __class__._init_fields(self)
-                self.cssStyleElementVector = StylesValidationFactory.getInstance(hashMap)
+                self.cssStyleElementVector = getattr(StylesValidationFactory, "getInstance_j1_2", StylesValidationFactory.getInstance)(hashMap)
 
 
             def isValid(self) -> bool:
@@ -91,7 +93,7 @@ init -100 python in org.allbinary.logic.visual.transform.template.customizer.inc
                         if not (java_predicate(styleValidationInterface, "isValid")):
                             isValid = False
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                        self.logUtil.putF("End: " + str(isValid), self, self.commonStrings.IS_VALID)
+                        self.logUtil.putF("End: " + java_str(isValid), self, self.commonStrings.IS_VALID)
                     return isValid
                 except Exception as e:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):

@@ -22,6 +22,7 @@ init -100 python in org.allbinary.game.layer:
 
         import time
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         import threading
         from org.allbinary.game.layer.WaypointPathRunnableBase import WaypointPathRunnableBase
 
@@ -53,7 +54,7 @@ init -100 python in org.allbinary.game.layer:
                         raise Exception("Should never be running here")
                     waypointBehavior.setWaypointPathsList(self.targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathsListRunnable(geographicMapCellPosition))
                     self.pathFindingLayer.getWaypointRunnableLogHelper().end(self.pathFindingLayer)
-                    time.sleep((15 + (self.priorityP * 2)) / 1000)
+                    time.sleep(((_jw if (_jw := 15 + ((_jw if (_jw := self.priorityP * 2) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000)) / 1000)
                 except Exception as e:
                     commonStrings: CommonStrings = CommonStrings.getInstance()
                     self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)

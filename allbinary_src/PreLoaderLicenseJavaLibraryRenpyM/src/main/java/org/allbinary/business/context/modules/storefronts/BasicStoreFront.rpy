@@ -21,6 +21,7 @@ init -100 python in org.allbinary.business.context.modules.storefronts:
     def _jdefine_BasicStoreFront():
 
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.business.context.modules.storefronts.BasicStoreFrontInterface import BasicStoreFrontInterface
 
 
@@ -106,7 +107,7 @@ init -100 python in org.allbinary.business.context.modules.storefronts:
 
             def getTestHtmlPath(self) -> str:
                 from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-                return URLGLOBALS.getTestHtmlPath() + self.getCurrentHostNamePath()
+                return (_js if (_js := URLGLOBALS.getTestHtmlPath()) is not None else "null") + (_js if (_js := self.getCurrentHostNamePath()) is not None else "null")
 
 
             def getCurrentHostName(self) -> str:

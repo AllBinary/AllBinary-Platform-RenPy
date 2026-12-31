@@ -21,6 +21,7 @@ init -100 python in org.allbinary.media.image:
     def _jdefine_ImageModifierUtil():
 
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -77,9 +78,9 @@ init -100 python in org.allbinary.media.image:
                 from org.allbinary.graphics.color.BasicColor import BasicColor
                 newBufferedImage: BufferedImage = self.imageUtil.getBufferedImage(image)
                 MAX: float = 255.0
-                r: float = (float(basicColor.red)) / MAX
-                g: float = (float(basicColor.green)) / MAX
-                b: float = (float(basicColor.blue)) / MAX
+                r: float = ((float(basicColor.red)) / MAX if MAX else java_fdiv((float(basicColor.red)), MAX))
+                g: float = ((float(basicColor.green)) / MAX if MAX else java_fdiv((float(basicColor.green)), MAX))
+                b: float = ((float(basicColor.blue)) / MAX if MAX else java_fdiv((float(basicColor.blue)), MAX))
                 width: int = image.getWidth()
                 height: int = image.getHeight()
                 colorModel: ColorModel = None
@@ -96,9 +97,9 @@ init -100 python in org.allbinary.media.image:
                         rx = colorModel.getRed(dataElements)
                         gx = colorModel.getGreen(dataElements)
                         bx = colorModel.getBlue(dataElements)
-                        rx = int(rx * r)
-                        gx = int(gx * g)
-                        bx = int(bx * b)
+                        rx = java_d2i(rx * r)
+                        gx = java_d2i(gx * g)
+                        bx = java_d2i(bx * b)
                         newBufferedImage.setRGB(index, index2, (((((ax) << ((24) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) | (((((rx) << ((16) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) | (((((gx) << ((8) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) | (bx))
 
 

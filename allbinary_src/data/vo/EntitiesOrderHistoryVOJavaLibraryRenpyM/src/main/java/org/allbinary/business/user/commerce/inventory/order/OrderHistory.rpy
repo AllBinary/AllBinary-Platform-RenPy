@@ -22,8 +22,9 @@ init -100 python in org.allbinary.business.user.commerce.inventory.order:
 
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         import datetime
-        from java.util.Calendar import Calendar
         from java.util.Date import Date
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.business.user.commerce.inventory.order.Order import Order
@@ -337,7 +338,7 @@ init -100 python in org.allbinary.business.user.commerce.inventory.order:
                     name: str = keyArray[i]
                     value: str = hashMap.get(name)
                     value = StringUtil.getInstance().getNonNull(value)
-                    node.appendChild(ModDomHelper.createNameValueNodes(document, name, value))
+                    node.appendChild(getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, name, value))
                 return node
 
 

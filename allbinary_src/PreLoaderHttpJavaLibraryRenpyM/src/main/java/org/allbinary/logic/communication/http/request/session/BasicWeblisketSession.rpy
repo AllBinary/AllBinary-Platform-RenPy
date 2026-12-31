@@ -20,6 +20,8 @@ init -100 python in org.allbinary.logic.communication.http.request.session:
 
     def _jdefine_BasicWeblisketSession():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
         class BasicWeblisketSession:
@@ -39,13 +41,13 @@ init -100 python in org.allbinary.logic.communication.http.request.session:
             def setRole(self, aRole: BasicUserRole) -> None:
                 from org.allbinary.business.user.role.BasicUserRole import BasicUserRole
                 from org.allbinary.business.user.role.BasicUserRoleData import BasicUserRoleData
-                self.session.setAttribute(str(BasicUserRoleData.NAME), aRole)
+                self.session.setAttribute(BasicUserRoleData.NAME, aRole)
 
 
             def getRole(self) -> BasicUserRole:
                 from org.allbinary.business.user.role.BasicUserRole import BasicUserRole
                 from org.allbinary.business.user.role.BasicUserRoleData import BasicUserRoleData
-                return self.session.getAttribute(str(BasicUserRoleData.NAME))
+                return self.session.getAttribute(BasicUserRoleData.NAME)
 
 
             def setPassword(self, password: str) -> None:
@@ -142,7 +144,7 @@ init -100 python in org.allbinary.logic.communication.http.request.session:
                 from org.allbinary.business.user.role.BasicUserRoleData import BasicUserRoleData
                 self.session.removeAttribute(WeblisketSessionData.AUTHENTICATED)
                 self.session.removeAttribute(WeblisketSessionData.TIMEOUT)
-                self.session.removeAttribute(str(BasicUserRoleData.NAME))
+                self.session.removeAttribute(BasicUserRoleData.NAME)
                 self.session.removeAttribute(UserData.USERNAME)
 
 

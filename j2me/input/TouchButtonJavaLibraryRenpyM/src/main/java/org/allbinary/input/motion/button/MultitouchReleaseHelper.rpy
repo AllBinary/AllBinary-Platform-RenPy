@@ -21,6 +21,7 @@ init -100 python in org.allbinary.input.motion.button:
     def _jdefine_MultitouchReleaseHelper():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.input.motion.button.ReleaseHelper import ReleaseHelper
 
 
@@ -39,9 +40,9 @@ init -100 python in org.allbinary.input.motion.button:
                 cancelTouchButtonInput: TouchButtonInput = CancelTouchButtonInputFactory.getInstance().getCancel(touchButtonInput)
                 nextTouchButtonInput: TouchButtonInput = None
                 gameKeyEvent: GameKeyEvent = None
-                for index in range(self.touchButtonRecognizer.currentlyPressedTouchButtonSingleton.size() - 1, 0 - 1, -1):
+                for index in range((_jw if (_jw := self.touchButtonRecognizer.currentlyPressedTouchButtonSingleton.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                     nextTouchButtonInput = self.touchButtonRecognizer.currentlyPressedTouchButtonSingleton.get(index)
-                    if cancelTouchButtonInput == nextTouchButtonInput:
+                    if cancelTouchButtonInput is nextTouchButtonInput:
                         gameKeyEvent = nextTouchButtonInput.getGameKeyEvent()
                         self.touchButtonRecognizer.upGameKeyEventHandler.fireEvent(gameKeyEvent)
                         self.touchButtonRecognizer.upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent)

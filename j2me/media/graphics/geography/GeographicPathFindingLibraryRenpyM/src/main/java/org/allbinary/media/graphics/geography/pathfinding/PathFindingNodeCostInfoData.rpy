@@ -21,6 +21,7 @@ init -100 python in org.allbinary.media.graphics.geography.pathfinding:
     def _jdefine_PathFindingNodeCostInfoData():
 
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -29,7 +30,7 @@ init -100 python in org.allbinary.media.graphics.geography.pathfinding:
 
             def _init_fields(self) -> None:
                 self.MAX_TOTAL_COST: int = 2147483647
-                self.MAX_NODE_COST: int = java_divide(2147483647, 10000)
+                self.MAX_NODE_COST: int = java_idiv(2147483647, 10000)
 
 
             @staticmethod

@@ -20,6 +20,7 @@ init -100 python in org.allbinary.logic.communication.http:
 
     def _jdefine_AcceptableResponseGenerator():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -52,14 +53,14 @@ init -100 python in org.allbinary.logic.communication.http:
                     acceptable: str = httpServletRequest.getHeader("accept")
                     result: str = acceptableResponseUtil.getTagName(0)
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTP):
-                        self.logUtil.putF("Request Type: " + acceptable, self, commonStrings.GET)
+                        self.logUtil.putF("Request Type: " + (acceptable if acceptable is not None else "null"), self, commonStrings.GET)
                     if acceptable is not None:
                         size: int = acceptableResponseUtil.size()
                         for index in range(0, size):
-                            if ((acceptable > acceptableResponseUtil.get(index)) - (acceptable < acceptableResponseUtil.get(index))) == 0:
+                            if java_compare_to(acceptable, acceptableResponseUtil.get(index)) == 0:
                                 result = acceptableResponseUtil.getTagName(index)
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTP):
-                        self.logUtil.putF("Response Type: " + result, self, commonStrings.GET)
+                        self.logUtil.putF("Response Type: " + (result if result is not None else "null"), self, commonStrings.GET)
                     return result
                 except Exception as e:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPERROR):

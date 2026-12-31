@@ -103,6 +103,7 @@
 
 
 
+        <!-- Renpy (as GNU Awk): ImageFactory imports org.allbinary.MIDPUtil (optional J2MEOnlyJavaLibrary dependency of the Java pom) -->
         <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>J2MEOnlyJavaLibraryRenpy</artifactId>
@@ -162,6 +163,8 @@
                                 <argument>${planned.compiler.flags}</argument>
                                 <argument>${project.artifactId}</argument>
                                 <argument>${planned.fail.on.error}</argument>
+                                <argument>--maven-classpath</argument>
+                                <classpath/>
                             </arguments>
                         </configuration>
                     </execution>

@@ -22,6 +22,7 @@ init -100 python in tags.transform.info:
 
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from tags.ModifyTag import ModifyTag
 
 
@@ -144,7 +145,7 @@ init -100 python in tags.transform.info:
                 self.type_ = value
                 self.getPropertiesHashMap().put(OutputTypeData.getInstance().NAME, self.type_)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
-                    self.logUtil.putF("TransformInfoTag type set: " + self.type_, self, "setType")
+                    self.logUtil.putF("TransformInfoTag type set: " + (self.type_ if self.type_ is not None else "null"), self, "setType")
 
 
             def getName(self) -> str:

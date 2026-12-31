@@ -22,6 +22,8 @@ init -100 python in org.allbinary.android.input.motion.button:
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
         from org.allbinary.init.Init import Init
 
 
@@ -62,7 +64,7 @@ init -100 python in org.allbinary.android.input.motion.button:
                     RESOURCE_ARRAY[7] = androidResources.raw.touch_button_strafe_left_arrow_128_by_128
                     RESOURCE_ARRAY[8] = androidResources.raw.touch_button_strafe_right_arrow_128_by_128
                     if java_predicate(OperatingSystemFactory.getInstance().getOperatingSystemInstance(), "isOverScan"):
-                        resourceUtil.addResource(RESOURCE_STRING_ARRAY[2].HINT, str(androidResources.raw.ouya_o))
+                        resourceUtil.addResource(RESOURCE_STRING_ARRAY[2].HINT, int(androidResources.raw.ouya_o))
                 else:
                     RESOURCE_ARRAY[0] = androidResources.raw.touch_button_64_by_64
                     RESOURCE_ARRAY[1] = androidResources.raw.touch_button_generic_action_64_by_64
@@ -74,7 +76,7 @@ init -100 python in org.allbinary.android.input.motion.button:
                     RESOURCE_ARRAY[7] = androidResources.raw.touch_button_strafe_left_arrow_64_by_64
                     RESOURCE_ARRAY[8] = androidResources.raw.touch_button_strafe_right_arrow_64_by_64
                 for index in range(0, len(RESOURCE_ARRAY)):
-                    resourceUtil.addResource(RESOURCE_STRING_ARRAY[index].RESOURCE, str(RESOURCE_ARRAY[index]))
+                    resourceUtil.addResource(RESOURCE_STRING_ARRAY[index].RESOURCE, (RESOURCE_ARRAY[index]))
         # from org.allbinary.AndroidResources import AndroidResources
         # from org.allbinary.data.resource.ResourceUtil import ResourceUtil
         # from org.allbinary.input.motion.button.CommonButtons import CommonButtons

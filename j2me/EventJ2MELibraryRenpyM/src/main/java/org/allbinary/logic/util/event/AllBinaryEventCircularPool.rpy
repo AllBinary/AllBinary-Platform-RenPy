@@ -21,6 +21,7 @@ init -100 python in org.allbinary.logic.util.event:
     def _jdefine_AllBinaryEventCircularPool():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.logic.util.cache.BaseCircularPool import BaseCircularPool
 
 
@@ -39,7 +40,7 @@ init -100 python in org.allbinary.logic.util.event:
                 self.circularIndexUtil.setIndex(0)
                 size: int = self.circularIndexUtil.getSize()
                 for index in range(0, size):
-                    self.OBJECT_ARRAY[index] = allBinaryEventObjectFactoryInterface.getInstance()
+                    self.OBJECT_ARRAY.__setitem__(index, allBinaryEventObjectFactoryInterface.getInstance())
         # from org.allbinary.util.CircularIndexUtil import CircularIndexUtil
         return locals()
 

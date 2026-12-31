@@ -20,9 +20,11 @@ init -100 python in org.allbinary.business.user.commerce.inventory.item.download
 
     def _jdefine_DownloadableItem():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
         import datetime
         from java.util.Calendar import Calendar
-        from java.util.Date import Date
 
 
         class DownloadableItem:
@@ -69,8 +71,8 @@ init -100 python in org.allbinary.business.user.commerce.inventory.item.download
                 self.changes = EMPTY_STRING
                 self.licenseFile = EMPTY_STRING
                 self.file = EMPTY_STRING
-                self.size = str(0)
-                self.validTime = str(0)
+                self.size = (0)
+                self.validTime = (0)
                 self.retries = EMPTY_STRING
 
 
@@ -110,12 +112,12 @@ init -100 python in org.allbinary.business.user.commerce.inventory.item.download
                 self.file = hashMap.get(DownloadItemData.FILE)
                 value: str = hashMap.get(DownloadItemData.SIZE)
                 if not (StringValidationUtil.getInstance().isEmpty(value)):
-                    self.size = str(value)
+                    self.size = int(value)
                 else:
                     self.size = int(0)
                 validTime: str = hashMap.get(DownloadItemData.VALID_TIME)
                 if not (StringValidationUtil.getInstance().isEmpty(validTime)):
-                    self.validTime = str(validTime)
+                    self.validTime = int(validTime)
                 else:
                     totalYears: str = hashMap.get(DownloadItemData.VALID_TIME_YEARS)
                     totalMonths: str = hashMap.get(DownloadItemData.VALID_TIME_MONTHS)
@@ -131,7 +133,7 @@ init -100 python in org.allbinary.business.user.commerce.inventory.item.download
             def toVector(self) -> BasicArrayList:
                 from org.allbinary.util.BasicArrayList import BasicArrayList
                 from org.allbinary.util.BasicArrayListD import BasicArrayListD
-                calendar: datetime.datetime = Calendar.getInstance()
+                calendar: Calendar = Calendar.getInstance()
                 time: str = str(int(calendar.getTimeInMillis()))
                 values: BasicArrayList = BasicArrayListD()
                 values.add(self.getId())
@@ -182,8 +184,8 @@ init -100 python in org.allbinary.business.user.commerce.inventory.item.download
                 values.put(DownloadItemData.SIZE, str(self.getSize()))
                 values.put(DownloadItemData.VALID_TIME, str(self.getValidTime()))
                 values.put(DownloadItemData.RETRIES, self.getRetries())
-                calendar: datetime.datetime = Calendar.getInstance()
-                time: str = str(str(int(calendar.getTimeInMillis())))
+                calendar: Calendar = Calendar.getInstance()
+                time: str = java_new_string(str(int(calendar.getTimeInMillis())))
                 values.put(EntryData.getInstance().LASTMODIFIED, time)
                 return values
 

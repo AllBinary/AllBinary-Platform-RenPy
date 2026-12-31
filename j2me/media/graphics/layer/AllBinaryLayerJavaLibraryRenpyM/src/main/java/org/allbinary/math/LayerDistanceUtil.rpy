@@ -20,6 +20,7 @@ init -100 python in org.allbinary.math:
 
     def _jdefine_LayerDistanceUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -43,7 +44,7 @@ init -100 python in org.allbinary.math:
                 from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
                 dx: int = (layerInterface.getXP() + layerInterface.getHalfWidth()) - (layerInterface2.getXP() + layerInterface2.getHalfWidth())
                 dy: int = (layerInterface.getYP() + layerInterface.getHalfHeight()) - (layerInterface2.getYP() + layerInterface2.getHalfHeight())
-                return int(self.mathUtil.sqrt((dx * dx) + (dy * dy)))
+                return int(self.mathUtil.sqrt((_jw if (_jw := (dx * dx) + (dy * dy)) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
 
 
             def getDistance3D(self, layerInterface: AllBinaryLayer, layerInterface2: AllBinaryLayer) -> int:
@@ -51,7 +52,7 @@ init -100 python in org.allbinary.math:
                 dx: int = (layerInterface.getXP() + layerInterface.getHalfWidth()) - (layerInterface2.getXP() + layerInterface2.getHalfWidth())
                 dy: int = (layerInterface.getYP() + layerInterface.getHalfHeight()) - (layerInterface2.getYP() + layerInterface2.getHalfHeight())
                 dz: int = (layerInterface.getZP() + layerInterface.getHalfDepth()) - (layerInterface2.getZP() + layerInterface2.getHalfDepth())
-                return int(self.mathUtil.sqrt((dx * dx) + (dy * dy) + (dz * dz)))
+                return int(self.mathUtil.sqrt((_jw if (_jw := (dx * dx) + (dy * dy) + (dz * dz)) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
 
 
             def getDistanceAt(self, layerInterface: AllBinaryLayer, point: GPoint) -> int:
@@ -59,7 +60,7 @@ init -100 python in org.allbinary.math:
                 from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
                 dx: int = layerInterface.getXP() - point.getX()
                 dy: int = layerInterface.getYP() - point.getY()
-                return int(self.mathUtil.sqrt((dx * dx) + (dy * dy)))
+                return int(self.mathUtil.sqrt((_jw if (_jw := (dx * dx) + (dy * dy)) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
         # from org.allbinary.graphics.GPoint import GPoint
         # from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
         # from org.allbinary.logic.math.MathUtil import MathUtil

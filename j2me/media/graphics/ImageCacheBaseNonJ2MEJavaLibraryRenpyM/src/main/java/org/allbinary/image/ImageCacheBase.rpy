@@ -20,6 +20,8 @@ init -100 python in org.allbinary.image:
 
     def _jdefine_ImageCacheBase():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
         class ImageCacheBase:
@@ -43,10 +45,10 @@ init -100 python in org.allbinary.image:
             def __init__(self) -> None:
                 from org.allbinary.util.BasicArrayListD import BasicArrayListD
                 __class__._init_fields(self)
-                for index in range(len(self.listOfList) - 1, 0 - 1, -1):
-                    self.listOfList[index] = BasicArrayListD()
-                for index in range(len(self.availableListOfList) - 1, 0 - 1, -1):
-                    self.availableListOfList[index] = BasicArrayListD()
+                for index in range((_jw if (_jw := len(self.listOfList) - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
+                    self.listOfList.__setitem__(index, BasicArrayListD())
+                for index in range((_jw if (_jw := len(self.availableListOfList) - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
+                    self.availableListOfList.__setitem__(index, BasicArrayListD())
 
 
             def getImage(self, resourceId: object) -> Image:
@@ -60,7 +62,7 @@ init -100 python in org.allbinary.image:
 
             def releaseAll(self) -> None:
                 from org.allbinary.logic.string.StringMaker import StringMaker
-                for index in range(len(self.listOfList) - 1, 0 - 1, -1):
+                for index in range((_jw if (_jw := len(self.listOfList) - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                     self.availableListOfList[index].clear()
                     self.availableListOfList[index].addAllList(self.listOfList[index])
                 self.logUtil.putF(str(StringMaker().append("ImageCache: ").append(str(self))), self, "releaseAll")
@@ -83,7 +85,7 @@ init -100 python in org.allbinary.image:
                 if foundIndex != -1:
                     if self.availableListOfList[foundIndex].size() > 0:
                         list_: BasicArrayList = self.availableListOfList[foundIndex]
-                        return list_.removeAt(list_.size() - 1)
+                        return list_.removeAt((_jw if (_jw := list_.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 return NullImage.NULL_IMAGE
 
 
@@ -117,7 +119,7 @@ init -100 python in org.allbinary.image:
                 from org.allbinary.string.CommonLabels import CommonLabels
                 from org.allbinary.string.CommonSeps import CommonSeps
                 stringBuffer: StringMaker = StringMaker()
-                for index in range(self.nextIndex - 1, 0 - 1, -1):
+                for index in range((_jw if (_jw := self.nextIndex - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                     width: int = self.widths[index]
                     height: int = self.heights[index]
                     total: int = self.listOfList[index].size()

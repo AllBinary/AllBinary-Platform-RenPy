@@ -20,6 +20,8 @@ init -100 python in org.allbinary.logic.visual.dhtml.style.css:
 
     def _jdefine_CssElementView():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 
 
@@ -90,9 +92,9 @@ init -100 python in org.allbinary.logic.visual.dhtml.style.css:
                     cssElementStyleNodeVector: BasicArrayList = DomSearchHelper.getAllNodes(CssElementData.getInstance().NAME, node.getChildNodes())
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
                         self.logUtil.putF("Child Css Elements: " + str(cssElementStyleNodeVector.size()), self, "CssElementView()")
-                    self.cssElementVector = CssElementsValidationFactory.getInstance(cssElementStyleNodeVector)
+                    self.cssElementVector = getattr(CssElementsValidationFactory, "getInstance_j1_1", CssElementsValidationFactory.getInstance)(cssElementStyleNodeVector)
                     nodeList: NodeList = node.getChildNodes()
-                    self.cssPropertyVector = CssPropertiesValidationFactory.getInstance(nodeList)
+                    self.cssPropertyVector = getattr(CssPropertiesValidationFactory, "getInstance_j1_1", CssPropertiesValidationFactory.getInstance)(nodeList)
                 except Exception as e:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
                         self.logUtil.put(str(StringMaker().append("Value: ").append(self.value).append("\nTitle: ").append(self.title).append("\nDescription: ").append(self.description)), self, self.commonStrings.CONSTRUCTOR, e)
@@ -125,8 +127,8 @@ init -100 python in org.allbinary.logic.visual.dhtml.style.css:
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
                 hashMap: HashMap = self.toHashMap()
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("CssView HashMap: " + str(hashMap), self, "toXmlNode")
-                node: Node = ModDomHelper.createNodeWithValueNodes(document, CssElementData.getInstance().NAME, hashMap)
+                    self.logUtil.putF("CssView HashMap: " + (_js if (_js := str(hashMap)) is not None else "null"), self, "toXmlNode")
+                node: Node = getattr(ModDomHelper, "createNodeWithValueNodes_j3_1", ModDomHelper.createNodeWithValueNodes)(document, CssElementData.getInstance().NAME, hashMap)
                 size: int = self.cssPropertyVector.size()
                 for index in range(0, size):
                     cssPropertyDomNodeInterface: DomNodeInterface = self.cssPropertyVector.get(index)

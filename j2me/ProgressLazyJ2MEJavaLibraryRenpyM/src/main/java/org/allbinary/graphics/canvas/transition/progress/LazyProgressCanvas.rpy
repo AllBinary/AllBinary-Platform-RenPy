@@ -22,6 +22,7 @@ init -100 python in org.allbinary.graphics.canvas.transition.progress:
 
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.graphics.canvas.transition.progress.ProgressCanvas import ProgressCanvas
 
 
@@ -63,7 +64,7 @@ init -100 python in org.allbinary.graphics.canvas.transition.progress:
 
 
             def endIfPaintedSinceStart(self) -> None:
-                if self.paintable == self.GAUGE_PAINTABLE and self.hasPainted:
+                if self.paintable is self.GAUGE_PAINTABLE and self.hasPainted:
                     self.endFromInitialLazyLoadingComplete()
         # from org.allbinary.canvas.Processor import Processor
         # from org.allbinary.graphics.color.BasicColor import BasicColor

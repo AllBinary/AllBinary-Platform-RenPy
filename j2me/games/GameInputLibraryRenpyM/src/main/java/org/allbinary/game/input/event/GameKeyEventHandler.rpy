@@ -20,6 +20,9 @@ init -100 python in org.allbinary.game.input.event:
 
     def _jdefine_GameKeyEventHandler():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         import threading
         from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -31,6 +34,8 @@ init -100 python in org.allbinary.game.input.event:
             def _init_fields(self) -> None:
                 from org.allbinary.logic.communication.log.LogUtil import LogUtil
                 from org.allbinary.string.CommonStrings import CommonStrings
+                from org.allbinary.thread.SynchObject import SynchObject
+                self.lockObject: SynchObject = SynchObject()
                 self.logUtil: LogUtil = LogUtil.getInstance()
                 self.commonStrings: CommonStrings = CommonStrings.getInstance()
                 self.pressGameKeyEventHandler: PressGameKeyEventHandler = PressGameKeyEventHandler.getInstance()
@@ -47,13 +52,10 @@ init -100 python in org.allbinary.game.input.event:
 
 
             def removeAllListeners(self) -> None:
-                with self._lock:
-                    return __class__.__dict__["_removeAllListeners_unlocked"].__get__(self, __class__)()
-
-            def _removeAllListeners_unlocked(self) -> None:
-                self.pressGameKeyEventHandler.removeAllListeners()
-                self.upGameKeyEventHandler.removeAllListeners()
-                self.downGameKeyEventHandler.removeAllListeners()
+                with java_monitor(self.lockObject):
+                    self.pressGameKeyEventHandler.removeAllListeners()
+                    self.upGameKeyEventHandler.removeAllListeners()
+                    self.downGameKeyEventHandler.removeAllListeners()
 
 
             def addListenerForPlayer(self, eventListenerInterface: EventListenerInterface, playerInputId: int) -> None:
@@ -81,6 +83,7 @@ init -100 python in org.allbinary.game.input.event:
         # from org.allbinary.logic.communication.log.LogUtil import LogUtil
         # from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
         # from org.allbinary.string.CommonStrings import CommonStrings
+        # from org.allbinary.thread.SynchObject import SynchObject
         jr_publish("org.allbinary.game.input.event.GameKeyEventHandler", locals())
         from org.allbinary.game.input.event.PressGameKeyEventHandler import PressGameKeyEventHandler
         jr_publish("org.allbinary.game.input.event.GameKeyEventHandler", locals())

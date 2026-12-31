@@ -21,6 +21,7 @@ init -100 python in org.allbinary.business.user.role:
     def _jdefine_BasicUserRole():
 
         from java.lang.JavaRuntimeStatic import java_equals
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         # from java.io.Serializable import Serializable
 
 
@@ -40,11 +41,11 @@ init -100 python in org.allbinary.business.user.role:
                     __class__._constructor5(self, *args)
 
 
-            def _constructor4(self, aRole: str, a_int_RoleId: int, aSessionTimeout: int, aSessionInactivityTimeout: int) -> None:
+            def _constructor4(self, aRole: str, a_int_RoleId: int, aSessionTimeout: long, aSessionInactivityTimeout: long) -> None:
                 __class__._constructor5(self, aRole, aRole, a_int_RoleId, aSessionTimeout, aSessionInactivityTimeout)
 
 
-            def _constructor5(self, aRole: str, aDisplayValue: str, a_int_RoleId: int, aSessionTimeout: int, aSessionInactivityTimeout: int) -> None:
+            def _constructor5(self, aRole: str, aDisplayValue: str, a_int_RoleId: int, aSessionTimeout: long, aSessionInactivityTimeout: long) -> None:
                 from org.allbinary.business.user.role.BasicUserRoles import BasicUserRoles
                 __class__._init_fields(self)
                 self.m_int_RoleId = a_int_RoleId

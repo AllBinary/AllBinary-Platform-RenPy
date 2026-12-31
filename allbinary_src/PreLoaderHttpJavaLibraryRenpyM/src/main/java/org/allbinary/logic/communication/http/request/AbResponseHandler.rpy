@@ -21,6 +21,7 @@ init -100 python in org.allbinary.logic.communication.http.request:
     def _jdefine_AbResponseHandler():
 
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         class AbResponseHandler:
@@ -118,7 +119,7 @@ init -100 python in org.allbinary.logic.communication.http.request:
                     try:
                         requestDispatcher.forward(request, response)
                     except Exception as e:
-                        pageContext.getOut().print_("Error: " + page)
+                        pageContext.getOut().print_("Error: " + (page if page is not None else "null"))
         # from javax.servlet.RequestDispatcher import RequestDispatcher
         # from javax.servlet.ServletException import ServletException
         # from javax.servlet.http.HttpServletRequest import HttpServletRequest

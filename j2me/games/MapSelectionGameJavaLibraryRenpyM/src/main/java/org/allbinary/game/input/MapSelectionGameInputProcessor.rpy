@@ -23,6 +23,8 @@ init -100 python in org.allbinary.game.input:
         from java.lang.JavaRuntimeStatic import java_new_inner
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.canvas.Processor import Processor
         from org.allbinary.thread.ABRunnable import ABRunnable
@@ -88,7 +90,7 @@ init -100 python in org.allbinary.game.input:
                 self.inputTimeHelper: TimeDelayHelper = TimeDelayHelper(650)
                 if "playerGameInput" not in vars(self): self.playerGameInput: PlayerGameInput = None
                 if "lockedIndex" not in vars(self): self.lockedIndex: int = 0
-                self.abRunnable: ABRunnable = java_new_inner(self, MapSelectionRunnable, self)
+                self.abRunnable: ABRunnable = java_new_inner(self, MapSelectionGameInputProcessor.MapSelectionRunnable, self)
 
 
             def __init__(self, gameCanvas: AllBinaryGameCanvas, raceTrackGeographicMapInterfaceFactoryInterface: MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface, mapSelectorPaintable: PreGameSelectorPaintable, lockedIndex: int) -> None:

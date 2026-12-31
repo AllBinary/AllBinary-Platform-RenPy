@@ -20,6 +20,7 @@ init -100 python in org.allbinary.math:
 
     def _jdefine_RectangleCollisionPointUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         class RectangleCollisionPointUtil:
@@ -37,7 +38,7 @@ init -100 python in org.allbinary.math:
                 rectangleCollisionUtil: RectangleCollisionUtil = RectangleCollisionUtil.getInstance()
                 point: GPoint = None
                 index = list_.size()
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     point = list_.objectArray[index]
                     if not (rectangleCollisionUtil.isInside(rectX1, rectY1, rectX2, rectY2, point.getX(), point.getY())):
                         return False
@@ -52,7 +53,7 @@ init -100 python in org.allbinary.math:
                 rectangleCollisionUtil: RectangleCollisionUtil = RectangleCollisionUtil.getInstance()
                 point: GPoint = None
                 index = list_.size()
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     point = list_.objectArray[index]
                     if not (rectangleCollisionUtil.isInside(rectX1, rectY1, rectX2, rectY2, point.getX() * xCellSize, point.getY() * yCellSize)):
                         return False

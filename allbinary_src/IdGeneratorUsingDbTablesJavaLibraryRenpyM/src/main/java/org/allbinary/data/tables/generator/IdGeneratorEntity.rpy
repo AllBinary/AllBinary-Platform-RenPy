@@ -22,6 +22,9 @@ init -100 python in org.allbinary.data.tables.generator:
 
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
         from org.allbinary.data.tables.generator.IdGeneratorEntityInterface import IdGeneratorEntityInterface
@@ -31,7 +34,7 @@ init -100 python in org.allbinary.data.tables.generator:
         class IdGeneratorEntity(*java_bases(AbSqlBean, IdGeneratorEntityInterface)):
             def _java_defaults(self):
                 vars(self).setdefault("logUtil", None)
-                vars(self).setdefault("tableName", None)
+                vars(self).setdefault("tableName_pIdGeneratorEntity", None)
                 vars(self).setdefault("tableData", None)
                 vars(self).setdefault("NAME", None)
                 vars(self).setdefault("VALUE", None)
@@ -39,7 +42,7 @@ init -100 python in org.allbinary.data.tables.generator:
             def _init_fields(self) -> None:
                 from org.allbinary.logic.communication.log.LogUtil import LogUtil
                 self.logUtil: LogUtil = LogUtil.getInstance()
-                self.tableName: str = "idgenerator"
+                self.tableName_pIdGeneratorEntity: str = "idgenerator"
                 if "tableData" not in vars(self): self.tableData: str = None
                 self.NAME: str = "NAME"
                 self.VALUE: str = "VALUE"
@@ -51,8 +54,8 @@ init -100 python in org.allbinary.data.tables.generator:
                 from org.allbinary.logic.string.StringMaker import StringMaker
                 super().__init__(UserDbInitInfo())
                 __class__._init_fields(self)
-                self.tableData = str(StringMaker().append(self.sqlStrings.CREATE_TABLE).append(self.tableName).append(self.sqlStrings.START).append(self.NAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(self.VALUE).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(self.sqlStrings.PRIMARY_KEY).append(self.NAME).append(self.sqlStrings.END))
-                java_super_call(super(), "setTableName", self.tableName)
+                self.tableData = str(StringMaker().append(self.sqlStrings.CREATE_TABLE).append(self.tableName_pIdGeneratorEntity).append(self.sqlStrings.START).append(self.NAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(self.VALUE).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(self.sqlStrings.PRIMARY_KEY).append(self.NAME).append(self.sqlStrings.END))
+                java_super_call(super(), "setTableName", self.tableName_pIdGeneratorEntity)
 
 
             # throws Exception
@@ -62,10 +65,10 @@ init -100 python in org.allbinary.data.tables.generator:
                 keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
                 keysAndValues.put(self.NAME, name)
                 hashMap: HashMap = java_super_call(super(), "getRow", keysAndValues)
-                if (hashMap.get(self.NAME)).compareTo(name) != 0:
+                if java_compare_to((hashMap.get(self.NAME)), name) != 0:
                     raise Exception("results do not match")
                 value: str = hashMap.get(self.VALUE)
-                return int(value)
+                return java_parse_int(value, 10, 64)
 
 
             def insert(self, values: BasicArrayList) -> None:
@@ -90,7 +93,7 @@ init -100 python in org.allbinary.data.tables.generator:
                 from org.allbinary.logic.StdUtil import StdUtil
                 map: HashMap = StdUtil.getInstance().createHashMap()
                 map.put(self.NAME, name)
-                map.put(self.VALUE, value)
+                map.put(self.VALUE, str(value))
                 self.update(map)
 
 

@@ -20,6 +20,7 @@ init -100 python in org.allbinary.game.ai.path:
 
     def _jdefine_BasicAIProcessor():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         class BasicAIProcessor:
@@ -62,8 +63,8 @@ init -100 python in org.allbinary.game.ai.path:
                 from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
                 from org.allbinary.media.graphics.geography.pathfinding.GeographicMapCellPathHistoryInfo import GeographicMapCellPathHistoryInfo
                 self.geographicMapCellPathHistoryInfo = GeographicMapCellPathHistoryInfo()
-                self.geographicMapCellPathHistoryInfo.setPreviousOnPathGeographicMapCellPosition(self.geographicMapCellPositionBasicArrayList.get(self.geographicMapCellPositionBasicArrayList.size() - 1))
-                self.geographicMapCellPathHistoryInfo.setNextOnPathGeographicMapCellPosition(self.geographicMapCellPositionBasicArrayList.get(self.geographicMapCellPositionBasicArrayList.size() - 1))
+                self.geographicMapCellPathHistoryInfo.setPreviousOnPathGeographicMapCellPosition(self.geographicMapCellPositionBasicArrayList.get((_jw if (_jw := self.geographicMapCellPositionBasicArrayList.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
+                self.geographicMapCellPathHistoryInfo.setNextOnPathGeographicMapCellPosition(self.geographicMapCellPositionBasicArrayList.get((_jw if (_jw := self.geographicMapCellPositionBasicArrayList.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
                 self.update()
 
 
@@ -75,7 +76,7 @@ init -100 python in org.allbinary.game.ai.path:
                 keyDirection: int = -1
                 goToGeographicMapCellPosition: GeographicMapCellPosition = self.geographicMapCellPathHistoryInfo.getNextChosenOnPathGeographicMapCellPosition()
                 geographicMapDirectionData: Direction = self.geographicMapDirectionUtil.getDirectionFromCellPositionToAdjacentCellPosition(currentGeographicMapCellPosition, goToGeographicMapCellPosition)
-                if geographicMapDirectionData == DirectionFactory.getInstance().NOT_BORDERED_WITH:
+                if geographicMapDirectionData is DirectionFactory.getInstance().NOT_BORDERED_WITH:
                     geographicMapDirectionData = self.geographicMapDirectionUtil.getDirectionFromCellPositionToCellPosition(currentGeographicMapCellPosition, goToGeographicMapCellPosition)
                 keyDirection = self.basicAI.getAIKeyPressedFromDirection(geographicMapDirectionData)
                 return keyDirection

@@ -20,6 +20,7 @@ init -100 python in org.allbinary.data.tree.dom:
 
     def _jdefine_BasicErrorNodeUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         class BasicErrorNodeUtil:
@@ -38,7 +39,7 @@ init -100 python in org.allbinary.data.tree.dom:
                 from org.w3c.dom.Node import Node
                 try:
                     node: Node = document.createElement(ErrorData.getInstance().NAME)
-                    node.appendChild(ModDomHelper.createNameValueNodes(document, ErrorData.getInstance().TEXT, errorText))
+                    node.appendChild(getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, ErrorData.getInstance().TEXT, errorText))
                     return node
                 except Exception as e:
                     raise Exception("Error Node Creation Failure")

@@ -20,10 +20,13 @@ init -100 python in org.allbinary.media.audio:
 
     def _jdefine_AndroidMediaPlayerWrapper():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         import threading
         from java.lang.JavaRuntimeStatic import lazy_static
         from org.allbinary.media.audio.BasicPlayer import BasicPlayer
@@ -72,14 +75,14 @@ init -100 python in org.allbinary.media.audio:
                         self.setMediaPlayer(mediaPlayer)
                         self.mediaPlayer.setLooping(False)
                 except Exception as e:
-                    self.logUtil.put(str(self.commonStrings.EXCEPTION_LABEL) + resource, self, self.commonStrings.CONSTRUCTOR, e)
+                    self.logUtil.put((self.commonStrings.EXCEPTION_LABEL if self.commonStrings.EXCEPTION_LABEL is not None else "null") + (resource if resource is not None else "null"), self, self.commonStrings.CONSTRUCTOR, e)
                     raise e
 
 
             def setLoopCount(self, count: int) -> None:
                 from org.allbinary.android.NullAndroidCanvas import NullAndroidCanvas
                 java_super_call(super(), "setLoopCount", count)
-                if self.mediaPlayer != NullAndroidCanvas.NULL_MEDIA_PLAYER and self.mediaPlayer is not None:
+                if self.mediaPlayer is not NullAndroidCanvas.NULL_MEDIA_PLAYER and self.mediaPlayer is not None:
                     if count == 0:
                         self.mediaPlayer.setLooping(False)
                     else:
@@ -87,12 +90,9 @@ init -100 python in org.allbinary.media.audio:
 
 
             def addPlayerListener(self, playerListener: PlayerListener) -> None:
-                with self._lock:
-                    return __class__.__dict__["_addPlayerListener_unlocked"].__get__(self, __class__)(playerListener)
-
-            def _addPlayerListener_unlocked(self, playerListener: PlayerListener) -> None:
                 from javax.microedition.media.PlayerListener import PlayerListener
-                java_super_call(super(), "addPlayerListener", playerListener)
+                with java_monitor(self.lockObject):
+                    java_super_call(super(), "addPlayerListener", playerListener)
 
 
             def removePlayerListener(self, playerListener: PlayerListener) -> None:
@@ -119,40 +119,34 @@ init -100 python in org.allbinary.media.audio:
 
             # throws MediaException
             def start(self) -> None:
-                with self._lock:
-                    return __class__.__dict__["_start_unlocked"].__get__(self, __class__)()
-
-            def _start_unlocked(self) -> None:
                 from javax.microedition.media.MediaException import MediaException
-                try:
-                    if java_predicate(self.mediaPlayer, "isPlaying"):
-                        self.mediaPlayer.pause()
-                        self.mediaPlayer.seekTo(0)
-                    self.mediaPlayer.start()
-                    java_super_call(super(), "start")
-                except Exception as e:
-                    self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.START_METHOD_NAME, e)
+                with java_monitor(self.lockObject):
+                    try:
+                        if java_predicate(self.mediaPlayer, "isPlaying"):
+                            self.mediaPlayer.pause()
+                            self.mediaPlayer.seekTo(0)
+                        self.mediaPlayer.start()
+                        java_super_call(super(), "start")
+                    except Exception as e:
+                        self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.START_METHOD_NAME, e)
 
 
             # throws MediaException
             def stop(self) -> None:
-                with self._lock:
-                    return __class__.__dict__["_stop_unlocked"].__get__(self, __class__)()
-
-            def _stop_unlocked(self) -> None:
                 from javax.microedition.media.MediaException import MediaException
-                try:
-                    self.mediaPlayer.stop()
-                    self.mediaPlayer.prepare()
-                    java_super_call(super(), "stop")
-                except Exception as e:
-                    self.logUtil.put(self.commonStrings.EXCEPTION, self, "stop", e)
+                with java_monitor(self.lockObject):
+                    try:
+                        self.mediaPlayer.stop()
+                        self.mediaPlayer.prepare()
+                        java_super_call(super(), "stop")
+                    except Exception as e:
+                        self.logUtil.put(self.commonStrings.EXCEPTION, self, "stop", e)
 
 
             def update(self, event: str) -> None:
                 from javax.microedition.media.PlayerListener import PlayerListener
                 from org.allbinary.logic.NullUtil import NullUtil
-                self.logUtil.putF("LineEvent: " + event, self, self.commonStrings.UPDATE)
+                self.logUtil.putF("LineEvent: " + (event if event is not None else "null"), self, self.commonStrings.UPDATE)
                 size: int = self.listenersList.size()
                 for index in range(0, size):
                     listener: PlayerListener = self.listenersList.objectArray[index]

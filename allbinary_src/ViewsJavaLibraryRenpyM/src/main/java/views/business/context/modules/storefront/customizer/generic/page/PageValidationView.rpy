@@ -23,6 +23,8 @@ init -100 python in views.business.context.modules.storefront.customizer.generic
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
         from views.business.context.modules.storefront.customizer.generic.page.PageView import PageView
@@ -46,7 +48,7 @@ init -100 python in views.business.context.modules.storefront.customizer.generic
                 super().__init__(transformInfoInterface)
                 __class__._init_fields(self)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("View Name: " + transformInfoInterface.getName(), self, "PageViewValidation()")
+                    self.logUtil.putF("View Name: " + (_js if (_js := transformInfoInterface.getName()) is not None else "null"), self, "PageViewValidation()")
 
 
             def isValid(self) -> bool:
@@ -96,11 +98,11 @@ init -100 python in views.business.context.modules.storefront.customizer.generic
                             stringBuffer.append(viewNameOfViewToBeModified)
                             self.logUtil.putF(str(stringBuffer), self, "insert()")
                         hashMap: HashMap = StdUtil.getInstance().createHashMap()
-                        title: str = specifiedTransformInfoInterface.getName().substring(__import__("java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.getTransformInfoInterface().getStoreName()))
-                        if ((title > "index") - (title < "index")) == 0:
-                            hashMap.put(TitleData.getInstance().TEXT, str(self.getTransformInfoInterface().getStoreName()) + " - Home Page")
+                        title: str = java_substring(specifiedTransformInfoInterface.getName(), len(self.getTransformInfoInterface().getStoreName()))
+                        if java_compare_to(title, "index") == 0:
+                            hashMap.put(TitleData.getInstance().TEXT, (_js if (_js := self.getTransformInfoInterface().getStoreName()) is not None else "null") + " - Home Page")
                         else:
-                            hashMap.put(TitleData.getInstance().TEXT, str(self.getTransformInfoInterface().getStoreName()) + " -" + title)
+                            hashMap.put(TitleData.getInstance().TEXT, (_js if (_js := self.getTransformInfoInterface().getStoreName()) is not None else "null") + " -" + (title if title is not None else "null"))
                         pageValidation: PageValidation = PageValidation(hashMap)
                         if java_predicate(pageValidation, "isValid") == False:
                             isValid = False
@@ -151,16 +153,16 @@ init -100 python in views.business.context.modules.storefront.customizer.generic
                         viewNameOfViewToBeModified: str = transformInfoInterface.getName()
                         specifiedTransformInfoInterface: TransformInfoInterface = transformInfoEntityInterface.get(viewNameOfViewToBeModified, httpTransformInfoInterface.getPropertiesHashMap(), httpTransformInfoInterface.getPageContext())
                         hashMap: HashMap = StdUtil.getInstance().createHashMap()
-                        title: str = specifiedTransformInfoInterface.getName().substring(__import__("java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.getTransformInfoInterface().getStoreName()))
-                        if ((title > "index") - (title < "index")) == 0:
-                            hashMap.put(TitleData.getInstance().TEXT, str(self.getTransformInfoInterface().getStoreName()) + " - Home Page")
+                        title: str = java_substring(specifiedTransformInfoInterface.getName(), len(self.getTransformInfoInterface().getStoreName()))
+                        if java_compare_to(title, "index") == 0:
+                            hashMap.put(TitleData.getInstance().TEXT, (_js if (_js := self.getTransformInfoInterface().getStoreName()) is not None else "null") + " - Home Page")
                         else:
-                            hashMap.put(TitleData.getInstance().TEXT, str(self.getTransformInfoInterface().getStoreName()) + " -" + title)
+                            hashMap.put(TitleData.getInstance().TEXT, (_js if (_js := self.getTransformInfoInterface().getStoreName()) is not None else "null") + " -" + (title if title is not None else "null"))
                         pageValidation: PageValidation = PageValidation(hashMap)
                         if java_predicate(pageValidation, "isValid") == False:
-                            stringBuffer.append("TransformInfo Name for PageValidation:" + specifiedTransformInfoInterface.getName())
-                            stringBuffer.append("PageValidation:" + str(hashMap))
-                            stringBuffer.append("PageValidation Info:" + str(pageValidation.validationInfo()))
+                            stringBuffer.append("TransformInfo Name for PageValidation:" + (_js if (_js := specifiedTransformInfoInterface.getName()) is not None else "null"))
+                            stringBuffer.append("PageValidation:" + java_str(hashMap))
+                            stringBuffer.append("PageValidation Info:" + (_js if (_js := pageValidation.validationInfo()) is not None else "null"))
                     return str(stringBuffer)
                 except Exception as e:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):

@@ -20,6 +20,8 @@ init -100 python in org.allbinary.logic.control.search:
 
     def _jdefine_SearchParams():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
         class SearchParams:
@@ -52,13 +54,13 @@ init -100 python in org.allbinary.logic.control.search:
                 self.setEndPage(page)
                 self.setSortBy(request.getParameter(SearchData.SORTBY))
                 index: int = 0
-                columnName: str = request.getParameter(str(SearchData.COLUMNNAME) + "[0]")
-                columnValue: str = request.getParameter(str(SearchData.COLUMNVALUE) + "[0]")
+                columnName: str = request.getParameter((SearchData.COLUMNNAME if SearchData.COLUMNNAME is not None else "null") + "[0]")
+                columnValue: str = request.getParameter((SearchData.COLUMNVALUE if SearchData.COLUMNVALUE is not None else "null") + "[0]")
                 while columnName is not None:
                     self.add(columnName, columnValue)
-                    index += 1
-                    columnName = request.getParameter(str(SearchData.COLUMNNAME) + "[" + str(index) + "]")
-                    columnValue = request.getParameter(str(SearchData.COLUMNVALUE) + "[" + str(index) + "]")
+                    index = index + 1 if index != 2147483647 else -2147483648
+                    columnName = request.getParameter((SearchData.COLUMNNAME if SearchData.COLUMNNAME is not None else "null") + "[" + str(index) + "]")
+                    columnValue = request.getParameter((SearchData.COLUMNVALUE if SearchData.COLUMNVALUE is not None else "null") + "[" + str(index) + "]")
 
 
             def add(self, column: str, value: str) -> None:
@@ -138,7 +140,7 @@ init -100 python in org.allbinary.logic.control.search:
                 from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
                 from org.w3c.dom.Document import Document
                 from org.w3c.dom.Node import Node
-                paramsNode: Node = ModDomHelper.createNameValueNodes(document, SearchData.PARAMS, SearchData.PARAMS)
+                paramsNode: Node = getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, SearchData.PARAMS, SearchData.PARAMS)
                 paramsNode.appendChild(self.getFieldsNode(document))
                 paramsNode.appendChild(self.getOrderNode(document))
                 paramsNode.appendChild(self.getSortByNode(document))
@@ -155,14 +157,14 @@ init -100 python in org.allbinary.logic.control.search:
                 from org.allbinary.data.tree.dom.ToDomHelper import ToDomHelper
                 from org.w3c.dom.Document import Document
                 from org.w3c.dom.Node import Node
-                fieldsNode: Node = ModDomHelper.createNameValueNodes(document, SearchData.FIELDS, str(int(self.columnsAndSearchValues.size())))
+                fieldsNode: Node = getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, SearchData.FIELDS, str(int(self.columnsAndSearchValues.size())))
                 set: Set = self.columnsAndSearchValues.keySet()
                 searchValueArray: list[object] = set.toArray()
                 size: int = len(searchValueArray)
                 for index in range(0, size):
                     key: str = searchValueArray[index]
                     searchValue: str = self.columnsAndSearchValues.get(key)
-                    fieldsNode.appendChild(ModDomHelper.createNameValueNodes(document, SearchData.FIELD, key, ToDomHelper.convertNull(searchValue)))
+                    fieldsNode.appendChild(getattr(ModDomHelper, "createNameValueNodes_j4_1", ModDomHelper.createNameValueNodes)(document, SearchData.FIELD, key, ToDomHelper.convertNull(searchValue)))
                 return fieldsNode
 
 
@@ -173,7 +175,7 @@ init -100 python in org.allbinary.logic.control.search:
                 from org.allbinary.data.tree.dom.ToDomHelper import ToDomHelper
                 from org.w3c.dom.Document import Document
                 from org.w3c.dom.Node import Node
-                return ModDomHelper.createNameValueNodes(document, SearchData.ORDER, ToDomHelper.convertNull(self.getOrder()))
+                return getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, SearchData.ORDER, ToDomHelper.convertNull(self.getOrder()))
 
 
             # throws Exception
@@ -183,7 +185,7 @@ init -100 python in org.allbinary.logic.control.search:
                 from org.allbinary.data.tree.dom.ToDomHelper import ToDomHelper
                 from org.w3c.dom.Document import Document
                 from org.w3c.dom.Node import Node
-                return ModDomHelper.createNameValueNodes(document, SearchData.SORTBY, ToDomHelper.convertNull(self.getSortBy()))
+                return getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, SearchData.SORTBY, ToDomHelper.convertNull(self.getSortBy()))
 
 
             # throws Exception
@@ -193,7 +195,7 @@ init -100 python in org.allbinary.logic.control.search:
                 from org.allbinary.data.tree.dom.ToDomHelper import ToDomHelper
                 from org.w3c.dom.Document import Document
                 from org.w3c.dom.Node import Node
-                return ModDomHelper.createNameValueNodes(document, SearchData.LENGTH, ToDomHelper.convertNull(self.getLength()))
+                return getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, SearchData.LENGTH, ToDomHelper.convertNull(self.getLength()))
         # from java.util.HashMap import HashMap
         # from java.util.Set import Set
         # from javax.servlet.http.HttpServletRequest import HttpServletRequest

@@ -20,6 +20,7 @@ init -100 python in org.allbinary.game.input:
 
     def _jdefine_PlatformFormInputMappingFactory():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -39,7 +40,7 @@ init -100 python in org.allbinary.game.input:
             @staticmethod
             def getInstance() -> PlatformFormInputMappingFactory:
                 from org.allbinary.logic.NullUtil import NullUtil
-                if PlatformFormInputMappingFactory.instance == NullUtil.getInstance().NULL_OBJECT:
+                if PlatformFormInputMappingFactory.instance is NullUtil.getInstance().NULL_OBJECT:
                     PlatformFormInputMappingFactory.instance = PlatformFormInputMappingFactory()
                 return PlatformFormInputMappingFactory.instance
 
@@ -50,7 +51,7 @@ init -100 python in org.allbinary.game.input:
                 from org.allbinary.game.input.mapping.InputToGameKeyMapping import InputToGameKeyMapping
                 from org.allbinary.string.CommonStrings import CommonStrings
                 try:
-                    if self.inputToGameKeyMapping == InputToGameKeyMapping.getNullInstance():
+                    if self.inputToGameKeyMapping is InputToGameKeyMapping.getNullInstance():
                         pcKeyFactory: PCKeyFactory = PCKeyFactory.getInstance()
                         inputToGameKeyMapping: InputToGameKeyMapping = InputToGameKeyMapping()
                         gameKeyFactory: GameKeyFactory = GameKeyFactory.getInstance()

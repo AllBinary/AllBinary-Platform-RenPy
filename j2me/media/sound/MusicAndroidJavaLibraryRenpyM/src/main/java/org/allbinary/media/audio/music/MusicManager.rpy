@@ -8,6 +8,8 @@ init -100 python in org.allbinary.media.audio.music:
 
     def _jdefine_MusicManager():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
         class MusicManager:
@@ -46,7 +48,7 @@ init -100 python in org.allbinary.media.audio.music:
                 from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
                 from org.allbinary.util.BasicArrayList import BasicArrayList
                 __class__._init_fields(self)
-                PreLogUtil.put(self.commonStateStrings.CONTEXT + self.resourceUtil.getContext(), self, self.commonStrings.CONSTRUCTOR)
+                PreLogUtil.put((self.commonStateStrings.CONTEXT if self.commonStateStrings.CONTEXT is not None else "null") + java_str(self.resourceUtil.getContext()), self, self.commonStrings.CONSTRUCTOR)
                 self.musicServiceClass = musicServiceClass
                 self.currentIntent = Intent(self.resourceUtil.getContext(), musicServiceClass)
                 self.songList = songList
@@ -85,7 +87,7 @@ init -100 python in org.allbinary.media.audio.music:
                 from org.allbinary.logic.string.StringMaker import StringMaker
                 from org.allbinary.media.audio.Sound import Sound
                 index = self.songList.size()
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     sound: Sound = self.songList.get(index)
                     duration: int = int(sound.getDuration())
                     PreLogUtil.put(str(StringMaker().append(self.PLAY).append(sound.getResource()).append(self.FOR).appendlong(duration)), self, self.commonStrings.PROCESS)
@@ -99,14 +101,14 @@ init -100 python in org.allbinary.media.audio.music:
                 from org.allbinary.media.audio.Sound import Sound
                 try:
                     self.resourceUtil.getContext().stopService(self.currentIntent)
-                    if self.nextSongSound == NoSound.getInstance():
+                    if self.nextSongSound is NoSound.getInstance():
                         self.currentSongSound = self.basicArrayListUtil.getRandom(self.songList)
                     else:
                         self.currentSongSound = self.nextSongSound
                         self.nextSongSound = NoSound.getInstance()
                     duration: int = int(self.currentSongSound.getDuration())
                     PreLogUtil.put(str(StringMaker().append(self.PLAY).append(self.currentSongSound.getResource()).append(self.FOR).appendlong(duration)), self, self.commonStrings.PROCESS)
-                    self.timeDelayHelper.delay = duration
+                    self.timeDelayHelper.delay = (_jw if (_jw := duration) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     self.currentIntent.putExtra(self.musicStrings.SONG_EXTRA, int(self.resourceUtil.getResourceId(self.currentSongSound.getResource())))
                     self.currentIntent.putExtra(self.musicStrings.LEFT_VOLUME, self.leftVolume)
                     self.currentIntent.putExtra(self.musicStrings.RIGHT_VOLUME, self.rightVolume)
@@ -115,7 +117,7 @@ init -100 python in org.allbinary.media.audio.music:
                     resource: str = StringUtil.getInstance().EMPTY_STRING
                     if self.currentSongSound is not None:
                         resource = self.currentSongSound.getResource()
-                    PreLogUtil.putOE(str(self.commonStrings.EXCEPTION_LABEL) + resource, self, self.commonStrings.PROCESS, e)
+                    PreLogUtil.putOE((self.commonStrings.EXCEPTION_LABEL if self.commonStrings.EXCEPTION_LABEL is not None else "null") + (resource if resource is not None else "null"), self, self.commonStrings.PROCESS, e)
 
 
             # throws Exception

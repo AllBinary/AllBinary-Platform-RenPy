@@ -20,6 +20,7 @@ init -100 python in org.allbinary.media.graphics.geography.map:
 
     def _jdefine_BasicGeographicMapUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -94,10 +95,10 @@ init -100 python in org.allbinary.media.graphics.geography.map:
                 geographicMapInterface: BasicGeographicMap = None
                 size: int = len(geographicMapInterfaceArray)
                 count: int = 0
-                index = size + startIndex
-                while (index := index - 1) >= startIndex:
+                index = (_jw if (_jw := size + startIndex) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= startIndex:
                     geographicMapInterface = geographicMapInterfaceArray[index]
-                    tiledLayerArray[((count := count + 1) - 1)] = geographicMapInterface.getAllBinaryTiledLayer()
+                    tiledLayerArray[((count := count + 1) - 1 if count < 1073741823 else ((count := count + 1) - 1 if count != 2147483647 else (count := -2147483648) + 4294967295))] = geographicMapInterface.getAllBinaryTiledLayer()
                 return tiledLayerArray
 
 
@@ -105,7 +106,7 @@ init -100 python in org.allbinary.media.graphics.geography.map:
                 geographicMapInterface: BasicGeographicMap = None
                 size: int = len(geographicMapInterfaceArray)
                 index = size
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     geographicMapInterface = geographicMapInterfaceArray[index]
                     geographicMapInterface.getAllBinaryTiledLayer().moveDXY(dx, dy)
 
@@ -114,7 +115,7 @@ init -100 python in org.allbinary.media.graphics.geography.map:
                 geographicMapInterface: BasicGeographicMap = None
                 size: int = len(geographicMapInterfaceArray)
                 index = size
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     geographicMapInterface = geographicMapInterfaceArray[index]
                     geographicMapInterface.getAllBinaryTiledLayer().setPosition(x, y, geographicMapInterface.getAllBinaryTiledLayer().getZP())
         # from org.allbinary.layer.Layer import Layer

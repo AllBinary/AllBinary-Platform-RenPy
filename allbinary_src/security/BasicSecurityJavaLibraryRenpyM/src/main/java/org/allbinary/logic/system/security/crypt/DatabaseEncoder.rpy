@@ -20,6 +20,9 @@ init -100 python in org.allbinary.logic.system.security.crypt:
 
     def _jdefine_DatabaseEncoder():
 
+        from java.lang.JavaBoxes import Byte
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
         class DatabaseEncoder:
@@ -41,7 +44,7 @@ init -100 python in org.allbinary.logic.system.security.crypt:
                     stringBuffer: StringMaker = StringMaker()
                     for index in range(0, len(array)):
                         stringBuffer.append(str(int(array[index])))
-                        if index < len(array) - 1:
+                        if index < (_jw if (_jw := len(array) - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                             stringBuffer.append(CommonSeps.getInstance().SPACE)
                     return str(stringBuffer)
                 except Exception as e:

@@ -20,6 +20,7 @@ init -100 python in org.allbinary.business.user.commerce.inventory.item:
 
     def _jdefine_ItemView():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         class ItemView:
@@ -59,7 +60,7 @@ init -100 python in org.allbinary.business.user.commerce.inventory.item:
                     name: str = nameArray[index]
                     value: str = hashMap.get(name)
                     value = stringUtil.getNonNull(value)
-                    node.appendChild(ModDomHelper.createNameValueNodes(document, name, value))
+                    node.appendChild(getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, name, value))
                 shippingAddressNode: Node = document.createElement(StreetAddressData.NAME)
                 shippingAddressNode.appendChild(self.itemInterface.getShippingAddress().toXmlNode(document))
                 return node

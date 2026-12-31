@@ -23,6 +23,9 @@ init -100 python in org.allbinary.input.automation.actions.script.condition.proc
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.input.automation.actions.script.condition.processors.input.BasicProfileActionScriptInput import BasicProfileActionScriptInput
         from org.allbinary.input.automation.actions.script.condition.processors.input.KeyboardActionScriptInputInterface import KeyboardActionScriptInputInterface
@@ -77,22 +80,24 @@ init -100 python in org.allbinary.input.automation.actions.script.condition.proc
                 if actionNode is not None:
                     nodeList: NodeList = actionNode.getChildNodes()
                     vector: BasicArrayList = BasicArrayListD()
-                    for index in range(0, nodeList.getLength()):
+                    index = 0
+                    while index < nodeList.getLength():
                         childNode: Node = nodeList.item(index)
-                        if childNode.getNodeName().startsWith(KeyboardActionScriptInputData.KEY):
+                        if childNode.getNodeName().startswith(KeyboardActionScriptInputData.KEY):
                             keyString: str = DomNodeHelper.getTextNodeValue(childNode)
-                            vector.add(str(keyString))
-                        elif childNode.getNodeName().compareTo(KeyboardActionScriptInputData.DELAY_BETWEEN_KEYS) == 0:
+                            vector.add(int(keyString))
+                        elif java_compare_to(childNode.getNodeName(), KeyboardActionScriptInputData.DELAY_BETWEEN_KEYS) == 0:
                             time: str = DomNodeHelper.getTextNodeValue(childNode)
-                            self.setDelayBetweenKeys(int(str(time)))
-                        elif childNode.getNodeName().compareTo(KeyboardActionScriptInputData.PRESS) == 0:
+                            self.setDelayBetweenKeys(int(int(time)))
+                        elif java_compare_to(childNode.getNodeName(), KeyboardActionScriptInputData.PRESS) == 0:
                             value: str = DomNodeHelper.getTextNodeValue(childNode)
-                            self.setPress(str(value))
-                        elif childNode.getNodeName().compareTo(KeyboardActionScriptInputData.RELEASE) == 0:
+                            self.setPress((str(value).lower() == "true"))
+                        elif java_compare_to(childNode.getNodeName(), KeyboardActionScriptInputData.RELEASE) == 0:
                             value: str = DomNodeHelper.getTextNodeValue(childNode)
-                            self.setRelease(str(value))
+                            self.setRelease((str(value).lower() == "true"))
                         else:
                             raise Exception("Action Script Input Unknown Node")
+                        index += 1
                     self.setKeyArray(vector.toArrayType([None] * (vector.size())))
                 else:
                     raise Exception("Action Script Input Node Null")
@@ -154,7 +159,7 @@ init -100 python in org.allbinary.input.automation.actions.script.condition.proc
             def setKeyArray(self, keyArray: list[int]) -> None:
                 from org.allbinary.string.CommonLabels import CommonLabels
                 if keyArray is not None:
-                    self.logUtil.putF(CommonLabels.getInstance().START + len(keyArray), self, "setKeyArray")
+                    self.logUtil.putF((_js if (_js := CommonLabels.getInstance().START) is not None else "null") + str(len(keyArray)), self, "setKeyArray")
                 self.keyArray = keyArray
 
 
@@ -168,7 +173,7 @@ init -100 python in org.allbinary.input.automation.actions.script.condition.proc
 
             def setText(self, text: str) -> None:
                 from org.allbinary.string.CommonLabels import CommonLabels
-                self.logUtil.putF(str(CommonLabels.getInstance().START) + text, self, "setText")
+                self.logUtil.putF((_js if (_js := CommonLabels.getInstance().START) is not None else "null") + (text if text is not None else "null"), self, "setText")
                 integerArray: list[int] = self.integerArrayValue(text)
                 self.setKeyArray(integerArray)
 
@@ -184,8 +189,8 @@ init -100 python in org.allbinary.input.automation.actions.script.condition.proc
                     if KeyUtil.isNormallyDisplayed(nextInteger):
                         stringBuffer.append(KeyEvent.getKeyText(nextInteger))
                     else:
-                        stringBuffer.append("&#" + str(nextInteger) + ";")
-                    index += 1
+                        stringBuffer.append("&#" + java_str(nextInteger) + ";")
+                    index = index + 1 if index != 2147483647 else -2147483648
                 return str(stringBuffer)
 
             def getText(self, *args):
@@ -199,22 +204,22 @@ init -100 python in org.allbinary.input.automation.actions.script.condition.proc
                 from org.allbinary.util.BasicArrayListD import BasicArrayListD
                 from org.allbinary.input.KeySingletonFactory import KeySingletonFactory
                 from org.allbinary.string.CommonLabels import CommonLabels
-                self.logUtil.putF(str(CommonLabels.getInstance().START) + text, self, "integerArrayValue")
+                self.logUtil.putF((_js if (_js := CommonLabels.getInstance().START) is not None else "null") + (text if text is not None else "null"), self, "integerArrayValue")
                 vector: BasicArrayList = BasicArrayListD()
                 index: int = 0
                 while index < len(text):
                     aChar: str = text[index]
                     if aChar == '&':
-                        if text[index + 1] == '#':
-                            endIndex: int = text.find(';', index + 1)
+                        if text[(_jw if (_jw := index + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)] == '#':
+                            endIndex: int = java_index_of(text, ';', (_jw if (_jw := index + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                             if endIndex != -1:
-                                nextCharString: str = text[index + 2:endIndex]
-                                self.logUtil.putF(str(CommonLabels.getInstance().NEXT) + " Char String: " + nextCharString, self, "integerArrayValue")
-                                vector.add(str(nextCharString[index:len(nextCharString)]))
-                                index = index + len(nextCharString) + 3
+                                nextCharString: str = java_substring(text, (_jw if (_jw := index + 2) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), endIndex)
+                                self.logUtil.putF((_js if (_js := CommonLabels.getInstance().NEXT) is not None else "null") + " Char String: " + (nextCharString if nextCharString is not None else "null"), self, "integerArrayValue")
+                                vector.add(int(java_substring(nextCharString, index, len(nextCharString))))
+                                index = (_jw if (_jw := index + len(nextCharString) + 3) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                                 continue
-                    vector.add(KeySingletonFactory.getHashtable().get(str(aChar)))
-                    index += 1
+                    vector.add(KeySingletonFactory.getHashtable().get(java_str(aChar)))
+                    index = index + 1 if index != 2147483647 else -2147483648
                 integerArray: list[int] = vector.toArrayType([None] * (vector.size()))
                 return integerArray
 
@@ -227,12 +232,14 @@ init -100 python in org.allbinary.input.automation.actions.script.condition.proc
                 from java.util.HashMap import HashMap
                 from org.allbinary.logic.StdUtil import StdUtil
                 hashMap: HashMap = StdUtil.getInstance().createHashMap()
-                for index in range(0, len(self.getKeyArray())):
-                    hashMap.put(KeyboardActionScriptInputData.KEY + index, str(self.getKeyArray()[index]))
-                hashMap.put(KeyboardActionScriptInputData.DELAY_BETWEEN_KEYS, str(self.getDelayBetweenKeys()))
-                hashMap.put(KeyboardActionScriptInputData.PRESS, str(java_predicate(self, "isPress")))
-                hashMap.put(KeyboardActionScriptInputData.RELEASE, str(java_predicate(self, "isRelease")))
-                self.logUtil.putF("HashMap: " + str(hashMap), self, "toHashMap()")
+                index = 0
+                while index < len(self.getKeyArray()):
+                    hashMap.put((KeyboardActionScriptInputData.KEY if KeyboardActionScriptInputData.KEY is not None else "null") + str(index), java_str(self.getKeyArray()[index]))
+                    index += 1
+                hashMap.put(KeyboardActionScriptInputData.DELAY_BETWEEN_KEYS, java_str(self.getDelayBetweenKeys()))
+                hashMap.put(KeyboardActionScriptInputData.PRESS, java_str(java_predicate(self, "isPress")))
+                hashMap.put(KeyboardActionScriptInputData.RELEASE, java_str(java_predicate(self, "isRelease")))
+                self.logUtil.putF("HashMap: " + (_js if (_js := str(hashMap)) is not None else "null"), self, "toHashMap()")
                 return hashMap
 
 
@@ -243,7 +250,7 @@ init -100 python in org.allbinary.input.automation.actions.script.condition.proc
                 from org.w3c.dom.Document import Document
                 from org.w3c.dom.Node import Node
                 node: Node = java_super_call(super(), "toXmlNode", document)
-                node.appendChild(ModDomHelper.createNodeWithValueNodes(document, KeyboardActionScriptInputData.NAME, self.toHashMap()))
+                node.appendChild(getattr(ModDomHelper, "createNodeWithValueNodes_j3_1", ModDomHelper.createNodeWithValueNodes)(document, KeyboardActionScriptInputData.NAME, self.toHashMap()))
                 return node
 
 

@@ -21,6 +21,7 @@ init -100 python in org.allbinary.media.image.analysis:
     def _jdefine_ImageColorRangeResults():
 
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         class ImageColorRangeResults:
@@ -49,12 +50,12 @@ init -100 python in org.allbinary.media.image.analysis:
                 return self.matchingPixelsChecked
 
 
-            def setMatchingPixelsChecked(self, matchingPixelsChecked: int) -> None:
+            def setMatchingPixelsChecked(self, matchingPixelsChecked: long) -> None:
                 self.matchingPixelsChecked = matchingPixelsChecked
 
 
             def addMatchingPixelsChecked(self) -> None:
-                self.matchingPixelsChecked += 1
+                self.matchingPixelsChecked = self.matchingPixelsChecked + 1 if self.matchingPixelsChecked != 9223372036854775807 else -9223372036854775808
 
 
             def getTotalPixelsChecked(self) -> int:
@@ -62,15 +63,15 @@ init -100 python in org.allbinary.media.image.analysis:
 
 
             def addTotalPixelsChecked(self) -> None:
-                self.totalPixelsChecked += 1
+                self.totalPixelsChecked = self.totalPixelsChecked + 1 if self.totalPixelsChecked != 9223372036854775807 else -9223372036854775808
 
 
-            def setTotalPixelsChecked(self, totalPixelsChecked: int) -> None:
+            def setTotalPixelsChecked(self, totalPixelsChecked: long) -> None:
                 self.totalPixelsChecked = totalPixelsChecked
 
 
             def getPercent(self) -> float:
-                return (float(self.getMatchingPixelsChecked()) / float(self.getTotalPixelsChecked()))
+                return (java_fdiv(float(self.getMatchingPixelsChecked()), float(self.getTotalPixelsChecked())))
         return locals()
 
     jr_module("org.allbinary.media.image.analysis.ImageColorRangeResults", _jdefine_ImageColorRangeResults)

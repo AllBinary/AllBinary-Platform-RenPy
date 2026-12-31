@@ -16,11 +16,12 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.logic.system.security.licensing:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_SetLicenseInitInfo():
 
         from java.lang.System import System
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         import traceback
         from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -37,7 +38,7 @@ init -100 python in org.allbinary.logic.system.security.licensing:
                 from org.allbinary.business.init.LicenseInitInfoUtil import LicenseInitInfoUtil
                 from org.allbinary.globals.PATH_GLOBALS import PATH_GLOBALS
                 __class__._init_fields(self)
-                LicenseInitInfoUtil.getInstance().setFilePath(PrintLicenseInitInfo.PATH + PATH_GLOBALS.getInstance().INIT_PATH)
+                LicenseInitInfoUtil.getInstance().setFilePath((PrintLicenseInitInfo.PATH if PrintLicenseInitInfo.PATH is not None else "null") + (_js if (_js := PATH_GLOBALS.getInstance().INIT_PATH) is not None else "null"))
                 for index in range(1, len(options)):
                     self.vector.add(options[index])
 
@@ -66,7 +67,7 @@ init -100 python in org.allbinary.logic.system.security.licensing:
                     licenseInitInfo: LicenseInitInfo = self.getLicenseInitInfo()
                     print("License Serv Example: http://www.dartstatistics.com/LicServ/serverssl.php")
                     licenseInitInfo.clearServers()
-                    file: File = File(str(PrintLicenseInitInfo.PATH) + "licenseservers.txt")
+                    file: File = File((PrintLicenseInitInfo.PATH if PrintLicenseInitInfo.PATH is not None else "null") + "licenseservers.txt")
                     reader: FileReader = FileReader(file)
                     lineNumberReader: LineNumberReader = LineNumberReader(reader)
                     while lineNumberReader.ready():
@@ -74,7 +75,7 @@ init -100 python in org.allbinary.logic.system.security.licensing:
                     LicenseInitInfoUtil.getInstance().write(licenseInitInfo)
                     LicenseInitInfoUtil.getInstance().read()
                 except Exception as e:
-                    print("Error: " + str(e), end="")
+                    print("Error: " + java_str(e), end="")
                     traceback.print_exception(e)
 
 
@@ -101,6 +102,9 @@ init -100 python in org.allbinary.logic.system.security.licensing:
             return BufferedReader(InputStreamReader(System.in_))
 
         lazy_static(SetLicenseInitInfo, "stdinput", _SetLicenseInitInfo_stdinput)
+        # java.lang classes the module uses (Cython resolves module names when it compiles)
+        jr_publish("org.allbinary.logic.system.security.licensing.SetLicenseInitInfo", locals())
+        from java.io.FileReader import FileReader
         return locals()
 
     jr_module("org.allbinary.logic.system.security.licensing.SetLicenseInitInfo", _jdefine_SetLicenseInitInfo)

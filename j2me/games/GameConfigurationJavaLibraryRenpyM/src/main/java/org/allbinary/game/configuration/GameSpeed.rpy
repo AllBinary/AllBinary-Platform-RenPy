@@ -20,6 +20,7 @@ init -100 python in org.allbinary.game.configuration:
 
     def _jdefine_GameSpeed():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -30,13 +31,13 @@ init -100 python in org.allbinary.game.configuration:
             def getSpeed(self) -> int:
                 from org.allbinary.game.configuration.GameConfigurationCentral import GameConfigurationCentral
                 speedGameConfiguration: GameConfiguration = GameConfigurationCentral.getInstance().SPEED
-                return (int(speedGameConfiguration.getMaxValue()) - int(speedGameConfiguration.getValue()) + 1)
+                return ((_jw if (_jw := int(speedGameConfiguration.getMaxValue()) - int(speedGameConfiguration.getValue()) + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
 
 
             def getDelay(self) -> int:
                 from org.allbinary.game.configuration.GameConfigurationCentral import GameConfigurationCentral
                 speedGameConfiguration: GameConfiguration = GameConfigurationCentral.getInstance().SPEED
-                return 19 * (int(speedGameConfiguration.getMaxValue()) - int(speedGameConfiguration.getValue()))
+                return (_jw if (_jw := 19 * (int(speedGameConfiguration.getMaxValue()) - int(speedGameConfiguration.getValue()))) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 
             @staticmethod

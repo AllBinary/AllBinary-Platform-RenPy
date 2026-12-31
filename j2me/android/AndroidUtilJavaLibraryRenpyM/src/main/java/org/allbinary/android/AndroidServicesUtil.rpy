@@ -20,6 +20,9 @@ init -100 python in org.allbinary.android:
 
     def _jdefine_AndroidServicesUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -47,7 +50,8 @@ init -100 python in org.allbinary.android:
             def isServiceRunning(self, name: str) -> bool:
                 from java.util.List import List
                 from android.app.ActivityManager import ActivityManager
-                from android.app.ActivityManager.RunningServiceInfo import RunningServiceInfo
+                from android.app.ActivityManager import ActivityManager
+                RunningServiceInfo = ActivityManager.RunningServiceInfo
                 from android.content.ComponentName import ComponentName
                 from android.content.Context import Context
                 activityManager: ActivityManager = self.resourceUtil.getContext().getSystemService(Context.ACTIVITY_SERVICE)
@@ -62,7 +66,7 @@ init -100 python in org.allbinary.android:
                     serviceName = str(serviceComponent)
                     if serviceName.find(name) >= 0:
                         return True
-                self.logUtil.putF(self.SERVICE_NOT_FOUND_RUNNING + name, self, self.IS_SERVICE_RUNNING)
+                self.logUtil.putF((self.SERVICE_NOT_FOUND_RUNNING if self.SERVICE_NOT_FOUND_RUNNING is not None else "null") + (name if name is not None else "null"), self, self.IS_SERVICE_RUNNING)
                 return False
         # from java.util.List import List
         # from android.app.ActivityManager import ActivityManager

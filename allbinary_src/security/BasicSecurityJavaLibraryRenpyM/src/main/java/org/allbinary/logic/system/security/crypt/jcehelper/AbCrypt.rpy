@@ -20,6 +20,7 @@ init -100 python in org.allbinary.logic.system.security.crypt.jcehelper:
 
     def _jdefine_AbCrypt():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.init.crypt.jcehelper.CryptInterface import CryptInterface
 
 
@@ -89,6 +90,14 @@ init -100 python in org.allbinary.logic.system.security.crypt.jcehelper:
         # from org.bouncycastle.jce.provider.BouncyCastleProvider import BouncyCastleProvider
         jr_publish("org.allbinary.logic.system.security.crypt.jcehelper.AbCrypt", locals())
         from org.allbinary.logic.system.security.crypt.jcehelper.BaseSecretComposite import BaseSecretComposite
+
+        # java.lang classes the module uses (Cython resolves module names when it compiles)
+        jr_publish("org.allbinary.logic.system.security.crypt.jcehelper.AbCrypt", locals())
+        from java.security.Security import Security
+        jr_publish("org.allbinary.logic.system.security.crypt.jcehelper.AbCrypt", locals())
+        from javax.crypto.Cipher import Cipher
+        jr_publish("org.allbinary.logic.system.security.crypt.jcehelper.AbCrypt", locals())
+        from javax.crypto.SecretKeyFactory import SecretKeyFactory
         return locals()
 
     jr_module("org.allbinary.logic.system.security.crypt.jcehelper.AbCrypt", _jdefine_AbCrypt)

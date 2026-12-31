@@ -21,6 +21,7 @@ init -100 python in org.allbinary.game.combat.damage:
     def _jdefine_AnimationDamageFloaters():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.game.combat.damage.DamageFloaters import DamageFloaters
 
 
@@ -52,7 +53,7 @@ init -100 python in org.allbinary.game.combat.damage:
                 super().__init__()
                 __class__._init_fields(self)
                 self.animationInterfaceArray = animationInterfaceArray
-                for index in range(len(self.animationInterfaceArray) - 1, 0 - 1, -1):
+                for index in range((_jw if (_jw := len(self.animationInterfaceArray) - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                     self.animationInterfaceArray[index].setFrame(self.animationInterfaceArray[index].getSize() - 1)
                 self.layerInterface = layerInterface
                 self.circularIndexUtil = CircularIndexUtil.createInstance(len(self.animationInterfaceArray))
@@ -80,7 +81,7 @@ init -100 python in org.allbinary.game.combat.damage:
                         animationInterface: IndexedAnimation = self.animationInterfaceArray[index]
                         if animationInterface.getFrame() < animationInterface.getAnimationSize() - 1:
                             delta: int = animationInterface.getFrame() * 20
-                            animationInterface.paintXY(graphics, x + self.dx, y - delta + self.dy)
+                            animationInterface.paintXY(graphics, (_jw if (_jw := x + self.dx) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if (_jw := y - delta + self.dy) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                             animationInterface.nextFrame()
                 except Exception as e:
                     commonStrings: CommonStrings = CommonStrings.getInstance()

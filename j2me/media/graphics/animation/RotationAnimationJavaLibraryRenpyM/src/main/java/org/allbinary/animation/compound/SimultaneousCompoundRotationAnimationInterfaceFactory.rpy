@@ -21,6 +21,7 @@ init -100 python in org.allbinary.animation.compound:
     def _jdefine_SimultaneousCompoundRotationAnimationInterfaceFactory():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.animation.compound.CompoundAnimationInterfaceFactory import CompoundAnimationInterfaceFactory
 
 
@@ -33,7 +34,7 @@ init -100 python in org.allbinary.animation.compound:
                 from org.allbinary.animation.AnimationInterfaceFactoryInterface import AnimationInterfaceFactoryInterface
                 from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
                 super().__init__(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
-                if animationBehaviorFactory == AnimationBehaviorFactory.getInstance():
+                if animationBehaviorFactory is AnimationBehaviorFactory.getInstance():
                     ForcedLogUtil.log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", self)
 
 

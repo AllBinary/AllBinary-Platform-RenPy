@@ -21,6 +21,7 @@ init -100 python in org.allbinary.logic.visual.transform.info.objectConfig:
     def _jdefine_TransformInfoObjectConfigAndManipulatorFactory():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
         from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactoryBase import TransformInfoObjectConfigAndManipulatorFactoryBase
 
@@ -61,7 +62,7 @@ init -100 python in org.allbinary.logic.visual.transform.info.objectConfig:
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
                 try:
                     data: str = CryptFileReader(TransformInfoObjectConfigData.getInstance().UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance().ENCRYPTED_EXTENSION).get(objectConfigFileAbPath)
-                    return self.getInstance(abeClientInformation, transformInfoInterface, DomDocumentHelper.create(data))
+                    return (getattr(self, "getInstance_j3_2", self.getInstance) if type(self).__name__ == "TransformInfoObjectConfigAndManipulatorFactory" else self.getInstance)(abeClientInformation, transformInfoInterface, getattr(DomDocumentHelper, "create_j1_2", DomDocumentHelper.create)(data))
                 except Exception as e:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
                         self.logUtil.put("Could Not Load Object Config", TransformInfoObjectConfigAndManipulatorFactory.getInstance_j0()
@@ -87,7 +88,7 @@ init -100 python in org.allbinary.logic.visual.transform.info.objectConfig:
                 except Exception as e:
                     error: str = "Failed To Get Instance: "
                     if transformInfoInterface is not None:
-                        error = error + transformInfoInterface.getName()
+                        error = (error if error is not None else "null") + (_js if (_js := transformInfoInterface.getName()) is not None else "null")
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
                         self.logUtil.put(self.commonStrings.EXCEPTION, TransformInfoObjectConfigAndManipulatorFactory.getInstance_j0()
                     , self.commonStrings.GET_INSTANCE, e)
@@ -114,7 +115,7 @@ init -100 python in org.allbinary.logic.visual.transform.info.objectConfig:
                 except Exception as e:
                     error: str = "Failed To Get Instance: "
                     if transformInfoInterface is not None:
-                        error = error + transformInfoInterface.getName()
+                        error = (error if error is not None else "null") + (_js if (_js := transformInfoInterface.getName()) is not None else "null")
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
                         self.logUtil.put(self.commonStrings.EXCEPTION, TransformInfoObjectConfigAndManipulatorFactory.getInstance_j0()
                     , "getInstance(document)", e)

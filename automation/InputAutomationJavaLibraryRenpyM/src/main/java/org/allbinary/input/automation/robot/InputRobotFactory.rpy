@@ -21,6 +21,7 @@ init -100 python in org.allbinary.input.automation.robot:
     def _jdefine_InputRobotFactory():
 
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -52,7 +53,7 @@ init -100 python in org.allbinary.input.automation.robot:
                     inputRobotInterface: InputRobotInterface = None
                     for i in range(0, len(screens)):
                         inputRobotInterface = InputRobot(screens[i])
-                        self.logUtil.putF("Adding Robot: " + inputRobotInterface.getName(), self, "getRobots")
+                        self.logUtil.putF("Adding Robot: " + (_js if (_js := inputRobotInterface.getName()) is not None else "null"), self, "getRobots")
                         self.get().put(inputRobotInterface.getName(), inputRobotInterface)
                     self.logUtil.putF("Number Of Robots: " + str(self.hashtable.size()), self, "getRobots")
                 except Exception as e:
@@ -66,7 +67,7 @@ init -100 python in org.allbinary.input.automation.robot:
             # throws Exception
             def add(self, inputRobotInterface: InputRobotInterface) -> None:
                 from org.allbinary.logic.java.help.JavaHelpSetNotifier import JavaHelpSetNotifier
-                self.logUtil.putF("Adding InputRobotInterface: " + inputRobotInterface.getName(), self, "add")
+                self.logUtil.putF("Adding InputRobotInterface: " + (_js if (_js := inputRobotInterface.getName()) is not None else "null"), self, "add")
                 self.get().put(inputRobotInterface.getName(), inputRobotInterface)
                 helpSet: HelpSet = inputRobotInterface.getHelpSet()
                 if self.helpSetListenerInterface is not None:
@@ -75,7 +76,7 @@ init -100 python in org.allbinary.input.automation.robot:
                             helpSetEvent: HelpSetEvent = HelpSetEvent(self, helpSet, HelpSetEvent.HELPSET_ADDED)
                             self.helpSetListenerInterface.helpSetAdded(helpSetEvent)
                     else:
-                        self.logUtil.putF("Null HelpSet For: " + inputRobotInterface.getName(), self, "add")
+                        self.logUtil.putF("Null HelpSet For: " + (_js if (_js := inputRobotInterface.getName()) is not None else "null"), self, "add")
                 else:
                     self.logUtil.putF("No HelpSet Listener", self, "add")
 
@@ -118,7 +119,7 @@ init -100 python in org.allbinary.input.automation.robot:
                 from org.allbinary.logic.system.loader.SecuredNativeLibraryInterface import SecuredNativeLibraryInterface
                 logUtil: LogUtil = LogUtil.getInstance()
                 if InterfaceUtil.isImplemented(SecuredNativeLibraryInterface, inputRobotInterface):
-                    logUtil.putF("Loading Library: " + inputRobotInterface.getName(), "InputRobotFactory", "loadLibraries")
+                    logUtil.putF("Loading Library: " + (_js if (_js := inputRobotInterface.getName()) is not None else "null"), "InputRobotFactory", "loadLibraries")
                     securedNativeLibraryInterface: SecuredNativeLibraryInterface = inputRobotInterface
                     securedNativeLibraryInterface.load()
 
@@ -136,7 +137,7 @@ init -100 python in org.allbinary.input.automation.robot:
                 for index in range(0, size):
                     inputRobotInterface = self.get(inputRobotArray[index])
                     if InterfaceUtil.isImplemented(SecuredNativeLibraryInterface, inputRobotInterface):
-                        self.logUtil.putF("Unloading Library: " + inputRobotInterface.getName(), self, "unloadLibraries")
+                        self.logUtil.putF("Unloading Library: " + (_js if (_js := inputRobotInterface.getName()) is not None else "null"), self, "unloadLibraries")
                         securedNativeLibraryInterface: SecuredNativeLibraryInterface = inputRobotInterface
                         securedNativeLibraryInterface.unload()
 
@@ -148,7 +149,7 @@ init -100 python in org.allbinary.input.automation.robot:
 
 
             def get_j1(self, name: str) -> InputRobotInterface:
-                self.logUtil.putF("Getting Robot: " + name, self, "getRobots")
+                self.logUtil.putF("Getting Robot: " + (name if name is not None else "null"), self, "getRobots")
                 return self.hashtable.get(name)
 
             def get(self, *args):

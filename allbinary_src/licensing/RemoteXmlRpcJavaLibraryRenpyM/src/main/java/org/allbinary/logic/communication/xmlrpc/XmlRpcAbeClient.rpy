@@ -21,6 +21,8 @@ init -100 python in org.allbinary.logic.communication.xmlrpc:
     def _jdefine_XmlRpcAbeClient():
 
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
         class XmlRpcAbeClient:
@@ -46,7 +48,7 @@ init -100 python in org.allbinary.logic.communication.xmlrpc:
                 self.TRYING: str = "Trying Server #"
                 self.SEP: str = CommonLabels.getInstance().COLON_SEP
                 self.CLIENT_INFO: str = "Client Info: \n"
-                self.RESULT: str = CommonLabels.getInstance().RESULT_ + CommonSeps.getInstance().NEW_LINE
+                self.RESULT: str = java_str(CommonLabels.getInstance().RESULT_) + java_str(CommonSeps.getInstance().NEW_LINE)
                 self.INVALID: str = "License data is Invalid Trying Other Servers"
                 self.EXCEPTION_IN_CLIENT: str = "Exception in client"
                 self.SERVER_REPORTED_ERROR: str = "Server reported error"
@@ -90,7 +92,7 @@ init -100 python in org.allbinary.logic.communication.xmlrpc:
             # throws Exception
             def tryAnother(self, anyType: object) -> object:
                 if self.getServer() < self.getMaxServers():
-                    self.setServer(self.getServer() + 1)
+                    self.setServer((_jw if (_jw := self.getServer() + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 else:
                     self.setServer(0)
                 if self.getServer() != self.getStart() and not (self.isIsDone()):

@@ -20,6 +20,7 @@ init -100 python in org.allbinary.logic.visual.dhtml.style.css.property:
 
     def _jdefine_CssPropertiesValidationFactory():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         class CssPropertiesValidationFactory:
@@ -41,11 +42,13 @@ init -100 python in org.allbinary.logic.visual.dhtml.style.css.property:
                 from org.w3c.dom.Node import Node
                 from org.w3c.dom.NodeList import NodeList
                 propertiesVector: BasicArrayList = BasicArrayListD()
-                for index in range(0, nodeList.getLength()):
+                index = 0
+                while index < nodeList.getLength():
                     node: Node = nodeList.item(index)
-                    if node.getNodeName().compareTo(CssPropertyData.getInstance().NAME) == 0:
+                    if java_compare_to(node.getNodeName(), CssPropertyData.getInstance().NAME) == 0:
                         cssPropertyValidationInterface: ValidationInterface = CssPropertyValidationFactory.getInstance(node)
                         propertiesVector.add(cssPropertyValidationInterface)
+                    index += 1
                 return propertiesVector
 
 

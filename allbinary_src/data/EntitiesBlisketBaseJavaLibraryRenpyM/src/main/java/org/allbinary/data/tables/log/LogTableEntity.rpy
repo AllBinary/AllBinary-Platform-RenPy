@@ -22,6 +22,8 @@ init -100 python in org.allbinary.data.tables.log:
 
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
         from org.allbinary.data.tables.log.LogTableEntityInterface import LogTableEntityInterface
@@ -30,10 +32,10 @@ init -100 python in org.allbinary.data.tables.log:
         @java_inherited_overloads
         class LogTableEntity(*java_bases(AbSqlBean, LogTableEntityInterface)):
             def _java_defaults(self):
-                vars(self).setdefault("tableName", None)
+                vars(self).setdefault("tableName_pLogTableEntity", None)
 
             def _init_fields(self) -> None:
-                self.tableName: str = "log"
+                self.tableName_pLogTableEntity: str = "log"
 
 
             def __init__(self) -> None:
@@ -41,7 +43,7 @@ init -100 python in org.allbinary.data.tables.log:
                 from org.allbinary.business.init.db.LogDbInitInfo import LogDbInitInfo
                 super().__init__(LogDbInitInfo())
                 __class__._init_fields(self)
-                self.setTableName(self.tableName)
+                self.setTableName(self.tableName_pLogTableEntity)
 
 
             def createTableStatement(self) -> str:
@@ -50,7 +52,7 @@ init -100 python in org.allbinary.data.tables.log:
                 from org.allbinary.logic.string.StringMaker import StringMaker
                 abeHttpRequestInfoData: AbeHttpRequestInfoData = AbeHttpRequestInfoData.getInstance()
                 stringBuffer: StringMaker = StringMaker()
-                stringBuffer.append(self.sqlStrings.CREATE_TABLE).append(self.tableName).append(self.sqlStrings.START).append(self.sqlStrings.ID).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(abeHttpRequestInfoData.HTTP_USER_AGENT).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(abeHttpRequestInfoData.REMOTE_HOST).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(abeHttpRequestInfoData.REMOTE_ADDRESS).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(abeHttpRequestInfoData.REQUEST_FILE_PATH).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(abeHttpRequestInfoData.REMOTE_PORT).append(self.sqlTypeStrings.MAX_INT_UNSIGNED_NOT_NULL).append(EntryData.getInstance().TIMECREATED).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(self.sqlStrings.PRIMARY_KEY).append(self.sqlStrings.ID).append(self.sqlStrings.END)
+                stringBuffer.append(self.sqlStrings.CREATE_TABLE).append(self.tableName_pLogTableEntity).append(self.sqlStrings.START).append(self.sqlStrings.ID).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(abeHttpRequestInfoData.HTTP_USER_AGENT).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(abeHttpRequestInfoData.REMOTE_HOST).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(abeHttpRequestInfoData.REMOTE_ADDRESS).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(abeHttpRequestInfoData.REQUEST_FILE_PATH).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(abeHttpRequestInfoData.REMOTE_PORT).append(self.sqlTypeStrings.MAX_INT_UNSIGNED_NOT_NULL).append(EntryData.getInstance().TIMECREATED).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(self.sqlStrings.PRIMARY_KEY).append(self.sqlStrings.ID).append(self.sqlStrings.END)
                 return str(stringBuffer)
 
 

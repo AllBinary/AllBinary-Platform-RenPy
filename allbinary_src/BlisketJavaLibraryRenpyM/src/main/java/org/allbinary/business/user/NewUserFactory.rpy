@@ -20,6 +20,8 @@ init -100 python in org.allbinary.business.user:
 
     def _jdefine_NewUserFactory():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
         class NewUserFactory:
@@ -48,8 +50,8 @@ init -100 python in org.allbinary.business.user:
                 httpTransformInfoInterface: TransformInfoHttpInterface = transformInfoInterface
                 httpServletRequest: HttpServletRequest = httpTransformInfoInterface.getPageContext().getRequest()
                 hashMap: HashMap = RequestParams(httpServletRequest).toHashMap()
-                role: str = httpTransformInfoInterface.getPropertiesHashMap().get(str(UserRoleData.NAME))
-                hashMap.put(str(UserRoleData.NAME), role)
+                role: str = httpTransformInfoInterface.getPropertiesHashMap().get(UserRoleData.NAME)
+                hashMap.put(UserRoleData.NAME, role)
                 return CreateUserFactory.getInstance(hashMap)
 
 
@@ -62,8 +64,8 @@ init -100 python in org.allbinary.business.user:
                 from org.allbinary.logic.communication.http.request.RequestParams import RequestParams
                 if propertiesHashMap is not None:
                     requestHashMap: HashMap = RequestParams(httpServletRequest).toHashMap()
-                    roleString: str = propertiesHashMap.get(str(UserRoleData.NAME))
-                    requestHashMap.put(str(UserRoleData.NAME), roleString)
+                    roleString: str = propertiesHashMap.get(UserRoleData.NAME)
+                    requestHashMap.put(UserRoleData.NAME, roleString)
                     return CreateUserFactory.getInstance(requestHashMap)
                 else:
                     raise Exception("Null HashMap")

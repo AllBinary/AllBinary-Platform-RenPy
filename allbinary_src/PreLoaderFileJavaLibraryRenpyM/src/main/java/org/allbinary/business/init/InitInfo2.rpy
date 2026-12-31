@@ -20,6 +20,7 @@ init -100 python in org.allbinary.business.init:
 
     def _jdefine_InitInfo2():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -41,12 +42,12 @@ init -100 python in org.allbinary.business.init:
 
             def isTestHtmlPathValid(self, value: AbPath) -> bool:
                 from org.allbinary.logic.io.path.AbPath import AbPath
-                return self.directory.create(value)
+                return (getattr(self.directory, "create_j1_1", self.directory.create) if type(self.directory).__name__ == "Directory" else self.directory.create)(value)
 
 
             def isMainPathValid(self, value: AbPath) -> bool:
                 from org.allbinary.logic.io.path.AbPath import AbPath
-                return self.directory.create(value)
+                return (getattr(self.directory, "create_j1_1", self.directory.create) if type(self.directory).__name__ == "Directory" else self.directory.create)(value)
         # from org.allbinary.logic.io.file.directory.Directory import Directory
         # from org.allbinary.logic.io.path.AbPath import AbPath
 

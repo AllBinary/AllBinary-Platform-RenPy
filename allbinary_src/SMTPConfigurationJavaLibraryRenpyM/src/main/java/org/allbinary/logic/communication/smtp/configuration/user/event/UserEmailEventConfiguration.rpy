@@ -20,6 +20,7 @@ init -100 python in org.allbinary.logic.communication.smtp.configuration.user.ev
 
     def _jdefine_UserEmailEventConfiguration():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventConfigurationInterface import UserEmailEventConfigurationInterface
 
 
@@ -59,7 +60,7 @@ init -100 python in org.allbinary.logic.communication.smtp.configuration.user.ev
                 self.setName(hashMap.get(UserEmailEventConfigurationData.NAME))
                 self.setEventListenerClassPath(hashMap.get(UserEmailEventConfigurationData.LISTENER_CLASSPATH))
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
-                    self.logUtil.putF("Log: " + str(self.log()), self, " Constructor")
+                    self.logUtil.putF("Log: " + (_js if (_js := self.log()) is not None else "null"), self, " Constructor")
 
 
             def getName(self) -> str:
@@ -79,7 +80,7 @@ init -100 python in org.allbinary.logic.communication.smtp.configuration.user.ev
 
 
             def log(self) -> str:
-                return "\nUser Email Event Log Info:" + "\nName: " + self.getName() + "\nEventListenerClassPath: " + str(self.getEventListenerClassPath())
+                return "\nUser Email Event Log Info:" + "\nName: " + (_js if (_js := self.getName()) is not None else "null") + "\nEventListenerClassPath: " + (_js if (_js := self.getEventListenerClassPath()) is not None else "null")
         # from java.util.HashMap import HashMap
         # from org.allbinary.logic.communication.log.LogUtil import LogUtil
         # from org.allbinary.logic.string.StringUtil import StringUtil

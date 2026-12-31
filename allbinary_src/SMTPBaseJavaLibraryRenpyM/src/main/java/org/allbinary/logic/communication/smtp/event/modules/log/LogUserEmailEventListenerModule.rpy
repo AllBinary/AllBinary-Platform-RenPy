@@ -20,6 +20,8 @@ init -100 python in org.allbinary.logic.communication.smtp.event.modules.log:
 
     def _jdefine_LogUserEmailEventListenerModule():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from org.allbinary.logic.communication.smtp.event.UserEmailEventListenerInterface import UserEmailEventListenerInterface
 
 
@@ -40,7 +42,7 @@ init -100 python in org.allbinary.logic.communication.smtp.event.modules.log:
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
-                    message: str = "Logging EmailEvent - Temporary Listener for debugging.\n\n" + str(userEmailInfoEvent)
+                    message: str = "Logging EmailEvent - Temporary Listener for debugging.\n\n" + (_js if (_js := str(userEmailInfoEvent)) is not None else "null")
                     self.logUtil.putF(message, self, "onEmailSendRequest")
         # from org.allbinary.logic.communication.log.LogUtil import LogUtil
         # from org.allbinary.logic.communication.smtp.event.EmailEvent import EmailEvent

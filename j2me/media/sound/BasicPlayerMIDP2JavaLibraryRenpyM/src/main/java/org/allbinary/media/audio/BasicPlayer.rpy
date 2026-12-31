@@ -20,6 +20,8 @@ init -100 python in org.allbinary.media.audio:
 
     def _jdefine_BasicPlayer():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         import threading
         from java.lang.JavaRuntimeStatic import java_bases
         from javax.microedition.media.Player import Player
@@ -34,6 +36,7 @@ init -100 python in org.allbinary.media.audio:
 
             def _init_fields(self) -> None:
                 from org.allbinary.util.BasicArrayListD import BasicArrayListD
+                self.lockObject: object = object()
                 self.listenersList: BasicArrayList = BasicArrayListD()
                 if "timeBase" not in vars(self): self.timeBase: TimeBase = None
                 if "stateP" not in vars(self): self.stateP: int = 0
@@ -67,13 +70,10 @@ init -100 python in org.allbinary.media.audio:
 
 
             def addPlayerListener(self, playerListener: PlayerListener) -> None:
-                with self._lock:
-                    return __class__.__dict__["_addPlayerListener_unlocked"].__get__(self, __class__)(playerListener)
-
-            def _addPlayerListener_unlocked(self, playerListener: PlayerListener) -> None:
                 from javax.microedition.media.PlayerListener import PlayerListener
-                if not (self.listenersList.contains(playerListener)):
-                    self.listenersList.add(playerListener)
+                with java_monitor(self.lockObject):
+                    if not (self.listenersList.contains(playerListener)):
+                        self.listenersList.add(playerListener)
 
 
             def removePlayerListener(self, playerListener: PlayerListener) -> None:
@@ -86,11 +86,8 @@ init -100 python in org.allbinary.media.audio:
 
 
             def setState(self, state: int) -> None:
-                with self._lock:
-                    return __class__.__dict__["_setState_unlocked"].__get__(self, __class__)(state)
-
-            def _setState_unlocked(self, state: int) -> None:
-                self.stateP = state
+                with java_monitor(self.lockObject):
+                    self.stateP = state
 
 
             def getDuration(self) -> int:
@@ -107,12 +104,9 @@ init -100 python in org.allbinary.media.audio:
 
 
             def setTimeBase(self, timeBase: TimeBase) -> None:
-                with self._lock:
-                    return __class__.__dict__["_setTimeBase_unlocked"].__get__(self, __class__)(timeBase)
-
-            def _setTimeBase_unlocked(self, timeBase: TimeBase) -> None:
                 from javax.microedition.media.TimeBase import TimeBase
-                self.timeBase = timeBase
+                with java_monitor(self.lockObject):
+                    self.timeBase = timeBase
 
 
             def deallocate(self) -> None:
@@ -132,11 +126,8 @@ init -100 python in org.allbinary.media.audio:
 
 
             def setLoopCount(self, count: int) -> None:
-                with self._lock:
-                    return __class__.__dict__["_setLoopCount_unlocked"].__get__(self, __class__)(count)
-
-            def _setLoopCount_unlocked(self, count: int) -> None:
-                self.loopCountP = count
+                with java_monitor(self.lockObject):
+                    self.loopCountP = count
 
 
             def getLoopCount(self) -> int:
@@ -144,33 +135,24 @@ init -100 python in org.allbinary.media.audio:
 
 
             # throws MediaException
-            def setMediaTime(self, now: int) -> int:
-                with self._lock:
-                    return __class__.__dict__["_setMediaTime_unlocked"].__get__(self, __class__)(now)
-
-            def _setMediaTime_unlocked(self, now: int) -> int:
+            def setMediaTime(self, now: long) -> int:
                 from javax.microedition.media.MediaException import MediaException
-                return 0
+                with java_monitor(self.lockObject):
+                    return 0
 
 
             # throws MediaException
             def start(self) -> None:
-                with self._lock:
-                    return __class__.__dict__["_start_unlocked"].__get__(self, __class__)()
-
-            def _start_unlocked(self) -> None:
                 from javax.microedition.media.MediaException import MediaException
-                self.setState(Player.STARTED)
+                with java_monitor(self.lockObject):
+                    self.setState(Player.STARTED)
 
 
             # throws MediaException
             def stop(self) -> None:
-                with self._lock:
-                    return __class__.__dict__["_stop_unlocked"].__get__(self, __class__)()
-
-            def _stop_unlocked(self) -> None:
                 from javax.microedition.media.MediaException import MediaException
-                self.setState(Player.PREFETCHED)
+                with java_monitor(self.lockObject):
+                    self.setState(Player.PREFETCHED)
 
 
             def setVolume(self, leftVolume: int, rightVolume: int) -> None:

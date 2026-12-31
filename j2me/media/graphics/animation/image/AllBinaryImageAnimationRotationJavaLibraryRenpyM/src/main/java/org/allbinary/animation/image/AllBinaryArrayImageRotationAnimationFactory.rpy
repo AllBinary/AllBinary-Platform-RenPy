@@ -22,6 +22,7 @@ init -100 python in org.allbinary.animation.image:
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.animation.image.BaseImageAnimationFactory import BaseImageAnimationFactory
 
 
@@ -74,7 +75,7 @@ init -100 python in org.allbinary.animation.image:
             def init(self) -> None:
                 from org.allbinary.math.AngleFactory import AngleFactory
                 from org.allbinary.media.image.ImageToRotationImageArrayUtil import ImageToRotationImageArrayUtil
-                self.setImageArray(ImageToRotationImageArrayUtil.getInstance().generate(self.getImage(), self.getAngleIncrement(), int(AngleFactory.getInstance().TOTAL_ANGLE)))
+                self.setImageArray(ImageToRotationImageArrayUtil.getInstance().generate(self.getImage(), self.getAngleIncrement(), AngleFactory.getInstance().TOTAL_ANGLE))
 
 
             def initDXY(self, dx: int, dy: int) -> None:
@@ -99,9 +100,9 @@ init -100 python in org.allbinary.animation.image:
                     scaledImageArray[index] = self.animationFactoryImageScaleUtil.createImage(image, image.getWidth(), image.getHeight(), self.scaleProperties.scaleWidth, self.scaleProperties.scaleHeight)
                 if self.animationFactoryInitializationVisitor.dx != 0 or self.animationFactoryInitializationVisitor.dy != 0:
                     self.animationFactoryImageScaleUtil.processAdjust(self)
-                    return AdjustedImageArrayRotationAnimation(scaledImageArray, AngleInfo.getInstance(((int(self.getAngleIncrement()) + 32768) % 65536 - 32768)), int(AngleFactory.getInstance().TOTAL_ANGLE), self.animationFactoryInitializationVisitor.dx, self.animationFactoryInitializationVisitor.dy, self.animationBehaviorFactory.getOrCreateInstance())
+                    return AdjustedImageArrayRotationAnimation(scaledImageArray, AngleInfo.getInstance(((int(self.getAngleIncrement()) + 32768) % 65536 - 32768)), AngleFactory.getInstance().TOTAL_ANGLE, self.animationFactoryInitializationVisitor.dx, self.animationFactoryInitializationVisitor.dy, self.animationBehaviorFactory.getOrCreateInstance())
                 else:
-                    return ImageArrayRotationAnimation(scaledImageArray, AngleInfo.getInstance(((int(self.getAngleIncrement()) + 32768) % 65536 - 32768)), int(AngleFactory.getInstance().TOTAL_ANGLE), self.animationBehaviorFactory.getOrCreateInstance())
+                    return ImageArrayRotationAnimation(scaledImageArray, AngleInfo.getInstance(((int(self.getAngleIncrement()) + 32768) % 65536 - 32768)), AngleFactory.getInstance().TOTAL_ANGLE, self.animationBehaviorFactory.getOrCreateInstance())
 
 
             def setImageArray(self, imageArray: list[Image]) -> None:

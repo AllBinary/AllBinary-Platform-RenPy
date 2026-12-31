@@ -21,6 +21,8 @@ init -100 python in org.allbinary.game.layer.waypoint:
     def _jdefine_WaypointSelectedLogHelper():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import lazy_static
         from org.allbinary.game.layer.waypoint.WaypointLogHelper import WaypointLogHelper
 
@@ -166,7 +168,7 @@ init -100 python in org.allbinary.game.layer.waypoint:
                 from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
                 from org.allbinary.logic.string.StringMaker import StringMaker
                 from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-                if existingNextUnvisitedPathGeographicMapCellPosition != nextUnvisitedPathGeographicMapCellPosition:
+                if existingNextUnvisitedPathGeographicMapCellPosition is not nextUnvisitedPathGeographicMapCellPosition:
                     self.logUtil.putF(str(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" nextUnvisitedPathGeographicMapCellPosition: ").append(self.stringUtil.toString(nextUnvisitedPathGeographicMapCellPosition))), self, "setNextUnvisitedPathGeographicMapCellPosition")
         # from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
         # from org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase

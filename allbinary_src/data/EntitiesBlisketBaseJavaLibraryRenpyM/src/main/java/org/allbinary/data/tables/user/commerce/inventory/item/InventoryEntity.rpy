@@ -22,6 +22,9 @@ init -100 python in org.allbinary.data.tables.user.commerce.inventory.item:
 
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
         from org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityInterface import InventoryEntityInterface
@@ -32,14 +35,14 @@ init -100 python in org.allbinary.data.tables.user.commerce.inventory.item:
             def _java_defaults(self):
                 vars(self).setdefault("logUtil", None)
                 vars(self).setdefault("basicItemData", None)
-                vars(self).setdefault("tableName", None)
+                vars(self).setdefault("tableName_pInventoryEntity", None)
 
             def _init_fields(self) -> None:
                 from org.allbinary.business.user.commerce.inventory.item.BasicItemData import BasicItemData
                 from org.allbinary.logic.communication.log.LogUtil import LogUtil
                 self.logUtil: LogUtil = LogUtil.getInstance()
                 self.basicItemData: BasicItemData = BasicItemData.getInstance()
-                self.tableName: str = "basicinventory"
+                self.tableName_pInventoryEntity: str = "basicinventory"
 
 
             def __init__(self) -> None:
@@ -47,7 +50,7 @@ init -100 python in org.allbinary.data.tables.user.commerce.inventory.item:
                 from org.allbinary.business.init.db.InventoryDbInitInfo import InventoryDbInitInfo
                 super().__init__(InventoryDbInitInfo())
                 __class__._init_fields(self)
-                self.setTableName(self.tableName)
+                self.setTableName(self.tableName_pInventoryEntity)
 
 
             def insert(self, values: BasicArrayList) -> None:
@@ -87,7 +90,7 @@ init -100 python in org.allbinary.data.tables.user.commerce.inventory.item:
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                    self.logUtil.putF("Getting Items For: " + storeFrontInterface.getName(), self, "getItems")
+                    self.logUtil.putF("Getting Items For: " + (_js if (_js := storeFrontInterface.getName()) is not None else "null"), self, "getItems")
                 itemVector: BasicArrayList = BasicArrayListD()
                 keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
                 itemHashMapVector: BasicArrayList = java_super_call(super(), "getRows", keysAndValues)
@@ -126,7 +129,7 @@ init -100 python in org.allbinary.data.tables.user.commerce.inventory.item:
                 from org.allbinary.logic.string.StringMaker import StringMaker
                 stringBuffer: StringMaker = StringMaker()
                 stringBuffer.append(self.sqlStrings.CREATE_TABLE)
-                stringBuffer.append(self.tableName)
+                stringBuffer.append(self.tableName_pInventoryEntity)
                 stringBuffer.append(self.sqlStrings.START)
                 stringBuffer.append(self.basicItemData.ID)
                 stringBuffer.append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)

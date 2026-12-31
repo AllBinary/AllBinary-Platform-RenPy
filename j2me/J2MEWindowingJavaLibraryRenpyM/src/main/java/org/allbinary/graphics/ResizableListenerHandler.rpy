@@ -20,6 +20,8 @@ init -100 python in org.allbinary.graphics:
 
     def _jdefine_ResizableListenerHandler():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         import threading
         from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -27,6 +29,12 @@ init -100 python in org.allbinary.graphics:
         class ResizableListenerHandler:
             instance: ResizableListenerHandler = None
             _lock = threading.RLock()
+
+            def _init_fields(self) -> None:
+                self.lockObject: object = object()
+
+            def __init__(self) -> None:
+                __class__._init_fields(self)
 
 
             @staticmethod
@@ -44,11 +52,8 @@ init -100 python in org.allbinary.graphics:
 
             # throws Exception
             def fireEvent(self, value: bool) -> None:
-                with self._lock:
-                    return __class__.__dict__["_fireEvent_unlocked"].__get__(self, __class__)(value)
-
-            def _fireEvent_unlocked(self, value: bool) -> None:
-                pass
+                with java_monitor(self.lockObject):
+                    pass
 
 
         def _ResizableListenerHandler_instance() -> object:

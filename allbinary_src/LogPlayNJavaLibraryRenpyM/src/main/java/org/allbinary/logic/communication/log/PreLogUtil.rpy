@@ -20,6 +20,8 @@ init -100 python in org.allbinary.logic.communication.log:
 
     def _jdefine_PreLogUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
         #ActualPlatform
@@ -44,7 +46,7 @@ init -100 python in org.allbinary.logic.communication.log:
                     className = CommonStrings.getInstance().EMPTY
                 className = str(StringMaker().append(className).append(CommonSeps.getInstance().FORWARD_SLASH).append(StringUtil.getInstance().toString(anyType)))
                 message: str = LogFormatUtil.getInstance().getS(className, functionName, specialMessage)
-                PlayN.log().debug(str(PreLogUtil.LOG_SUCCESS) + message)
+                PlayN.log().debug((PreLogUtil.LOG_SUCCESS if PreLogUtil.LOG_SUCCESS is not None else "null") + (message if message is not None else "null"))
 
 
             @staticmethod
@@ -60,7 +62,7 @@ init -100 python in org.allbinary.logic.communication.log:
                     className = CommonStrings.getInstance().EMPTY
                 className = str(StringMaker().append(className).append(CommonSeps.getInstance().FORWARD_SLASH).append(StringUtil.getInstance().toString(anyType)))
                 message: str = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
-                PlayN.log().error(str(PreLogUtil.LOG_SUCCESS) + message, exception)
+                PlayN.log().error((PreLogUtil.LOG_SUCCESS if PreLogUtil.LOG_SUCCESS is not None else "null") + (message if message is not None else "null"), exception)
 
 
             @staticmethod
@@ -68,7 +70,7 @@ init -100 python in org.allbinary.logic.communication.log:
                 from org.allbinary.logic.communication.log.LogFormatUtil import LogFormatUtil
                 from playn.core.PlayN import PlayN
                 message: str = LogFormatUtil.getInstance().getS(className, functionName, specialMessage)
-                PlayN.log().debug(str(PreLogUtil.LOG_SUCCESS) + message)
+                PlayN.log().debug((PreLogUtil.LOG_SUCCESS if PreLogUtil.LOG_SUCCESS is not None else "null") + (message if message is not None else "null"))
 
 
             @staticmethod
@@ -76,7 +78,7 @@ init -100 python in org.allbinary.logic.communication.log:
                 from org.allbinary.logic.communication.log.LogFormatUtil import LogFormatUtil
                 from playn.core.PlayN import PlayN
                 message: str = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
-                PlayN.log().error(str(PreLogUtil.LOG_SUCCESS) + message, exception)
+                PlayN.log().error((PreLogUtil.LOG_SUCCESS if PreLogUtil.LOG_SUCCESS is not None else "null") + (message if message is not None else "null"), exception)
 
 
             @staticmethod

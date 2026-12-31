@@ -20,6 +20,7 @@ init -100 python in org.allbinary.logic.visual.transform.info:
 
     def _jdefine_TransformInfoData():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -41,8 +42,8 @@ init -100 python in org.allbinary.logic.visual.transform.info:
                 self.DATAFILENAME: str = "TRANSFORM_INFO_DATAFILENAME"
                 self.DATA: str = "TRANSFORM_INFO_DATA"
                 self.LABEL: str = "TRANSFORM_INFO_LABEL"
-                self.OWNER: str = "OWNER_" + self.NAME
-                self.PARTIAL: str = "PARTIAL_" + self.NAME
+                self.OWNER: str = "OWNER_" + (self.NAME if self.NAME is not None else "null")
+                self.PARTIAL: str = "PARTIAL_" + (self.NAME if self.NAME is not None else "null")
 
 
             @staticmethod

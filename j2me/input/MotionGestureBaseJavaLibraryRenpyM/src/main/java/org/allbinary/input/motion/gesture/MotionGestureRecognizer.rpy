@@ -22,6 +22,7 @@ init -100 python in org.allbinary.input.motion.gesture:
 
         import math
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         class MotionGestureRecognizer:
@@ -100,7 +101,7 @@ init -100 python in org.allbinary.input.motion.gesture:
                 from org.allbinary.input.motion.gesture.configuration.MotionGestureConfiguration import MotionGestureConfiguration
                 from org.allbinary.input.motion.gesture.configuration.MotionGestureConfigurationFactory import MotionGestureConfigurationFactory
                 from org.allbinary.input.motion.gesture.observer.MotionGestureEvent import MotionGestureEvent
-                if self.previous == self.origin or self.intermediate == self.origin:
+                if self.previous is self.origin or self.intermediate is self.origin:
                     self.previous = current
                     self.intermediate = current
                     return

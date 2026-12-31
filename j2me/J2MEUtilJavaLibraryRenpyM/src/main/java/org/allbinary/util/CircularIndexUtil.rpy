@@ -20,6 +20,8 @@ init -100 python in org.allbinary.util:
 
     def _jdefine_CircularIndexUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -44,7 +46,7 @@ init -100 python in org.allbinary.util:
                 if self.index >= self.lastIndex:
                     self.index = 0
                 else:
-                    self.index += 1
+                    self.index = self.index + 1 if self.index != 2147483647 else -2147483648
                 return self.index
 
 
@@ -53,7 +55,7 @@ init -100 python in org.allbinary.util:
                 if self.index < 1:
                     self.index = self.lastIndex
                 else:
-                    self.index -= 1
+                    self.index = self.index - 1 if self.index != -2147483648 else 2147483647
                 return self.index
 
 
@@ -84,7 +86,7 @@ init -100 python in org.allbinary.util:
             def setSize(self, size: int) -> None:
                 from jsinterop.annotations.JsMethod import JsMethod
                 self.size = size
-                self.lastIndex = size - 1
+                self.lastIndex = (_jw if (_jw := size - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 self.index = 0
 
 

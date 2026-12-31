@@ -22,9 +22,10 @@ init -100 python in org.allbinary.data.tables.user.commerce.money.payment.gatewa
 
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         import datetime
         from java.util.Calendar import Calendar
-        from java.util.Date import Date
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
         from org.allbinary.data.tables.user.commerce.money.payment.gateway.PaymentGatewayEntityInterface import PaymentGatewayEntityInterface
@@ -34,12 +35,12 @@ init -100 python in org.allbinary.data.tables.user.commerce.money.payment.gatewa
         class PaymentGatewayEntity(*java_bases(AbSqlBean, PaymentGatewayEntityInterface)):
             def _java_defaults(self):
                 vars(self).setdefault("logUtil", None)
-                vars(self).setdefault("tableName", None)
+                vars(self).setdefault("tableName_pPaymentGatewayEntity", None)
 
             def _init_fields(self) -> None:
                 from org.allbinary.logic.communication.log.LogUtil import LogUtil
                 self.logUtil: LogUtil = LogUtil.getInstance()
-                self.tableName: str = "paymentgateways"
+                self.tableName_pPaymentGatewayEntity: str = "paymentgateways"
 
 
             def __init__(self) -> None:
@@ -49,7 +50,7 @@ init -100 python in org.allbinary.data.tables.user.commerce.money.payment.gatewa
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
                 super().__init__(UserDbInitInfo())
                 __class__._init_fields(self)
-                self.setTableName(self.tableName)
+                self.setTableName(self.tableName_pPaymentGatewayEntity)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                     self.logUtil.putF(self.commonStrings.CONSTRUCTOR, self, self.commonStrings.CONSTRUCTOR)
 
@@ -68,8 +69,8 @@ init -100 python in org.allbinary.data.tables.user.commerce.money.payment.gatewa
                     vector: BasicArrayList = BasicArrayListD()
                     vector.add(PaymentGatewayIdGenerator().getNext())
                     vector.addAllList(PaymentGatewayEncryptedMapping(paymentGatewayInterface).toVector())
-                    calendar: datetime.datetime = Calendar.getInstance()
-                    time: str = str(str(int(calendar.getTimeInMillis())))
+                    calendar: Calendar = Calendar.getInstance()
+                    time: str = java_new_string(str(int(calendar.getTimeInMillis())))
                     vector.add(time)
                     vector.add(time)
                     java_super_call(super(), "insert", vector)
@@ -91,11 +92,11 @@ init -100 python in org.allbinary.data.tables.user.commerce.money.payment.gatewa
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
                 try:
-                    calendar: datetime.datetime = Calendar.getInstance()
-                    time: str = str(str(int(calendar.getTimeInMillis())))
+                    calendar: Calendar = Calendar.getInstance()
+                    time: str = java_new_string(str(int(calendar.getTimeInMillis())))
                     paymentGatewayInterface.setLastModified(time)
                     whereKeyValuePairs: HashMap = StdUtil.getInstance().createHashMap()
-                    whereKeyValuePairs.put(str(StoreFrontData.getInstance().NAME), paymentGatewayInterface.getStoreName())
+                    whereKeyValuePairs.put(StoreFrontData.getInstance().NAME, paymentGatewayInterface.getStoreName())
                     whereKeyValuePairs.put(str(PaymentGatewayData.NAME), paymentGatewayInterface.getName())
                     if whereKeyValuePairs.get(EntryData.getInstance().TIMECREATED) is not None:
                         raise Exception("Don't update TimeCreated for update")
@@ -123,12 +124,12 @@ init -100 python in org.allbinary.data.tables.user.commerce.money.payment.gatewa
                 try:
                     paymentGatewayHashMap: HashMap = StdUtil.getInstance().createHashMap()
                     whereKeyAndValue: HashMap = StdUtil.getInstance().createHashMap()
-                    whereKeyAndValue.put(str(StoreFrontData.getInstance().NAME), storeName)
+                    whereKeyAndValue.put(StoreFrontData.getInstance().NAME, storeName)
                     whereKeyAndValue.put(str(PaymentGatewayData.NAME), paymentType.getName())
                     paymentGatewayHashMap = java_super_call(super(), "getRow", whereKeyAndValue)
                     if paymentGatewayHashMap is not None:
-                        userName: str = paymentGatewayHashMap.get(str(UserData.USERNAME))
-                        password: str = paymentGatewayHashMap.get(str(UserData.PASSWORD))
+                        userName: str = paymentGatewayHashMap.get(UserData.USERNAME)
+                        password: str = paymentGatewayHashMap.get(UserData.PASSWORD)
                         special1: str = paymentGatewayHashMap.get(str(PaymentGatewayData.SPECIAL1))
                         special2: str = paymentGatewayHashMap.get(str(PaymentGatewayData.SPECIAL2))
                         special3: str = paymentGatewayHashMap.get(str(PaymentGatewayData.SPECIAL3))
@@ -139,8 +140,8 @@ init -100 python in org.allbinary.data.tables.user.commerce.money.payment.gatewa
                         special8: str = paymentGatewayHashMap.get(str(PaymentGatewayData.SPECIAL8))
                         special9: str = paymentGatewayHashMap.get(str(PaymentGatewayData.SPECIAL9))
                         superCrypt: SuperCrypt = SuperCrypt(PaymentGatewayData.CRYPTNUM)
-                        paymentGatewayHashMap.put(str(UserData.USERNAME), superCrypt.decrypt(userName))
-                        paymentGatewayHashMap.put(str(UserData.PASSWORD), superCrypt.decrypt(password))
+                        paymentGatewayHashMap.put(UserData.USERNAME, superCrypt.decrypt(userName))
+                        paymentGatewayHashMap.put(UserData.PASSWORD, superCrypt.decrypt(password))
                         paymentGatewayHashMap.put(str(PaymentGatewayData.SPECIAL1), superCrypt.decrypt(special1))
                         paymentGatewayHashMap.put(str(PaymentGatewayData.SPECIAL2), superCrypt.decrypt(special2))
                         paymentGatewayHashMap.put(str(PaymentGatewayData.SPECIAL3), superCrypt.decrypt(special3))
@@ -158,7 +159,7 @@ init -100 python in org.allbinary.data.tables.user.commerce.money.payment.gatewa
                         return PaymentGatewayInterfaceFactory().getInstance(paymentType)
                 except Exception as e:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                        self.logUtil.put("Command Failed for paymentType: " + paymentType.getName(), self, "getPaymentGatewayInterface", e)
+                        self.logUtil.put("Command Failed for paymentType: " + (_js if (_js := paymentType.getName()) is not None else "null"), self, "getPaymentGatewayInterface", e)
                     return None
 
 
@@ -173,7 +174,7 @@ init -100 python in org.allbinary.data.tables.user.commerce.money.payment.gatewa
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
                 try:
                     paymentGatewayNameVector: BasicArrayList = BasicArrayListD()
-                    paymentGatewayNameVector = java_super_call(super(), "getColumnWhere", str(PaymentGatewayData.NAME), str(StoreFrontData.getInstance().NAME), storeName)
+                    paymentGatewayNameVector = java_super_call(super(), "getColumnWhere", str(PaymentGatewayData.NAME), StoreFrontData.getInstance().NAME, storeName)
                     if paymentGatewayNameVector is not None:
                         paymentGatewayVector: BasicArrayList = BasicArrayListD()
                         size: int = paymentGatewayNameVector.size()
@@ -202,7 +203,7 @@ init -100 python in org.allbinary.data.tables.user.commerce.money.payment.gatewa
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
                 try:
                     whereHashMap: HashMap = StdUtil.getInstance().createHashMap()
-                    whereHashMap.put(str(StoreFrontData.getInstance().NAME), storeName)
+                    whereHashMap.put(StoreFrontData.getInstance().NAME, storeName)
                     whereHashMap.put(str(PaymentGatewayData.NAME), paymentType.getName())
                     java_super_call(super(), "deleteWhere", whereHashMap)
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
@@ -221,7 +222,7 @@ init -100 python in org.allbinary.data.tables.user.commerce.money.payment.gatewa
                 from org.allbinary.logic.string.StringMaker import StringMaker
                 stringBuffer: StringMaker = StringMaker()
                 stringBuffer.append(self.sqlStrings.CREATE_TABLE)
-                stringBuffer.append(self.tableName)
+                stringBuffer.append(self.tableName_pPaymentGatewayEntity)
                 stringBuffer.append(self.sqlStrings.START)
                 stringBuffer.append(str(PaymentGatewayData.ID))
                 stringBuffer.append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL)

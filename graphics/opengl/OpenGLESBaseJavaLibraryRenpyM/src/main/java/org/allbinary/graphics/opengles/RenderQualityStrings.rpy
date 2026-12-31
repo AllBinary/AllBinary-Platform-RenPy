@@ -1,0 +1,54 @@
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.opengles
+
+# Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
+init -100 python in org.allbinary.graphics.opengles:
+    from __future__ import annotations
+    from allbinary_renpy import jr_module
+
+    def _jdefine_RenderQualityStrings():
+
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import lazy_static
+
+
+        class RenderQualityStrings:
+            INSTANCE: RenderQualityStrings = None
+
+            def _init_fields(self) -> None:
+                self.JOGL: str = "JOGL"
+                self.DETAIL: str = "detail"
+                self.CAMERA_BACK: str = "cameraBack"
+                self.CAR_GLOW: str = "carGlow"
+                self.SAMPLER: str = "myTexture"
+                self.LIGHT_POSITION: str = "lightPos"
+                self.LIGHT_COLOR: str = "lightColor"
+                self.CAMERA_POSITION: str = "cameraPos"
+                self.DIMENSION_SEPARATOR: str = "x"
+                self.BEGIN_METHOD: str = "begin"
+                self.LINKED_PROGRAM: str = " linked=true program="
+                self.SHADER_LABEL: str = " shader="
+                self.CREATE_METHOD: str = "create"
+                self.LINK_FAILURE: str = "Failed to link "
+                self.ES3_REQUIRED: str = "Expected an ES 3 context, got major version "
+                self.LEGACY_CACHED: str = " quality=Legacy cached=true"
+                self.AUTOMATIC_METHOD: str = "automatic"
+
+
+            def __init__(self) -> None:
+                __class__._init_fields(self)
+
+
+            @staticmethod
+            def getInstance() -> RenderQualityStrings:
+                return RenderQualityStrings.INSTANCE
+
+
+        def _RenderQualityStrings_INSTANCE() -> object:
+            return RenderQualityStrings()
+
+        lazy_static(RenderQualityStrings, "INSTANCE", _RenderQualityStrings_INSTANCE)
+        return locals()
+
+    jr_module("org.allbinary.graphics.opengles.RenderQualityStrings", _jdefine_RenderQualityStrings)
+

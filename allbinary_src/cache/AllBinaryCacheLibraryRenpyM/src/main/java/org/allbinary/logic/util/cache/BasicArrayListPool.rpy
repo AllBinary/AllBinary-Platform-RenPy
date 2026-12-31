@@ -21,6 +21,7 @@ init -100 python in org.allbinary.logic.util.cache:
     def _jdefine_BasicArrayListPool():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.logic.util.cache.AbstractArrayListPool import AbstractArrayListPool
 
 
@@ -40,7 +41,7 @@ init -100 python in org.allbinary.logic.util.cache:
             def remove(self, key: object) -> CacheableInterface:
                 size: int = self.buffers.size()
                 if size > 0:
-                    return self.buffers.removeAt(size - 1)
+                    return self.buffers.removeAt((_jw if (_jw := size - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 else:
                     return self.cacheableInterfaceFactoryInterface.getInstance(key)
 
@@ -49,7 +50,7 @@ init -100 python in org.allbinary.logic.util.cache:
             def addAll(self, usedList: BasicArrayList) -> None:
                 from org.allbinary.util.BasicArrayList import BasicArrayList
                 index = usedList.size()
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     anyType: CacheableInterface = usedList.objectArray[index]
                     self.add(anyType)
                 usedList.clear()
@@ -59,7 +60,7 @@ init -100 python in org.allbinary.logic.util.cache:
             def releaseUsedBackToPool(self, usedList: BasicArrayList) -> None:
                 from org.allbinary.util.BasicArrayList import BasicArrayList
                 index = usedList.size()
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     list_: BasicArrayListCacheable = usedList.objectArray[index]
                     if list_.size() == 0:
                         usedList.removeAt(index)

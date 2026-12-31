@@ -22,9 +22,10 @@ init -100 python in org.allbinary.data.tables.user.commerce.money.payment.transa
 
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         import datetime
         from java.util.Calendar import Calendar
-        from java.util.Date import Date
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
         from org.allbinary.data.tables.user.commerce.money.payment.transaction.TransactionEntityInterface import TransactionEntityInterface
@@ -34,12 +35,12 @@ init -100 python in org.allbinary.data.tables.user.commerce.money.payment.transa
         class TransactionEntity(*java_bases(AbSqlBean, TransactionEntityInterface)):
             def _java_defaults(self):
                 vars(self).setdefault("logUtil", None)
-                vars(self).setdefault("tableName", None)
+                vars(self).setdefault("tableName_pTransactionEntity", None)
 
             def _init_fields(self) -> None:
                 from org.allbinary.logic.communication.log.LogUtil import LogUtil
                 self.logUtil: LogUtil = LogUtil.getInstance()
-                self.tableName: str = "vtrans"
+                self.tableName_pTransactionEntity: str = "vtrans"
 
 
             def __init__(self) -> None:
@@ -47,7 +48,7 @@ init -100 python in org.allbinary.data.tables.user.commerce.money.payment.transa
                 from org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
                 super().__init__(UserDbInitInfo())
                 __class__._init_fields(self)
-                self.setTableName(self.tableName)
+                self.setTableName(self.tableName_pTransactionEntity)
 
 
             def remove(self, userName: str, orderNumber: str) -> None:
@@ -80,8 +81,8 @@ init -100 python in org.allbinary.data.tables.user.commerce.money.payment.transa
                     values.add(orderNumber)
                     values.add(userName)
                     values.addAllList(paymentTransactionInterface.toVector())
-                    calendar: datetime.datetime = Calendar.getInstance()
-                    time: str = str(str(int(calendar.getTimeInMillis())))
+                    calendar: Calendar = Calendar.getInstance()
+                    time: str = java_new_string(str(int(calendar.getTimeInMillis())))
                     values.add(time)
                     values.add(time)
                     java_super_call(super(), "insert", values)
@@ -101,7 +102,7 @@ init -100 python in org.allbinary.data.tables.user.commerce.money.payment.transa
                 paymentTransactionKeysFactory: PaymentTransactionKeysFactory = PaymentTransactionKeysFactory.getInstance()
                 stringBuffer: StringMaker = StringMaker()
                 stringBuffer.append(self.sqlStrings.CREATE_TABLE)
-                stringBuffer.append(self.tableName)
+                stringBuffer.append(self.tableName_pTransactionEntity)
                 stringBuffer.append(self.sqlStrings.START)
                 stringBuffer.append(OrderData.ID).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(UserData.USERNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.TRXTYPE)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.TENDER)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.ACCT)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.EXPDATE)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.AMT)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.AUTHCODE)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.MICR)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.CHECKNUM)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.NAME)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.STREET)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.CITY)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.STATE)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.ZIP)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.DL)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.EMAIL)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.COMMENT1)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.COMMENT2)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.ORIGID)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.PONUM)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.DESC)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.DESC1TO4)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.INVNUM)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.SHIPTOZIP)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.SWIPE)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.TAXAMT)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.COMMCARD)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.DUTYAMT)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.FREIGHTAMT)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.ORDERDATE)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.TAXEXEMPT)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.COUNTRYCODE)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.CUSTCODE)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.CVV2)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.ABA)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.ACCTTYPE)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.DISCOUNT)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.FIRSTNAME)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.LASTNAME)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.SHIPFROMZIP)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.PRENOTE)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.CHKTYPE)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.DOB)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.PHONENUM)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.SS)).append(" VARCHAR(30) NOT NULL,").append(str(paymentTransactionKeysFactory.COMPANYNAME)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.COUNTRY)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.SHIPTOCITY)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.SHIPTOFIRSTNAME)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.SHIPTOLASTNAME)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.SHIPTOSTATE)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.SHIPTOSTREET)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.SPECIAL1)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.SPECIAL2)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(str(paymentTransactionKeysFactory.SPECIAL3)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(EntryData.getInstance().LASTMODIFIED).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(EntryData.getInstance().TIMECREATED).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(self.sqlStrings.PRIMARY_KEY).append(OrderData.ID).append(self.sqlStrings.END)
                 return str(stringBuffer)

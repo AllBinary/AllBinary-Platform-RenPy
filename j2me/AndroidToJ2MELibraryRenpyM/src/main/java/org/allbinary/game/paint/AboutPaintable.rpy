@@ -21,6 +21,7 @@ init -100 python in org.allbinary.game.paint:
     def _jdefine_AboutPaintable():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
         from org.allbinary.graphics.paint.Paintable import Paintable
@@ -84,10 +85,10 @@ init -100 python in org.allbinary.game.paint:
                 self.aboutBeginWidth = (font.stringWidth(self.ABOUT) >> 1)
                 infoSize: int = len(self.info)
                 for index in range(0, infoSize):
-                    self.infoBeginWidth[index] = (font.stringWidth(self.info[index]) >> 1)
+                    self.infoBeginWidth.__setitem__(index, (font.stringWidth(self.info[index]) >> 1))
                 size: int = len(self.developers)
                 for index in range(0, size):
-                    self.developersBeginWidth[index] = (font.stringWidth(self.developers[index]) >> 1)
+                    self.developersBeginWidth.__setitem__(index, (font.stringWidth(self.developers[index]) >> 1))
                 self.myFontProcessor = MyFontProcessor.getInstance()
 
 
@@ -99,13 +100,13 @@ init -100 python in org.allbinary.game.paint:
                 from javax.microedition.lcdui.Graphics import Graphics
                 self.myFontProcessor.process(graphics)
                 halfWidth: int = self.displayInfoSingleton.getLastHalfWidth()
-                graphics.drawString(self.ABOUT, halfWidth - self.aboutBeginWidth, 2 * self.charHeight, self.anchor)
+                graphics.drawString(self.ABOUT, (_jw if (_jw := halfWidth - self.aboutBeginWidth) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if (_jw := 2 * self.charHeight) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.anchor)
                 infoSize: int = len(self.info)
                 for index in range(0, infoSize):
-                    graphics.drawString(self.info[index], halfWidth - self.infoBeginWidth[index], (4 + index) * self.charHeight, self.anchor)
+                    graphics.drawString(self.info[index], (_jw if (_jw := halfWidth - self.infoBeginWidth[index]) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if (_jw := (4 + index) * self.charHeight) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.anchor)
                 size: int = len(self.developers)
                 for index in range(0, size):
-                    graphics.drawString(self.developers[index], halfWidth - self.developersBeginWidth[index], (5 + infoSize + index) * self.charHeight, self.anchor)
+                    graphics.drawString(self.developers[index], (_jw if (_jw := halfWidth - self.developersBeginWidth[index]) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if (_jw := (5 + infoSize + index) * self.charHeight) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.anchor)
         # from javax.microedition.lcdui.Font import Font
         # from javax.microedition.lcdui.Graphics import Graphics
         # from org.allbinary.graphics.Anchor import Anchor

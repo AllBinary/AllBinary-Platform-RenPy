@@ -20,6 +20,7 @@ init -100 python in org.allbinary.input.automation.module.generic.configuration.
 
     def _jdefine_GenericProfileDataWorkerType():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
         from org.allbinary.input.automation.module.generic.configuration.profile.GenericProfileDataWorkerTypeInterface import GenericProfileDataWorkerTypeInterface
 
@@ -60,7 +61,7 @@ init -100 python in org.allbinary.input.automation.module.generic.configuration.
 
 
             def toString(self) -> str:
-                return "GenericProfileDataWorkerType: " + self.getName()
+                return "GenericProfileDataWorkerType: " + (_js if (_js := self.getName()) is not None else "null")
 
             def __str__(self) -> str:
                 return self.toString()
@@ -96,7 +97,7 @@ init -100 python in org.allbinary.input.automation.module.generic.configuration.
 
         def _GenericProfileDataWorkerType_SCREEN_CAPTURE() -> object:
             from org.allbinary.input.media.image.InputImageType import InputImageType
-            return GenericProfileDataWorkerType("Screen " + InputImageType.CAPTURE.getName())
+            return GenericProfileDataWorkerType("Screen " + java_str(InputImageType.CAPTURE.getName()))
 
         lazy_static(GenericProfileDataWorkerType, "SCREEN_CAPTURE", _GenericProfileDataWorkerType_SCREEN_CAPTURE)
 

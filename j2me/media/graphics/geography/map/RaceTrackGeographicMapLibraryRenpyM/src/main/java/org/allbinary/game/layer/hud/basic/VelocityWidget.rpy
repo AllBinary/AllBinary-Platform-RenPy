@@ -23,6 +23,7 @@ init -100 python in org.allbinary.game.layer.hud.basic:
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.game.graphics.hud.BasicHud import BasicHud
 
 
@@ -84,7 +85,7 @@ init -100 python in org.allbinary.game.layer.hud.basic:
 
 
             def add(self, value: int) -> None:
-                self.set(self.velocity + value)
+                self.set((_jw if (_jw := self.velocity + value) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
 
 
             def set(self, value: int) -> None:
@@ -94,7 +95,7 @@ init -100 python in org.allbinary.game.layer.hud.basic:
                 if self.velocity > self.maxVelocity:
                     self.velocity = 0
                 if lastVelocity != self.velocity:
-                    self.string = self.primitiveLongUtil.getCharArray(self.velocity * 18)
+                    self.string = self.primitiveLongUtil.getCharArray((_jw if (_jw := self.velocity * 18) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                     if java_predicate(OpenGLFeatureUtil.getInstance(), "isAnyThreed"):
                         self.totalDigits = self.primitiveLongUtil.getCurrentTotalDigits() + 1
                     else:
@@ -103,7 +104,7 @@ init -100 python in org.allbinary.game.layer.hud.basic:
 
 
             def reduce(self, value: int) -> None:
-                self.set(self.velocity - value)
+                self.set((_jw if (_jw := self.velocity - value) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
 
 
             def paint(self, graphics: Graphics) -> None:

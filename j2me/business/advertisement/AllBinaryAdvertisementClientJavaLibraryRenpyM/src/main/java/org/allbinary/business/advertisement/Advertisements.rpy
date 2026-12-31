@@ -21,6 +21,7 @@ init -100 python in org.allbinary.business.advertisement:
     def _jdefine_Advertisements():
 
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         class Advertisements:
@@ -61,7 +62,7 @@ init -100 python in org.allbinary.business.advertisement:
 
             def stopAllPage(self) -> None:
                 index = self.pageList.size()
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     advertisementProcessorInterface: AdvertisementProcessorInterface = self.pageList.objectArray[index]
                     advertisementProcessorInterface.stop()
 
@@ -73,14 +74,14 @@ init -100 python in org.allbinary.business.advertisement:
 
             def startAll(self) -> None:
                 index = self.bannerList.size()
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     advertisementProcessorInterface: AdvertisementProcessorInterface = self.bannerList.objectArray[index]
                     advertisementProcessorInterface.start()
 
 
             def stopAllBanner(self) -> None:
                 index = self.bannerList.size()
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     advertisementProcessorInterface: AdvertisementProcessorInterface = self.bannerList.objectArray[index]
                     advertisementProcessorInterface.stop()
 

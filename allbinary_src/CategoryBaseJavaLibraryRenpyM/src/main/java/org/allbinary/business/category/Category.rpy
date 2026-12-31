@@ -20,7 +20,11 @@ init -100 python in org.allbinary.business.category:
 
     def _jdefine_Category():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
         import threading
         from org.allbinary.business.category.CategoryInterface import CategoryInterface
 
@@ -33,6 +37,8 @@ init -100 python in org.allbinary.business.category:
                 from org.allbinary.util.BasicArrayListD import BasicArrayListD
                 from org.allbinary.logic.communication.log.LogUtil import LogUtil
                 from org.allbinary.string.CommonStrings import CommonStrings
+                from org.allbinary.thread.SynchObject import SynchObject
+                self.lockObject: SynchObject = SynchObject()
                 self.logUtil: LogUtil = LogUtil.getInstance()
                 self.commonStrings: CommonStrings = CommonStrings.getInstance()
                 if "categoryHierarchyInterface" not in vars(self): self.categoryHierarchyInterface: CategoryHierarchyInterface = None
@@ -107,7 +113,7 @@ init -100 python in org.allbinary.business.category:
             # throws Exception
             def getFilePath(self) -> AbPath:
                 from org.allbinary.logic.io.path.AbPath import AbPath
-                return AbPath(str(self.getRootFilePath()) + str(self.getProperties().getPath(self.getHierarchy())), self.getProperties().getFileName())
+                return AbPath((_js if (_js := str(self.getRootFilePath())) is not None else "null") + (_js if (_js := str(self.getProperties().getPath(self.getHierarchy()))) is not None else "null"), self.getProperties().getFileName())
 
 
             # throws Exception
@@ -124,32 +130,26 @@ init -100 python in org.allbinary.business.category:
 
 
             def addChildProperty(self, categoryPropertiesInterface: CategoryPropertiesInterface) -> bool:
-                with self._lock:
-                    return __class__.__dict__["_addChildProperty_unlocked"].__get__(self, __class__)(categoryPropertiesInterface)
-
-            def _addChildProperty_unlocked(self, categoryPropertiesInterface: CategoryPropertiesInterface) -> bool:
                 from org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
-                self.typeVector.add(self.PROPERTIES)
-                return self.childCategoryVector.add(categoryPropertiesInterface)
+                with java_monitor(self.lockObject):
+                    self.typeVector.add(self.PROPERTIES)
+                    return self.childCategoryVector.add(categoryPropertiesInterface)
 
 
             def addChild(self, categoryInterface: CategoryInterface) -> bool:
-                with self._lock:
-                    return __class__.__dict__["_addChild_unlocked"].__get__(self, __class__)(categoryInterface)
-
-            def _addChild_unlocked(self, categoryInterface: CategoryInterface) -> bool:
                 from org.allbinary.business.category.hierarchy.CategoryHierarchyInterface import CategoryHierarchyInterface
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-                self.removeDuplicateChild(categoryInterface)
-                if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
-                    self.logUtil.putF("adding", self, "addChild")
-                childCategoryHierarchyInterface: CategoryHierarchyInterface = categoryInterface.getHierarchy()
-                childCategoryHierarchyInterface.setParent(self)
-                childCategoryHierarchyInterface.setRoot(self.getHierarchy().getRoot())
-                categoryInterface.setHierarchy(childCategoryHierarchyInterface)
-                self.typeVector.add(self.CATEGORY)
-                return self.childCategoryVector.add(categoryInterface)
+                with java_monitor(self.lockObject):
+                    self.removeDuplicateChild(categoryInterface)
+                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
+                        self.logUtil.putF("adding", self, "addChild")
+                    childCategoryHierarchyInterface: CategoryHierarchyInterface = categoryInterface.getHierarchy()
+                    childCategoryHierarchyInterface.setParent(self)
+                    childCategoryHierarchyInterface.setRoot(self.getHierarchy().getRoot())
+                    categoryInterface.setHierarchy(childCategoryHierarchyInterface)
+                    self.typeVector.add(self.CATEGORY)
+                    return self.childCategoryVector.add(categoryInterface)
 
 
             def getChildNodes(self) -> BasicArrayList:
@@ -158,24 +158,21 @@ init -100 python in org.allbinary.business.category:
 
 
             def removeChild(self, categoryInterface: CategoryInterface) -> bool:
-                with self._lock:
-                    return __class__.__dict__["_removeChild_unlocked"].__get__(self, __class__)(categoryInterface)
-
-            def _removeChild_unlocked(self, categoryInterface: CategoryInterface) -> bool:
                 from org.allbinary.util.BasicArrayList import BasicArrayList
                 from org.allbinary.util.BasicArrayListD import BasicArrayListD
-                removalVector: BasicArrayList = BasicArrayListD()
-                bool_return: bool = False
-                size: int = self.childCategoryVector.size()
-                for index in range(0, size):
-                    if self.CATEGORY == self.typeVector.get(index):
-                        anyType: object = self.childCategoryVector.get(index)
-                        currentCategoryInterface: CategoryInterface = anyType
-                        if currentCategoryInterface.getProperties().getValue().compareTo(categoryInterface.getProperties().getValue()) == 0:
-                            removalVector.add(currentCategoryInterface)
-                            bool_return = True
-                self.removal(removalVector)
-                return bool_return
+                with java_monitor(self.lockObject):
+                    removalVector: BasicArrayList = BasicArrayListD()
+                    bool_return: bool = False
+                    size: int = self.childCategoryVector.size()
+                    for index in range(0, size):
+                        if self.CATEGORY == self.typeVector.get(index):
+                            anyType: object = self.childCategoryVector.get(index)
+                            currentCategoryInterface: CategoryInterface = anyType
+                            if java_compare_to(currentCategoryInterface.getProperties().getValue(), categoryInterface.getProperties().getValue()) == 0:
+                                removalVector.add(currentCategoryInterface)
+                                bool_return = True
+                    self.removal(removalVector)
+                    return bool_return
 
 
             def removal(self, removalVector: BasicArrayList) -> None:
@@ -189,33 +186,30 @@ init -100 python in org.allbinary.business.category:
 
 
             def removeDuplicateChild(self, categoryInterface: CategoryInterface) -> bool:
-                with self._lock:
-                    return __class__.__dict__["_removeDuplicateChild_unlocked"].__get__(self, __class__)(categoryInterface)
-
-            def _removeDuplicateChild_unlocked(self, categoryInterface: CategoryInterface) -> bool:
                 from org.allbinary.util.BasicArrayList import BasicArrayList
                 from org.allbinary.util.BasicArrayListD import BasicArrayListD
                 from org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
-                removalVector: BasicArrayList = BasicArrayListD()
-                bool_return: bool = False
-                size: int = self.childCategoryVector.size()
-                for index in range(0, size):
-                    anyType: object = self.childCategoryVector.get(index)
-                    if self.PROPERTIES == self.typeVector.get(index):
-                        categoryPropertiesInterface: CategoryPropertiesInterface = anyType
-                        if categoryInterface.getProperties().getValue().compareTo(categoryPropertiesInterface.getValue()) == 0:
-                            removalVector.add(categoryPropertiesInterface)
-                            bool_return = True
-                            break
-                    elif self.CATEGORY == self.typeVector.get(index):
-                        existingCategoryInterface: CategoryInterface = anyType
-                        categoryPropertiesInterface: CategoryPropertiesInterface = existingCategoryInterface.getProperties()
-                        if categoryInterface.getProperties().getValue().compareTo(categoryPropertiesInterface.getValue()) == 0:
-                            removalVector.add(existingCategoryInterface)
-                            bool_return = True
-                            break
-                self.removal(removalVector)
-                return bool_return
+                with java_monitor(self.lockObject):
+                    removalVector: BasicArrayList = BasicArrayListD()
+                    bool_return: bool = False
+                    size: int = self.childCategoryVector.size()
+                    for index in range(0, size):
+                        anyType: object = self.childCategoryVector.get(index)
+                        if self.PROPERTIES == self.typeVector.get(index):
+                            categoryPropertiesInterface: CategoryPropertiesInterface = anyType
+                            if java_compare_to(categoryInterface.getProperties().getValue(), categoryPropertiesInterface.getValue()) == 0:
+                                removalVector.add(categoryPropertiesInterface)
+                                bool_return = True
+                                break
+                        elif self.CATEGORY == self.typeVector.get(index):
+                            existingCategoryInterface: CategoryInterface = anyType
+                            categoryPropertiesInterface: CategoryPropertiesInterface = existingCategoryInterface.getProperties()
+                            if java_compare_to(categoryInterface.getProperties().getValue(), categoryPropertiesInterface.getValue()) == 0:
+                                removalVector.add(existingCategoryInterface)
+                                bool_return = True
+                                break
+                    self.removal(removalVector)
+                    return bool_return
 
 
             # throws Exception
@@ -250,25 +244,22 @@ init -100 python in org.allbinary.business.category:
 
             # throws Exception
             def isValid(self) -> bool:
-                with self._lock:
-                    return __class__.__dict__["_isValid_unlocked"].__get__(self, __class__)()
-
-            def _isValid_unlocked(self) -> bool:
                 from org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
-                if not (java_predicate(self.categoryPropertiesInterface, "isValid")):
-                    return False
-                size: int = self.childCategoryVector.size()
-                for index in range(0, size):
-                    anyType: object = self.childCategoryVector.get(index)
-                    if self.PROPERTIES == self.typeVector.get(index):
-                        categoryPropertiesInterface: CategoryPropertiesInterface = anyType
-                        if not (java_predicate(categoryPropertiesInterface, "isValid")):
-                            return False
-                    elif self.CATEGORY == self.typeVector.get(index):
-                        categoryInterface: CategoryInterface = anyType
-                        if not (java_predicate(categoryInterface, "isValid")):
-                            return False
-                return True
+                with java_monitor(self.lockObject):
+                    if not (java_predicate(self.categoryPropertiesInterface, "isValid")):
+                        return False
+                    size: int = self.childCategoryVector.size()
+                    for index in range(0, size):
+                        anyType: object = self.childCategoryVector.get(index)
+                        if self.PROPERTIES == self.typeVector.get(index):
+                            categoryPropertiesInterface: CategoryPropertiesInterface = anyType
+                            if not (java_predicate(categoryPropertiesInterface, "isValid")):
+                                return False
+                        elif self.CATEGORY == self.typeVector.get(index):
+                            categoryInterface: CategoryInterface = anyType
+                            if not (java_predicate(categoryInterface, "isValid")):
+                                return False
+                    return True
 
 
             # throws Exception
@@ -336,6 +327,7 @@ init -100 python in org.allbinary.business.category:
         # from org.w3c.dom.Node import Node
         # from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         # from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        # from org.allbinary.thread.SynchObject import SynchObject
         return locals()
 
     jr_module("org.allbinary.business.category.Category", _jdefine_Category)

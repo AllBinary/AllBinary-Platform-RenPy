@@ -20,9 +20,13 @@ init -100 python in org.allbinary.input.automation.module.osgi:
 
     def _jdefine_InputAutomationNewBundleRunnable():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
         from java.lang.System import System
         from java.lang.JavaThread import JavaThread
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
         import os
         import platform
         import threading
@@ -39,6 +43,8 @@ init -100 python in org.allbinary.input.automation.module.osgi:
             def _init_fields(self) -> None:
                 from org.allbinary.logic.communication.log.LogUtil import LogUtil
                 from org.allbinary.string.CommonStrings import CommonStrings
+                from org.allbinary.thread.SynchObject import SynchObject
+                self.lockObject: SynchObject = SynchObject()
                 self.logUtil: LogUtil = LogUtil.getInstance()
                 self.commonStrings: CommonStrings = CommonStrings.getInstance()
                 if "inputAutomationBundleActivator" not in vars(self): self.inputAutomationBundleActivator: InputAutomationBundleActivator = None
@@ -60,19 +66,13 @@ init -100 python in org.allbinary.input.automation.module.osgi:
 
 
             def isRunning(self) -> bool:
-                with self._lock:
-                    return __class__.__dict__["_isRunning_unlocked"].__get__(self, __class__)()
-
-            def _isRunning_unlocked(self) -> bool:
-                return self.running
+                with java_monitor(self.lockObject):
+                    return self.running
 
 
             def setRunning(self, running: bool) -> None:
-                with self._lock:
-                    return __class__.__dict__["_setRunning_unlocked"].__get__(self, __class__)(running)
-
-            def _setRunning_unlocked(self, running: bool) -> None:
-                self.running = running
+                with java_monitor(self.lockObject):
+                    self.running = running
 
 
             # throws Exception
@@ -104,7 +104,7 @@ init -100 python in org.allbinary.input.automation.module.osgi:
                 self.logUtil.putF(self.commonStrings.START, self, "getAllJarSymbolicNameHashMap")
                 hashMap: HashMap = StdUtil.getInstance().createHashMap()
                 jarFileBasicArrayList: BasicArrayList = self.getJarModuleFileBasicArrayList()
-                self.logUtil.putF("Jar Module Files: " + str(jarFileBasicArrayList), self, "getAllJarSymbolicNameHashMap")
+                self.logUtil.putF("Jar Module Files: " + java_str(jarFileBasicArrayList), self, "getAllJarSymbolicNameHashMap")
                 size: int = jarFileBasicArrayList.size()
                 file: File = None
                 for index in range(0, size):
@@ -118,7 +118,7 @@ init -100 python in org.allbinary.input.automation.module.osgi:
                         else:
                             symbolicName: str = manifest.getMainAttributes().getValue(Constants.BUNDLE_SYMBOLICNAME)
                             if symbolicName is not None:
-                                hashMap.put(symbolicName, URL(InputAutomationNewBundleRunnable.FILE + file.getAbsolutePath()))
+                                hashMap.put(symbolicName, URL((InputAutomationNewBundleRunnable.FILE if InputAutomationNewBundleRunnable.FILE is not None else "null") + (_js if (_js := file.getAbsolutePath()) is not None else "null")))
                 return hashMap
 
 
@@ -131,12 +131,12 @@ init -100 python in org.allbinary.input.automation.module.osgi:
                 self.logUtil.putF(self.commonStrings.START, self, "getJarModuleFileBasicArrayList")
                 baseJarPath: str = System.getProperty(InputAutomationNewBundleRunnable.JAR_DIR_PROP)
                 if baseJarPath.startswith(InputAutomationNewBundleRunnable.FILE):
-                    baseJarPath = baseJarPath[__import__("java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(InputAutomationNewBundleRunnable.FILE):]
+                    baseJarPath = java_substring(baseJarPath, len(InputAutomationNewBundleRunnable.FILE))
                 jarFileFilter: FileFilter = BasicFileFilterUtil.getInstance(".jar")
-                path: str = baseJarPath + str(InputAutomationNewBundleRunnable.INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH)
-                self.logUtil.putF("Path: " + path, self, "getJarModuleFileBasicArrayList")
+                path: str = (baseJarPath if baseJarPath is not None else "null") + (InputAutomationNewBundleRunnable.INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH if InputAutomationNewBundleRunnable.INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH is not None else "null")
+                self.logUtil.putF("Path: " + (path if path is not None else "null"), self, "getJarModuleFileBasicArrayList")
                 file: File = File(path)
-                self.logUtil.putF("File: " + str(file.getAbsolutePath()) + " isDirectory: " + str(java_predicate(file, "isDirectory")), self, "getJarModuleFileBasicArrayList")
+                self.logUtil.putF("File: " + (_js if (_js := file.getAbsolutePath()) is not None else "null") + " isDirectory: " + java_str(java_predicate(file, "isDirectory")), self, "getJarModuleFileBasicArrayList")
                 return SubDirectory.getInstance().search(jarFileFilter, FileWrapperUtil.wrapFile(file))
 
 
@@ -163,13 +163,13 @@ init -100 python in org.allbinary.input.automation.module.osgi:
             def isInstalled(self, symbolicName: str) -> bool:
                 from org.allbinary.string.CommonLabels import CommonLabels
                 from org.allbinary.util.BasicArrayList import BasicArrayList
-                self.logUtil.putF(str(CommonLabels.getInstance().START) + symbolicName, self, "isInstalled")
+                self.logUtil.putF((_js if (_js := CommonLabels.getInstance().START) is not None else "null") + (symbolicName if symbolicName is not None else "null"), self, "isInstalled")
                 list_: BasicArrayList = self.getInstalledJarSymbolicNameBasicArrayList()
                 size: int = list_.size()
                 nextSymbolicName: str = None
                 for index in range(0, size):
                     nextSymbolicName = list_.get(index)
-                    if ((nextSymbolicName > symbolicName) - (nextSymbolicName < symbolicName)) == 0:
+                    if java_compare_to(nextSymbolicName, symbolicName) == 0:
                         return True
                 return False
 
@@ -183,7 +183,7 @@ init -100 python in org.allbinary.input.automation.module.osgi:
                 self.logUtil.putF(self.commonStrings.START, self, "findNewModules")
                 vector: BasicArrayList = BasicArrayListD()
                 hashMap: HashMap = self.getAllJarSymbolicNameHashMap()
-                self.logUtil.putF("All: " + str(hashMap), self, "findNewModules")
+                self.logUtil.putF("All: " + java_str(hashMap), self, "findNewModules")
                 set: Set = hashMap.keySet()
                 symbolicNameArray: list[object] = set.toArray()
                 size: int = len(symbolicNameArray)
@@ -201,7 +201,7 @@ init -100 python in org.allbinary.input.automation.module.osgi:
                 from org.osgi.framework.BundleContext import BundleContext
                 from bundle.input.automation.InputAutomationBundleActivator import InputAutomationBundleActivator
                 from org.allbinary.string.CommonLabels import CommonLabels
-                self.logUtil.putF(CommonLabels.getInstance().START + url, self, "install")
+                self.logUtil.putF((_js if (_js := CommonLabels.getInstance().START) is not None else "null") + java_str(url), self, "install")
                 bundleContext: BundleContext = InputAutomationBundleActivator.getBundleContext()
                 return bundleContext.installBundle(str(url))
 
@@ -215,7 +215,7 @@ init -100 python in org.allbinary.input.automation.module.osgi:
                     timeHelper: TimeDelayHelper = TimeDelayHelper(1000)
                     while java_predicate(self, "isRunning"):
                         timeHelper.setStartTimeTNT()
-                        self.logUtil.putF(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), self, self.commonStrings.RUN)
+                        self.logUtil.putF((_js if (_js := CommonLabels.getInstance().ELAPSED) is not None else "null") + java_str(timeHelper.getElapsedTNT()), self, self.commonStrings.RUN)
                         self.updateModules()
                         break
                     self.logUtil.putF(self.commonStrings.END, self, self.commonStrings.RUN)
@@ -240,6 +240,7 @@ init -100 python in org.allbinary.input.automation.module.osgi:
         # from org.allbinary.logic.io.file.filter.BasicFileFilterUtil import BasicFileFilterUtil
         # from org.allbinary.string.CommonLabels import CommonLabels
         # from org.allbinary.string.CommonStrings import CommonStrings
+        # from org.allbinary.thread.SynchObject import SynchObject
         # from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
         # from org.allbinary.util.BasicArrayList import BasicArrayList
         # from org.allbinary.util.BasicArrayListD import BasicArrayListD

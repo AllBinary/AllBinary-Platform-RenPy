@@ -20,7 +20,9 @@ init -100 python in org.allbinary.business.user.password:
 
     def _jdefine_Password():
 
-        import random
+        import random as _java_random
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
         class Password:
@@ -54,7 +56,7 @@ init -100 python in org.allbinary.business.user.password:
                 try:
                     valid: bool = True
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VALIDATION):
-                        self.logUtil.putF("Password: " + self.password, self, commonStrings.IS_VALID)
+                        self.logUtil.putF("Password: " + (self.password if self.password is not None else "null"), self, commonStrings.IS_VALID)
                     if not (StringValidationUtil.getInstance().isValidRequired(self.password, 6, UserData.MAXLEN)):
                         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VALIDATION):
                             self.logUtil.putF("Password is invalid", self, commonStrings.IS_VALID)
@@ -82,7 +84,7 @@ init -100 python in org.allbinary.business.user.password:
                 from org.allbinary.logic.control.crypt.SuperCrypt import SuperCrypt
                 from org.allbinary.logic.string.StringUtil import StringUtil
                 self.password = StringUtil.getInstance().getNonNull(self.password)
-                random: int = random.Random().nextInt(SuperCrypt.KEYMAX)
+                random: int = _java_random.Random().randrange(SuperCrypt.KEYMAX)
                 vector: BasicArrayList = BasicArrayListD()
                 vector.add(str(int(random)))
                 vector.add(secret)
@@ -99,7 +101,7 @@ init -100 python in org.allbinary.business.user.password:
                 from org.allbinary.logic.string.StringUtil import StringUtil
                 self.password = StringUtil.getInstance().getNonNull(self.password)
                 values: HashMap = StdUtil.getInstance().createHashMap()
-                random: int = random.Random().nextInt(SuperCrypt.KEYMAX)
+                random: int = _java_random.Random().randrange(SuperCrypt.KEYMAX)
                 values.put(EntryData.getInstance().ENCRYPTION, str(int(random)))
                 values.put(UserData.SECRET, secret)
                 values.put(UserData.PASSWORD, SuperCrypt(random).encrypt(self.password))

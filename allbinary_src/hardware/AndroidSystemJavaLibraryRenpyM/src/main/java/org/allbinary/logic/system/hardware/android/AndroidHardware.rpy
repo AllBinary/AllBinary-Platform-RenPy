@@ -16,10 +16,12 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.logic.system.hardware.android:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_AndroidHardware():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from org.allbinary.logic.system.hardware.HardwareInterface import HardwareInterface
 
 
@@ -33,7 +35,7 @@ init -100 python in org.allbinary.logic.system.hardware.android:
                 self.commonStrings: CommonStrings = CommonStrings.getInstance()
                 self.componentInterfaceVector: BasicArrayList = BasicArrayListD()
                 self.PROC_BUS_INPUT_DIRECTORY: str = "/proc/bus/input/"
-                self.DEVICES: str = self.PROC_BUS_INPUT_DIRECTORY + "devices/"
+                self.DEVICES: str = (self.PROC_BUS_INPUT_DIRECTORY if self.PROC_BUS_INPUT_DIRECTORY is not None else "null") + "devices/"
                 self.MINHARDWARE: int = 3
 
 
@@ -53,7 +55,7 @@ init -100 python in org.allbinary.logic.system.hardware.android:
                 try:
                     lineNumberReader = self.get(filePath)
                 except Exception as e:
-                    self.logUtil.put("Hardware Data: " + str(self), self, self.commonStrings.INIT, e)
+                    self.logUtil.put("Hardware Data: " + (_js if (_js := str(self)) is not None else "null"), self, self.commonStrings.INIT, e)
                     raise e
                 finally:
                     if lineNumberReader is not None:
@@ -71,7 +73,8 @@ init -100 python in org.allbinary.logic.system.hardware.android:
                 nextLine: str = lineNumberReader.readLine()
                 while nextLine is not None:
                     nextLine = lineNumberReader.readLine()
-                    self.componentInterfaceVector.add(UnknownHardware(nextLine))
+                    if nextLine is not None:
+                        self.componentInterfaceVector.add(UnknownHardware(nextLine))
                 return lineNumberReader
 
 
@@ -118,6 +121,10 @@ init -100 python in org.allbinary.logic.system.hardware.android:
         # from org.allbinary.util.ABHashtable import ABHashtable
         # from org.allbinary.util.BasicArrayList import BasicArrayList
         # from org.allbinary.util.BasicArrayListD import BasicArrayListD
+
+        # java.lang classes the module uses (Cython resolves module names when it compiles)
+        jr_publish("org.allbinary.logic.system.hardware.android.AndroidHardware", locals())
+        from java.io.FileReader import FileReader
         return locals()
 
     jr_module("org.allbinary.logic.system.hardware.android.AndroidHardware", _jdefine_AndroidHardware)

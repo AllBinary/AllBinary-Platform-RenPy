@@ -20,9 +20,10 @@ init -100 python in org.allbinary.logic.control.workflow.request:
 
     def _jdefine_BasicWorkFlow():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         import datetime
         from java.util.Calendar import Calendar
-        from java.util.Date import Date
 
 
         class BasicWorkFlow:
@@ -68,7 +69,7 @@ init -100 python in org.allbinary.logic.control.workflow.request:
                 self.storeName = weblisketSession.getStoreName()
                 requestHashMap: HashMap = RequestParams(pageContext).toHashMap()
                 self.workFlowName = requestHashMap.get(WorkFlowData.getInstance().NAME)
-                self.workFlowDoc = DomDocumentHelper.create(requestHashMap.get(WorkFlowData.getInstance().DATA))
+                self.workFlowDoc = getattr(DomDocumentHelper, "create_j1_2", DomDocumentHelper.create)(requestHashMap.get(WorkFlowData.getInstance().DATA))
 
 
             def _constructor1(self, hashMap: HashMap) -> None:
@@ -79,7 +80,7 @@ init -100 python in org.allbinary.logic.control.workflow.request:
                 __class__._init_fields(self)
                 self.workFlowName = hashMap.get(WorkFlowData.getInstance().NAME)
                 self.storeName = hashMap.get(StoreFrontData.getInstance().NAME)
-                self.workFlowDoc = DomDocumentHelper.create(hashMap.get(WorkFlowData.getInstance().DATA))
+                self.workFlowDoc = getattr(DomDocumentHelper, "create_j1_2", DomDocumentHelper.create)(hashMap.get(WorkFlowData.getInstance().DATA))
 
 
             def getName(self) -> str:
@@ -103,8 +104,8 @@ init -100 python in org.allbinary.logic.control.workflow.request:
                 values.add(self.workFlowName)
                 values.add(self.storeName)
                 values.add(XmlDocumentHelper.toString(self.workFlowDoc))
-                calendar: datetime.datetime = Calendar.getInstance()
-                time: str = str(str(int(calendar.getTimeInMillis())))
+                calendar: Calendar = Calendar.getInstance()
+                time: str = java_new_string(str(int(calendar.getTimeInMillis())))
                 values.add(time)
                 values.add(time)
                 return values
@@ -122,8 +123,8 @@ init -100 python in org.allbinary.logic.control.workflow.request:
                 hashMap.put(WorkFlowData.getInstance().NAME, self.workFlowName)
                 hashMap.put(StoreFrontData.getInstance().NAME, self.storeName)
                 hashMap.put(WorkFlowData.getInstance().DATA, XmlDocumentHelper.toString(self.workFlowDoc))
-                calendar: datetime.datetime = Calendar.getInstance()
-                time: str = str(str(int(calendar.getTimeInMillis())))
+                calendar: Calendar = Calendar.getInstance()
+                time: str = java_new_string(str(int(calendar.getTimeInMillis())))
                 hashMap.put(EntryData.getInstance().LASTMODIFIED, time)
                 return hashMap
 
@@ -146,7 +147,7 @@ init -100 python in org.allbinary.logic.control.workflow.request:
                     for index in range(0, size):
                         name: str = nameArray[index]
                         value: str = hashMap.get(name)
-                        node.appendChild(ModDomHelper.createNameValueNodes(document, name, value))
+                        node.appendChild(getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, name, value))
                     return node
                 except Exception as e:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):

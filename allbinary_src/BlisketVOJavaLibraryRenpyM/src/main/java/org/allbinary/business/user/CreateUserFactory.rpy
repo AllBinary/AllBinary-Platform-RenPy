@@ -20,6 +20,8 @@ init -100 python in org.allbinary.business.user:
 
     def _jdefine_CreateUserFactory():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
         class CreateUserFactory:
@@ -38,7 +40,7 @@ init -100 python in org.allbinary.business.user:
                 from org.allbinary.business.user.role.UserRoleData import UserRoleData
                 from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
                 if hashMap is not None:
-                    roleString: str = hashMap.get(str(UserRoleData.NAME))
+                    roleString: str = hashMap.get(UserRoleData.NAME)
                     if not (StringValidationUtil.getInstance().isEmpty(roleString)):
                         role: UserRole = UserRoleB.getRole(roleString)
                         return role.getUserFactory().getInstance(hashMap)

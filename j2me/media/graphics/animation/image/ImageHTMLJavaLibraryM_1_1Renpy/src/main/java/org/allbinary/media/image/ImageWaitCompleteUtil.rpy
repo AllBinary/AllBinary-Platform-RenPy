@@ -22,6 +22,7 @@ init -100 python in org.allbinary.media.image:
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.media.image.ImageCompleteUtil import ImageCompleteUtil
 
 
@@ -56,7 +57,7 @@ init -100 python in org.allbinary.media.image:
             # throws Exception
             def handleTimeout(self, name: str) -> None:
                 if java_predicate(self.timeDelayHelper, "isTimeTNT"):
-                    raise Exception("isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " + name)
+                    raise Exception("isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " + (name if name is not None else "null"))
 
 
             # throws Exception
@@ -64,11 +65,12 @@ init -100 python in org.allbinary.media.image:
                 from javax.microedition.lcdui.Image import Image
                 from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
                 from org.microemu.device.playn.PlaynImage import PlaynImage
+                from playn.core.CoreImage import CoreImage
                 playnImage: PlaynImage = image
-                playnCoreImage: Image = playnImage.getImage()
+                playnCoreImage: CoreImage = playnImage.getImage()
                 while not (java_predicate(playnCoreImage, "isReady")) or playnCoreImage.width() + playnCoreImage.height() <= 0:
                     if java_predicate(timeDelayHelper, "isTimeTNT"):
-                        raise Exception("waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " + name)
+                        raise Exception("waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " + (name if name is not None else "null"))
                 if not (java_predicate(image, "isReady")):
                     image.init(image.getImage())
 
@@ -95,6 +97,7 @@ init -100 python in org.allbinary.media.image:
         # from org.allbinary.util.ABHashtable import ABHashtable
         # from org.allbinary.util.HashtableUtil import HashtableUtil
         # from org.microemu.device.playn.PlaynImage import PlaynImage
+        # from playn.core.CoreImage import CoreImage
         return locals()
 
     jr_module("org.allbinary.media.image.ImageWaitCompleteUtil", _jdefine_ImageWaitCompleteUtil)

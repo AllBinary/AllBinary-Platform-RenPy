@@ -22,6 +22,8 @@ init -100 python in org.allbinary.data.tables.user.quoterequest:
 
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
         from org.allbinary.data.tables.user.quoterequest.QuoteRequestEntityInterface import QuoteRequestEntityInterface
@@ -31,12 +33,12 @@ init -100 python in org.allbinary.data.tables.user.quoterequest:
         class QuoteRequestEntity(*java_bases(AbSqlBean, QuoteRequestEntityInterface)):
             def _java_defaults(self):
                 vars(self).setdefault("logUtil", None)
-                vars(self).setdefault("tableName", None)
+                vars(self).setdefault("tableName_pQuoteRequestEntity", None)
 
             def _init_fields(self) -> None:
                 from org.allbinary.logic.communication.log.LogUtil import LogUtil
                 self.logUtil: LogUtil = LogUtil.getInstance()
-                self.tableName: str = "quoterequest"
+                self.tableName_pQuoteRequestEntity: str = "quoterequest"
 
 
             def __init__(self) -> None:
@@ -44,7 +46,7 @@ init -100 python in org.allbinary.data.tables.user.quoterequest:
                 from org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
                 super().__init__(UserDbInitInfo())
                 __class__._init_fields(self)
-                self.setTableName(self.tableName)
+                self.setTableName(self.tableName_pQuoteRequestEntity)
 
 
             def insert(self, values: BasicArrayList) -> None:
@@ -69,7 +71,7 @@ init -100 python in org.allbinary.data.tables.user.quoterequest:
                 from org.allbinary.logic.StdUtil import StdUtil
                 row: HashMap = StdUtil.getInstance().createHashMap()
                 row.put(UserData.USERNAME, userName)
-                row.put(QuoteRequestData.getInstance().ID, str(id))
+                row.put(QuoteRequestData.getInstance().ID, java_str(id))
                 quoteRequestHashMap: HashMap = java_super_call(super(), "getRow", row)
                 if quoteRequestHashMap is not None:
                     return QuoteRequest(quoteRequestHashMap)
@@ -103,7 +105,7 @@ init -100 python in org.allbinary.data.tables.user.quoterequest:
                 from org.allbinary.logic.string.StringMaker import StringMaker
                 quoteRequestData: QuoteRequestData = QuoteRequestData.getInstance()
                 stringBuffer: StringMaker = StringMaker()
-                stringBuffer.append(self.sqlStrings.CREATE_TABLE).append(self.tableName).append(self.sqlStrings.START)
+                stringBuffer.append(self.sqlStrings.CREATE_TABLE).append(self.tableName_pQuoteRequestEntity).append(self.sqlStrings.START)
                 stringBuffer.append(quoteRequestData.ID).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
                 stringBuffer.append(UserData.USERNAME)
                 stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
@@ -132,7 +134,7 @@ init -100 python in org.allbinary.data.tables.user.quoterequest:
 
 
             def dropTable(self) -> str:
-                result: str = str(java_super_call(super(), "dropTable"))
+                result: str = java_new_string(java_super_call(super(), "dropTable"))
                 return result
 
 

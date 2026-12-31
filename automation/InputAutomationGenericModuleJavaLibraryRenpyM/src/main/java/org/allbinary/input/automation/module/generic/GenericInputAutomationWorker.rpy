@@ -21,6 +21,7 @@ init -100 python in org.allbinary.input.automation.module.generic:
     def _jdefine_GenericInputAutomationWorker():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.input.automation.module.AbstractInputAutomationWorker import AbstractInputAutomationWorker
 
 
@@ -65,10 +66,10 @@ init -100 python in org.allbinary.input.automation.module.generic:
                 size: int = vector.size()
                 for index in range(0, size):
                     genericProfileDataWorkerType: GenericProfileDataWorkerType = vector.get(index)
-                    self.logUtil.putF("Adding Listener: " + str(genericProfileDataWorkerType), self, self.commonStrings.CONSTRUCTOR)
-                    if genericProfileDataWorkerType == GenericProfileDataWorkerType.COMPARISON:
+                    self.logUtil.putF("Adding Listener: " + java_str(genericProfileDataWorkerType), self, self.commonStrings.CONSTRUCTOR)
+                    if genericProfileDataWorkerType is GenericProfileDataWorkerType.COMPARISON:
                         self.getCaptureWorker().addListenerInterface(self.getImageComparisonWorker())
-                    elif genericProfileDataWorkerType == GenericProfileDataWorkerType.MOTION:
+                    elif genericProfileDataWorkerType is GenericProfileDataWorkerType.MOTION:
                         self.getImageComparisonWorker().addListenerInterface(self.getMotionRectanglesWorker())
 
 
@@ -90,7 +91,7 @@ init -100 python in org.allbinary.input.automation.module.generic:
                     self.logUtil.putF("Image Available", self, self.PROCESS_DATA_WORKER_RESULTS)
                     self.setFrame(keyArray[len(keyArray) - 1])
                     if self.getFrame() > self.lastFrame:
-                        self.logUtil.putF("Processing new frame: " + str(self.getFrame()), self, self.PROCESS_DATA_WORKER_RESULTS)
+                        self.logUtil.putF("Processing new frame: " + java_str(self.getFrame()), self, self.PROCESS_DATA_WORKER_RESULTS)
                         hashMap: HashMap = self.getGenericProfile().getGenericProfileActions().getHashMap()
                         set: Set = hashMap.keySet()
                         self.logUtil.putF("Processing " + str(set.size()) + "Actions", self, self.PROCESS_DATA_WORKER_RESULTS)
@@ -98,7 +99,7 @@ init -100 python in org.allbinary.input.automation.module.generic:
                         size: int = len(actionNameArray)
                         for index in range(0, size):
                             actionNameString: str = actionNameArray[index]
-                            self.logUtil.putF("Processing Action: " + actionNameString, self, self.PROCESS_DATA_WORKER_RESULTS)
+                            self.logUtil.putF("Processing Action: " + (actionNameString if actionNameString is not None else "null"), self, self.PROCESS_DATA_WORKER_RESULTS)
                             genericProfileAction: GenericProfileAction = hashMap.get(actionNameString)
                             genericProfileActionScript: GenericProfileActionScript = genericProfileAction.getGenericProfileActionScript()
                             vector: BasicArrayList = genericProfileActionScript.getProfileActionConditionInterfaceVector()

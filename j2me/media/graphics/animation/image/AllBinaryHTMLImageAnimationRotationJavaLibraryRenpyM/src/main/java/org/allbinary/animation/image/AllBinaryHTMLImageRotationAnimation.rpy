@@ -23,6 +23,7 @@ init -100 python in org.allbinary.animation.image:
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.animation.image.ImageBaseRotationAnimation import ImageBaseRotationAnimation
 
 
@@ -64,9 +65,9 @@ init -100 python in org.allbinary.animation.image:
                 self.originalImage = originalImage
                 self.imageToShow = image
                 self.twoImages[0] = image
-                self.twoImages[1] = ImageCopyUtil.getInstance().createImage(image)
-                self.canvasSurfaceArray[0] = self.getCanvasSurface(self.twoImages[0])
-                self.canvasSurfaceArray[1] = self.getCanvasSurface(self.twoImages[1])
+                self.twoImages.__setitem__(1, ImageCopyUtil.getInstance().createImage(image))
+                self.canvasSurfaceArray.__setitem__(0, self.getCanvasSurface(self.twoImages[0]))
+                self.canvasSurfaceArray.__setitem__(1, self.getCanvasSurface(self.twoImages[1]))
 
 
             def getCanvasSurface(self, image: Image) -> CanvasSurface:

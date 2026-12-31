@@ -20,6 +20,8 @@ init -100 python in org.allbinary.data.resource:
 
     def _jdefine_ResourceUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -73,7 +75,7 @@ init -100 python in org.allbinary.data.resource:
                 from org.allbinary.logic.string.StringMaker import StringMaker
                 from org.allbinary.string.CommonSeps import CommonSeps
                 value: int = self.hashMap.get(resource)
-                if DebugFactory.getInstance() != NoDebug.getInstance():
+                if DebugFactory.getInstance() is not NoDebug.getInstance():
                     PreLogUtil.put(str(StringMaker().append(resource).append(CommonSeps.getInstance().COLON).append(str(value))), self, "getResourceId")
                 return value
 
@@ -85,7 +87,7 @@ init -100 python in org.allbinary.data.resource:
                 from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
                 from org.allbinary.logic.string.StringMaker import StringMaker
                 from org.allbinary.string.CommonSeps import CommonSeps
-                if DebugFactory.getInstance() != NoDebug.getInstance():
+                if DebugFactory.getInstance() is not NoDebug.getInstance():
                     PreLogUtil.put(str(StringMaker().append(resource).append(CommonSeps.getInstance().COLON).append(str(value))), self, "addResource")
                     if self.containsDuplicate(resource, value):
                         ForcedLogUtil.log(str(StringMaker().append("Found Duplicate Resource: ").append(resource)), self)
@@ -96,10 +98,10 @@ init -100 python in org.allbinary.data.resource:
                 from org.allbinary.util.HashtableUtil import HashtableUtil
                 objectArray: list[object] = HashtableUtil.getInstance().getKeysAsArray(self.hashMap)
                 index = len(objectArray)
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     integer: int = self.hashMap.get(objectArray[index])
                     if resource != objectArray[index]:
-                        if value != integer:
+                        if not java_box_same(value, integer):
                             if int(value) == int(integer):
                                 return True
                 return False

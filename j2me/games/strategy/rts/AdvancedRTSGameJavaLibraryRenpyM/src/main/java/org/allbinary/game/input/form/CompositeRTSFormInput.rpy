@@ -23,6 +23,7 @@ init -100 python in org.allbinary.game.input.form:
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.game.input.form.RTSFormInput import RTSFormInput
 
 
@@ -49,8 +50,8 @@ init -100 python in org.allbinary.game.input.form:
                 self.itemIndex = itemIndex
                 self.isPrimaryWaypointCreator = isPrimaryWaypointCreator
                 self.rtsFormInputArray = [None] * (2)
-                self.rtsFormInputArray[0] = WaypointRTSFormInput(self.groupInterfaceArray, isPrimaryWaypointCreator)
-                self.rtsFormInputArray[1] = UnitRTSFormInput(self.groupInterfaceArray)
+                self.rtsFormInputArray.__setitem__(0, WaypointRTSFormInput(self.groupInterfaceArray, isPrimaryWaypointCreator))
+                self.rtsFormInputArray.__setitem__(1, UnitRTSFormInput(self.groupInterfaceArray))
 
 
             # throws Exception
@@ -75,7 +76,7 @@ init -100 python in org.allbinary.game.input.form:
                 from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
                 scrollSelectionForm: ScrollSelectionForm = rtsPlayerLayerInterface.getCurrentScrollSelectionForm()
                 index: int = scrollSelectionForm.getSelectedIndexForPoint(point)
-                if java_predicate(self, "isStickyItemSelected") and associatedRtsLayer == CollidableDestroyableDamageableLayer.getNullInstance():
+                if java_predicate(self, "isStickyItemSelected") and associatedRtsLayer is CollidableDestroyableDamageableLayer.getNullInstance():
                     if self.getSelectedStickyItemIndex() <= self.itemIndex[0]:
                         self.rtsFormInputArray[0].processAtPoint(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point)
                 elif index > self.itemIndex[0]:
@@ -91,8 +92,8 @@ init -100 python in org.allbinary.game.input.form:
                 from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
                 from org.allbinary.string.CommonLabels import CommonLabels
                 commonStrings: CommonStrings = CommonStrings.getInstance()
-                self.logUtil.putF(str(CommonLabels.getInstance().INDEX_LABEL + index) + " > " + str(self.itemIndex[0]), self, commonStrings.PROCESS)
-                if java_predicate(self, "isStickyItemSelected") and associatedRtsLayer == CollidableDestroyableDamageableLayer.getNullInstance():
+                self.logUtil.putF((_js if (_js := CommonLabels.getInstance().INDEX_LABEL) is not None else "null") + str(index) + " > " + str(self.itemIndex[0]), self, commonStrings.PROCESS)
+                if java_predicate(self, "isStickyItemSelected") and associatedRtsLayer is CollidableDestroyableDamageableLayer.getNullInstance():
                     if self.getSelectedStickyItemIndex() <= self.itemIndex[0]:
                         self.rtsFormInputArray[0].processGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index)
                 elif index > self.itemIndex[0]:

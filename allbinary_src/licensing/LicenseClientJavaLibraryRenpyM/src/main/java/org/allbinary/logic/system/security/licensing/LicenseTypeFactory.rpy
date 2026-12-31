@@ -20,6 +20,7 @@ init -100 python in org.allbinary.logic.system.security.licensing:
 
     def _jdefine_LicenseTypeFactory():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -42,9 +43,9 @@ init -100 python in org.allbinary.logic.system.security.licensing:
 
 
             def getInstance_j1(self, name: str) -> LicenseType:
-                if self.DEMO.getName().compareTo(name) == 0:
+                if java_compare_to(self.DEMO.getName(), name) == 0:
                     return self.DEMO
-                elif self.NORMAL.getName().compareTo(name) == 0:
+                elif java_compare_to(self.NORMAL.getName(), name) == 0:
                     return self.NORMAL
                 return self.UNKNOWN
 

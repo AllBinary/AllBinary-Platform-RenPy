@@ -21,6 +21,7 @@ init -100 python in admin.taghelpers:
     def _jdefine_DownloadItemsRequestHelper():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from admin.taghelpers.ModifyTable import ModifyTable
 
 
@@ -59,12 +60,12 @@ init -100 python in admin.taghelpers:
                 try:
                     vector: BasicArrayList = self.downloadableItem.toVector()
                     DownloadItemsEntityFactory.getInstance().getDownloadItemsEntityInstance().insert(vector)
-                    success: str = "Successfully inserted " + str(self.downloadableItem.getId()) + " into downloaditems table"
+                    success: str = "Successfully inserted " + (_js if (_js := self.downloadableItem.getId()) is not None else "null") + " into downloaditems table"
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
                         self.logUtil.putF(success, self, "insert()")
                     return success
                 except Exception as e:
-                    error: str = "Failed to insert " + str(self.downloadableItem.getId()) + " into downloaditems table"
+                    error: str = "Failed to insert " + (_js if (_js := self.downloadableItem.getId()) is not None else "null") + " into downloaditems table"
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
                         self.logUtil.put(self.commonStrings.EXCEPTION, self, "inserts()", e)
                     return error
@@ -98,10 +99,10 @@ init -100 python in admin.taghelpers:
                     values: HashMap = self.downloadableItem.toHashMap()
                     DownloadItemsEntityFactory.getInstance().getDownloadItemsEntityInstance().update(values)
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
-                        self.logUtil.putF(str(self.downloadableItem.getId() + CommonSeps.getInstance().SPACE) + success, self, "update()")
+                        self.logUtil.putF((_js if (_js := self.downloadableItem.getId()) is not None else "null") + (_js if (_js := CommonSeps.getInstance().SPACE) is not None else "null") + (success if success is not None else "null"), self, "update()")
                     return success
                 except Exception as e:
-                    error: str = "Failed to update: " + str(self.downloadableItem.getId())
+                    error: str = "Failed to update: " + (_js if (_js := self.downloadableItem.getId()) is not None else "null")
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
                         self.logUtil.put(self.commonStrings.EXCEPTION, self, "update()", e)
                     return error

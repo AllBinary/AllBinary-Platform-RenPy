@@ -20,6 +20,8 @@ init -100 python in org.allbinary.input.media.image.capture:
 
     def _jdefine_CapturedImageInputOutput():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from org.allbinary.media.image.io.ImageIOInterface import ImageIOInterface
 
 
@@ -41,7 +43,7 @@ init -100 python in org.allbinary.input.media.image.capture:
                 from org.allbinary.string.CommonStrings import CommonStrings
                 commonStrings: CommonStrings = CommonStrings.getInstance()
                 capturedBufferedImageCacheable: BufferedImageFrameCacheable = ((CapturedBufferedImagesCacheSingleton.getInstance()).get(frame))
-                self.logUtil.putF(("Saving: " + str(capturedBufferedImageCacheable)), self, commonStrings.SAVE)
+                self.logUtil.putF(("Saving: " + (_js if (_js := str(capturedBufferedImageCacheable)) is not None else "null")), self, commonStrings.SAVE)
                 self.save(capturedBufferedImageCacheable.getBufferedImage(), frame)
 
 
@@ -60,9 +62,9 @@ init -100 python in org.allbinary.input.media.image.capture:
                 filePathStringBuffer.append(LongUtil.fillIn(str(frame)))
                 filePathStringBuffer.append(MediaDataFactory.getInstance().JPG.getExtension())
                 filePath: str = str(filePathStringBuffer)
-                self.logUtil.putF(("Image File Path: " + filePath + imageUtil.toString(bufferedImage)), self, commonStrings.SAVE)
+                self.logUtil.putF(("Image File Path: " + (filePath if filePath is not None else "null") + (_js if (_js := imageUtil.toString(bufferedImage)) is not None else "null")), self, commonStrings.SAVE)
                 imagePersistanceUtil: ImagePersistanceUtil = ImagePersistanceUtil.getInstance()
-                imagePersistanceUtil.saveWithImageIO(filePath, bufferedImage)
+                (getattr(imagePersistanceUtil, "saveWithImageIO_j2_1", imagePersistanceUtil.saveWithImageIO) if type(imagePersistanceUtil).__name__ == "ImagePersistanceUtil" else imagePersistanceUtil.saveWithImageIO)(filePath, bufferedImage)
 
             def save(self, *args):
                 implementation = __class__.__dict__.get("save_j" + str(len(args)))

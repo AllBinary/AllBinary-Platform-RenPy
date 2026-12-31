@@ -21,6 +21,7 @@ init -100 python in org.allbinary.bundle.logic.system.loader:
     def _jdefine_CryptService():
 
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         class CryptService:
@@ -39,7 +40,7 @@ init -100 python in org.allbinary.bundle.logic.system.loader:
                 from org.allbinary.globals.URLGLOBALS import URLGLOBALS
                 __class__._init_fields(self)
                 Globals.getInstance().init(__import__("java.lang.ClassLoader", fromlist=["ClassLoader"]).ClassLoader.getSystemClassLoader(), "./")
-                self.logUtil.putF("Set Globals: " + str(URLGLOBALS.getWebappPath()), self, self.commonStrings.CONSTRUCTOR)
+                self.logUtil.putF("Set Globals: " + (_js if (_js := URLGLOBALS.getWebappPath()) is not None else "null"), self, self.commonStrings.CONSTRUCTOR)
 
 
             def getDecryptedInputStream(self, abeClientInformation: AbeClientInformationInterface, name: str, inputStream: InputStream) -> InputStream:
@@ -72,7 +73,7 @@ init -100 python in org.allbinary.bundle.logic.system.loader:
                     basicTextJDialog: BasicTextJDialog = BasicTextJDialog(str(e))
                     try:
                         abeLicenseInterface: AbeLicenseInterface = AbeLicenseInterfaceFactory.getInstance().getLicenseInstance(abeClientInformation)
-                        if abeLicenseInterface != AbeNoLicense.getInstance():
+                        if abeLicenseInterface is not AbeNoLicense.getInstance():
                             if java_predicate(abeLicenseInterface, "isValid"):
                                 basicTextJDialog.setText("Subscription Invalid")
                     except LicensingException as e2:

@@ -20,6 +20,7 @@ init -100 python in org.allbinary.logic.communication.log:
 
     def _jdefine_LogUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -64,7 +65,7 @@ init -100 python in org.allbinary.logic.communication.log:
                     className = CommonStrings.getInstance().EMPTY
                 message: str = self.logFormatUtil.getS(className, functionName, specialMessage)
                 playN: PlayN = PlayN.getInstance()
-                playN.log().debug(self.LOG_SUCCESS + message)
+                playN.log().debug((self.LOG_SUCCESS if self.LOG_SUCCESS is not None else "null") + (message if message is not None else "null"))
 
 
             def putFS(self, specialMessage: str, className: str, functionName: str) -> None:
@@ -72,7 +73,7 @@ init -100 python in org.allbinary.logic.communication.log:
                 from jsinterop.annotations.JsMethod import JsMethod
                 message: str = self.logFormatUtil.getS(className, functionName, specialMessage)
                 playN: PlayN = PlayN.getInstance()
-                playN.log().debug(self.LOG_SUCCESS + message)
+                playN.log().debug((self.LOG_SUCCESS if self.LOG_SUCCESS is not None else "null") + (message if message is not None else "null"))
 
 
             def put(self, specialMessage: str, anyType: object, functionName: str, exception: object) -> None:
@@ -86,9 +87,9 @@ init -100 python in org.allbinary.logic.communication.log:
                 message: str = self.logFormatUtil.get(className, functionName, specialMessage, exception)
                 playN: PlayN = PlayN.getInstance()
                 if exception is not None:
-                    playN.log().error(self.LOG_SUCCESS + message, exception)
+                    playN.log().error((self.LOG_SUCCESS if self.LOG_SUCCESS is not None else "null") + (message if message is not None else "null"), exception)
                 else:
-                    playN.log().debug(self.LOG_SUCCESS + message)
+                    playN.log().debug((self.LOG_SUCCESS if self.LOG_SUCCESS is not None else "null") + (message if message is not None else "null"))
         # from jsinterop.annotations.JsType import JsType
         # from org.allbinary.string.CommonStrings import CommonStrings
         # from playn.core.PlayN import PlayN

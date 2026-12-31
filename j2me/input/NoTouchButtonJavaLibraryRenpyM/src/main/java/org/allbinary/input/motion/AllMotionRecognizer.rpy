@@ -20,6 +20,7 @@ init -100 python in org.allbinary.input.motion:
 
     def _jdefine_AllMotionRecognizer():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         class AllMotionRecognizer:
@@ -31,7 +32,7 @@ init -100 python in org.allbinary.input.motion:
 
             def __init__(self) -> None:
                 __class__._init_fields(self)
-                self.id = ((setattr(AllMotionRecognizer, "index", AllMotionRecognizer.index + 1) or AllMotionRecognizer.index) - 1)
+                self.id = (setattr(AllMotionRecognizer, "index", _jo1 + 1 if (_jo1 := AllMotionRecognizer.index) < 1073741823 else (_jo1 + 1 if _jo1 != 2147483647 else -2147483648)) or _jo1)
 
 
             # throws Exception

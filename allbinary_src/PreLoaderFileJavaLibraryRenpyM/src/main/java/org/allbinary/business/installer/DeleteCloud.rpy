@@ -21,6 +21,9 @@ init -100 python in org.allbinary.business.installer:
     def _jdefine_DeleteCloud():
 
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 
 
         class DeleteCloud:
@@ -58,9 +61,9 @@ init -100 python in org.allbinary.business.installer:
                         stringBuffer.append(path.toFileSystemString())
                         stringBuffer.append(" BasicArrayList: ")
                         stringBuffer.appendint(size)
-                        portion: int = int(size / total) + 1
-                        start: int = portion * current
-                        end: int = start + portion
+                        portion: int = (_jw if (_jw := java_idiv(size, total) + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                        start: int = (_jw if (_jw := portion * current) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                        end: int = (_jw if (_jw := start + portion) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                         if end > size:
                             end = size
                         stringBuffer.append(" Section: ")
@@ -72,7 +75,7 @@ init -100 python in org.allbinary.business.installer:
                         for index in range(start, end):
                             nextFile = fileBasicArrayList.get(index)
                             try:
-                                if nextFile.getPath().indexOf(FileUploadData.getInstance().FILE) < 0:
+                                if nextFile.getPath().find(FileUploadData.getInstance().FILE) < 0:
                                     nextFile.delete()
                             except Exception as e:
                                 pass

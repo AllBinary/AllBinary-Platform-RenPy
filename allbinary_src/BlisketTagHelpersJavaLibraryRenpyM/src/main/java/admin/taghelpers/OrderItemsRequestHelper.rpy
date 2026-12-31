@@ -21,6 +21,7 @@ init -100 python in admin.taghelpers:
     def _jdefine_OrderItemsRequestHelper():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from admin.taghelpers.TagHelper import TagHelper
 
 
@@ -67,7 +68,7 @@ init -100 python in admin.taghelpers:
                 try:
                     if newStatus is None:
                         newStatus = self.status
-                    success: str = "Status successfully set to: " + newStatus
+                    success: str = "Status successfully set to: " + (newStatus if newStatus is not None else "null")
                     OrderItemsEntityFactory.getInstance().setStatus(self.id, self.groupId, newStatus)
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
                         self.logUtil.putF(success, self, "setOrderStatus(newStatus)")
@@ -84,7 +85,7 @@ init -100 python in admin.taghelpers:
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
                 try:
-                    success: str = "Status successfully set to: " + self.status
+                    success: str = "Status successfully set to: " + (self.status if self.status is not None else "null")
                     OrderItemsEntityFactory.getInstance().setStatus(self.id, self.groupId, self.status)
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
                         self.logUtil.putF(success, self, "setOrderStatus(newStatus)")

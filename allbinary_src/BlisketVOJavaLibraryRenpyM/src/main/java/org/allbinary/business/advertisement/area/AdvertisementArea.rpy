@@ -20,6 +20,7 @@ init -100 python in org.allbinary.business.advertisement.area:
 
     def _jdefine_AdvertisementArea():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.business.advertisement.area.AdvertisementAreaInterface import AdvertisementAreaInterface
 
 
@@ -48,7 +49,7 @@ init -100 python in org.allbinary.business.advertisement.area:
                 self.storeName = hashMap.get(StoreFrontData.getInstance().NAME)
                 self.description = hashMap.get(AdvertisementAreaData.getInstance().DESCRIPTION)
                 constraintsDomString: str = hashMap.get(AdvertisementAreaData.getInstance().CONSTRAINTS)
-                document: Document = DomDocumentHelper.create(constraintsDomString)
+                document: Document = getattr(DomDocumentHelper, "create_j1_2", DomDocumentHelper.create)(constraintsDomString)
                 self.advertisementAreaConstraintsInterface = AdvertisementAreaConstraints(document)
                 self.campaign = hashMap.get(AdvertisementCampaignData.getInstance().NAME)
 

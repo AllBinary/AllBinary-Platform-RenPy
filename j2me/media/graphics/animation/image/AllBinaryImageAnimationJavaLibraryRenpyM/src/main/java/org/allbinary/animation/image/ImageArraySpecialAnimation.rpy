@@ -22,6 +22,7 @@ init -100 python in org.allbinary.animation.image:
 
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.animation.special.SpecialAnimationInterface import SpecialAnimationInterface
         from org.allbinary.animation.image.ImageArrayAnimation import ImageArrayAnimation
@@ -69,7 +70,7 @@ init -100 python in org.allbinary.animation.image:
                     if self.timeDelayHelper.isTime(GameTickTimeDelayHelperFactory.getInstance().startTime):
                         self.previousFrame()
                         if self.getFrame() == 0:
-                            self.loopCount += 1
+                            self.loopCount = self.loopCount + 1 if self.loopCount != 2147483647 else -2147483648
 
 
             def isComplete(self) -> bool:

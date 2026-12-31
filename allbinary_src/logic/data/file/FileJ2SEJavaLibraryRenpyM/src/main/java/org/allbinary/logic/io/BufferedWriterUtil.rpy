@@ -16,10 +16,12 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.logic.io:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_BufferedWriterUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -52,7 +54,7 @@ init -100 python in org.allbinary.logic.io:
                 from org.allbinary.logic.string.StringMaker import StringMaker
                 abFile: AbFile = AbFile.createAbFile(path)
                 if abFile.exists():
-                    self.logUtil.putF(self.REMOVING_OLD + path, self, self.commonStrings.CREATE)
+                    self.logUtil.putF((self.REMOVING_OLD if self.REMOVING_OLD is not None else "null") + (path if path is not None else "null"), self, self.commonStrings.CREATE)
                     abFile.delete()
                 else:
                     name: str = AbPathData.getInstance().removeNameFromPath(path)
@@ -75,7 +77,7 @@ init -100 python in org.allbinary.logic.io:
                 from org.allbinary.logic.io.path.AbPathData import AbPathData
                 from org.allbinary.logic.string.StringMaker import StringMaker
                 if abFile.exists():
-                    self.logUtil.putF(self.REMOVING_OLD + str(abFile.getPath()), self, self.commonStrings.CREATE)
+                    self.logUtil.putF((self.REMOVING_OLD if self.REMOVING_OLD is not None else "null") + (_js if (_js := abFile.getPath()) is not None else "null"), self, self.commonStrings.CREATE)
                     abFile.delete()
                 else:
                     name: str = AbPathData.getInstance().removeNameFromPath(abFile.getAbsolutePath())
@@ -124,6 +126,9 @@ init -100 python in org.allbinary.logic.io:
             return BufferedWriterUtil()
 
         lazy_static(BufferedWriterUtil, "instance", _BufferedWriterUtil_instance)
+        # java.lang classes the module uses (Cython resolves module names when it compiles)
+        jr_publish("org.allbinary.logic.io.BufferedWriterUtil", locals())
+        from java.io.BufferedWriter import BufferedWriter
         return locals()
 
     jr_module("org.allbinary.logic.io.BufferedWriterUtil", _jdefine_BufferedWriterUtil)

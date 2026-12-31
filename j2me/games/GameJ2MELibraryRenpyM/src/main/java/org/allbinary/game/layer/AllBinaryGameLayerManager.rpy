@@ -21,6 +21,7 @@ init -100 python in org.allbinary.game.layer:
     def _jdefine_AllBinaryGameLayerManager():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
         from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
 
@@ -48,7 +49,7 @@ init -100 python in org.allbinary.game.layer:
                 from org.allbinary.game.GameInfo import GameInfo
                 from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
                 from org.allbinary.logic.NullUtil import NullUtil
-                if AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER == NullUtil.getInstance().NULL_OBJECT:
+                if AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER is NullUtil.getInstance().NULL_OBJECT:
                     AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER = AllBinaryGameLayerManager(BasicColorFactory.getInstance().BLACK, BasicColorFactory.getInstance().WHITE, GameInfo.NONE)
                 return AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER
 
@@ -85,7 +86,7 @@ init -100 python in org.allbinary.game.layer:
                 from org.allbinary.graphics.ItemColorFactory import ItemColorFactory
                 from org.allbinary.graphics.color.BasicColor import BasicColor
                 self.backgroundBasicColor = backgroundBasicColor
-                ItemColorFactory.getInstance().INVERT_PAINT = int(self.backgroundBasicColor)
+                setattr((_jt0 := ItemColorFactory.getInstance()), "INVERT_PAINT", int(self.backgroundBasicColor))
 
 
             def getForegroundBasicColor(self) -> BasicColor:
@@ -97,7 +98,7 @@ init -100 python in org.allbinary.game.layer:
                 from org.allbinary.graphics.ItemColorFactory import ItemColorFactory
                 from org.allbinary.graphics.color.BasicColor import BasicColor
                 self.foregroundBasicColor = foregroundBasicColor
-                ItemColorFactory.getInstance().PAINT = int(self.foregroundBasicColor)
+                setattr((_jt0 := ItemColorFactory.getInstance()), "PAINT", int(self.foregroundBasicColor))
 
 
             def getGameInfo(self) -> GameInfo:

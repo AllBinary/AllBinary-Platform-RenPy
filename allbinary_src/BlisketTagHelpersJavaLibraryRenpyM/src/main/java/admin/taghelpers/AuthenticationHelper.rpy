@@ -23,9 +23,10 @@ init -100 python in admin.taghelpers:
         from java.lang.JavaRuntimeStatic import java_equals
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         import datetime
         from java.util.Calendar import Calendar
-        from java.util.Date import Date
         from admin.taghelpers.TagHelper import TagHelper
 
 
@@ -55,7 +56,7 @@ init -100 python in admin.taghelpers:
                     __class__.__jconstructor2(self, *args)
 
             def __jconstructor2(self, *args) -> None:
-                if True and not isinstance(args[0], (str, list, int, float)) and (args[1] is None or any(base.__name__ == "PageContext" for base in type(args[1]).__mro__)):
+                if True and (args[0] is None or any(base.__name__ == "HashMap" for base in type(args[0]).__mro__)) and (args[1] is None or any(base.__name__ == "PageContext" for base in type(args[1]).__mro__)):
                     __class__._constructor2_1(self, *args)
                 else:
                     __class__._constructor2_2(self, *args)
@@ -110,7 +111,7 @@ init -100 python in admin.taghelpers:
                 if self.role is not None:
                     timeCreated: int = self.weblisketSession.getCreationTime()
                     sessionTimout: int = self.role.getSessionTimeout()
-                    calendar: datetime.datetime = Calendar.getInstance()
+                    calendar: Calendar = Calendar.getInstance()
                     timeFirst: int = calendar.getTimeInMillis() - sessionTimout
                     if timeFirst > timeCreated:
                         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATION):
@@ -137,7 +138,7 @@ init -100 python in admin.taghelpers:
                     timeCreated: int = self.weblisketSession.getCreationTime()
                     lastAccess: int = self.weblisketSession.getLastAccessedTime()
                     inactivityAllowed: int = self.role.getSessionInactivityTimeout()
-                    calendar: datetime.datetime = Calendar.getInstance()
+                    calendar: Calendar = Calendar.getInstance()
                     timeFirst: int = calendar.getTimeInMillis() - lastAccess
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATION):
                         stringBuffer: StringMaker = StringMaker()
@@ -233,7 +234,7 @@ init -100 python in admin.taghelpers:
 
             def nextAttempt(self) -> None:
                 if self.attemptsInteger is not None and int(self.attemptsInteger) > 0:
-                    self.weblisketSession.setAttempts(int(int(self.attemptsInteger) + 1))
+                    self.weblisketSession.setAttempts(int((_jw if (_jw := int(self.attemptsInteger) + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
                 else:
                     self.weblisketSession.setAttempts(int(1))
 
@@ -248,12 +249,12 @@ init -100 python in admin.taghelpers:
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
                 try:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATIONERROR):
-                        self.logUtil.putF("Starting: " + userName, self, "processIfNewLogin()")
-                    if userName is not None and ((userName > StringUtil.getInstance().EMPTY_STRING) - (userName < StringUtil.getInstance().EMPTY_STRING)) != 0 and password is not None and ((password > StringUtil.getInstance().EMPTY_STRING) - (password < StringUtil.getInstance().EMPTY_STRING)) != 0:
+                        self.logUtil.putF("Starting: " + (userName if userName is not None else "null"), self, "processIfNewLogin()")
+                    if userName is not None and java_compare_to(userName, StringUtil.getInstance().EMPTY_STRING) != 0 and password is not None and java_compare_to(password, StringUtil.getInstance().EMPTY_STRING) != 0:
                         login: str = None
                         userEntityInterface: UserEntityInterface = UserEntityFactory.getInstance()
                         login = userEntityInterface.login(userName, password)
-                        if ((login > GLOBALS2.LOGINSUCCESS) - (login < GLOBALS2.LOGINSUCCESS)) == 0:
+                        if java_compare_to(login, GLOBALS2.LOGINSUCCESS) == 0:
                             userInterface: UserInterface = userEntityInterface.getUser(userName)
                             if java_predicate(userInterface, "isSessionValid"):
                                 self.weblisketSession.setAttempts(int(0))
@@ -289,11 +290,11 @@ init -100 python in admin.taghelpers:
             def outputSessionInfo(self) -> str:
                 from org.allbinary.logic.string.StringMaker import StringMaker
                 try:
-                    calendar: datetime.datetime = Calendar.getInstance()
+                    calendar: Calendar = Calendar.getInstance()
                     timeCreated: int = self.weblisketSession.getCreationTime()
                     stringBuffer: StringMaker = StringMaker()
                     lastAccess: int = self.weblisketSession.getLastAccessedTime()
-                    stringBuffer.append("Time Since Last Access: " + str((calendar.getTimeInMillis() - lastAccess)) + "<br/>\n")
+                    stringBuffer.append("Time Since Last Access: " + java_str((calendar.getTimeInMillis() - lastAccess)) + "<br/>\n")
                     if self.role is not None:
                         stringBuffer.append("Auth: ")
                         stringBuffer.append(self.authenticated)

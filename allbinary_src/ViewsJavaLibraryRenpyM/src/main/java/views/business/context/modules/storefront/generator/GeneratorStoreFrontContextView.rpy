@@ -21,6 +21,7 @@ init -100 python in views.business.context.modules.storefront.generator:
     def _jdefine_GeneratorStoreFrontContextView():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from views.business.context.modules.storefront.HttpStoreComponentView import HttpStoreComponentView
 
 
@@ -42,7 +43,7 @@ init -100 python in views.business.context.modules.storefront.generator:
                 super().__init__(transformInfoInterface)
                 __class__._init_fields(self)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("View Name: " + transformInfoInterface.getName(), self, self.commonStrings.CONSTRUCTOR)
+                    self.logUtil.putF("View Name: " + (_js if (_js := transformInfoInterface.getName()) is not None else "null"), self, self.commonStrings.CONSTRUCTOR)
 
 
             # throws Exception

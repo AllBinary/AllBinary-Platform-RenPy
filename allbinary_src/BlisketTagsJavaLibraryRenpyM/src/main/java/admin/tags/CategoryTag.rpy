@@ -23,6 +23,7 @@ init -100 python in admin.tags:
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from admin.tags.TableTag import TableTag
 
 
@@ -106,11 +107,11 @@ init -100 python in admin.tags:
                     if java_predicate(self, "isEnabled"):
                         if self.getCommand() is not None:
                             self.getPropertiesHashMap().put(TransformInfoData.getInstance().TEMPLATEFILENAME, self.xsl)
-                            if self.getCommand().compareTo(CategoryData.getInstance().VIEW) == 0:
+                            if java_compare_to(self.getCommand(), CategoryData.getInstance().VIEW) == 0:
                                 output: str = self.viewCategory()
                                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
                                     self.pageContext.getOut().print_(output)
-                            elif self.getCommand().compareTo(CategoryData.getInstance().VIEW) == 0:
+                            elif java_compare_to(self.getCommand(), CategoryData.getInstance().VIEW) == 0:
                                 output: str = self.viewCategories()
                                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
                                     self.pageContext.getOut().print_(output)

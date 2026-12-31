@@ -23,6 +23,7 @@ init -100 python in org.allbinary.media.image:
         import math
         from java.lang.JavaRuntimeStatic import java_predicate
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -46,12 +47,12 @@ init -100 python in org.allbinary.media.image:
             def rotateImage(self, originalImage: Image, image: Image, totalAngle: int) -> Image:
                 from javax.microedition.lcdui.Image import Image
                 from org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
-                from playn.core.Canvas import Canvas
+                from playn.core.CoreCanvas import CoreCanvas
                 from playn.core.ImageImpl import ImageImpl
                 if java_predicate(image, "isMutable"):
                     htmlImage: PlaynMutableImage = image
                     canvasImage: ImageImpl = htmlImage.getImage()
-                    canvas: Canvas = self.playnUtil.getCanvas(canvasImage)
+                    canvas: CoreCanvas = self.playnUtil.getCanvas(canvasImage)
                     canvas.save()
                     canvas.clear()
                     canvas.translate(java_divide(originalImage.getWidth(), 2), java_divide(originalImage.getHeight(), 2))
@@ -63,9 +64,9 @@ init -100 python in org.allbinary.media.image:
                     return None
 
 
-            def rotateImageCanvasSurfaceClear(self, originalImage: Image, image: Image, canvasSurface: Canvas, totalAngle: int) -> Image:
+            def rotateImageCanvasSurfaceClear(self, originalImage: Image, image: Image, canvasSurface: CoreCanvas, totalAngle: int) -> Image:
                 from javax.microedition.lcdui.Image import Image
-                from playn.core.Canvas import Canvas
+                from playn.core.CoreCanvas import CoreCanvas
                 if java_predicate(image, "isMutable"):
                     canvasSurface.translate(java_divide(-originalImage.getWidth(), 2), java_divide(-originalImage.getHeight(), 2))
                     canvasSurface.clear()
@@ -75,21 +76,21 @@ init -100 python in org.allbinary.media.image:
                     return None
 
 
-            def rotateImageCanvasSurface(self, originalImage: Image, image: Image, canvasSurface: Canvas, totalAngle: int) -> Image:
+            def rotateImageCanvasSurface(self, originalImage: Image, image: Image, canvasSurface: CoreCanvas, totalAngle: int) -> Image:
                 from javax.microedition.lcdui.Image import Image
-                from playn.core.Canvas import Canvas
+                from playn.core.CoreCanvas import CoreCanvas
                 if java_predicate(image, "isMutable"):
-                    canvasSurface.rotate(float(math.radians(totalAngle)))
+                    canvasSurface.rotate(math.radians(totalAngle))
                     return image
                 else:
                     return None
 
 
-            def drawImage(self, originalImage: Image, image: Image, canvasSurface: Canvas) -> None:
+            def drawImage(self, originalImage: Image, image: Image, canvasSurface: CoreCanvas) -> None:
                 from javax.microedition.lcdui.Image import Image
                 from org.microemu.device.playn.PlaynImmutableImage import PlaynImmutableImage
                 from org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
-                from playn.core.Canvas import Canvas
+                from playn.core.CoreCanvas import CoreCanvas
                 from playn.core.CoreImage import CoreImage
                 originalPlayNImage: CoreImage = None
                 if java_predicate(originalImage, "isMutable"):
@@ -113,7 +114,7 @@ init -100 python in org.allbinary.media.image:
         # from javax.microedition.lcdui.Image import Image
         # from org.microemu.device.playn.PlaynImmutableImage import PlaynImmutableImage
         # from org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
-        # from playn.core.Canvas import Canvas
+        # from playn.core.CoreCanvas import CoreCanvas
         # from playn.core.CoreImage import CoreImage
         # from playn.core.ImageImpl import ImageImpl
         # from playn.html.HTMLPlaynUtil import HTMLPlaynUtil

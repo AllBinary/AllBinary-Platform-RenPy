@@ -21,9 +21,10 @@ init -100 python in admin.taghelpers:
     def _jdefine_SpecialItemsRequestHelper():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         import datetime
         from java.util.Calendar import Calendar
-        from java.util.Date import Date
         from admin.taghelpers.ModifyTable import ModifyTable
 
 
@@ -92,8 +93,8 @@ init -100 python in admin.taghelpers:
                 values.put(SpecialItemData.START_TIME, self.startTime)
                 values.put(SpecialItemData.END_TIME, self.endTime)
                 values.put(self.basicItemData.PRICE, self.price)
-                calendar: datetime.datetime = Calendar.getInstance()
-                time: str = str(str(int(calendar.getTimeInMillis())))
+                calendar: Calendar = Calendar.getInstance()
+                time: str = java_new_string(str(int(calendar.getTimeInMillis())))
                 values.put(EntryData.getInstance().LASTMODIFIED, time)
                 return values
 
@@ -105,8 +106,8 @@ init -100 python in admin.taghelpers:
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
                 try:
-                    calendar: datetime.datetime = Calendar.getInstance()
-                    time: str = str(str(int(calendar.getTimeInMillis())))
+                    calendar: Calendar = Calendar.getInstance()
+                    time: str = java_new_string(str(int(calendar.getTimeInMillis())))
                     values: BasicArrayList = BasicArrayListD()
                     values.add(self.id)
                     values.add(self.number)
@@ -117,12 +118,12 @@ init -100 python in admin.taghelpers:
                     values.add(time)
                     values.add(time)
                     SpecialItemsEntityFactory.getInstance().getSpecialItemsEntityInstance().insert(values)
-                    success: str = "Successfully inserted " + self.id + " into items table"
+                    success: str = "Successfully inserted " + (self.id if self.id is not None else "null") + " into items table"
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
                         self.logUtil.putF(success, self, "insert()")
                     return success
                 except Exception as e:
-                    error: str = "Failed to insert " + self.id + " into items table"
+                    error: str = "Failed to insert " + (self.id if self.id is not None else "null") + " into items table"
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
                         self.logUtil.put(self.commonStrings.EXCEPTION, self, "inserts()", e)
                     return error
@@ -160,7 +161,7 @@ init -100 python in admin.taghelpers:
                         self.logUtil.putF(str(StringMaker().append(self.id).append(CommonSeps.getInstance().SPACE).append(success)), self, "update()")
                     return success
                 except Exception as e:
-                    error: str = "Failed to update: " + self.id
+                    error: str = "Failed to update: " + (self.id if self.id is not None else "null")
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
                         self.logUtil.put(self.commonStrings.EXCEPTION, self, "update()", e)
                     return error

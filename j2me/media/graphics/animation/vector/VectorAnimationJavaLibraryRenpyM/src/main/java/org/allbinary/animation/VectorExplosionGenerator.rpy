@@ -20,6 +20,7 @@ init -100 python in org.allbinary.animation:
 
     def _jdefine_VectorExplosionGenerator():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -52,8 +53,8 @@ init -100 python in org.allbinary.animation:
                 points: list[list[int]] = [[0] * (2) for _ in range(size)]
                 for index in range(0, size):
                     point = list_.objectArray[index]
-                    points[index][0] = point.getX()
-                    points[index][1] = point.getY()
+                    points[index].__setitem__(0, point.getX())
+                    points[index].__setitem__(1, point.getY())
                 return self.createListFromPoints(list_, points, howMuch, type_)
 
 
@@ -86,7 +87,7 @@ init -100 python in org.allbinary.animation:
                         tempBasicArrayList = pointsBasicArrayList.objectArray[frameIndex]
                         pointBasicArrayList = self.createListFromPoints(tempBasicArrayList, points, howMuch, type_)
                         pointsBasicArrayList.add(pointBasicArrayList)
-                        frameIndex += 1
+                        frameIndex = frameIndex + 1 if frameIndex != 2147483647 else -2147483648
                     if not (startFrame):
                         pointsBasicArrayList.removeAt(0)
                     return pointsBasicArrayList
@@ -106,11 +107,11 @@ init -100 python in org.allbinary.animation:
                     sectionBasicArrayList = BasicArrayListD()
                     while points[index][0] != 1000:
                         sectionBasicArrayList.add(tempBasicArrayList.objectArray[index])
-                        index += 1
+                        index = index + 1 if index != 2147483647 else -2147483648
                         if index >= len(points):
                             break
                     sectionBasicArrayList = RandomTranslation.getInstance(sectionBasicArrayList, howMuch)
-                    if type_ == self.ROTATION:
+                    if type_ is self.ROTATION:
                         sectionBasicArrayList = self.randomRotationFactory.getInstanceList(sectionBasicArrayList, howMuch)
                     size: int = sectionBasicArrayList.size()
                     for index2 in range(0, size):
@@ -119,7 +120,7 @@ init -100 python in org.allbinary.animation:
                         break
                     elif points[index][0] == 1000:
                         pointBasicArrayList.add(tempBasicArrayList.objectArray[index])
-                        index += 1
+                        index = index + 1 if index != 2147483647 else -2147483648
                 return pointBasicArrayList
 
 

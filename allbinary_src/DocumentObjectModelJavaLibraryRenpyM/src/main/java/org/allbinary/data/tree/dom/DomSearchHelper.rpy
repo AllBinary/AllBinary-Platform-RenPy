@@ -20,6 +20,7 @@ init -100 python in org.allbinary.data.tree.dom:
 
     def _jdefine_DomSearchHelper():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         class DomSearchHelper:
@@ -36,7 +37,7 @@ init -100 python in org.allbinary.data.tree.dom:
                 numberOfNodes: int = nodeList.getLength()
                 for index in range(0, numberOfNodes):
                     node: Node = nodeList.item(index)
-                    if node.getNodeName().compareTo(nodeName) == 0:
+                    if java_compare_to(node.getNodeName(), nodeName) == 0:
                         return node
                 return None
 
@@ -50,7 +51,7 @@ init -100 python in org.allbinary.data.tree.dom:
                 if node is not None:
                     return node
                 else:
-                    raise Exception(nodeName + " Node Not Found in search")
+                    raise Exception((nodeName if nodeName is not None else "null") + " Node Not Found in search")
 
 
             # throws Exception
@@ -69,7 +70,7 @@ init -100 python in org.allbinary.data.tree.dom:
                 from org.w3c.dom.NodeList import NodeList
                 vector: BasicArrayList = DomSearchHelper.getAllNodesNoThrow(nodeName, nodeList)
                 if vector is None:
-                    raise Exception(nodeName + " Node Not Found in search")
+                    raise Exception((nodeName if nodeName is not None else "null") + " Node Not Found in search")
                 else:
                     return vector
 
@@ -84,7 +85,7 @@ init -100 python in org.allbinary.data.tree.dom:
                 numberOfNodes: int = nodeList.getLength()
                 for index in range(0, numberOfNodes):
                     node: Node = nodeList.item(index)
-                    if node.getNodeName().compareTo(nodeName) == 0:
+                    if java_compare_to(node.getNodeName(), nodeName) == 0:
                         nodeVector.add(node)
                 return nodeVector
         # from org.allbinary.util.BasicArrayList import BasicArrayList

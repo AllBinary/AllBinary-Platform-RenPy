@@ -20,6 +20,7 @@ init -100 python in org.allbinary.logic.control.search:
 
     def _jdefine_TableSearchRequest():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         class TableSearchRequest:
@@ -73,7 +74,7 @@ init -100 python in org.allbinary.logic.control.search:
             def getXslFile(self) -> str:
                 from org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
                 from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-                path: str = str(URLGLOBALS.getMainPath() + FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH) + self.xslFile
+                path: str = (_js if (_js := URLGLOBALS.getMainPath()) is not None else "null") + (_js if (_js := FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH) is not None else "null") + (self.xslFile if self.xslFile is not None else "null")
                 return path
 
 
@@ -91,7 +92,7 @@ init -100 python in org.allbinary.logic.control.search:
                 from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
                 from org.w3c.dom.Document import Document
                 from org.w3c.dom.Node import Node
-                return ModDomHelper.createNameValueNodes(document, SearchData.FILENAME, self.getFileBaseName())
+                return getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, SearchData.FILENAME, self.getFileBaseName())
         # from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
         # from org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
         # from org.allbinary.globals.URLGLOBALS import URLGLOBALS

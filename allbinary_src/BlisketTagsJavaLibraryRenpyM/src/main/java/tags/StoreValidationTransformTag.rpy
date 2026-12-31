@@ -22,6 +22,7 @@ init -100 python in tags:
 
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from tags.ValidationTransformTag import ValidationTransformTag
 
 
@@ -29,12 +30,12 @@ init -100 python in tags:
         class StoreValidationTransformTag(ValidationTransformTag):
             def _java_defaults(self):
                 vars(self).setdefault("logUtil", None)
-                vars(self).setdefault("storeName", None)
+                vars(self).setdefault("storeName_pStoreValidationTransformTag", None)
 
             def _init_fields(self) -> None:
                 from org.allbinary.logic.communication.log.LogUtil import LogUtil
                 self.logUtil: LogUtil = LogUtil.getInstance()
-                if "storeName" not in vars(self): self.storeName: str = None
+                if "storeName_pStoreValidationTransformTag" not in vars(self): self.storeName_pStoreValidationTransformTag: str = None
 
 
             def __init__(self) -> None:
@@ -45,8 +46,8 @@ init -100 python in tags:
 
             def setStoreName(self, value: str) -> None:
                 from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
-                self.storeName = value
-                self.getPropertiesHashMap().put(StoreFrontData.getInstance().NAME, self.storeName)
+                self.storeName_pStoreValidationTransformTag = value
+                self.getPropertiesHashMap().put(StoreFrontData.getInstance().NAME, self.storeName_pStoreValidationTransformTag)
 
 
             # throws JspTagException

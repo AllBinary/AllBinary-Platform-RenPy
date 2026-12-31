@@ -20,6 +20,7 @@ init -100 python in org.allbinary.input.gyro:
 
     def _jdefine_SensorGameUpdateProcessor():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         class SensorGameUpdateProcessor:
@@ -54,7 +55,7 @@ init -100 python in org.allbinary.input.gyro:
 
             def isAnySensor(self) -> bool:
                 from org.allbinary.input.NoAllBinarySensor import NoAllBinarySensor
-                if self.inputSensor == NoAllBinarySensor.getInstance():
+                if self.inputSensor is NoAllBinarySensor.getInstance():
                     return False
                 else:
                     return True

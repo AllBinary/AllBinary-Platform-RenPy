@@ -22,6 +22,8 @@ init -100 python in org.allbinary.media.image:
 
         from java.lang.JavaRuntimeStatic import java_predicate
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -62,8 +64,8 @@ init -100 python in org.allbinary.media.image:
             def createImage3(self, imageCache: ImageCache, originalImage: Image, scaleNominatorX: float, scaleDenominatorX: float, scaleNominatorY: float, scaleDenominatorY: float, cached: bool, mutable: bool) -> Image:
                 from javax.microedition.lcdui.Image import Image
                 from org.allbinary.image.ImageCache import ImageCache
-                scaleX: float = scaleNominatorX / scaleDenominatorX
-                scaleY: float = scaleNominatorY / scaleDenominatorY
+                scaleX: float = (scaleNominatorX / scaleDenominatorX if scaleDenominatorX else java_fdiv(scaleNominatorX, scaleDenominatorX))
+                scaleY: float = (scaleNominatorY / scaleDenominatorY if scaleDenominatorY else java_fdiv(scaleNominatorY, scaleDenominatorY))
                 return self.createImage(imageCache, originalImage, scaleX, scaleY, cached)
 
 

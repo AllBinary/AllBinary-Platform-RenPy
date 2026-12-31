@@ -10,6 +10,9 @@ init -100 python in org.allbinary.logic.system.os.env:
 
         from java.lang.System import System
         from java.lang.Runtime import Runtime
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
         import os
         import platform
 
@@ -55,11 +58,11 @@ init -100 python in org.allbinary.logic.system.os.env:
                     windowsCommand: str = "cmd.exe /c set"
                     solarisCommand: str = linuxCommand
                     operatingSystems: OperatingSystems = OperatingSystems.getInstance()
-                    if ((osName > operatingSystems.LINUX) - (osName < operatingSystems.LINUX)) == 0:
+                    if java_compare_to(osName, operatingSystems.LINUX) == 0:
                         process = Runtime.getRuntime().exec_(linuxCommand)
                     elif osName.find(operatingSystems.WINDOWS) >= 0:
                         process = Runtime.getRuntime().exec_(windowsCommand)
-                    elif ((osName > operatingSystems.SOLARIS) - (osName < operatingSystems.SOLARIS)) == 0:
+                    elif java_compare_to(osName, operatingSystems.SOLARIS) == 0:
                         process = Runtime.getRuntime().exec_(solarisCommand)
                     else:
                         raise Exception()
@@ -68,8 +71,8 @@ init -100 python in org.allbinary.logic.system.os.env:
                     keyValuePair: str = None
                     while ((keyValuePair := bufferedReader.readLine())) is not None:
                         index: int = keyValuePair.find('=')
-                        key: str = keyValuePair[0:index]
-                        value: str = keyValuePair[index + 1:]
+                        key: str = java_substring(keyValuePair, 0, index)
+                        value: str = java_substring(keyValuePair, (_jw if (_jw := index + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                         environmentVariables.put(key, value)
                     return environmentVariables
                 except Exception as e:
@@ -116,7 +119,7 @@ init -100 python in org.allbinary.logic.system.os.env:
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
                 try:
                     existingPath: str = self.getLibraryPath()
-                    System.setProperty("java.library.path", libPath + ":" + existingPath)
+                    System.setProperty("java.library.path", (libPath if libPath is not None else "null") + ":" + (existingPath if existingPath is not None else "null"))
                 except Exception as e:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OSERROR):
                         self.logUtil.put(self.commonStrings.EXCEPTION, self, "updateLibraryPath()", e)
@@ -165,12 +168,12 @@ init -100 python in org.allbinary.logic.system.os.env:
                     operatingSystemInterface: GenericOperatingSystem = OperatingSystemFactory.getInstance().getOperatingSystemInstance()
                     operatingSystems: OperatingSystems = OperatingSystems.getInstance()
                     osName: str = operatingSystemInterface.getName()
-                    windowsCommand: str = "cmd.exe /c set" + var + "=" + val
-                    if ((osName > operatingSystems.LINUX) - (osName < operatingSystems.LINUX)) == 0:
+                    windowsCommand: str = "cmd.exe /c set" + (var if var is not None else "null") + "=" + (val if val is not None else "null")
+                    if java_compare_to(osName, operatingSystems.LINUX) == 0:
                         raise Exception()
                     elif osName.find(operatingSystems.WINDOWS) >= 0:
                         process = Runtime.getRuntime().exec_(windowsCommand)
-                    elif ((osName > operatingSystems.SOLARIS) - (osName < operatingSystems.SOLARIS)) == 0:
+                    elif java_compare_to(osName, operatingSystems.SOLARIS) == 0:
                         raise Exception()
                     else:
                         raise Exception()

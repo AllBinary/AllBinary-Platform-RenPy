@@ -20,6 +20,7 @@ init -100 python in views.business.context.modules.storefront.customizer:
 
     def _jdefine_StoreCustomizerComponentUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -51,7 +52,7 @@ init -100 python in views.business.context.modules.storefront.customizer:
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("Generating Modified Views For: " + transformInfoInterface.getName(), self, "generateModifiedViews()")
+                    self.logUtil.putF("Generating Modified Views For: " + (_js if (_js := transformInfoInterface.getName()) is not None else "null"), self, "generateModifiedViews()")
                 customizerUtil: CustomizerUtil = CustomizerUtil.getInstance()
                 allCustomizedViews: BasicArrayList = customizerUtil.getTransformInfoObjectConfigGroupComponentNodes(transformInfoInterface)
                 size: int = allCustomizedViews.size()
@@ -59,7 +60,7 @@ init -100 python in views.business.context.modules.storefront.customizer:
                     nextTransformInfoInterface: TransformInfo = allCustomizedViews.get(index)
                     allViewsToBeModified: BasicArrayList = customizerUtil.getTransformInfoObjectConfigComponentNodesToCustomize(transformInfoInterface, nextTransformInfoInterface)
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                        self.logUtil.putF("View or component that was modified by a Customizer: " + nextTransformInfoInterface.getName(), self, "generateModifiedViews()")
+                        self.logUtil.putF("View or component that was modified by a Customizer: " + (_js if (_js := nextTransformInfoInterface.getName()) is not None else "null"), self, "generateModifiedViews()")
                     self.generate(abeClientInformation, transformInfoInterface, allViewsToBeModified)
                 return StringUtil.getInstance().EMPTY_STRING
 
@@ -80,7 +81,7 @@ init -100 python in views.business.context.modules.storefront.customizer:
                     nextTransformInfoInterface: TransformInfo = allViewsToBeModifiedVector.get(index)
                     specifiedTransformInfoInterface: TransformInfoInterface = customizerUtil.getTransformInfoInterfaceToCustomize(transformInfoInterface, nextTransformInfoInterface)
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                        self.logUtil.putF("Retrieved: " + specifiedTransformInfoInterface.getName(), self, "generateModifiedViews()")
+                        self.logUtil.putF("Retrieved: " + (_js if (_js := specifiedTransformInfoInterface.getName()) is not None else "null"), self, "generateModifiedViews()")
                     TransformGeneratorUtil.getInstance().generate(abeClientInformation, nextTransformInfoInterface, specifiedTransformInfoInterface)
 
             def generate(self, *args):

@@ -21,6 +21,8 @@ init -100 python in org.allbinary.media.image.comparison.motion:
     def _jdefine_TestInputForMotionRectanglesResultsWorker():
 
         import time
+        from java.lang.JavaMonitor import java_monitor, java_wait
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         import threading
         from org.allbinary.media.image.comparison.motion.MotionRectanglesResultsListener import MotionRectanglesResultsListener
 
@@ -31,6 +33,8 @@ init -100 python in org.allbinary.media.image.comparison.motion:
             def _init_fields(self) -> None:
                 from org.allbinary.logic.communication.log.LogUtil import LogUtil
                 from org.allbinary.string.CommonStrings import CommonStrings
+                from org.allbinary.thread.SynchObject import SynchObject
+                self.lockObject: SynchObject = SynchObject()
                 self.logUtil: LogUtil = LogUtil.getInstance()
                 self.commonStrings: CommonStrings = CommonStrings.getInstance()
                 if "index" not in vars(self): self.index: int = 0
@@ -60,19 +64,13 @@ init -100 python in org.allbinary.media.image.comparison.motion:
 
 
             def isRunning(self) -> bool:
-                with self._lock:
-                    return __class__.__dict__["_isRunning_unlocked"].__get__(self, __class__)()
-
-            def _isRunning_unlocked(self) -> bool:
-                return self.running
+                with java_monitor(self.lockObject):
+                    return self.running
 
 
             def setRunning(self, running: bool) -> None:
-                with self._lock:
-                    return __class__.__dict__["_setRunning_unlocked"].__get__(self, __class__)(running)
-
-            def _setRunning_unlocked(self, running: bool) -> None:
-                self.running = running
+                with java_monitor(self.lockObject):
+                    self.running = running
 
 
             def run(self) -> None:
@@ -99,7 +97,7 @@ init -100 python in org.allbinary.media.image.comparison.motion:
                             inputTypeNameString: str = inputTypeNameArray[index]
                             inputRobotInterface: InputRobotInterface = robotHashtable.get(inputTypeNameString)
                             inputRobotInterface.mouseMoveToTarget(rectangle)
-                            if inputRobotInterface.getName().compareTo(TempInputRobotNames.DX_NAME) == 0:
+                            if java_compare_to(inputRobotInterface.getName(), TempInputRobotNames.DX_NAME) == 0:
                                 inputRobotInterface.mousePress(InputEvent.BUTTON1_MASK)
                                 time.sleep((300) / 1000)
                                 inputRobotInterface.mouseRelease(InputEvent.BUTTON1_MASK)
@@ -124,9 +122,9 @@ init -100 python in org.allbinary.media.image.comparison.motion:
                                 inputRobotInterface.keyPress(112)
                                 time.sleep((300) / 1000)
                                 inputRobotInterface.keyRelease(112)
-                    self.index += 1
+                    self.index = self.index + 1 if self.index != 9223372036854775807 else -9223372036854775808
                     self.getMotionRectanglesVector().remove(motionRectangles)
-                    self.logUtil.putF(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), self, self.commonStrings.RUN)
+                    self.logUtil.putF((_js if (_js := CommonLabels.getInstance().ELAPSED) is not None else "null") + java_str(timeHelper.getElapsedTNT()), self, self.commonStrings.RUN)
                     self.logUtil.putF(self.commonStrings.END, self, self.commonStrings.RUN)
                 except Exception as e:
                     self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
@@ -142,6 +140,7 @@ init -100 python in org.allbinary.media.image.comparison.motion:
         # from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
         # from org.allbinary.string.CommonLabels import CommonLabels
         # from org.allbinary.string.CommonStrings import CommonStrings
+        # from org.allbinary.thread.SynchObject import SynchObject
         # from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
         # from org.allbinary.util.ABHashtable import ABHashtable
         return locals()

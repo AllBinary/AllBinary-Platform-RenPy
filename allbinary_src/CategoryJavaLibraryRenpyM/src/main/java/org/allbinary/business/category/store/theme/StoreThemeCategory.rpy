@@ -23,6 +23,7 @@ init -100 python in org.allbinary.business.category.store.theme:
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.business.category.Category import Category
         from org.allbinary.business.category.store.theme.StoreThemeCategoryInterface import StoreThemeCategoryInterface
@@ -118,10 +119,12 @@ init -100 python in org.allbinary.business.category.store.theme:
                 from org.w3c.dom.NodeList import NodeList
                 themesNode: Node = DomSearchHelper.getNode(ThemesData.getInstance().NAME, node.getChildNodes())
                 nodeList: NodeList = themesNode.getChildNodes()
-                for index in range(0, nodeList.getLength()):
+                index = 0
+                while index < nodeList.getLength():
                     themeNode: Node = nodeList.item(index)
-                    if themeNode.getNodeName().compareTo(ThemeData.getInstance().NAME) == 0:
+                    if java_compare_to(themeNode.getNodeName(), ThemeData.getInstance().NAME) == 0:
                         self.themeVector.add(ThemeValidation(self, themeNode))
+                    index += 1
 
 
             def addTheme(self, themeValidation: ThemeValidation) -> None:

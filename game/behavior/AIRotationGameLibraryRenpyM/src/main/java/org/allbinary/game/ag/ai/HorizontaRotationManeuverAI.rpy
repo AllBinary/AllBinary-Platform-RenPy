@@ -23,6 +23,7 @@ init -100 python in org.allbinary.game.ag.ai:
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.ai.ArtificialIntelligenceTransitionInterface import ArtificialIntelligenceTransitionInterface
         from org.allbinary.game.ai.BasicAI import BasicAI
@@ -101,7 +102,7 @@ init -100 python in org.allbinary.game.ag.ai:
                     self.accelerate()
                     self.drop()
                 index: int = self.circularIndexUtil.getIndex()
-                if index % self.currentSpeedDivisor == 0 and index % 2 == 0:
+                if java_irem(index, self.currentSpeedDivisor) == 0 and (index % 2 if index >= 0 else -(-index % 2)) == 0:
                     java_super_call(super(), "processKeyAI", Canvas.UP)
                     self.velocityInterface.limitMaxXYVelocity(java_divide(self.velocityInterface.getMaxForwardVelocity(), self.currentSpeedDivisor))
                 self.circularIndexUtil.next()
@@ -130,7 +131,7 @@ init -100 python in org.allbinary.game.ag.ai:
 
             def accelerate(self) -> None:
                 if self.currentSpeedDivisor > 1:
-                    self.currentSpeedDivisor -= 1
+                    self.currentSpeedDivisor = self.currentSpeedDivisor - 1 if self.currentSpeedDivisor != -2147483648 else 2147483647
 
 
             def drop(self) -> None:

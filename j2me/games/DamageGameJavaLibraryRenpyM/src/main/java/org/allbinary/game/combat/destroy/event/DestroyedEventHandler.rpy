@@ -20,8 +20,10 @@ init -100 python in org.allbinary.game.combat.destroy.event:
 
     def _jdefine_DestroyedEventHandler():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         import threading
         from java.lang.JavaRuntimeStatic import lazy_static
         from org.allbinary.logic.util.event.handler.BasicEventHandler import BasicEventHandler
@@ -29,6 +31,7 @@ init -100 python in org.allbinary.game.combat.destroy.event:
 
         @java_inherited_overloads
         class DestroyedEventHandler(BasicEventHandler):
+            CLASS_LOCK_OBJECT: SynchObject = None
             instance: DestroyedEventHandler = None
             _lock = threading.RLock()
             def _java_defaults(self):
@@ -41,12 +44,8 @@ init -100 python in org.allbinary.game.combat.destroy.event:
 
             @staticmethod
             def getInstance() -> DestroyedEventHandler:
-                with DestroyedEventHandler._lock:
-                    return DestroyedEventHandler._getInstance_unlocked()
-
-            @staticmethod
-            def _getInstance_unlocked() -> DestroyedEventHandler:
-                return DestroyedEventHandler.instance
+                with java_monitor(DestroyedEventHandler.CLASS_LOCK_OBJECT):
+                    return DestroyedEventHandler.instance
 
 
             def __init__(self) -> None:
@@ -62,22 +61,16 @@ init -100 python in org.allbinary.game.combat.destroy.event:
 
 
             def removeAllListeners(self) -> None:
-                with self._lock:
-                    return __class__.__dict__["_removeAllListeners_unlocked"].__get__(self, __class__)()
-
-            def _removeAllListeners_unlocked(self) -> None:
-                self.list_.clear()
-                java_super_call(super(), "removeAllListeners")
+                with java_monitor(self.lockObject):
+                    self.list_.clear()
+                    java_super_call(super(), "removeAllListeners")
 
 
             def removeListener(self, eventListenerInterface: EventListenerInterface) -> None:
-                with self._lock:
-                    return __class__.__dict__["_removeListener_unlocked"].__get__(self, __class__)(eventListenerInterface)
-
-            def _removeListener_unlocked(self, eventListenerInterface: EventListenerInterface) -> None:
                 from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
-                self.list_.remove(eventListenerInterface)
-                java_super_call(super(), "removeListener", eventListenerInterface)
+                with java_monitor(self.lockObject):
+                    self.list_.remove(eventListenerInterface)
+                    java_super_call(super(), "removeListener", eventListenerInterface)
 
 
             # throws Exception
@@ -86,7 +79,7 @@ init -100 python in org.allbinary.game.combat.destroy.event:
                 from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
                 from org.allbinary.logic.util.event.EventStrings import EventStrings
                 index = self.list_.size()
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     try:
                         collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer = self.list_.objectArray[index]
                         collidableDestroyableDamageableLayer.onDestroyed(eventObject)
@@ -105,9 +98,16 @@ init -100 python in org.allbinary.game.combat.destroy.event:
         # from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
         # from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
         # from org.allbinary.logic.util.event.EventStrings import EventStrings
+        # from org.allbinary.thread.SynchObject import SynchObject
         # from org.allbinary.util.BasicArrayList import BasicArrayList
         # from org.allbinary.util.BasicArrayListD import BasicArrayListD
 
+
+        def _DestroyedEventHandler_CLASS_LOCK_OBJECT() -> object:
+            from org.allbinary.thread.SynchObject import SynchObject
+            return SynchObject()
+
+        lazy_static(DestroyedEventHandler, "CLASS_LOCK_OBJECT", _DestroyedEventHandler_CLASS_LOCK_OBJECT)
 
         def _DestroyedEventHandler_instance() -> object:
             return DestroyedEventHandler()

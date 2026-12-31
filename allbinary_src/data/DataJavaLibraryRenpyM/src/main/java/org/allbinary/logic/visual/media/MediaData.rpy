@@ -20,6 +20,7 @@ init -100 python in org.allbinary.logic.visual.media:
 
     def _jdefine_MediaData():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -36,7 +37,7 @@ init -100 python in org.allbinary.logic.visual.media:
                 from org.allbinary.logic.visual.media.MediaTypeData import MediaTypeData
                 __class__._init_fields(self)
                 self.name = a_Name
-                self.extension = "." + self.name
+                self.extension = "." + (self.name if self.name is not None else "null")
                 self.type_ = MediaTypeData.getInstance().NOT_RESIZABLE_MEDIA
                 MediaData.hashMap.put(a_Name, self)
 
@@ -56,7 +57,7 @@ init -100 python in org.allbinary.logic.visual.media:
             def isConvertableTo(self, mediaData: MediaData) -> bool:
                 from org.allbinary.logic.visual.media.MediaDataFactory import MediaDataFactory
                 from org.allbinary.logic.visual.media.MediaDataFactory import MediaDataFactory
-                if self is MediaDataFactory.getInstance().GIF and mediaData == MediaDataFactory.getInstance().JPG:
+                if self is MediaDataFactory.getInstance().GIF and mediaData is MediaDataFactory.getInstance().JPG:
                     return True
                 return False
 

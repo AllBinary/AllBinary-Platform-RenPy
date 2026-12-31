@@ -20,6 +20,9 @@ init -100 python in org.allbinary.game.layer.unit:
 
     def _jdefine_UnitItemArrayFactory():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
         from java.lang.JavaRuntimeStatic import lazy_static
         from org.allbinary.graphics.form.item.ItemArraySingletonFactoryInterface import ItemArraySingletonFactoryInterface
 
@@ -49,7 +52,7 @@ init -100 python in org.allbinary.game.layer.unit:
                 name: str = flagResources.NAME
                 index: int = name.find(self.commonSeps.SPACE)
                 if index >= 0:
-                    name = name[index:]
+                    name = java_substring(name, index)
                 return self.createNamedFlagItem(flagResources, name, layerInterfaceFactoryInterface)
 
 
@@ -85,8 +88,8 @@ init -100 python in org.allbinary.game.layer.unit:
 
             def indexOf(self, basicGameResources: BasicGameResources) -> int:
                 from org.allbinary.game.layer.resources.BasicGameResources import BasicGameResources
-                for index in range(len(self.resources) - 1, 0 - 1, -1):
-                    if self.resources[index] == basicGameResources:
+                for index in range((_jw if (_jw := len(self.resources) - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
+                    if self.resources[index] is basicGameResources:
                         return index
                 return -1
         # from javax.microedition.lcdui.Image import Image

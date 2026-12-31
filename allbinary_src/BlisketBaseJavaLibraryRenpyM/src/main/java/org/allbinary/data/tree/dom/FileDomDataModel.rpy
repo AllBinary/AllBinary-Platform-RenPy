@@ -20,6 +20,7 @@ init -100 python in org.allbinary.data.tree.dom:
 
     def _jdefine_FileDomDataModel():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 
 
@@ -45,7 +46,7 @@ init -100 python in org.allbinary.data.tree.dom:
                 from org.w3c.dom.Node import Node
                 tableMappingInterface: TableMappingInterface = FileTableMapping(self.file)
                 hashMap: HashMap = tableMappingInterface.toHashMap()
-                return ModDomHelper.createNodeWithValueNodes(document, "file", hashMap)
+                return getattr(ModDomHelper, "createNodeWithValueNodes_j3_1", ModDomHelper.createNodeWithValueNodes)(document, "file", hashMap)
         # from java.util.HashMap import HashMap
         # from org.allbinary.data.tables.TableMappingInterface import TableMappingInterface
         # from org.allbinary.logic.io.file.AbFile import AbFile

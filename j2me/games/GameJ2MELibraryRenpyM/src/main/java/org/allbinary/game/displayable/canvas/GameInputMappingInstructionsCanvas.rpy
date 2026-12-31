@@ -22,6 +22,7 @@ init -100 python in org.allbinary.game.displayable.canvas:
 
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
         from org.allbinary.game.displayable.canvas.GameCommandCanvas import GameCommandCanvas
 
@@ -74,8 +75,8 @@ init -100 python in org.allbinary.game.displayable.canvas:
                 halfWidth: int = self.displayInfo.getLastHalfWidth()
                 beginWidth: int = (graphics.getFont().stringWidth(self.TITLE) >> 1)
                 graphics.setColor(self.foregroundColor)
-                graphics.drawString(self.TITLE, halfWidth - beginWidth, self.fontHeight, self.anchor)
-                self.drawStringUtil.drawCenterStrings(graphics, self.instructions, self.displayInfo.getLastWidth(), self.fontHeight, halfWidth, 3 * self.fontHeight)
+                graphics.drawString(self.TITLE, (_jw if (_jw := halfWidth - beginWidth) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.fontHeight, self.anchor)
+                self.drawStringUtil.drawCenterStrings(graphics, self.instructions, self.displayInfo.getLastWidth(), self.fontHeight, halfWidth, (_jw if (_jw := 3 * self.fontHeight) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 java_super_call(super(), "paint", graphics)
         # from javax.microedition.lcdui.Command import Command
         # from javax.microedition.lcdui.CommandListener import CommandListener

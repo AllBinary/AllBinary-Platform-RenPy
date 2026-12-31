@@ -20,6 +20,8 @@ init -100 python in org.allbinary.business.user.modules.admin.configuration:
 
     def _jdefine_AdminConfiguration():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         import threading
         from org.allbinary.business.user.modules.admin.configuration.AdminConfigurationInterface import AdminConfigurationInterface
 
@@ -30,6 +32,8 @@ init -100 python in org.allbinary.business.user.modules.admin.configuration:
             def _init_fields(self) -> None:
                 from org.allbinary.logic.communication.log.LogUtil import LogUtil
                 from org.allbinary.string.CommonStrings import CommonStrings
+                from org.allbinary.thread.SynchObject import SynchObject
+                self.lockObject: SynchObject = SynchObject()
                 self.logUtil: LogUtil = LogUtil.getInstance()
                 self.commonStrings: CommonStrings = CommonStrings.getInstance()
                 if "contextConfigurationInterface" not in vars(self): self.contextConfigurationInterface: ContextConfigurationInterface = None
@@ -80,18 +84,15 @@ init -100 python in org.allbinary.business.user.modules.admin.configuration:
 
             # throws Exception
             def write(self) -> None:
-                with self._lock:
-                    return __class__.__dict__["_write_unlocked"].__get__(self, __class__)()
-
-            def _write_unlocked(self) -> None:
                 from org.allbinary.business.user.modules.admin.configuration.AdminConfigurationData import AdminConfigurationData
                 from org.allbinary.business.context.configuration.ContextConfigurationData import ContextConfigurationData
                 from org.allbinary.business.context.configuration.ContextConfigurationDomDocumentMapping import ContextConfigurationDomDocumentMapping
                 from org.allbinary.business.context.configuration.ContextConfigurationPathUtil import ContextConfigurationPathUtil
                 from org.allbinary.logic.control.crypt.file.CryptFileWriter import CryptFileWriter
-                contextConfigurationDomDocumentMapping: ContextConfigurationDomDocumentMapping = ContextConfigurationDomDocumentMapping(self.getContextConfigurationInterface())
-                cryptFileWriter: CryptFileWriter = CryptFileWriter(ContextConfigurationData.getInstance().UNCRYPTED_EXTENSION, ContextConfigurationData.getInstance().ENCRYPTED_EXTENSION)
-                cryptFileWriter.write(ContextConfigurationPathUtil.getAbPath(AdminConfigurationData.CONTEXTNAME), contextConfigurationDomDocumentMapping.toXmlDoc())
+                with java_monitor(self.lockObject):
+                    contextConfigurationDomDocumentMapping: ContextConfigurationDomDocumentMapping = ContextConfigurationDomDocumentMapping(self.getContextConfigurationInterface())
+                    cryptFileWriter: CryptFileWriter = CryptFileWriter(ContextConfigurationData.getInstance().UNCRYPTED_EXTENSION, ContextConfigurationData.getInstance().ENCRYPTED_EXTENSION)
+                    cryptFileWriter.write(ContextConfigurationPathUtil.getAbPath(AdminConfigurationData.CONTEXTNAME), contextConfigurationDomDocumentMapping.toXmlDoc())
 
 
             def getContextConfigurationInterface(self) -> ContextConfigurationInterface:
@@ -114,6 +115,7 @@ init -100 python in org.allbinary.business.user.modules.admin.configuration:
         # from org.allbinary.logic.communication.log.LogUtil import LogUtil
         # from org.allbinary.logic.control.crypt.file.CryptFileWriter import CryptFileWriter
         # from org.allbinary.string.CommonStrings import CommonStrings
+        # from org.allbinary.thread.SynchObject import SynchObject
         return locals()
 
     jr_module("org.allbinary.business.user.modules.admin.configuration.AdminConfiguration", _jdefine_AdminConfiguration)

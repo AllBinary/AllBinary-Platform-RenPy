@@ -23,6 +23,7 @@ init -100 python in org.allbinary.animation.special:
         import time
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.animation.special.SpecialAnimation import SpecialAnimation
 
 
@@ -93,13 +94,13 @@ init -100 python in org.allbinary.animation.special:
             def nextFrame(self) -> None:
                 from org.allbinary.animation.IndexedAnimationBehavior import IndexedAnimationBehavior
                 currentTime: int = self.systemWrapper.currentTimeMillis()
-                totalTimeElapsed: int = currentTime - self.lastFrameStartTime
+                totalTimeElapsed: int = (_jw if (_jw := currentTime - self.lastFrameStartTime) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000)
                 indexedAnimationBehavior: IndexedAnimationBehavior = self.getAnimationBehavior()
                 if totalTimeElapsed > indexedAnimationBehavior.frameDelayTime:
                     self.previousFrame()
                     self.lastFrameStartTime = currentTime
                 if self.animationInterfaceArray[0].getFrame() == 0:
-                    indexedAnimationBehavior.loopIndex += 1
+                    indexedAnimationBehavior.loopIndex = indexedAnimationBehavior.loopIndex + 1 if indexedAnimationBehavior.loopIndex != 2147483647 else -2147483648
 
 
             def isComplete(self) -> bool:
@@ -134,7 +135,7 @@ init -100 python in org.allbinary.animation.special:
 
 
             def setLastFrame(self) -> None:
-                self.setFrame(self.getSize() - 1)
+                self.setFrame((_jw if (_jw := self.getSize() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
 
 
             def reset(self) -> None:
@@ -163,9 +164,9 @@ init -100 python in org.allbinary.animation.special:
                 deltaX: int = 0
                 deltaY: int = 0
                 for index in range(0, self.sizeP):
-                    deltaX = self.dxArray[index] + x
-                    deltaY = self.dyArray[index] + self.y
-                    if self.basicColorArray[index] != self.CLEAR_COLOR:
+                    deltaX = (_jw if (_jw := self.dxArray[index] + x) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                    deltaY = (_jw if (_jw := self.dyArray[index] + self.y) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                    if self.basicColorArray[index] is not self.CLEAR_COLOR:
                         self.basicSetColorUtil.setBasicColorP(graphics, self.basicColorArray[index])
                     self.animationInterfaceArray[index].paintXY(graphics, deltaX, deltaY)
         # from javax.microedition.lcdui.Graphics import Graphics

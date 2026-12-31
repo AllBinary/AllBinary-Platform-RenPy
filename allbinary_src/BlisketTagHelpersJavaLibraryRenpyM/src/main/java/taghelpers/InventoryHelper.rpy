@@ -21,6 +21,7 @@ init -100 python in taghelpers:
     def _jdefine_InventoryHelper():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from admin.taghelpers.TagHelper import TagHelper
 
 
@@ -92,7 +93,7 @@ init -100 python in taghelpers:
                     error: str = "Failed to View Summary"
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
                         self.logUtil.put(self.commonStrings.EXCEPTION, self, "viewSummary()", e)
-                    return error + "<br>" + "Exception: " + str(e) + "<br>"
+                    return (error if error is not None else "null") + "<br>" + "Exception: " + java_str(e) + "<br>"
 
 
             def search(self) -> str:
@@ -104,7 +105,7 @@ init -100 python in taghelpers:
                 try:
                     stringUtil: StringUtil = StringUtil.getInstance()
                     keywords: str = self.searchRequest.getParams().get().get(self.basicItemData.KEYWORDS)
-                    if keywords is None or ((keywords > stringUtil.EMPTY_STRING) - (keywords < stringUtil.EMPTY_STRING)) == 0:
+                    if keywords is None or java_compare_to(keywords, stringUtil.EMPTY_STRING) == 0:
                         return "Please enter a keyword in the search field above the Search button."
                     inventoryViewSearchInterface: InventoryViewSearchInterface = InventoryViewFactory.getInstance(self.searchRequest)
                     result: str = inventoryViewSearchInterface.searchSingleDynamicPage()
@@ -115,7 +116,7 @@ init -100 python in taghelpers:
                     error: str = "Failed to search Inventory by keyword"
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
                         self.logUtil.put(self.commonStrings.EXCEPTION, self, "searchSingleDynamicPage()", e)
-                    return error + "<br>" + "Exception: " + str(e) + "<br>"
+                    return (error if error is not None else "null") + "<br>" + "Exception: " + java_str(e) + "<br>"
         # from java.util.HashMap import HashMap
         # from javax.servlet.http.HttpServletRequest import HttpServletRequest
         # from javax.servlet.http.HttpServletResponse import HttpServletResponse

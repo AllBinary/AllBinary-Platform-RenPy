@@ -20,6 +20,8 @@ init -100 python in org.allbinary.input.automation.log:
 
     def _jdefine_FrameLog():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -71,13 +73,13 @@ init -100 python in org.allbinary.input.automation.log:
                 filePath: str = str(filePathStringBuffer)
                 fileOutputStream: FileOutputStream = FileOutputStream(File(filePath))
                 fileOutputStream.write(FrameLog.frameBytes)
-                fileOutputStream.write(list(str(self.getFrame()).encode()))
+                fileOutputStream.write(java_get_bytes(str(self.getFrame())))
                 fileOutputStream.write('\n')
                 fileOutputStream.write(FrameLog.info)
-                fileOutputStream.write(list(str(self.infoStringBuffer).encode()))
+                fileOutputStream.write(java_get_bytes(str(self.infoStringBuffer)))
                 fileOutputStream.write('\n')
                 fileOutputStream.write(FrameLog.actions)
-                fileOutputStream.write(list(str(self.actionsStringBuffer).encode()))
+                fileOutputStream.write(java_get_bytes(str(self.actionsStringBuffer)))
                 fileOutputStream.close()
 
 
@@ -94,17 +96,17 @@ init -100 python in org.allbinary.input.automation.log:
 
 
         def _FrameLog_frameBytes() -> object:
-            return list(str("Frame: ").encode())
+            return java_get_bytes(str("Frame: "))
 
         lazy_static(FrameLog, "frameBytes", _FrameLog_frameBytes)
 
         def _FrameLog_info() -> object:
-            return list(str("Info: \n").encode())
+            return java_get_bytes(str("Info: \n"))
 
         lazy_static(FrameLog, "info", _FrameLog_info)
 
         def _FrameLog_actions() -> object:
-            return list(str("Actions: \n").encode())
+            return java_get_bytes(str("Actions: \n"))
 
         lazy_static(FrameLog, "actions", _FrameLog_actions)
         return locals()

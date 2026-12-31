@@ -20,8 +20,10 @@ init -100 python in org.allbinary.globals:
 
     def _jdefine_WebAppUrlGlobals():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         import threading
         from org.allbinary.globals.UrlGlobalsInterface import UrlGlobalsInterface
 
@@ -30,10 +32,12 @@ init -100 python in org.allbinary.globals:
         class WebAppUrlGlobals(UrlGlobalsInterface):
             _lock = threading.RLock()
             def _java_defaults(self):
+                vars(self).setdefault("lockObject", None)
                 vars(self).setdefault("path", None)
                 vars(self).setdefault("isWebappPathSet", False)
 
             def _init_fields(self) -> None:
+                self.lockObject: object = object()
                 if "path" not in vars(self): self.path: str = None
                 self.isWebappPathSet: bool = False
 
@@ -53,12 +57,9 @@ init -100 python in org.allbinary.globals:
 
 
             def setWebappPath(self, path: str) -> None:
-                with self._lock:
-                    return __class__.__dict__["_setWebappPath_unlocked"].__get__(self, __class__)(path)
-
-            def _setWebappPath_unlocked(self, path: str) -> None:
-                path = path
-                self.isWebappPathSet = True
+                with java_monitor(self.lockObject):
+                    path = path
+                    self.isWebappPathSet = True
 
 
             def getTestHtmlPath(self) -> str:

@@ -20,6 +20,8 @@ init -100 python in org.allbinary.game.resource:
 
     def _jdefine_ResourceLoadingLevelFactory():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -28,10 +30,10 @@ init -100 python in org.allbinary.game.resource:
 
             def _init_fields(self) -> None:
                 self.LOAD_EARLY: ResourceLoadingLevel = ResourceLoadingLevel("Load Early", 2147483647)
-                self.LOAD_TOUCH: ResourceLoadingLevel = ResourceLoadingLevel("Load Touch", 2147483647 - 1)
-                self.LOAD_GAME: ResourceLoadingLevel = ResourceLoadingLevel("Load Game", 2147483647 - 2)
-                self.LEVEL: ResourceLoadingLevel = ResourceLoadingLevel("Level", 2147483647 - 99)
-                self.MAX_LEVEL: ResourceLoadingLevel = ResourceLoadingLevel("Max Level", 2147483647 - 100)
+                self.LOAD_TOUCH: ResourceLoadingLevel = ResourceLoadingLevel("Load Touch", ((((2147483647 - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+                self.LOAD_GAME: ResourceLoadingLevel = ResourceLoadingLevel("Load Game", ((((2147483647 - 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+                self.LEVEL: ResourceLoadingLevel = ResourceLoadingLevel("Level", ((((2147483647 - 99) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+                self.MAX_LEVEL: ResourceLoadingLevel = ResourceLoadingLevel("Max Level", ((((2147483647 - 100) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 self.LOAD_ALL: ResourceLoadingLevel = ResourceLoadingLevel("Load All", -1)
                 self.RESOURCE_LOADING_LEVEL_ARRAY: list[ResourceLoadingLevel] = [self.LOAD_ALL, self.MAX_LEVEL, self.LEVEL, self.LOAD_GAME, self.LOAD_TOUCH, self.LOAD_EARLY]
 
@@ -48,7 +50,7 @@ init -100 python in org.allbinary.game.resource:
                 for index in range(0, len(self.RESOURCE_LOADING_LEVEL_ARRAY)):
                     if level == self.RESOURCE_LOADING_LEVEL_ARRAY[index].getLevel():
                         return self.RESOURCE_LOADING_LEVEL_ARRAY[index].getName()
-                return str(level)
+                return java_str(level)
         jr_publish("org.allbinary.game.resource.ResourceLoadingLevelFactory", locals())
         from org.allbinary.game.resource.ResourceLoadingLevel import ResourceLoadingLevel
 

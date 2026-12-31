@@ -21,6 +21,7 @@ init -100 python in org.allbinary.media.image:
     def _jdefine_ImageSwtRotationUtil():
 
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -69,13 +70,13 @@ init -100 python in org.allbinary.media.image:
             def rotateImage(self, originalSwtImage: Image, newSwtImage: Image, gc: GC, totalAngle: int) -> Image:
                 from org.eclipse.swt.graphics.GC import GC
                 from org.eclipse.swt.graphics.Image import Image
-                return self.getRotatedImage2(originalSwtImage, newSwtImage, gc, totalAngle)
+                return self.getRotatedImage2(originalSwtImage, newSwtImage, gc, float(totalAngle))
 
 
             def getRotatedImageSWT(self, bufferedImage: Image, newSwtImage: Image, gc: GC, totalAngle: int) -> Image:
                 from org.eclipse.swt.graphics.GC import GC
                 from org.eclipse.swt.graphics.Image import Image
-                return self.getRotatedImage2(bufferedImage, newSwtImage, gc, totalAngle)
+                return self.getRotatedImage2(bufferedImage, newSwtImage, gc, float(totalAngle))
 
 
             def getRotatedImages(self, bufferedImage: Image, numberOfFrames: int, totalAngle: int) -> list[Image]:
@@ -84,7 +85,7 @@ init -100 python in org.allbinary.media.image:
                 angle: int = 0
                 size: int = len(bufferedImageArray)
                 for index in range(0, size):
-                    angle = (int(totalAngle / size)) * index
+                    angle = (_jw if (_jw := (java_idiv(totalAngle, size)) * index) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     bufferedImageArray[index] = self.getRotatedImage(bufferedImage, angle)
                 return bufferedImageArray
 
@@ -99,12 +100,12 @@ init -100 python in org.allbinary.media.image:
                 size: int = len(bufferedImageArray)
                 if size < columns:
                     columns = size
-                rows = (int(size / columns))
-                if size % columns != 0:
-                    rows += 1
+                rows = (java_idiv(size, columns))
+                if java_irem(size, columns) != 0:
+                    rows = rows + 1 if rows != 2147483647 else -2147483648
                 firstBufferedImage: Image = bufferedImageArray[0]
                 imageData: ImageData = firstBufferedImage.getImageData()
-                bufferedImage: Image = self.imageUtil.create(imageData.width * columns, imageData.height * rows)
+                bufferedImage: Image = self.imageUtil.create((_jw if (_jw := imageData.width * columns) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if (_jw := imageData.height * rows) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 gc: GC = GC(bufferedImage)
                 gc.setAntialias(SWT.ON)
                 gc.setInterpolation(SWT.HIGH)
@@ -112,13 +113,13 @@ init -100 python in org.allbinary.media.image:
                 rowIndex: int = 0
                 nextBufferedImage: Image = None
                 for index in range(0, size):
-                    if int(index / 9) != 0 and index % 9 == 0:
-                        rowIndex += 1
+                    if java_idiv(index, 9) != 0 and (index % 9 if index >= 0 else -(-index % 9)) == 0:
+                        rowIndex = rowIndex + 1 if rowIndex != 2147483647 else -2147483648
                         columnIndex = 0
                     nextBufferedImage = bufferedImageArray[index]
                     imageData = nextBufferedImage.getImageData()
-                    gc.drawImage(bufferedImage, 0, 0, bufferedImage.getBounds().width, bufferedImage.getBounds().height, imageData.width * columnIndex, imageData.height * rowIndex, imageData.width, imageData.height)
-                    columnIndex += 1
+                    gc.drawImage(bufferedImage, 0, 0, bufferedImage.getBounds().width, bufferedImage.getBounds().height, (_jw if (_jw := imageData.width * columnIndex) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if (_jw := imageData.height * rowIndex) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), imageData.width, imageData.height)
+                    columnIndex = columnIndex + 1 if columnIndex != 2147483647 else -2147483648
                 gc.dispose()
                 return bufferedImage
         # from org.allbinary.game.configuration.feature.Features import Features

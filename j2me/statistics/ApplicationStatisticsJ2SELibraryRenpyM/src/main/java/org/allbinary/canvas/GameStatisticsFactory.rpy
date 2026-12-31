@@ -20,8 +20,12 @@ init -100 python in org.allbinary.canvas:
 
     def _jdefine_GameStatisticsFactory():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+        import threading
         from java.lang.JavaRuntimeStatic import lazy_static
         from org.allbinary.canvas.BaseGameStatistics import BaseGameStatistics
 
@@ -30,12 +34,15 @@ init -100 python in org.allbinary.canvas:
         @java_inherited_overloads
         class GameStatisticsFactory(BaseGameStatistics):
             instance: GameStatisticsFactory = None
+            _lock = threading.RLock()
             def _java_defaults(self):
                 vars(self).setdefault("stringBuffer", None)
+                vars(self).setdefault("lockObject", None)
 
             def _init_fields(self) -> None:
                 from org.allbinary.logic.string.StringMaker import StringMaker
                 self.stringBuffer: StringMaker = StringMaker()
+                self.lockObject: object = object()
 
             def __init__(self) -> None:
                 __class__._java_defaults(self)
@@ -49,15 +56,17 @@ init -100 python in org.allbinary.canvas:
 
 
             def add(self, string: str) -> None:
-                if self.stringBuffer.length() > 12000:
-                    self.stringBuffer.delete(0, self.stringBuffer.length())
-                    self.stringBuffer.append("Old Stats Cleared")
-                self.stringBuffer.append(string)
+                with java_monitor(self.lockObject):
+                    if self.stringBuffer.length() > 12000:
+                        self.stringBuffer.delete(0, self.stringBuffer.length())
+                        self.stringBuffer.append("Old Stats Cleared")
+                    self.stringBuffer.append(string)
 
 
             def toString(self) -> str:
                 from org.allbinary.logic.string.StringMaker import StringMaker
-                return str(StringMaker().append(java_super_call(super(), "toString")).append(str(self.stringBuffer)))
+                with java_monitor(self.lockObject):
+                    return str(StringMaker().append(java_super_call(super(), "toString")).append(str(self.stringBuffer)))
 
             def __str__(self) -> str:
                 return self.toString()

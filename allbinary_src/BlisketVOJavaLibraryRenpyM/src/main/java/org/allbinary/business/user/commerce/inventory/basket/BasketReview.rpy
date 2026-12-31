@@ -20,6 +20,8 @@ init -100 python in org.allbinary.business.user.commerce.inventory.basket:
 
     def _jdefine_BasketReview():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
         class BasketReview:
@@ -53,7 +55,7 @@ init -100 python in org.allbinary.business.user.commerce.inventory.basket:
                 size: int = len(itemArray)
                 for index in range(0, size):
                     item: Item = itemArray[index]
-                    if item.getId().compareTo(id) == 0:
+                    if java_compare_to(item.getId(), id) == 0:
                         self.items.remove(item)
 
 
@@ -63,7 +65,7 @@ init -100 python in org.allbinary.business.user.commerce.inventory.basket:
                 size: int = len(itemArray)
                 for index in range(0, size):
                     item: Item = itemArray[index]
-                    if item.getId().compareTo(id) == 0:
+                    if java_compare_to(item.getId(), id) == 0:
                         item.setNumber(num)
 
 
@@ -101,7 +103,7 @@ init -100 python in org.allbinary.business.user.commerce.inventory.basket:
                 size: int = len(itemArray)
                 for index in range(0, size):
                     item: Item = itemArray[index]
-                    if item.getId().compareTo(id) == 0:
+                    if java_compare_to(item.getId(), id) == 0:
                         return int(item.getNumber())
                 return int(0)
 

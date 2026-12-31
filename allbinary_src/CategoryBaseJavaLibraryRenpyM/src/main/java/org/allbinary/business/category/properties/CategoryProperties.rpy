@@ -21,6 +21,8 @@ init -100 python in org.allbinary.business.category.properties:
     def _jdefine_CategoryProperties():
 
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from org.allbinary.business.category.properties.CategoryPropertiesInterface import CategoryPropertiesInterface
 
 
@@ -61,7 +63,7 @@ init -100 python in org.allbinary.business.category.properties:
                 from java.util.HashMap import HashMap
                 from org.allbinary.business.category.CategoryData import CategoryData
                 __class__._init_fields(self)
-                self.category = str(categoryPropertiesHashMap.get(CategoryData.getInstance().NAME))
+                self.category = java_new_string(categoryPropertiesHashMap.get(CategoryData.getInstance().NAME))
 
 
             def isRealRoot(self) -> bool:
@@ -106,10 +108,10 @@ init -100 python in org.allbinary.business.category.properties:
                         else:
                             pathStringBuffer.delete(0, pathStringBuffer.length())
                             list_.addAt(0, str(pathStringBuffer.append(abPathData.SEPARATOR).append(nextParentCategoryInterface.getProperties().getValue())))
-                        if nextParentCategoryInterface == nextParentCategoryInterface.getHierarchy().getParent():
+                        if nextParentCategoryInterface is nextParentCategoryInterface.getHierarchy().getParent():
                             break
                         nextParentCategoryInterface = nextParentCategoryInterface.getHierarchy().getParent()
-                        depthIndex += 1
+                        depthIndex = depthIndex + 1 if depthIndex != 2147483647 else -2147483648
                         if depthIndex > CategoryProperties.MAXDEPTH:
                             raise Exception("Probably Major Error")
                 pathStringBuffer.delete(0, pathStringBuffer.length())
@@ -119,14 +121,14 @@ init -100 python in org.allbinary.business.category.properties:
                     pathStringBuffer.append(list_.get(index))
                 pathStringBuffer.append(abPathData.SEPARATOR)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
-                    self.logUtil.putF("path = " + str(pathStringBuffer), self, "getPath")
+                    self.logUtil.putF("path = " + (_js if (_js := str(pathStringBuffer)) is not None else "null"), self, "getPath")
                 return AbPath(str(pathStringBuffer), StringUtil.getInstance().EMPTY_STRING)
 
 
             def getFileName(self) -> str:
                 from org.allbinary.business.category.CategoryData import CategoryData
                 from org.allbinary.logic.io.path.AbPathData import AbPathData
-                return self.getValue() + AbPathData.getInstance().EXTENSION_SEP + CategoryData.getInstance().UNCRYPTED_EXTENSION
+                return (_js if (_js := self.getValue()) is not None else "null") + (_js if (_js := AbPathData.getInstance().EXTENSION_SEP) is not None else "null") + (_js if (_js := CategoryData.getInstance().UNCRYPTED_EXTENSION) is not None else "null")
 
 
             # throws Exception

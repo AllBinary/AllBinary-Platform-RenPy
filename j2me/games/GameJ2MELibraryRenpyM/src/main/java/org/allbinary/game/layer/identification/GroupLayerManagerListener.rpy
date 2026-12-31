@@ -21,6 +21,8 @@ init -100 python in org.allbinary.game.layer.identification:
     def _jdefine_GroupLayerManagerListener():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import lazy_static
         from org.allbinary.layer.event.LayerManagerEventListener import LayerManagerEventListener
 
@@ -56,7 +58,7 @@ init -100 python in org.allbinary.game.layer.identification:
                 from org.allbinary.util.BasicArrayList import BasicArrayList
                 groupList: BasicArrayList = None
                 size: int = self.list_.size()
-                for index in range(size - 1, 0 - 1, -1):
+                for index in range((_jw if (_jw := size - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                     groupList = self.list_.objectArray[index]
                     groupList.clear()
 
@@ -99,7 +101,7 @@ init -100 python in org.allbinary.game.layer.identification:
                 from org.allbinary.logic.string.StringMaker import StringMaker
                 id: int = int(groupInterface.getGroupId())
                 size: int = self.list_.size()
-                for index in range(size - 1, 0 - 1, -1):
+                for index in range((_jw if (_jw := size - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                     if id != index:
                         groupSize: int = self.getGroupSizeById(index)
                         if groupSize != 0:
@@ -115,7 +117,7 @@ init -100 python in org.allbinary.game.layer.identification:
                 groupInterfaceArray: list[Group] = None
                 groupInterface: Group = None
                 groupId: int = 0
-                for index in range(size - 1, 0 - 1, -1):
+                for index in range((_jw if (_jw := size - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                     groupInterfaceArray = excludeGroupList.objectArray[index]
                     size2: int = len(groupInterfaceArray)
                     for index2 in range(0, size2):
@@ -129,7 +131,7 @@ init -100 python in org.allbinary.game.layer.identification:
             def areAllOtherGroupsLessThan(self, excludeGroupList: BasicArrayList, maxSize: int) -> bool:
                 from org.allbinary.util.BasicArrayList import BasicArrayList
                 size: int = self.list_.size()
-                for index in range(size - 1, 0 - 1, -1):
+                for index in range((_jw if (_jw := size - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                     if not (self.isIdInList(index, excludeGroupList)):
                         groupSize: int = self.getGroupSizeById(index)
                         if groupSize >= maxSize:
@@ -139,7 +141,7 @@ init -100 python in org.allbinary.game.layer.identification:
 
             def init(self, total: int) -> None:
                 from org.allbinary.util.BasicArrayListD import BasicArrayListD
-                while self.list_.size() <= total + 1:
+                while self.list_.size() <= (_jw if (_jw := total + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                     self.list_.add(BasicArrayListD())
 
 
@@ -200,7 +202,7 @@ init -100 python in org.allbinary.game.layer.identification:
                 SPACE: str = CommonSeps.getInstance().SPACE
                 TOTAL_LABEL: str = CommonLabels.getInstance().TOTAL_LABEL
                 size: int = self.list_.size()
-                for index in range(size - 1, 0 - 1, -1):
+                for index in range((_jw if (_jw := size - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                     groupList: BasicArrayList = self.list_.objectArray[index]
                     stringBuffer.append(GROUP)
                     stringBuffer.appendint(index)

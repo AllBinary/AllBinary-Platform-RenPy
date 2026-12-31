@@ -20,6 +20,8 @@ init -100 python in org.allbinary.logic.visual.dhtml.style.css.property:
 
     def _jdefine_CssProperty():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 
 
@@ -62,7 +64,7 @@ init -100 python in org.allbinary.logic.visual.dhtml.style.css.property:
                 propertyNode: Node = DomSearchHelper.getNode(DomData.VALUE, node.getChildNodes())
                 self.propertyName = DomNodeHelper.getTextNodeValue(propertyNode)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().STYLE):
-                    self.logUtil.putF("Name: " + self.getName(), self, "CssProperty()")
+                    self.logUtil.putF("Name: " + (_js if (_js := self.getName()) is not None else "null"), self, "CssProperty()")
                 propertyValuesNode: Node = DomSearchHelper.getNode(CssPropertyData.getInstance().VALUES, node.getChildNodes())
                 self.cssPropertyValues = CssPropertyValues(propertyValuesNode)
 
@@ -91,8 +93,8 @@ init -100 python in org.allbinary.logic.visual.dhtml.style.css.property:
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
                 hashMap: HashMap = self.toHashMap()
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("CssView HashMap: " + str(hashMap), self, "toXmlNode()")
-                node: Node = ModDomHelper.createNameValueNodes(document, CssPropertyData.getInstance().NAME, self.propertyName)
+                    self.logUtil.putF("CssView HashMap: " + (_js if (_js := str(hashMap)) is not None else "null"), self, "toXmlNode()")
+                node: Node = getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, CssPropertyData.getInstance().NAME, self.propertyName)
                 node.appendChild(self.cssPropertyValues.toXmlNode(document))
                 return node
         # from java.util.HashMap import HashMap

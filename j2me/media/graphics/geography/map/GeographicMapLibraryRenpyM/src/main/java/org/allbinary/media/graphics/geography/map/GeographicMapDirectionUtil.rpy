@@ -20,6 +20,8 @@ init -100 python in org.allbinary.media.graphics.geography.map:
 
     def _jdefine_GeographicMapDirectionUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -50,15 +52,15 @@ init -100 python in org.allbinary.media.graphics.geography.map:
                 goColumn: int = toGeographicMapCellPosition.getColumn()
                 goRow: int = toGeographicMapCellPosition.getRow()
                 directionFactory: DirectionFactory = DirectionFactory.getInstance()
-                if fromColumn - 1 == goColumn:
+                if (_jw if (_jw := fromColumn - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goColumn:
                     return directionFactory.LEFT
-                elif fromColumn + 1 == goColumn:
+                elif (_jw if (_jw := fromColumn + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goColumn:
                     return directionFactory.RIGHT
-                elif fromRow - 1 == goRow:
+                elif (_jw if (_jw := fromRow - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goRow:
                     return directionFactory.UP
-                elif fromRow + 1 == goRow:
+                elif (_jw if (_jw := fromRow + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goRow:
                     return directionFactory.DOWN
-                elif fromGeographicMapCellPosition == toGeographicMapCellPosition:
+                elif fromGeographicMapCellPosition is toGeographicMapCellPosition:
                     return directionFactory.NO_DIRECTION
                 elif fromRow == goRow and fromColumn == goColumn:
                     raise Exception(self.MESSAGE)
@@ -75,25 +77,25 @@ init -100 python in org.allbinary.media.graphics.geography.map:
                 goRow: int = toGeographicMapCellPosition.getRow()
                 directionFactory: DirectionFactory = DirectionFactory.getInstance()
                 if fromRow == goRow:
-                    if fromColumn - 1 == goColumn:
+                    if (_jw if (_jw := fromColumn - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goColumn:
                         return directionFactory.LEFT
-                    elif fromColumn + 1 == goColumn:
+                    elif (_jw if (_jw := fromColumn + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goColumn:
                         return directionFactory.RIGHT
-                elif fromRow - 1 == goRow:
+                elif (_jw if (_jw := fromRow - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goRow:
                     if fromColumn == goColumn:
                         return directionFactory.UP
-                    if fromColumn - 1 == goColumn:
+                    if (_jw if (_jw := fromColumn - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goColumn:
                         return directionFactory.UP_LEFT
-                    elif fromColumn + 1 == goColumn:
+                    elif (_jw if (_jw := fromColumn + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goColumn:
                         return directionFactory.UP_RIGHT
-                elif fromRow + 1 == goRow:
+                elif (_jw if (_jw := fromRow + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goRow:
                     if fromColumn == goColumn:
                         return directionFactory.DOWN
-                    if fromColumn - 1 == goColumn:
+                    if (_jw if (_jw := fromColumn - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goColumn:
                         return directionFactory.DOWN_LEFT
-                    elif fromColumn + 1 == goColumn:
+                    elif (_jw if (_jw := fromColumn + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goColumn:
                         return directionFactory.DOWN_RIGHT
-                elif fromGeographicMapCellPosition == toGeographicMapCellPosition:
+                elif fromGeographicMapCellPosition is toGeographicMapCellPosition:
                     return directionFactory.NO_DIRECTION
                 elif fromRow == goRow and fromColumn == goColumn:
                     raise Exception(self.MESSAGE)
@@ -136,7 +138,7 @@ init -100 python in org.allbinary.media.graphics.geography.map:
                 goColumn: int = toGeographicMapCellPosition.getColumn()
                 goRow: int = toGeographicMapCellPosition.getRow()
                 directionFactory: DirectionFactory = DirectionFactory.getInstance()
-                if fromGeographicMapCellPosition == toGeographicMapCellPosition:
+                if fromGeographicMapCellPosition is toGeographicMapCellPosition:
                     return directionFactory.NO_DIRECTION
                 elif fromRow == goRow:
                     if fromColumn > goColumn:

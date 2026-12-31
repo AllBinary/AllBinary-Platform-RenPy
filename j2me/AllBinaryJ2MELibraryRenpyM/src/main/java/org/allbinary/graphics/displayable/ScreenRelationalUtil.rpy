@@ -9,6 +9,7 @@ init -100 python in org.allbinary.graphics.displayable:
     def _jdefine_ScreenRelationalUtil():
 
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -39,16 +40,16 @@ init -100 python in org.allbinary.graphics.displayable:
                 largestSize: float = width
                 if largestSize < height:
                     largestSize = height
-                scale: float = (largestSize) / float(aWidth)
+                scale: float = ((largestSize) / float(aWidth) if float(aWidth) else java_fdiv((largestSize), float(aWidth)))
                 return scale
 
 
             def getScaledHeight(self, aWidth: int, aHeight: int) -> int:
-                return int((self.getScaleWH(aWidth, aHeight) * float(aHeight)))
+                return java_d2i((self.getScaleWH(aWidth, aHeight) * float(aHeight)))
 
 
             def getScaledHeightAdd(self, aWidth: int, aHeight: int, add: int) -> int:
-                return int((self.getScaleWHA(aWidth, aHeight, add) * float(aHeight)))
+                return java_d2i((self.getScaleWHA(aWidth, aHeight, add) * float(aHeight)))
         # from javax.microedition.lcdui.Image import Image
 
 

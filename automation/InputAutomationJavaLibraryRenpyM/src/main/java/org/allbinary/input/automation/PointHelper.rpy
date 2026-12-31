@@ -21,6 +21,7 @@ init -100 python in org.allbinary.input.automation:
     def _jdefine_PointHelper():
 
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         class PointHelper:
@@ -34,9 +35,9 @@ init -100 python in org.allbinary.input.automation:
             @staticmethod
             def getCenterPoint(rectangle: Rectangle) -> Point:
                 from org.allbinary.input.automation.PointFactory import PointFactory
-                x: float = rectangle.getX() + java_divide(rectangle.getWidth(), PointHelper.two)
-                y: float = rectangle.getY() + java_divide(rectangle.getHeight(), PointHelper.two)
-                return PointFactory.getInstance(int(x), int(y))
+                x: float = rectangle.getX() + java_fdiv(rectangle.getWidth(), PointHelper.two)
+                y: float = rectangle.getY() + java_fdiv(rectangle.getHeight(), PointHelper.two)
+                return PointFactory.getInstance(java_d2i(x), java_d2i(y))
         # from java.awt.Point import Point
         # from java.awt.Rectangle import Rectangle
         return locals()

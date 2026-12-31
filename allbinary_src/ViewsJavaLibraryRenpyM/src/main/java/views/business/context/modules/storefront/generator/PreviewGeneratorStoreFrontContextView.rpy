@@ -21,6 +21,7 @@ init -100 python in views.business.context.modules.storefront.generator:
     def _jdefine_PreviewGeneratorStoreFrontContextView():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from views.business.context.modules.storefront.generator.GeneratorStoreFrontContextView import GeneratorStoreFrontContextView
 
 
@@ -51,7 +52,7 @@ init -100 python in views.business.context.modules.storefront.generator:
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
                 try:
                     httpTransformInfoInterface: TransformInfoHttpInterface = self.getTransformInfoInterface()
-                    httpTransformInfoInterface.getPropertiesHashMap().put(TransformInfoData.getInstance().PARTIAL, CommonSeps.getInstance().SPACE + TransformInfosData.getInstance().PREVIEW)
+                    httpTransformInfoInterface.getPropertiesHashMap().put(TransformInfoData.getInstance().PARTIAL, (_js if (_js := CommonSeps.getInstance().SPACE) is not None else "null") + (_js if (_js := TransformInfosData.getInstance().PREVIEW) is not None else "null"))
                     return self.view(TransformInfosData.getInstance().PREVIEW)
                 except Exception as e:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):

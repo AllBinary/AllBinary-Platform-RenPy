@@ -20,6 +20,8 @@ init -100 python in org.allbinary.business.user.commerce.money.payment.gateway:
 
     def _jdefine_PaymentGatewayInterfaceFactory():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayInterfaceFactoryInterface import PaymentGatewayInterfaceFactoryInterface
 
 
@@ -45,7 +47,7 @@ init -100 python in org.allbinary.business.user.commerce.money.payment.gateway:
                 try:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENT):
                         self.logUtil.putF("Getting", self, commonStrings.GET_INSTANCE)
-                    return self.getInstance(RequestParams(httpServletRequest).toHashMap())
+                    return (getattr(self, "getInstance_j1_3", self.getInstance) if type(self).__name__ == "PaymentGatewayInterfaceFactory" else self.getInstance)(RequestParams(httpServletRequest).toHashMap())
                 except Exception as e:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENTERROR):
                         self.logUtil.put(commonStrings.EXCEPTION, self, "getInstance(HttpServletRequest)", e)
@@ -61,7 +63,7 @@ init -100 python in org.allbinary.business.user.commerce.money.payment.gateway:
                 from org.allbinary.logic.StdUtil import StdUtil
                 hashMap: HashMap = StdUtil.getInstance().createHashMap()
                 hashMap.put(str(PaymentGatewayData.NAME), paymentType.getName())
-                return self.getInstance(hashMap)
+                return (getattr(self, "getInstance_j1_3", self.getInstance) if type(self).__name__ == "PaymentGatewayInterfaceFactory" else self.getInstance)(hashMap)
 
 
             # throws Exception
@@ -79,7 +81,7 @@ init -100 python in org.allbinary.business.user.commerce.money.payment.gateway:
                     gatewayName: str = hashMap.get(str(PaymentGatewayData.NAME))
                     paymentType: BasicPaymentType = BasicPaymentTypeUtil.getInstance().get(gatewayName)
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENT):
-                        self.logUtil.putF("Getting PaymentGatewayInterface for PaymentType: " + paymentType.getName() + " with: " + str(hashMap), self, commonStrings.GET_INSTANCE)
+                        self.logUtil.putF("Getting PaymentGatewayInterface for PaymentType: " + (_js if (_js := paymentType.getName()) is not None else "null") + " with: " + java_str(hashMap), self, commonStrings.GET_INSTANCE)
                     paymentGatewayInterfaceFactoryInterface: PaymentGatewayInterfaceFactoryInterface = paymentType.getPaymentGatewayInterfaceFactoryInterface()
                     return paymentGatewayInterfaceFactoryInterface.getInstance(hashMap)
                 except Exception as e:

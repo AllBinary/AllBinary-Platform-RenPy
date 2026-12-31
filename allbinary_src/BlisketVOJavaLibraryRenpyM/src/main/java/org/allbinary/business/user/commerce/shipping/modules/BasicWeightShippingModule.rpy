@@ -20,6 +20,7 @@ init -100 python in org.allbinary.business.user.commerce.shipping.modules:
 
     def _jdefine_BasicWeightShippingModule():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.business.user.commerce.shipping.modules.ShippingInterface import ShippingInterface
 
 
@@ -42,9 +43,9 @@ init -100 python in org.allbinary.business.user.commerce.shipping.modules:
                 from org.allbinary.business.user.commerce.money.Money import Money
                 basket: BasketInterface = order.getBasket()
                 money: Money = Money()
-                money.add(basket.getTotalWeight())
-                money.multiply(1)
-                money.add("3.50")
+                (getattr(money, "add_j1_2", money.add) if type(money).__name__ == "Money" else money.add)(basket.getTotalWeight())
+                (getattr(money, "multiply_j1_2", money.multiply) if type(money).__name__ == "Money" else money.multiply)(1)
+                (getattr(money, "add_j1_2", money.add) if type(money).__name__ == "Money" else money.add)("3.50")
                 return money
 
 

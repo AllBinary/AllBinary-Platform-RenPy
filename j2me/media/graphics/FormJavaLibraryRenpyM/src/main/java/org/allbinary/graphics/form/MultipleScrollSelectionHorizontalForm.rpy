@@ -11,6 +11,8 @@ init -100 python in org.allbinary.graphics.form:
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
         from org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
@@ -78,11 +80,11 @@ init -100 python in org.allbinary.graphics.form:
                 from org.allbinary.graphics.Rectangle import Rectangle
                 java_super_call(super(), "init", rectangle, formType)
                 formTypeFactory: FormTypeFactory = FormTypeFactory.getInstance()
-                if formType == formTypeFactory.HORIZONTAL_FORM:
+                if formType is formTypeFactory.HORIZONTAL_FORM:
                     self.multipleScrollSelectionHorizontalFormTypeItemIndexPaintable = MultipleScrollSelectionFormHorizontalPaintable(self)
-                elif formType == formTypeFactory.VERTICAL_CENTER_FORM:
+                elif formType is formTypeFactory.VERTICAL_CENTER_FORM:
                     self.multipleScrollSelectionHorizontalFormTypeItemIndexPaintable = MultipleScrollSelectionFormVerticalPaintable(self)
-                elif formType == formTypeFactory.NULL_FORM_TYPE:
+                elif formType is formTypeFactory.NULL_FORM_TYPE:
                     pass
                 else:
                     raise Exception(formTypeFactory.UNK)
@@ -132,7 +134,7 @@ init -100 python in org.allbinary.graphics.form:
                     dx: int = self.x
                     dy: int = self.y
                     self.rectPaintable.paint(graphics)
-                    graphics.drawString(self.getTitle(), self.x, self.y - self.fontHeight, 0)
+                    graphics.drawString(self.getTitle(), self.x, (_jw if (_jw := self.y - self.fontHeight) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
                     item: ABCustomItem = None
                     for index in range(start, size):
                         item = self.get(index)

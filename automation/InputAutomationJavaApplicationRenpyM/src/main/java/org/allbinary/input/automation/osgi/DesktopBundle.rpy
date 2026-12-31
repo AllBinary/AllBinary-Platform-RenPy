@@ -20,6 +20,7 @@ init -100 python in org.allbinary.input.automation.osgi:
 
     def _jdefine_DesktopBundle():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         class DesktopBundle:
@@ -41,7 +42,7 @@ init -100 python in org.allbinary.input.automation.osgi:
                     for index in range(0, len(bundleArray)):
                         bundle: Bundle = bundleArray[index]
                         symbolicName: str = bundle.getSymbolicName()
-                        if ((symbolicName > DesktopBundle.DESKTOP_SYMBOLIC_NAME) - (symbolicName < DesktopBundle.DESKTOP_SYMBOLIC_NAME)) == 0:
+                        if java_compare_to(symbolicName, DesktopBundle.DESKTOP_SYMBOLIC_NAME) == 0:
                             self.bundle = bundle
                 else:
                     textJDialog: JDialog = BasicTextJDialog("BundlContext is Null")

@@ -22,6 +22,8 @@ init -100 python in org.allbinary.game.ag.layer.hud.basic:
 
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.game.ag.layer.hud.basic.notification.GameNotificationHud import GameNotificationHud
         from org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
@@ -32,7 +34,7 @@ init -100 python in org.allbinary.game.ag.layer.hud.basic:
             def _java_defaults(self):
                 vars(self).setdefault("gameTickTimeDelayHelper", None)
                 vars(self).setdefault("EMPTY_STRING", None)
-                vars(self).setdefault("displayInfo", None)
+                vars(self).setdefault("displayInfo_pPlayerGameNotificationHud", None)
                 vars(self).setdefault("timeDelayHelper", None)
                 vars(self).setdefault("circularIndexUtil", None)
                 vars(self).setdefault("gameNotification", None)
@@ -56,7 +58,7 @@ init -100 python in org.allbinary.game.ag.layer.hud.basic:
                 from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
                 self.gameTickTimeDelayHelper: GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()
                 self.EMPTY_STRING: str = StringUtil.getInstance().EMPTY_STRING
-                self.displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
+                self.displayInfo_pPlayerGameNotificationHud: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
                 self.timeDelayHelper: TimeDelayHelper = TimeDelayHelper(0)
                 if "circularIndexUtil" not in vars(self): self.circularIndexUtil: CircularIndexUtil = None
                 self.gameNotification: GameNotification = GameNotification()
@@ -146,16 +148,17 @@ init -100 python in org.allbinary.game.ag.layer.hud.basic:
             def setAndRemove(self) -> None:
                 self.string = self.gameNotification.stringList.removeAt(0)
                 self.processor = self.setAndRemoveProcessor
+                self.myFontProcessor = self.updateMyFontProcessor
 
 
             # throws Exception
             def setAndRemoveProcess(self) -> None:
                 from org.allbinary.graphics.color.BasicColor import BasicColor
-                self.setX((self.displayInfo.getLastWidth() - self.width) >> 1)
+                self.setX((self.displayInfo_pPlayerGameNotificationHud.getLastWidth() - self.width) >> 1)
                 self.point.setX(self.getX())
                 self.point.setY(self.getY())
                 time: int = self.gameNotification.timeList.removeAt(0)
-                iTime: int = int(time) * 1000
+                iTime: int = (_jw if (_jw := int(time) * 1000) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 if iTime == 0:
                     iTime = 500
                 self.timeDelayHelper.delay = iTime
@@ -167,17 +170,18 @@ init -100 python in org.allbinary.game.ag.layer.hud.basic:
                 index: int = self.circularIndexUtil.getIndex()
                 self.string = self.permanentGameNotification.stringList.objectArray[index]
                 self.processor = self.nextUnremoveableProcessor
+                self.myFontProcessor = self.updateMyFontProcessor
 
 
             # throws Exception
             def setNextUnremoveableProcess(self) -> None:
                 from org.allbinary.graphics.color.BasicColor import BasicColor
                 index: int = self.circularIndexUtil.getIndex()
-                self.setX((self.displayInfo.getLastWidth() - self.width) >> 1)
+                self.setX((self.displayInfo_pPlayerGameNotificationHud.getLastWidth() - self.width) >> 1)
                 self.point.setX(self.getX())
                 self.point.setY(self.getY())
                 time: int = self.permanentGameNotification.timeList.objectArray[index]
-                self.timeDelayHelper.delay = int(time) * 1000
+                setattr(self.timeDelayHelper, "delay", (_jw if (_jw := int(time) * 1000) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 self.setBasicColorP(self.permanentGameNotification.colorList.objectArray[index])
                 self.circularIndexUtil.next()
 

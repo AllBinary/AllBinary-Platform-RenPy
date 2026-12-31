@@ -20,6 +20,9 @@ init -100 python in org.allbinary.logic.util.event.handler:
 
     def _jdefine_BasicEventHandler():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         import threading
         from org.allbinary.logic.util.event.handler.BasicEventHandlerInterface import BasicEventHandlerInterface
 
@@ -30,6 +33,7 @@ init -100 python in org.allbinary.logic.util.event.handler:
 
             def _init_fields(self) -> None:
                 from org.allbinary.logic.communication.log.LogUtil import LogUtil
+                self.lockObject: object = object()
                 self.logUtil: LogUtil = LogUtil.getInstance()
                 if "eventListenerInterfaceList" not in vars(self): self.eventListenerInterfaceList: BasicArrayList = None
 
@@ -59,7 +63,7 @@ init -100 python in org.allbinary.logic.util.event.handler:
                     except Exception as e:
                         commonStrings: CommonStrings = CommonStrings.getInstance()
                         self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.TOSTRING, e)
-                    index += 1
+                    index = index + 1 if index != 2147483647 else -2147483648
                 return str(stringBuffer)
 
             def __str__(self) -> str:
@@ -67,12 +71,9 @@ init -100 python in org.allbinary.logic.util.event.handler:
 
 
             def removeAllListeners(self) -> None:
-                with self._lock:
-                    return __class__.__dict__["_removeAllListeners_unlocked"].__get__(self, __class__)()
-
-            def _removeAllListeners_unlocked(self) -> None:
                 from org.allbinary.util.BasicArrayListD import BasicArrayListD
-                self.eventListenerInterfaceList = BasicArrayListD()
+                with java_monitor(self.lockObject):
+                    self.eventListenerInterfaceList = BasicArrayListD()
 
 
             def addListenerSingleThreaded(self, eventListenerInterface: EventListenerInterface) -> None:
@@ -82,13 +83,10 @@ init -100 python in org.allbinary.logic.util.event.handler:
 
 
             def addListenerInterface(self, eventListenerInterface: EventListenerInterface) -> None:
-                with self._lock:
-                    return __class__.__dict__["_addListenerInterface_unlocked"].__get__(self, __class__)(eventListenerInterface)
-
-            def _addListenerInterface_unlocked(self, eventListenerInterface: EventListenerInterface) -> None:
                 from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
-                if not (self.eventListenerInterfaceList.contains(eventListenerInterface)):
-                    self.eventListenerInterfaceList.add(eventListenerInterface)
+                with java_monitor(self.lockObject):
+                    if not (self.eventListenerInterfaceList.contains(eventListenerInterface)):
+                        self.eventListenerInterfaceList.add(eventListenerInterface)
 
 
             def removeListenerSingleThreaded(self, eventListenerInterface: EventListenerInterface) -> None:
@@ -97,34 +95,28 @@ init -100 python in org.allbinary.logic.util.event.handler:
 
 
             def removeListener(self, eventListenerInterface: EventListenerInterface) -> None:
-                with self._lock:
-                    return __class__.__dict__["_removeListener_unlocked"].__get__(self, __class__)(eventListenerInterface)
-
-            def _removeListener_unlocked(self, eventListenerInterface: EventListenerInterface) -> None:
                 from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
-                self.eventListenerInterfaceList.remove(eventListenerInterface)
+                with java_monitor(self.lockObject):
+                    self.eventListenerInterfaceList.remove(eventListenerInterface)
 
 
             # throws Exception
             def fireEvent(self, eventObject: AllBinaryEventObject) -> None:
-                with self._lock:
-                    return __class__.__dict__["_fireEvent_unlocked"].__get__(self, __class__)(eventObject)
-
-            def _fireEvent_unlocked(self, eventObject: AllBinaryEventObject) -> None:
                 from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
                 from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
                 from org.allbinary.logic.util.event.EventStrings import EventStrings
                 from org.allbinary.string.CommonStrings import CommonStrings
-                index: int = 0
-                eventListenerInterface: EventListenerInterface = None
-                while index < self.eventListenerInterfaceList.size():
-                    try:
-                        eventListenerInterface = self.eventListenerInterfaceList.objectArray[index]
-                        self.process(eventObject, eventListenerInterface)
-                    except Exception as e:
-                        commonStrings: CommonStrings = CommonStrings.getInstance()
-                        self.logUtil.put(commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
-                    index += 1
+                with java_monitor(self.lockObject):
+                    index: int = 0
+                    eventListenerInterface: EventListenerInterface = None
+                    while index < self.eventListenerInterfaceList.size():
+                        try:
+                            eventListenerInterface = self.eventListenerInterfaceList.objectArray[index]
+                            self.process(eventObject, eventListenerInterface)
+                        except Exception as e:
+                            commonStrings: CommonStrings = CommonStrings.getInstance()
+                            self.logUtil.put(commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
+                        index = index + 1 if index != 2147483647 else -2147483648
 
 
             # throws Exception

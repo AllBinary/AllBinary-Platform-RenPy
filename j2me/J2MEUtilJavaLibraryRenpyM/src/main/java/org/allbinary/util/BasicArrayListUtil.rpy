@@ -22,6 +22,8 @@ init -100 python in org.allbinary.util:
 
         from java.lang.System import System
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -57,15 +59,15 @@ init -100 python in org.allbinary.util:
 
             def reverse(self, list_: BasicArrayList) -> None:
                 from jsinterop.annotations.JsMethod import JsMethod
-                lastMinusOneIndex: int = list_.size() - 2
+                lastMinusOneIndex: int = (_jw if (_jw := list_.size() - 2) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 temp: object = None
-                size: int = int(lastMinusOneIndex / 2)
+                size: int = java_idiv(lastMinusOneIndex, 2)
                 secondSwapIndex: int = 0
                 for index in range(0, size + 1):
-                    secondSwapIndex = lastMinusOneIndex - index
+                    secondSwapIndex = (_jw if (_jw := lastMinusOneIndex - index) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     temp = list_.removeAt(index)
                     list_.addAt(index, list_.removeAt(secondSwapIndex))
-                    list_.addAt(secondSwapIndex + 1, temp)
+                    list_.addAt((_jw if (_jw := secondSwapIndex + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), temp)
 
 
             def log(self, list_: BasicArrayList) -> str:
@@ -77,7 +79,7 @@ init -100 python in org.allbinary.util:
                 stringBuffer: StringMaker = StringMaker()
                 stringBuffer.append(CommonLabels.getInstance().TOTAL_LABEL)
                 stringBuffer.appendint(size)
-                for index in range(size - 1, 0 - 1, -1):
+                for index in range((_jw if (_jw := size - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                     usedList: BasicArrayList = list_.objectArray[index]
                     stringBuffer.append(S_LABEL)
                     stringBuffer.appendint(usedList.size())
@@ -106,7 +108,7 @@ init -100 python in org.allbinary.util:
                 list_.add(commonPhoneStrings.EIGHT)
                 list_.add(commonPhoneStrings.NINE)
                 BasicArrayListUtil.getInstance().reverse(list_)
-                print(str(list_))
+                print((_js if (_js := str(list_)) is not None else "null"))
         # from jsinterop.annotations.JsType import JsType
         # from org.allbinary.game.rand.MyRandomFactory import MyRandomFactory
         # from org.allbinary.logic.string.StringMaker import StringMaker

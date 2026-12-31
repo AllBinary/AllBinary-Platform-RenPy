@@ -21,6 +21,8 @@ init -100 python in org.allbinary.logic.visual.transform.template.customizer.wid
     def _jdefine_TitleValidation():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.logic.control.validate.ValidationInterface import ValidationInterface
         from org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleView import TitleView
@@ -80,7 +82,7 @@ init -100 python in org.allbinary.logic.visual.transform.template.customizer.wid
                     if not (StringValidationUtil.getInstance().isValidRequired(self.getTitle(), 1, TitleData.getInstance().MAXLEN)):
                         valid = False
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                        self.logUtil.putF("TitleValidation: " + str(valid), self, self.commonStrings.IS_VALID)
+                        self.logUtil.putF("TitleValidation: " + java_str(valid), self, self.commonStrings.IS_VALID)
                     return valid
                 except Exception as e:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):

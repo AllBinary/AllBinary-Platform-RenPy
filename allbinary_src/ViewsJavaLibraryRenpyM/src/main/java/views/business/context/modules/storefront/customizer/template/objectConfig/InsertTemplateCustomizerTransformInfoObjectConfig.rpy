@@ -21,6 +21,7 @@ init -100 python in views.business.context.modules.storefront.customizer.templat
     def _jdefine_InsertTemplateCustomizerTransformInfoObjectConfig():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from views.business.context.modules.storefront.customizer.template.objectConfig.NoTemplateTransformInfoObjectConfig import NoTemplateTransformInfoObjectConfig
 
 
@@ -77,7 +78,7 @@ init -100 python in views.business.context.modules.storefront.customizer.templat
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("Setting: " + aParentViewName, self, "set()")
+                    self.logUtil.putF("Setting: " + (aParentViewName if aParentViewName is not None else "null"), self, "set()")
                 document: Document = self.toXmlDoc()
                 parentComponentsNodeList: NodeList = document.getElementsByTagName(TransformInfosData.getInstance().NAME)
                 if parentComponentsNodeList is not None and parentComponentsNodeList.getLength() > 0:

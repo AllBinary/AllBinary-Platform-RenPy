@@ -20,6 +20,7 @@ init -100 python in org.allbinary.logic.communication.smtp.event.handler.factory
 
     def _jdefine_UserEmailEventHandlerSingletons():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -67,8 +68,8 @@ init -100 python in org.allbinary.logic.communication.smtp.event.handler.factory
                         self.logUtil.putF("Creating New Named UserEmailEventHandler", self, self.commonStrings.GET_INSTANCE)
                     newUserEmailEventHandler: UserEmailEventHandler = UserEmailEventHandler()
                     vector: BasicArrayList = EmailEventHandlerUtil.getUserEmailEventListenerVector(abeClientInformation, userEmailEventNameData, userInterface)
-                    newUserEmailEventHandler.addListener(vector)
-                    newUserEmailEventHandler.addListener(LogUserEmailEventListenerModule())
+                    (getattr(newUserEmailEventHandler, "addListener_j1_1", newUserEmailEventHandler.addListener) if type(newUserEmailEventHandler).__name__ == "UserEmailEventHandler" else newUserEmailEventHandler.addListener)(vector)
+                    (getattr(newUserEmailEventHandler, "addListener_j1_2", newUserEmailEventHandler.addListener) if type(newUserEmailEventHandler).__name__ == "UserEmailEventHandler" else newUserEmailEventHandler.addListener)(LogUserEmailEventListenerModule())
                     self.userEmailEventHandlerHashMap.put(userEmailEventNameData, newUserEmailEventHandler)
                     return newUserEmailEventHandler
                 else:

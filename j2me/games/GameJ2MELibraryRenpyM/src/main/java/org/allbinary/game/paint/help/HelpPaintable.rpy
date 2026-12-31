@@ -21,6 +21,7 @@ init -100 python in org.allbinary.game.paint.help:
     def _jdefine_HelpPaintable():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
         from org.allbinary.graphics.paint.Paintable import Paintable
@@ -76,7 +77,7 @@ init -100 python in org.allbinary.game.paint.help:
                 self.charHeight = font.getHeight()
                 size: int = len(self.inputInfo)
                 for index in range(0, size):
-                    self.beginWidthArray[index] = (font.stringWidth(self.inputInfo[index]) >> 1)
+                    self.beginWidthArray.__setitem__(index, (font.stringWidth(self.inputInfo[index]) >> 1))
                 self.myFontProcessor = MyFontProcessor.getInstance()
 
 
@@ -91,10 +92,10 @@ init -100 python in org.allbinary.game.paint.help:
                 self.myFontProcessor.process(graphics)
                 halfWidth: int = self.displayInfo.getLastHalfWidth()
                 graphics.setColor(int(self.basicColor))
-                graphics.drawString(self.title, halfWidth - self.titleBeginWidth, self.charHeight, self.anchor)
+                graphics.drawString(self.title, (_jw if (_jw := halfWidth - self.titleBeginWidth) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.charHeight, self.anchor)
                 size: int = len(self.inputInfo)
                 for index in range(0, size):
-                    graphics.drawString(self.inputInfo[index], halfWidth - self.beginWidthArray[index], (index + 3) * self.charHeight, self.anchor)
+                    graphics.drawString(self.inputInfo[index], (_jw if (_jw := halfWidth - self.beginWidthArray[index]) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if (_jw := (index + 3) * self.charHeight) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.anchor)
         # from javax.microedition.lcdui.Font import Font
         # from javax.microedition.lcdui.Graphics import Graphics
         # from org.allbinary.graphics.Anchor import Anchor

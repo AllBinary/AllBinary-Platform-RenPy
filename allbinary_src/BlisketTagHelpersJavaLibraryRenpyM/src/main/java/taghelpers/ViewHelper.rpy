@@ -20,6 +20,7 @@ init -100 python in taghelpers:
 
     def _jdefine_ViewHelper():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.logic.visual.transform.TransformInterface import TransformInterface
 
 
@@ -56,9 +57,9 @@ init -100 python in taghelpers:
                 except Exception as e:
                     error: str = "Failed to View: "
                     if self.componentInterface is not None:
-                        error += str(__import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(self.componentInterface)))
+                        error = error if error is not None else "null"; error += java_str(__import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(self.componentInterface)))
                     else:
-                        error += "Unknown"
+                        error = error if error is not None else "null"; error += "Unknown"
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
                         self.logUtil.put(self.commonStrings.EXCEPTION, self, "view()", e)
                     raise e
@@ -70,13 +71,13 @@ init -100 python in taghelpers:
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
                 try:
-                    raise Exception("Hmm: " + str(self.componentInterface.getTransformDocumentInterface().getDoc()))
+                    raise Exception("Hmm: " + java_str(self.componentInterface.getTransformDocumentInterface().getDoc()))
                 except Exception as e:
                     error: str = "Failed to View: "
                     if self.componentInterface is not None:
-                        error += str(__import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(self.componentInterface)))
+                        error = error if error is not None else "null"; error += java_str(__import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(self.componentInterface)))
                     else:
-                        error += "Unknown"
+                        error = error if error is not None else "null"; error += "Unknown"
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
                         self.logUtil.put(self.commonStrings.EXCEPTION, self, "view()", e)
                     raise e

@@ -20,6 +20,8 @@ init -100 python in org.allbinary.input.automation.module.actions.script.conditi
 
     def _jdefine_ImageTypes():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
         class ImageTypes:
@@ -47,13 +49,15 @@ init -100 python in org.allbinary.input.automation.module.actions.script.conditi
                 from org.w3c.dom.NodeList import NodeList
                 __class__._init_fields(self)
                 nodeList: NodeList = node.getChildNodes()
-                for index in range(0, nodeList.getLength()):
+                index = 0
+                while index < nodeList.getLength():
                     childNode: Node = nodeList.item(index)
-                    if childNode.getNodeName().compareTo(ImageActionScriptOutputData.TYPE) == 0:
+                    if java_compare_to(childNode.getNodeName(), ImageActionScriptOutputData.TYPE) == 0:
                         nextImageTypeString: str = DomNodeHelper.getTextNodeValue(childNode)
                         self.getVector().add(InputImageType.getInstance(nextImageTypeString))
                     else:
                         raise Exception("ImageTypes Unknown Node")
+                    index += 1
 
 
             @staticmethod
@@ -96,7 +100,7 @@ init -100 python in org.allbinary.input.automation.module.actions.script.conditi
                 for index in range(0, size):
                     imageType: InputImageType = self.vector.get(index)
                     stringBuffer.append(imageType.getName())
-                    if index < size - 1:
+                    if index < (_jw if (_jw := size - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                         stringBuffer.append(", ")
                 return str(stringBuffer)
 

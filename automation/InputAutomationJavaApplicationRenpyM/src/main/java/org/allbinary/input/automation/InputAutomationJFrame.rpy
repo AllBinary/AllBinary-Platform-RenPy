@@ -16,13 +16,14 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.input.automation:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_InputAutomationJFrame():
 
         from java.lang.JavaThread import JavaThread
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         import threading
         from java.lang.JavaRuntimeStatic import java_bases
         # from javax.help.event.HelpSetListener import HelpSetListener
@@ -106,7 +107,7 @@ init -100 python in org.allbinary.input.automation:
                 __class__._init_fields(self)
                 self.initComponents()
                 url: URL = __import__("java.lang.ClassLoader", fromlist=["ClassLoader"]).ClassLoader.classResource(type(self), "/help/Help.hs", False)
-                self.logUtil.putF("URL: " + str(url), self, self.commonStrings.CONSTRUCTOR)
+                self.logUtil.putF("URL: " + java_str(url), self, self.commonStrings.CONSTRUCTOR)
                 self.helpSet = JavaHelpUtil.getInstance().getHelpSet(url)
                 url = __import__("java.lang.ClassLoader", fromlist=["ClassLoader"]).ClassLoader.classResource(type(self), "/resources/allbinaryicon8bit.jpg", False)
                 imageIcon: ImageIcon = ImageIcon(url)
@@ -168,8 +169,8 @@ init -100 python in org.allbinary.input.automation:
                 self.noModuleSelectedJLabel.setText("Please Select A Module")
                 noModuleSelectedJDialogLayout: GroupLayout = GroupLayout(self.noModuleSelectedJDialog.getContentPane())
                 self.noModuleSelectedJDialog.getContentPane().setLayout(noModuleSelectedJDialogLayout)
-                noModuleSelectedJDialogLayout.setHorizontalGroup(noModuleSelectedJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(noModuleSelectedJDialogLayout.createSequentialGroup().addContainerGap().addComponent(self.noModuleSelectedJLabel).addContainerGap(GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                noModuleSelectedJDialogLayout.setVerticalGroup(noModuleSelectedJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(self.noModuleSelectedJLabel, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 48, Short.MAX_VALUE))
+                noModuleSelectedJDialogLayout.setHorizontalGroup(noModuleSelectedJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(noModuleSelectedJDialogLayout.createSequentialGroup().addContainerGap().addComponent(self.noModuleSelectedJLabel).addContainerGap(GroupLayout.DEFAULT_SIZE, 32767)))
+                noModuleSelectedJDialogLayout.setVerticalGroup(noModuleSelectedJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(self.noModuleSelectedJLabel, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 48, 32767))
                 self.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE)
                 self.setMinimumSize(Dimension(325, 215))
                 self.setResizable(False)
@@ -213,13 +214,13 @@ init -100 python in org.allbinary.input.automation:
                 self.jScrollPane1.setViewportView(self.inputAutomationModuleJList)
                 inputAutomationModuleJPanelLayout: GroupLayout = GroupLayout(self.inputAutomationModuleJPanel)
                 self.inputAutomationModuleJPanel.setLayout(inputAutomationModuleJPanelLayout)
-                inputAutomationModuleJPanelLayout.setHorizontalGroup(inputAutomationModuleJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(inputAutomationModuleJPanelLayout.createSequentialGroup().addComponent(self.jScrollPane1, GroupLayout.PREFERRED_SIZE, 199, GroupLayout.PREFERRED_SIZE).addContainerGap(367, Short.MAX_VALUE)))
-                inputAutomationModuleJPanelLayout.setVerticalGroup(inputAutomationModuleJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(inputAutomationModuleJPanelLayout.createSequentialGroup().addComponent(self.jScrollPane1, GroupLayout.PREFERRED_SIZE, 330, GroupLayout.PREFERRED_SIZE).addContainerGap(GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                inputAutomationModuleJPanelLayout.setHorizontalGroup(inputAutomationModuleJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(inputAutomationModuleJPanelLayout.createSequentialGroup().addComponent(self.jScrollPane1, GroupLayout.PREFERRED_SIZE, 199, GroupLayout.PREFERRED_SIZE).addContainerGap(367, 32767)))
+                inputAutomationModuleJPanelLayout.setVerticalGroup(inputAutomationModuleJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(inputAutomationModuleJPanelLayout.createSequentialGroup().addComponent(self.jScrollPane1, GroupLayout.PREFERRED_SIZE, 330, GroupLayout.PREFERRED_SIZE).addContainerGap(GroupLayout.DEFAULT_SIZE, 32767)))
                 self.gameRobotJTabbedPane.addTab("Modules", self.inputAutomationModuleJPanel)
                 automationModuleConfigurationJPanelLayout: GroupLayout = GroupLayout(self.automationModuleConfigurationJPanel)
                 self.automationModuleConfigurationJPanel.setLayout(automationModuleConfigurationJPanelLayout)
-                automationModuleConfigurationJPanelLayout.setHorizontalGroup(automationModuleConfigurationJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 566, Short.MAX_VALUE))
-                automationModuleConfigurationJPanelLayout.setVerticalGroup(automationModuleConfigurationJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 334, Short.MAX_VALUE))
+                automationModuleConfigurationJPanelLayout.setHorizontalGroup(automationModuleConfigurationJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 566, 32767))
+                automationModuleConfigurationJPanelLayout.setVerticalGroup(automationModuleConfigurationJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 334, 32767))
                 self.gameRobotJTabbedPane.addTab("Configuration", self.automationModuleConfigurationJPanel)
                 self.processingJMenu.setText("Processing")
                 self.processingJMenu.setToolTipText("Set module processing state")
@@ -330,8 +331,8 @@ init -100 python in org.allbinary.input.automation:
                 self.setJMenuBar(self.mainJMenuBar)
                 layout: GroupLayout = GroupLayout(self.getContentPane())
                 self.getContentPane().setLayout(layout)
-                layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(self.gameRobotJTabbedPane, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 571, Short.MAX_VALUE))
-                layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(self.gameRobotJTabbedPane, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 359, Short.MAX_VALUE))
+                layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(self.gameRobotJTabbedPane, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 571, 32767))
+                layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(self.gameRobotJTabbedPane, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 359, 32767))
                 self.pack()
 
 
@@ -403,10 +404,10 @@ init -100 python in org.allbinary.input.automation:
                         self.inputAutomationModuleInterface = self.inputAutomationModuleFactory.getInstance(gameAutomationRobotModuleNameString)
                         self.getAutomationModuleConfigurationJPanel().removeAll()
                         layout: GroupLayout = self.getAutomationModuleConfigurationJPanel().getLayout()
-                        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 395, Short.MAX_VALUE).addComponent(self.inputAutomationModuleInterface.getConfigurationJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
-                        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 256, Short.MAX_VALUE).addComponent(self.inputAutomationModuleInterface.getConfigurationJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
+                        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 395, 32767).addComponent(self.inputAutomationModuleInterface.getConfigurationJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
+                        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 256, 32767).addComponent(self.inputAutomationModuleInterface.getConfigurationJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
                         self.gameRobotJTabbedPane.setEnabledAt(1, True)
-                        self.logUtil.putF("Setting Module: " + gameAutomationRobotModuleNameString + " and Configuration JPanel", self, "gameAutomationRobotModuleJListValueChanged")
+                        self.logUtil.putF("Setting Module: " + (gameAutomationRobotModuleNameString if gameAutomationRobotModuleNameString is not None else "null") + " and Configuration JPanel", self, "gameAutomationRobotModuleJListValueChanged")
                     else:
                         self.logUtil.putF("Module name was null", self, "gameAutomationRobotModuleJListValueChanged")
                         self.gameRobotJTabbedPane.setEnabledAt(1, False)
@@ -566,7 +567,7 @@ init -100 python in org.allbinary.input.automation:
                     if inputAutomationModuleConfigurationList is None:
                         logUtil: LogUtil = LogUtil.getInstance()
                         commonStrings: CommonStrings = CommonStrings.getInstance()
-                        logUtil.putF("inputAutomationModuleConfigurationList: " + str(inputAutomationModuleConfigurationList), self, commonStrings.INIT)
+                        logUtil.putF("inputAutomationModuleConfigurationList: " + java_str(inputAutomationModuleConfigurationList), self, commonStrings.INIT)
                         raise Exception()
                     inputAutomationModuleConfigurations: InputAutomationModuleConfigurations = InputAutomationModuleConfigurations(inputAutomationConfiguration.getInputAutomationModuleConfigurationList())
                     inputAutomationModuleConfigurations.remove(inputAutomationConfigurationChangeEvent.getInputAutomationModuleConfiguration())
@@ -634,6 +635,12 @@ init -100 python in org.allbinary.input.automation:
         # from javax.swing.WindowConstants import WindowConstants
         # from javax.swing.event.ListSelectionEvent import ListSelectionEvent
         # from javax.swing.event.ListSelectionListener import ListSelectionListener
+
+        # java.lang classes the module uses (Cython resolves module names when it compiles)
+        jr_publish("org.allbinary.input.automation.InputAutomationJFrame", locals())
+        from java.awt.Desktop import Desktop
+        jr_publish("org.allbinary.input.automation.InputAutomationJFrame", locals())
+        from java.net.URI import URI
         return locals()
 
     jr_module("org.allbinary.input.automation.InputAutomationJFrame", _jdefine_InputAutomationJFrame)

@@ -20,6 +20,7 @@ init -100 python in org.allbinary.game.score:
 
     def _jdefine_HighScoreCommandsBaseFactory():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         class HighScoreCommandsBaseFactory:
@@ -38,8 +39,8 @@ init -100 python in org.allbinary.game.score:
 
             def isHighScoreCommand(self, command: Command) -> bool:
                 from javax.microedition.lcdui.Command import Command
-                for index in range(len(self.HIGH_SCORE_COMMANDS) - 1, 0 - 1, -1):
-                    if command == self.HIGH_SCORE_COMMANDS[index]:
+                for index in range((_jw if (_jw := len(self.HIGH_SCORE_COMMANDS) - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
+                    if command is self.HIGH_SCORE_COMMANDS[index]:
                         return True
                 return False
 
@@ -47,8 +48,8 @@ init -100 python in org.allbinary.game.score:
             # throws Exception
             def getIndex(self, command: Command) -> int:
                 from javax.microedition.lcdui.Command import Command
-                for index in range(len(self.HIGH_SCORE_COMMANDS) - 1, 0 - 1, -1):
-                    if command == self.HIGH_SCORE_COMMANDS[index]:
+                for index in range((_jw if (_jw := len(self.HIGH_SCORE_COMMANDS) - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
+                    if command is self.HIGH_SCORE_COMMANDS[index]:
                         return index
                 raise Exception("No Such Command")
         # from javax.microedition.lcdui.Command import Command

@@ -23,6 +23,7 @@ init -100 python in org.allbinary.game.input:
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.game.input.mapping.PersistentInputMapping import PersistentInputMapping
 
 
@@ -49,7 +50,7 @@ init -100 python in org.allbinary.game.input:
 
             def isDelete(self, input: Input) -> bool:
                 from org.allbinary.game.input.GameKeyFactory import GameKeyFactory
-                if input == GameKeyFactory.getInstance().GAME_D:
+                if input is GameKeyFactory.getInstance().GAME_D:
                     return True
                 else:
                     return False

@@ -21,6 +21,8 @@ init -100 python in org.allbinary.input.automation.module.generic.configuration.
     def _jdefine_GenericProfileActionScript():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import java_bases
         # from javax.swing.tree.DefaultMutableTreeNode import DefaultMutableTreeNode
         from org.allbinary.input.automation.actions.script.ProfileActionScriptNodeInterface import ProfileActionScriptNodeInterface
@@ -66,10 +68,12 @@ init -100 python in org.allbinary.input.automation.module.generic.configuration.
                 actionScriptNode: Node = DomSearchHelper.getNode(GenericProfileActionData.SCRIPT, node.getChildNodes())
                 if actionScriptNode is not None:
                     nodeList: NodeList = actionScriptNode.getChildNodes()
-                    for index in range(0, nodeList.getLength()):
+                    index = 0
+                    while index < nodeList.getLength():
                         actionConditionNode: Node = nodeList.item(index)
                         if actionConditionNode.getNodeType() == Node.ELEMENT_NODE:
                             self.addCondition(ProfileActionScriptConditionFactory.getInstance(actionConditionNode))
+                        index += 1
                 else:
                     raise Exception("Profile Action Script Node Null")
 
@@ -100,7 +104,7 @@ init -100 python in org.allbinary.input.automation.module.generic.configuration.
                 from java.util.HashMap import HashMap
                 from org.allbinary.logic.StdUtil import StdUtil
                 hashMap: HashMap = StdUtil.getInstance().createHashMap()
-                self.logUtil.putF("HashMap: " + str(hashMap), self, "toHashMap()")
+                self.logUtil.putF("HashMap: " + (_js if (_js := str(hashMap)) is not None else "null"), self, "toHashMap()")
                 return hashMap
 
 

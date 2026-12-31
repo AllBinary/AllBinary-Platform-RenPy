@@ -20,11 +20,14 @@ init -100 python in org.allbinary.logic.communication.smtp.event:
 
     def _jdefine_UserEmailEventNameData():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         import threading
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
         class UserEmailEventNameData:
+            CLASS_LOCK_OBJECT: object = None
             userNameEvenNameHashMap: HashMap = None
             nextId: int = 0
             INSTALLER: UserEmailEventNameData = None
@@ -54,6 +57,7 @@ init -100 python in org.allbinary.logic.communication.smtp.event:
             _lock = threading.RLock()
 
             def _init_fields(self) -> None:
+                self.lockObject: object = object()
                 if "eventNameId" not in vars(self): self.eventNameId: int = 0
                 if "eventHandlerName" not in vars(self): self.eventHandlerName: str = None
 
@@ -66,12 +70,9 @@ init -100 python in org.allbinary.logic.communication.smtp.event:
 
 
             def initNextId(self) -> None:
-                with self._lock:
-                    return __class__.__dict__["_initNextId_unlocked"].__get__(self, __class__)()
-
-            def _initNextId_unlocked(self) -> None:
-                self.eventNameId = UserEmailEventNameData.nextId
-                UserEmailEventNameData.nextId += 1
+                with java_monitor(self.lockObject):
+                    self.eventNameId = UserEmailEventNameData.nextId
+                    UserEmailEventNameData.nextId = UserEmailEventNameData.nextId + 1 if UserEmailEventNameData.nextId != 2147483647 else -2147483648
 
 
             def isEvent(self, userEmailEventNameString: str) -> bool:
@@ -81,16 +82,12 @@ init -100 python in org.allbinary.logic.communication.smtp.event:
             # throws Exception
             @staticmethod
             def getInstance(userEmailEventNameString: str) -> UserEmailEventNameData:
-                with UserEmailEventNameData._lock:
-                    return UserEmailEventNameData._getInstance_unlocked(userEmailEventNameString)
-
-            @staticmethod
-            def _getInstance_unlocked(userEmailEventNameString: str) -> UserEmailEventNameData:
-                userEmailEventNameData: UserEmailEventNameData = UserEmailEventNameData.userNameEvenNameHashMap.get(userEmailEventNameString)
-                if userEmailEventNameData is None:
-                    raise Exception()
-                else:
-                    return userEmailEventNameData
+                with java_monitor(UserEmailEventNameData.CLASS_LOCK_OBJECT):
+                    userEmailEventNameData: UserEmailEventNameData = UserEmailEventNameData.userNameEvenNameHashMap.get(userEmailEventNameString)
+                    if userEmailEventNameData is None:
+                        raise Exception()
+                    else:
+                        return userEmailEventNameData
 
 
             def toString(self) -> str:
@@ -102,6 +99,11 @@ init -100 python in org.allbinary.logic.communication.smtp.event:
         # from org.allbinary.business.user.commerce.inventory.order.OrderHistoryData import OrderHistoryData
         # from org.allbinary.logic.StdUtil import StdUtil
 
+
+        def _UserEmailEventNameData_CLASS_LOCK_OBJECT() -> object:
+            return object()
+
+        lazy_static(UserEmailEventNameData, "CLASS_LOCK_OBJECT", _UserEmailEventNameData_CLASS_LOCK_OBJECT)
 
         def _UserEmailEventNameData_userNameEvenNameHashMap() -> object:
             from java.util.HashMap import HashMap

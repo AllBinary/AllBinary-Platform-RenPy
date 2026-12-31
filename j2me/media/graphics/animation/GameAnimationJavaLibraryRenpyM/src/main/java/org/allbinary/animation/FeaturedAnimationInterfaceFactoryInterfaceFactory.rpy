@@ -22,6 +22,8 @@ init -100 python in org.allbinary.animation:
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import lazy_static
         from org.allbinary.game.resource.FeaturedResourceFactory import FeaturedResourceFactory
 
@@ -63,7 +65,7 @@ init -100 python in org.allbinary.animation:
                     featureInterface: FeatureResourceAnimationInterfaceFactoryInterface = list_.objectArray[index]
                     if java_predicate(featureInterface, "isFeature"):
                         rectangle: Rectangle = featureInterface.getRectangle(resource)
-                        if rectangle != RectangleFactory.SINGLETON:
+                        if rectangle is not RectangleFactory.SINGLETON:
                             return Rectangle(pointFactory.createXY(x, y), ((rectangle.getWidth() * scale) >> 1), ((rectangle.getHeight() * scale) >> 1))
                 raise Exception(str(StringMaker().append("No rectangle available for current feature selection or Resource: ").append(resource)))
 
@@ -97,7 +99,7 @@ init -100 python in org.allbinary.animation:
                     if java_predicate(featureInterface, "isFeature"):
                         resourceTypeAvailableList.add(featureInterface)
                         animationInterfaceFactoryInterface = featureInterface.getBasicAnimationInterfaceFactoryInstance(resource)
-                        if animationInterfaceFactoryInterface != NullAnimationFactory.NULL_NOT_FOR_USE_ANIMATION_FACTORY:
+                        if animationInterfaceFactoryInterface is not NullAnimationFactory.NULL_NOT_FOR_USE_ANIMATION_FACTORY:
                             return animationInterfaceFactoryInterface
                 if resourceTypeAvailableList.size() > 0:
                     NO_ANIMATION_AVAILABLE_FROM: str = "No animation available from: "

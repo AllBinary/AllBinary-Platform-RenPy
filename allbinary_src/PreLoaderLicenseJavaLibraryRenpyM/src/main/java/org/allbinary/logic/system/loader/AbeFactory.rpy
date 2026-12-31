@@ -20,6 +20,9 @@ init -100 python in org.allbinary.logic.system.loader:
 
     def _jdefine_AbeFactory():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         import threading
         from java.lang.ClassLoader import ClassLoader
         from java.lang.JavaRuntimeStatic import lazy_static
@@ -31,6 +34,8 @@ init -100 python in org.allbinary.logic.system.loader:
 
             def _init_fields(self) -> None:
                 from org.allbinary.logic.communication.log.LogUtil import LogUtil
+                from org.allbinary.thread.SynchObject import SynchObject
+                self.lockObject: SynchObject = SynchObject()
                 self.logUtil: LogUtil = LogUtil.getInstance()
                 self.useCustomLoader: bool = False
 
@@ -46,32 +51,25 @@ init -100 python in org.allbinary.logic.system.loader:
 
             # throws LicensingException
             def getInstance_j2(self, abeClientInformation: AbeClientInformationInterface, className: str) -> object:
-                with self._lock:
-                    return __class__.__dict__["_getInstance_j2_unlocked"].__get__(self, __class__)(abeClientInformation, className)
-
-            def _getInstance_j2_unlocked(self, abeClientInformation: AbeClientInformationInterface, className: str) -> object:
                 from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
                 from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-                try:
-                    return self.getClass(abeClientInformation, className).newInstance()
-                except LicensingException as e:
-                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR):
-                        self.logUtil.put("Failure for: " + className, self, "getInstance(classname)", e)
-                    raise e
-                except Exception as e:
-                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR):
-                        self.logUtil.put("Failure for: " + className, self, "getInstance(classname)", e)
-                    return None
+                with java_monitor(self.lockObject):
+                    try:
+                        return self.getClass(abeClientInformation, className)()
+                    except LicensingException as e:
+                        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR):
+                            self.logUtil.put("Failure for: " + (className if className is not None else "null"), self, "getInstance(classname)", e)
+                        raise e
+                    except Exception as e:
+                        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR):
+                            self.logUtil.put("Failure for: " + (className if className is not None else "null"), self, "getInstance(classname)", e)
+                        return None
 
 
             # throws LicensingException
             def getInstance_j4(self, abeClientInformation: AbeClientInformationInterface, className: str, classes: list[type], params: list[object]) -> object:
-                with self._lock:
-                    return __class__.__dict__["_getInstance_j4_unlocked"].__get__(self, __class__)(abeClientInformation, className, classes, params)
-
-            def _getInstance_j4_unlocked(self, abeClientInformation: AbeClientInformationInterface, className: str, classes: list[type], params: list[object]) -> object:
                 from org.allbinary.logic.system.loader.WebappClassLoaderInfo import WebappClassLoaderInfo
                 from org.allbinary.logic.system.loader.AbeClassLoader import AbeClassLoader
                 from org.allbinary.logic.java.anyType.ConstructorUtil import ConstructorUtil
@@ -82,36 +80,37 @@ init -100 python in org.allbinary.logic.system.loader:
                 from org.allbinary.string.CommonSeps import CommonSeps
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-                constructor: Constructor = None
-                try:
-                    parent: ClassLoader = WebappClassLoaderInfo.getLoader()
-                    if self.useCustomLoader:
-                        loader: ClassLoader = AbeClassLoader(parent, AbKeys.getInstance().getKey(abeClientInformation, className))
-                        myClass: type = loader.loadClass(className)
-                        constructor = myClass.getConstructor(classes)
-                        return constructor.newInstance(params)
-                    else:
-                        myClass: type = parent.loadClass(className)
-                        constructor = myClass.getConstructor(classes)
-                        return constructor.newInstance(params)
-                except LicensingException as e:
-                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR):
-                        stringBuffer: StringMaker = StringMaker()
-                        stringBuffer.append("Failure for: ")
-                        stringBuffer.append(className)
-                        stringBuffer.append(CommonSeps.getInstance().SPACE)
-                        stringBuffer.append(ConstructorUtil.view(constructor, CommonSeps.getInstance().NEW_LINE))
-                        self.logUtil.put(str(stringBuffer), self, "getInstance(className,params)", e)
-                    raise e
-                except Exception as e:
-                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR):
-                        stringBuffer: StringMaker = StringMaker()
-                        stringBuffer.append("Failure for: ")
-                        stringBuffer.append(className)
-                        stringBuffer.append(CommonSeps.getInstance().SPACE)
-                        stringBuffer.append(ConstructorUtil.view(constructor, CommonSeps.getInstance().NEW_LINE))
-                        self.logUtil.put(str(stringBuffer), self, "getInstance(className,params)", e)
-                    return None
+                with java_monitor(self.lockObject):
+                    constructor: Constructor = None
+                    try:
+                        parent: ClassLoader = WebappClassLoaderInfo.getLoader()
+                        if self.useCustomLoader:
+                            loader: ClassLoader = AbeClassLoader(parent, AbKeys.getInstance().getKey(abeClientInformation, className))
+                            myClass: type = loader.loadClass(className)
+                            constructor = myClass.getConstructor(classes)
+                            return constructor.newInstance(params)
+                        else:
+                            myClass: type = parent.loadClass(className)
+                            constructor = myClass.getConstructor(classes)
+                            return constructor.newInstance(params)
+                    except LicensingException as e:
+                        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR):
+                            stringBuffer: StringMaker = StringMaker()
+                            stringBuffer.append("Failure for: ")
+                            stringBuffer.append(className)
+                            stringBuffer.append(CommonSeps.getInstance().SPACE)
+                            stringBuffer.append(ConstructorUtil.view(constructor, CommonSeps.getInstance().NEW_LINE))
+                            self.logUtil.put(str(stringBuffer), self, "getInstance(className,params)", e)
+                        raise e
+                    except Exception as e:
+                        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR):
+                            stringBuffer: StringMaker = StringMaker()
+                            stringBuffer.append("Failure for: ")
+                            stringBuffer.append(className)
+                            stringBuffer.append(CommonSeps.getInstance().SPACE)
+                            stringBuffer.append(ConstructorUtil.view(constructor, CommonSeps.getInstance().NEW_LINE))
+                            self.logUtil.put(str(stringBuffer), self, "getInstance(className,params)", e)
+                        return None
 
             def getInstance(self=None, *args):
                 if self is None and not args: return __class__.getInstance_j0()
@@ -122,10 +121,6 @@ init -100 python in org.allbinary.logic.system.loader:
 
             # throws LicensingException
             def getClass(self, abeClientInformation: AbeClientInformationInterface, className: str) -> type:
-                with self._lock:
-                    return __class__.__dict__["_getClass_unlocked"].__get__(self, __class__)(abeClientInformation, className)
-
-            def _getClass_unlocked(self, abeClientInformation: AbeClientInformationInterface, className: str) -> type:
                 from org.allbinary.logic.system.loader.WebappClassLoaderInfo import WebappClassLoaderInfo
                 from org.allbinary.logic.system.loader.AbeClassLoader import AbeClassLoader
                 from org.allbinary.logic.system.security.AbKeys import AbKeys
@@ -133,23 +128,24 @@ init -100 python in org.allbinary.logic.system.loader:
                 from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-                try:
-                    parent: ClassLoader = WebappClassLoaderInfo.getLoader()
-                    if self.useCustomLoader:
-                        loader: ClassLoader = AbeClassLoader(parent, AbKeys.getInstance().getKey(abeClientInformation, className))
-                        c: type = loader.loadClass(className)
-                        return c
-                    else:
-                        c: type = parent.loadClass(className)
-                        return c
-                except LicensingException as e:
-                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR):
-                        self.logUtil.put("Failure for: " + className, self, "getClass(className)", e)
-                    raise e
-                except Exception as e:
-                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR):
-                        self.logUtil.put("Failure for: " + className, self, "getClass(className)", e)
-                    return None
+                with java_monitor(self.lockObject):
+                    try:
+                        parent: ClassLoader = WebappClassLoaderInfo.getLoader()
+                        if self.useCustomLoader:
+                            loader: ClassLoader = AbeClassLoader(parent, AbKeys.getInstance().getKey(abeClientInformation, className))
+                            c: type = loader.loadClass(className)
+                            return c
+                        else:
+                            c: type = parent.loadClass(className)
+                            return c
+                    except LicensingException as e:
+                        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR):
+                            self.logUtil.put("Failure for: " + (className if className is not None else "null"), self, "getClass(className)", e)
+                        raise e
+                    except Exception as e:
+                        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR):
+                            self.logUtil.put("Failure for: " + (className if className is not None else "null"), self, "getClass(className)", e)
+                        return None
         # from java.lang.reflect.Constructor import Constructor
         # from org.allbinary.logic.communication.log.LogUtil import LogUtil
         # from org.allbinary.logic.java.anyType.ConstructorUtil import ConstructorUtil
@@ -160,6 +156,7 @@ init -100 python in org.allbinary.logic.system.loader:
         # from org.allbinary.string.CommonSeps import CommonSeps
         # from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         # from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        # from org.allbinary.thread.SynchObject import SynchObject
 
 
         def _AbeFactory_instance() -> object:

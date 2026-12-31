@@ -20,6 +20,8 @@ init -100 python in org.allbinary.media.image.comparison.motion:
 
     def _jdefine_MotionRectanglesImageInputOutput():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from org.allbinary.media.image.io.ImageIOInterface import ImageIOInterface
 
 
@@ -54,7 +56,7 @@ init -100 python in org.allbinary.media.image.comparison.motion:
                     motionRectangles = motionRectanglesResultsFrameCacheable.getMotionRectangles()
                     self.save(motionRectangles, frame)
                 else:
-                    self.logUtil.putF("No Motion Rectangle Results for Frame: " + str(frame), self, commonStrings.SAVE)
+                    self.logUtil.putF("No Motion Rectangle Results for Frame: " + java_str(frame), self, commonStrings.SAVE)
 
 
             # throws Exception
@@ -89,9 +91,9 @@ init -100 python in org.allbinary.media.image.comparison.motion:
                 filePathStringBuffer3: StringMaker = StringMaker()
                 filePathStringBuffer3.append(str(filePathStringBuffer))
                 filePathStringBuffer3.append(MediaDataFactory.getInstance().JPG.getExtension())
-                self.logUtil.putF("Motion Image File Path 1: " + str(filePathStringBuffer1), self, commonStrings.SAVE)
-                self.logUtil.putF("Motion Image File Path 2: " + str(filePathStringBuffer2), self, commonStrings.SAVE)
-                self.logUtil.putF("Motion Image File Path 2: " + str(filePathStringBuffer3), self, commonStrings.SAVE)
+                self.logUtil.putF("Motion Image File Path 1: " + (_js if (_js := str(filePathStringBuffer1)) is not None else "null"), self, commonStrings.SAVE)
+                self.logUtil.putF("Motion Image File Path 2: " + (_js if (_js := str(filePathStringBuffer2)) is not None else "null"), self, commonStrings.SAVE)
+                self.logUtil.putF("Motion Image File Path 2: " + (_js if (_js := str(filePathStringBuffer3)) is not None else "null"), self, commonStrings.SAVE)
                 bufferedImageCacheables: list[BufferedImageCacheable] = [None] * (self.NUMBER_OF_IMAGES)
                 imageComparisonInfo: ImageComparisonResult = motionRectangles.getImageComparisonResult()
                 originalBufferedImage: BufferedImage = imageComparisonInfo.getBufferedImages()[0]
@@ -116,10 +118,10 @@ init -100 python in org.allbinary.media.image.comparison.motion:
                         bufferedImageGraphicsArray[index].drawRect(rectangle.x, rectangle.y, rectangle.width, rectangle.height)
                 imagePersistanceUtil: ImagePersistanceUtil = ImagePersistanceUtil.getInstance()
                 if self.NUMBER_OF_IMAGES > 1:
-                    imagePersistanceUtil.saveWithImageIO(str(filePathStringBuffer1), bufferedImageCacheables[1].getBufferedImage())
-                imagePersistanceUtil.saveWithImageIO(str(filePathStringBuffer2), bufferedImageCacheables[0].getBufferedImage())
+                    (getattr(imagePersistanceUtil, "saveWithImageIO_j2_1", imagePersistanceUtil.saveWithImageIO) if type(imagePersistanceUtil).__name__ == "ImagePersistanceUtil" else imagePersistanceUtil.saveWithImageIO)(str(filePathStringBuffer1), bufferedImageCacheables[1].getBufferedImage())
+                (getattr(imagePersistanceUtil, "saveWithImageIO_j2_1", imagePersistanceUtil.saveWithImageIO) if type(imagePersistanceUtil).__name__ == "ImagePersistanceUtil" else imagePersistanceUtil.saveWithImageIO)(str(filePathStringBuffer2), bufferedImageCacheables[0].getBufferedImage())
                 if self.NUMBER_OF_IMAGES > 2:
-                    imagePersistanceUtil.saveWithImageIO(str(filePathStringBuffer3), bufferedImageCacheables[2].getBufferedImage())
+                    (getattr(imagePersistanceUtil, "saveWithImageIO_j2_1", imagePersistanceUtil.saveWithImageIO) if type(imagePersistanceUtil).__name__ == "ImagePersistanceUtil" else imagePersistanceUtil.saveWithImageIO)(str(filePathStringBuffer3), bufferedImageCacheables[2].getBufferedImage())
 
             def save(self, *args):
                 implementation = __class__.__dict__.get("save_j" + str(len(args)))

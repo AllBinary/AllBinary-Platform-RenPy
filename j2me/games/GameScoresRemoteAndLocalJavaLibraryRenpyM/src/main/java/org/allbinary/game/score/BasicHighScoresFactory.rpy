@@ -21,6 +21,7 @@ init -100 python in org.allbinary.game.score:
     def _jdefine_BasicHighScoresFactory():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.game.score.HighScoresBase import HighScoresBase
 
 
@@ -98,15 +99,15 @@ init -100 python in org.allbinary.game.score:
                         logUtil: LogUtil = LogUtil.getInstance()
                         try:
                             logUtil.putF(_java_listener_owner.commonStrings.START, self, _java_listener_owner.FETCH)
-                            _java_listener_owner.highScoresArray[0] = RecordStoreHighScores.getInstance(_java_listener_owner.abeClientInformation, gameInfo, _java_listener_owner.TOP, _java_listener_owner.PERSONAL_HIGH_SCORES, _java_listener_owner.SCORES, ScoreComparator(True))
+                            _java_listener_owner.highScoresArray.__setitem__(0, RecordStoreHighScores.getInstance(_java_listener_owner.abeClientInformation, gameInfo, _java_listener_owner.TOP, _java_listener_owner.PERSONAL_HIGH_SCORES, _java_listener_owner.SCORES, ScoreComparator(True)))
                             gameType: GameType = gameInfo.getGameType()
                             gameTypeFactory: GameTypeFactory = GameTypeFactory.getInstance()
                             gameInfo2: GameInfo = gameInfo
-                            if gameType == gameTypeFactory.SINGLE_PLAYER or gameType == gameTypeFactory.BOT:
+                            if gameType is gameTypeFactory.SINGLE_PLAYER or gameType is gameTypeFactory.BOT:
                                 gameInfo2 = BasicHighScoresGameInfoFactory.getInstance().SINGLE_PLAYER_SERVER
-                            elif gameType == gameTypeFactory.MULTI_PLAYER:
+                            elif gameType is gameTypeFactory.MULTI_PLAYER:
                                 gameInfo2 = BasicHighScoresGameInfoFactory.getInstance().MULTI_PLAYER_SERVER
-                            _java_listener_owner.highScoresArray[1] = RemoteHighScores.getInstancePreload(_java_listener_owner.abeClientInformation, _java_listener_owner.softwareInformation, gameInfo2, _java_listener_owner.WORLD_TOP_SCORES, _java_listener_owner.SCORES, BooleanFactory.getInstance().FALSE, preload)
+                            _java_listener_owner.highScoresArray.__setitem__(1, RemoteHighScores.getInstancePreload(_java_listener_owner.abeClientInformation, _java_listener_owner.softwareInformation, gameInfo2, _java_listener_owner.WORLD_TOP_SCORES, _java_listener_owner.SCORES, BooleanFactory.getInstance().FALSE, preload))
                             logUtil.putF(_java_listener_owner.commonStrings.END, self, _java_listener_owner.FETCH)
                             LastFetchHighScoresFactory.getInstance().highScoresArray = _java_listener_owner.highScoresArray
                             highScoresResultsListener.setHighScoresArray(_java_listener_owner.highScoresArray)

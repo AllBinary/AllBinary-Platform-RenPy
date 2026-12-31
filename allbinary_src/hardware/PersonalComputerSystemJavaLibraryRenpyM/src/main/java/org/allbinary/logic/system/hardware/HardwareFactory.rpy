@@ -20,6 +20,8 @@ init -100 python in org.allbinary.logic.system.hardware:
 
     def _jdefine_HardwareFactory():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -45,11 +47,11 @@ init -100 python in org.allbinary.logic.system.hardware:
                 from org.allbinary.logic.system.hardware.windows.WindowsHardware import WindowsHardware
                 try:
                     operatingSystems: OperatingSystems = OperatingSystems.getInstance()
-                    if os.getName().compareTo(operatingSystems.LINUX) == 0:
+                    if java_compare_to(os.getName(), operatingSystems.LINUX) == 0:
                         return LinuxHardware()
-                    elif os.getName().indexOf(operatingSystems.WINDOWS) >= 0:
+                    elif os.getName().find(operatingSystems.WINDOWS) >= 0:
                         return WindowsHardware()
-                    raise Exception("No Hardware Imp for: " + os.getName())
+                    raise Exception("No Hardware Imp for: " + (_js if (_js := os.getName()) is not None else "null"))
                 except Exception as e:
                     raise e
 

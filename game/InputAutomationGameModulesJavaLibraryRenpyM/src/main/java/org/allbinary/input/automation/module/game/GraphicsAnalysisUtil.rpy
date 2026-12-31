@@ -20,6 +20,8 @@ init -100 python in org.allbinary.input.automation.module.game:
 
     def _jdefine_GraphicsAnalysisUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 
 
         class GraphicsAnalysisUtil:
@@ -37,14 +39,14 @@ init -100 python in org.allbinary.input.automation.module.game:
                 from org.allbinary.graphics.color.ColorCacheable import ColorCacheable
                 from org.allbinary.logic.util.cache.AutomaticCacheInterface import AutomaticCacheInterface
                 for index in range(int(max_x), int(min_x), -1):
-                    colorInteger: int = str(bufferedImage.getRGB(index, int(y)))
+                    colorInteger: int = int(bufferedImage.getRGB(index, int(y)))
                     automaticCacheInterface: AutomaticCacheInterface = ColorCacheFactory.getInstance()
                     colorCacheable: ColorCacheable = automaticCacheInterface.get(colorInteger)
                     color: Color = colorCacheable.getColor()
                     if color.getRed() < GraphicsAnalysisUtil.MAX and color.getGreen() < GraphicsAnalysisUtil.MAX and color.getBlue() < GraphicsAnalysisUtil.MAX:
                         pass
                     else:
-                        return index - int(min_x)
+                        return float((_jw if (_jw := index - int(min_x)) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 return 0.0
         # from java.awt.Color import Color
         # from java.awt.image.BufferedImage import BufferedImage

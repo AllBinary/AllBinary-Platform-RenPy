@@ -20,6 +20,7 @@ init -100 python in org.allbinary.logic.visual.transform:
 
     def _jdefine_AbTransformer():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.logic.visual.transform.BasicTransformerInterface import BasicTransformerInterface
 
 
@@ -77,12 +78,12 @@ init -100 python in org.allbinary.logic.visual.transform:
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
                 try:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XMLLOGGING):
-                        self.logUtil.putF("xml: \n" + xmlDocumentStr, self, "translate(String xmlDocumentStr)")
+                        self.logUtil.putF("xml: \n" + (xmlDocumentStr if xmlDocumentStr is not None else "null"), self, "translate(String xmlDocumentStr)")
                     if self.getURIResolver() is None:
                         raise Exception("No URIResolver")
                     result: str = XslHelper.getInstance().translate(self.getURIResolver(), StreamSource(self.getInputStream()), StreamSource(StringBufferInputStream(xmlDocumentStr)))
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XSLLOGGING):
-                        self.logUtil.putF("translated xml: " + result, self, "translate(String xmlDocumentStr)")
+                        self.logUtil.putF("translated xml: " + (result if result is not None else "null"), self, "translate(String xmlDocumentStr)")
                     transformInfoObjectConfigGeneratorInterface: TransformInfoObjectConfigGenerator = TransformInfoObjectConfigGeneratorFactory.getInstance().getInstance(self.getTransformInfoInterface())
                     return transformInfoObjectConfigGeneratorInterface.process(result)
                 except Exception as e:

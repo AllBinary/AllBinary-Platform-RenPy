@@ -22,6 +22,7 @@ init -100 python in org.allbinary.game.layer.unit:
 
         from java.lang.JavaRuntimeStatic import java_new_inner
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.game.layer.SteeringVisitor import SteeringVisitor
         from org.allbinary.game.layer.CollidableRTSBehavior import CollidableRTSBehavior
 
@@ -63,7 +64,7 @@ init -100 python in org.allbinary.game.layer.unit:
             def _init_fields(self) -> None:
                 from org.allbinary.game.layer.geographic.map.LayerPartialCellPositionsUtil import LayerPartialCellPositionsUtil
                 self.layerPartialCellPositionsUtil: LayerPartialCellPositionsUtil = LayerPartialCellPositionsUtil.getInstance()
-                self.simpleSteeringVisitor: SimpleSteeringVisitor = java_new_inner(self, SimpleSteeringVisitor)
+                self.simpleSteeringVisitor: SimpleSteeringVisitor = java_new_inner(self, CollidableUnitBehavior.SimpleSteeringVisitor)
 
 
             def __init__(self, collidable: bool) -> None:
@@ -138,7 +139,7 @@ init -100 python in org.allbinary.game.layer.unit:
                 tiledLayer: AllBinaryTiledLayer = basicGeographicMap.getAllBinaryTiledLayer()
                 if ownerLayer.getXP() < unitLayer.getXP() and ownerLayer.getX2() > unitLayer.getXP():
                     diff: int = ownerLayer.getWidth() + 1
-                    self.layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, ownerLayer, -diff, 0, partialPositionList)
+                    self.layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, ownerLayer, (_jw if (_jw := -diff) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0, partialPositionList)
                     if not (dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList)):
                         x: int = unitLayer.getXP() - diff
                         y: int = ownerLayer.getYP()
@@ -154,7 +155,7 @@ init -100 python in org.allbinary.game.layer.unit:
                         unitLayer.setPosition(x, y, unitLayer.getZP())
                 if ownerLayer.getYP() < unitLayer.getYP() and ownerLayer.getY2() > unitLayer.getYP():
                     diff: int = ownerLayer.getHeight() + 1
-                    self.layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, ownerLayer, 0, -diff, partialPositionList)
+                    self.layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, ownerLayer, 0, (_jw if (_jw := -diff) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), partialPositionList)
                     if not (dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList)):
                         x: int = ownerLayer.getXP()
                         y: int = unitLayer.getYP() - diff

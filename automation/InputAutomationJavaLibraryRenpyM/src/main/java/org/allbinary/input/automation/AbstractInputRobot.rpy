@@ -20,6 +20,7 @@ init -100 python in org.allbinary.input.automation:
 
     def _jdefine_AbstractInputRobot():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         class AbstractInputRobot:
@@ -41,7 +42,7 @@ init -100 python in org.allbinary.input.automation:
 
             def mouseMove_j1(self, point: Point) -> None:
                 self.mouseMove(point.x, point.y)
-                self.logUtil.putF("Moved Mouse To: x: " + str(point.x) + " y: " + str(point.y), self, "moveMouse")
+                self.logUtil.putF("Moved Mouse To: x: " + java_str(point.x) + " y: " + java_str(point.y), self, "moveMouse")
 
 
             # throws Exception
@@ -49,7 +50,7 @@ init -100 python in org.allbinary.input.automation:
                 from org.allbinary.input.automation.PointHelper import PointHelper
                 point: Point = PointHelper.getCenterPoint(rectangle)
                 self.mouseMove(point.x + x, point.y + y)
-                self.logUtil.putF("Moved Mouse To: x: " + str(point.x) + " y: " + str(point.y) + " in the middle of: " + str(rectangle), self, "moveMouseToTarget")
+                self.logUtil.putF("Moved Mouse To: x: " + java_str(point.x) + " y: " + java_str(point.y) + " in the middle of: " + java_str(rectangle), self, "moveMouseToTarget")
 
 
             # throws Exception

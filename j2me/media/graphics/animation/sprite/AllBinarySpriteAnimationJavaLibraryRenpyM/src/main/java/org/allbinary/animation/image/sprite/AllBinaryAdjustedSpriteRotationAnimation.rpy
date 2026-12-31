@@ -21,6 +21,7 @@ init -100 python in org.allbinary.animation.image.sprite:
     def _jdefine_AllBinaryAdjustedSpriteRotationAnimation():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.animation.image.sprite.AllBinarySpriteRotationAnimation import AllBinarySpriteRotationAnimation
 
 
@@ -48,7 +49,7 @@ init -100 python in org.allbinary.animation.image.sprite:
 
             def paintXY(self, g: Graphics, x: int, y: int) -> None:
                 from javax.microedition.lcdui.Graphics import Graphics
-                self.sprite.setPosition(x + self.dx, y + self.dy)
+                self.sprite.setPosition((_jw if (_jw := x + self.dx) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if (_jw := y + self.dy) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 self.paint(g)
         # from javax.microedition.lcdui.Graphics import Graphics
         # from javax.microedition.lcdui.Image import Image

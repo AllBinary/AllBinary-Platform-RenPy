@@ -20,6 +20,7 @@ init -100 python in org.allbinary.input.automation.robot.osgi:
 
     def _jdefine_InputAutomationRobotBundleActivator():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.osgi.framework.BundleActivator import BundleActivator
 
 
@@ -64,7 +65,7 @@ init -100 python in org.allbinary.input.automation.robot.osgi:
                         raise Exception("No Service For ServiceReference")
                     return inputAutomationRobotChangeListener
                 else:
-                    self.logUtil.putF("No ServiceReference: " + __import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(InputAutomationRobotChangeListener), self, "getInputAutomationRobotChangeListener")
+                    self.logUtil.putF("No ServiceReference: " + (_js if (_js := __import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(InputAutomationRobotChangeListener)) is not None else "null"), self, "getInputAutomationRobotChangeListener")
                     return None
 
 

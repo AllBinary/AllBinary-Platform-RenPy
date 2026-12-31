@@ -20,6 +20,8 @@ init -100 python in org.allbinary.business.user.commerce.money.payment.gateway:
 
     def _jdefine_PaymentGateway():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayInterface import PaymentGatewayInterface
 
 
@@ -104,10 +106,10 @@ init -100 python in org.allbinary.business.user.commerce.money.payment.gateway:
                 from org.allbinary.logic.string.StringUtil import StringUtil
                 stringUtil: StringUtil = StringUtil.getInstance()
                 empty: str = stringUtil.EMPTY_STRING
-                self.storeName = hashMap.get(str(StoreFrontData.getInstance().NAME))
+                self.storeName = hashMap.get(StoreFrontData.getInstance().NAME)
                 self.name = hashMap.get(str(PaymentGatewayData.NAME))
-                self.enable = stringUtil.getNonNull(hashMap.get(str(EntryData.getInstance().ENABLE)))
-                self.paymentMethod = stringUtil.getNonNull(hashMap.get(str(PaymentData.METHOD)))
+                self.enable = stringUtil.getNonNull(hashMap.get(EntryData.getInstance().ENABLE))
+                self.paymentMethod = stringUtil.getNonNull(hashMap.get(PaymentData.METHOD))
                 self.mode = stringUtil.getNonNull(hashMap.get(str(PaymentGatewayData.MODE)))
                 self.testProtocol = stringUtil.getNonNull(hashMap.get(str(PaymentGatewayData.TESTPROTOCOL)))
                 self.testServer = stringUtil.getNonNull(hashMap.get(str(PaymentGatewayData.TESTSERVER)))
@@ -127,10 +129,10 @@ init -100 python in org.allbinary.business.user.commerce.money.payment.gateway:
                 self.serverPath = hashMap.get(str(PaymentGatewayData.SERVERPATH))
                 if self.serverPath is None:
                     self.serverPath = empty
-                self.userName = hashMap.get(str(UserData.USERNAME))
+                self.userName = hashMap.get(UserData.USERNAME)
                 if self.userName is None:
                     self.userName = empty
-                self.password = hashMap.get(str(UserData.PASSWORD))
+                self.password = hashMap.get(UserData.PASSWORD)
                 if self.password is None:
                     self.password = empty
                 self.timeout = hashMap.get(str(PaymentGatewayData.TIMEOUT))
@@ -184,10 +186,10 @@ init -100 python in org.allbinary.business.user.commerce.money.payment.gateway:
                 self.special9 = hashMap.get(str(PaymentGatewayData.SPECIAL9))
                 if self.special9 is None:
                     self.special9 = empty
-                self.lastModified = hashMap.get(str(EntryData.getInstance().LASTMODIFIED))
+                self.lastModified = hashMap.get(EntryData.getInstance().LASTMODIFIED)
                 if self.lastModified is None:
                     self.lastModified = empty
-                self.timeEntered = hashMap.get(str(EntryData.getInstance().TIMECREATED))
+                self.timeEntered = hashMap.get(EntryData.getInstance().TIMECREATED)
                 if self.timeEntered is None:
                     self.timeEntered = empty
 
@@ -518,9 +520,9 @@ init -100 python in org.allbinary.business.user.commerce.money.payment.gateway:
                 from org.allbinary.logic.control.crypt.SuperCrypt import SuperCrypt
                 paymentGatewayHashMap: HashMap = StdUtil.getInstance().createHashMap()
                 paymentGatewayHashMap.put(EntryData.getInstance().ENABLE, self.enable)
-                paymentGatewayHashMap.put(str(StoreFrontData.getInstance().NAME), self.storeName)
+                paymentGatewayHashMap.put(StoreFrontData.getInstance().NAME, self.storeName)
                 paymentGatewayHashMap.put(str(PaymentGatewayData.NAME), self.getName())
-                paymentGatewayHashMap.put(str(PaymentData.METHOD), self.paymentMethod)
+                paymentGatewayHashMap.put(PaymentData.METHOD, self.paymentMethod)
                 paymentGatewayHashMap.put(str(PaymentGatewayData.MODE), self.mode)
                 paymentGatewayHashMap.put(str(PaymentGatewayData.TESTPROTOCOL), self.testProtocol)
                 paymentGatewayHashMap.put(str(PaymentGatewayData.TESTSERVER), self.testServer)
@@ -532,11 +534,11 @@ init -100 python in org.allbinary.business.user.commerce.money.payment.gateway:
                 paymentGatewayHashMap.put(str(PaymentGatewayData.SERVERPATH), self.serverPath)
                 if isEncrypted:
                     superCrypt: SuperCrypt = SuperCrypt(PaymentGatewayData.CRYPTNUM)
-                    paymentGatewayHashMap.put(str(UserData.USERNAME), superCrypt.encrypt(self.userName))
-                    paymentGatewayHashMap.put(str(UserData.PASSWORD), superCrypt.encrypt(self.password))
+                    paymentGatewayHashMap.put(UserData.USERNAME, superCrypt.encrypt(self.userName))
+                    paymentGatewayHashMap.put(UserData.PASSWORD, superCrypt.encrypt(self.password))
                 else:
-                    paymentGatewayHashMap.put(str(UserData.USERNAME), self.userName)
-                    paymentGatewayHashMap.put(str(UserData.PASSWORD), self.password)
+                    paymentGatewayHashMap.put(UserData.USERNAME, self.userName)
+                    paymentGatewayHashMap.put(UserData.PASSWORD, self.password)
                 paymentGatewayHashMap.put(str(PaymentGatewayData.TIMEOUT), self.timeout)
                 paymentGatewayHashMap.put(str(PaymentGatewayData.PROXYPROTOCOL), self.proxyProtocol)
                 paymentGatewayHashMap.put(str(PaymentGatewayData.PROXYSERVER), self.proxyServer)
@@ -565,7 +567,7 @@ init -100 python in org.allbinary.business.user.commerce.money.payment.gateway:
                     paymentGatewayHashMap.put(str(PaymentGatewayData.SPECIAL7), self.special7)
                     paymentGatewayHashMap.put(str(PaymentGatewayData.SPECIAL8), self.special8)
                     paymentGatewayHashMap.put(str(PaymentGatewayData.SPECIAL9), self.special9)
-                paymentGatewayHashMap.put(str(EntryData.getInstance().LASTMODIFIED), self.lastModified)
+                paymentGatewayHashMap.put(EntryData.getInstance().LASTMODIFIED, self.lastModified)
                 return paymentGatewayHashMap
 
             def toHashMap(self, *args):

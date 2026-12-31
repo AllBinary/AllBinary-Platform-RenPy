@@ -22,6 +22,7 @@ init -100 python in org.allbinary.media.image:
 
         import math
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -76,7 +77,7 @@ init -100 python in org.allbinary.media.image:
                 arc: float = (self.TWO_PIE) * float(totalAngle) / 360.0
                 size: int = len(bufferedImageArray)
                 for index in range(0, size):
-                    radians: float = (arc / float(size)) * float(index)
+                    radians: float = ((arc / float(size) if float(size) else java_fdiv(arc, float(size)))) * float(index)
                     bufferedImageArray[index] = self.getRotatedImageRadians(bufferedImage, radians)
                 return bufferedImageArray
 
@@ -87,9 +88,9 @@ init -100 python in org.allbinary.media.image:
                 size: int = len(bufferedImageArray)
                 if size < columns:
                     columns = size
-                rows = (int(size / columns))
-                if size % columns != 0:
-                    rows += 1
+                rows = (java_idiv(size, columns))
+                if java_irem(size, columns) != 0:
+                    rows = rows + 1 if rows != 2147483647 else -2147483648
                 firstBufferedImage: BufferedImage = bufferedImageArray[0]
                 bufferedImage: BufferedImage = self.imageUtil.create(firstBufferedImage.getWidth(None) * columns, firstBufferedImage.getHeight(None) * rows)
                 g: Graphics2D = bufferedImage.createGraphics()
@@ -97,12 +98,12 @@ init -100 python in org.allbinary.media.image:
                 rowIndex: int = 0
                 nextBufferedImage: BufferedImage = None
                 for index in range(0, size):
-                    if int(index / 9) != 0 and index % 9 == 0:
-                        rowIndex += 1
+                    if java_idiv(index, 9) != 0 and (index % 9 if index >= 0 else -(-index % 9)) == 0:
+                        rowIndex = rowIndex + 1 if rowIndex != 2147483647 else -2147483648
                         columnIndex = 0
                     nextBufferedImage = bufferedImageArray[index]
                     g.drawImage(nextBufferedImage, nextBufferedImage.getWidth(None) * columnIndex, nextBufferedImage.getHeight(None) * rowIndex, nextBufferedImage.getWidth(None), nextBufferedImage.getHeight(None), None)
-                    columnIndex += 1
+                    columnIndex = columnIndex + 1 if columnIndex != 2147483647 else -2147483648
                 g.dispose()
                 return bufferedImage
         # from java.awt.Graphics2D import Graphics2D

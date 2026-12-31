@@ -20,6 +20,7 @@ init -100 python in org.allbinary.game.score:
 
     def _jdefine_Scoreable():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
         from org.allbinary.game.score.ScoreableInterface import ScoreableInterface
 
@@ -37,11 +38,11 @@ init -100 python in org.allbinary.game.score:
 
 
             def addPoints(self, points: int) -> None:
-                self.points += points
+                self.points = (_jw if (_jw := self.points + points) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 
             def removePoints(self, points: int) -> None:
-                self.points -= points
+                self.points = (_jw if (_jw := self.points - points) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 
             def setPoints(self, points: int) -> None:

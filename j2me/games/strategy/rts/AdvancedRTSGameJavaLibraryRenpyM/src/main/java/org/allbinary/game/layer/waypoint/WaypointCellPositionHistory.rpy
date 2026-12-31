@@ -20,6 +20,8 @@ init -100 python in org.allbinary.game.layer.waypoint:
 
     def _jdefine_WaypointCellPositionHistory():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -51,7 +53,7 @@ init -100 python in org.allbinary.game.layer.waypoint:
                 from org.allbinary.util.BasicArrayList import BasicArrayList
                 from org.allbinary.graphics.CellPosition import CellPosition
                 from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-                for index in range(list_.size() - 1, 0 - 1, -1):
+                for index in range((_jw if (_jw := list_.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                     self.add(list_.get(index), layerInterface)
 
 
@@ -86,7 +88,7 @@ init -100 python in org.allbinary.game.layer.waypoint:
             def anyCellPositionWithDrop(self, list_: BasicArrayList) -> bool:
                 from org.allbinary.util.BasicArrayList import BasicArrayList
                 from org.allbinary.graphics.CellPosition import CellPosition
-                for index in range(list_.size() - 1, 0 - 1, -1):
+                for index in range((_jw if (_jw := list_.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                     if self.isCellPositionWithDrop(list_.get(index)):
                         return True
                 return False

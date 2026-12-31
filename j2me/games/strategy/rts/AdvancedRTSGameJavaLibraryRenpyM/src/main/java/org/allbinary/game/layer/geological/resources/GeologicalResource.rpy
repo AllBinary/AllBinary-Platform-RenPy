@@ -20,6 +20,7 @@ init -100 python in org.allbinary.game.layer.geological.resources:
 
     def _jdefine_GeologicalResource():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         class GeologicalResource:
@@ -41,17 +42,17 @@ init -100 python in org.allbinary.game.layer.geological.resources:
 
             def add(self, value: int) -> None:
                 max: int = 2147483647
-                if self.getTotal() + value > max:
+                if (_jw if (_jw := self.getTotal() + value) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) > max:
                     self.setTotal(max)
                 else:
-                    self.setTotal(self.getTotal() + value)
+                    self.setTotal((_jw if (_jw := self.getTotal() + value) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
 
 
             def remove(self, value: int) -> None:
-                if self.getTotal() - value < 0:
+                if (_jw if (_jw := self.getTotal() - value) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < 0:
                     self.setTotal(0)
                 else:
-                    self.setTotal(self.getTotal() - value)
+                    self.setTotal((_jw if (_jw := self.getTotal() - value) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
 
 
             def getTotal(self) -> int:

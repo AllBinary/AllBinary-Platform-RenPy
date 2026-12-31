@@ -22,6 +22,8 @@ init -100 python in org.allbinary.logic.visual.transform.info:
 
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.logic.visual.transform.info.TransformInfoHttp import TransformInfoHttp
         from org.allbinary.logic.visual.transform.info.TransformInfoHttpStoreInterface import TransformInfoHttpStoreInterface
@@ -43,7 +45,7 @@ init -100 python in org.allbinary.logic.visual.transform.info:
                     __class__.__jconstructor3(self, *args)
 
             def __jconstructor3(self, *args) -> None:
-                if True and not isinstance(args[0], (str, list, int, float)) and not isinstance(args[1], (str, list, int, float)) and (args[2] is None or any(base.__name__ == "PageContext" for base in type(args[2]).__mro__)):
+                if True and (args[0] is None or any(base.__name__ == "HashMap" for base in type(args[0]).__mro__)) and (args[1] is None or any(base.__name__ == "HashMap" for base in type(args[1]).__mro__)) and (args[2] is None or any(base.__name__ == "PageContext" for base in type(args[2]).__mro__)):
                     __class__._constructor3_1(self, *args)
                 else:
                     __class__._constructor3_2(self, *args)
@@ -57,7 +59,7 @@ init -100 python in org.allbinary.logic.visual.transform.info:
                 super().__init__(propertiesHashMap, pageContext, True)
                 __class__._init_fields(self)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("Properties HashMap: " + str(propertiesHashMap), self, self.commonStrings.CONSTRUCTOR)
+                    self.logUtil.putF("Properties HashMap: " + (_js if (_js := str(propertiesHashMap)) is not None else "null"), self, self.commonStrings.CONSTRUCTOR)
 
 
             def _constructor3_1(self, databaseHashMap: HashMap, propertiesHashMap: HashMap, pageContext: PageContext) -> None:
@@ -88,7 +90,7 @@ init -100 python in org.allbinary.logic.visual.transform.info:
                 super().__init__(propertiesHashMap, pageContext)
                 __class__._init_fields(self)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("Properties HashMap: " + str(propertiesHashMap), self, self.commonStrings.CONSTRUCTOR)
+                    self.logUtil.putF("Properties HashMap: " + (_js if (_js := str(propertiesHashMap)) is not None else "null"), self, self.commonStrings.CONSTRUCTOR)
                 self.setStoreName(storeFrontInterface.getName())
 
 

@@ -20,6 +20,8 @@ init -100 python in org.allbinary.game.input.event:
 
     def _jdefine_RawKeyEventHandler():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -90,7 +92,7 @@ init -100 python in org.allbinary.game.input.event:
                     except Exception as e:
                         commonStrings: CommonStrings = CommonStrings.getInstance()
                         self.logUtil.put(commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
-                    index += 1
+                    index = index + 1 if index != 2147483647 else -2147483648
 
 
             # throws Exception
@@ -119,7 +121,7 @@ init -100 python in org.allbinary.game.input.event:
                     except Exception as e:
                         commonStrings: CommonStrings = CommonStrings.getInstance()
                         self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.TOSTRING, e)
-                    index += 1
+                    index = index + 1 if index != 2147483647 else -2147483648
                 return str(stringBuffer)
 
             def __str__(self) -> str:

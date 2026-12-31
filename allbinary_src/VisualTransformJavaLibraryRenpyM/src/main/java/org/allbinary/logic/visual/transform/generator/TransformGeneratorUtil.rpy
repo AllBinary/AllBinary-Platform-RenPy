@@ -20,6 +20,8 @@ init -100 python in org.allbinary.logic.visual.transform.generator:
 
     def _jdefine_TransformGeneratorUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -54,7 +56,7 @@ init -100 python in org.allbinary.logic.visual.transform.generator:
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
                 try:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                        self.logUtil.putF("Generating View: " + transformInfoInterface.getName(), self, "generate()")
+                        self.logUtil.putF("Generating View: " + (_js if (_js := transformInfoInterface.getName()) is not None else "null"), self, "generate()")
                     componentInterface: TransformInterface = TransformFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface.getName(), ownerTransformInfoInterface)
                     result: str = componentInterface.view()
                     httpTransformInfoInterface: TransformInfoHttpInterface = componentInterface.getTransformInfoInterface()
@@ -76,7 +78,7 @@ init -100 python in org.allbinary.logic.visual.transform.generator:
                 from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
                 from org.allbinary.logic.visual.transform.info.TransformInfoDomNode import TransformInfoDomNode
                 from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
-                self.generate(abeClientInformation, transformInfoDomNode.getTransformInfoInterface(), ownerTransformInfoInterface)
+                (getattr(self, "generate_j3_1", self.generate) if type(self).__name__ == "TransformGeneratorUtil" else self.generate)(abeClientInformation, transformInfoDomNode.getTransformInfoInterface(), ownerTransformInfoInterface)
 
             def generate(self, *args):
                 if len(args) == 3 and True and (args[0] is None or any(base.__name__ == "AbeClientInformationInterface" for base in type(args[0]).__mro__)) and (args[1] is None or any(base.__name__ == "TransformInfoInterface" for base in type(args[1]).__mro__)) and (args[2] is None or any(base.__name__ == "TransformInfoInterface" for base in type(args[2]).__mro__)):

@@ -20,12 +20,13 @@ init -100 python in org.allbinary.data.tables.user.commerce.money.payment:
 
     def _jdefine_PaymentEntity():
 
-        import random
+        import random as _java_random
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         import datetime
         from java.util.Calendar import Calendar
-        from java.util.Date import Date
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
         from org.allbinary.data.tables.user.commerce.money.payment.PaymentEntityInterface import PaymentEntityInterface
@@ -35,12 +36,12 @@ init -100 python in org.allbinary.data.tables.user.commerce.money.payment:
         class PaymentEntity(*java_bases(AbSqlBean, PaymentEntityInterface)):
             def _java_defaults(self):
                 vars(self).setdefault("logUtil", None)
-                vars(self).setdefault("tableName", None)
+                vars(self).setdefault("tableName_pPaymentEntity", None)
 
             def _init_fields(self) -> None:
                 from org.allbinary.logic.communication.log.LogUtil import LogUtil
                 self.logUtil: LogUtil = LogUtil.getInstance()
-                self.tableName: str = "payment"
+                self.tableName_pPaymentEntity: str = "payment"
 
 
             def __init__(self) -> None:
@@ -48,7 +49,7 @@ init -100 python in org.allbinary.data.tables.user.commerce.money.payment:
                 from org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
                 super().__init__(UserDbInitInfo())
                 __class__._init_fields(self)
-                self.setTableName(self.tableName)
+                self.setTableName(self.tableName_pPaymentEntity)
 
 
             def getLastId(self, userName: str) -> str:
@@ -177,11 +178,11 @@ init -100 python in org.allbinary.data.tables.user.commerce.money.payment:
                     vector.add(paymentInterface.getName())
                     vector.add(paymentInterface.getType())
                     vector.add(paymentInterface.getExpiration())
-                    random: int = random.Random().nextInt(SuperCrypt.KEYMAX)
+                    random: int = _java_random.Random().randrange(SuperCrypt.KEYMAX)
                     vector.add(SuperCrypt(random).encrypt(paymentInterface.getNumber()))
                     vector.add(str(int(random)))
-                    calendar: datetime.datetime = Calendar.getInstance()
-                    time: str = str(str(int(calendar.getTimeInMillis())))
+                    calendar: Calendar = Calendar.getInstance()
+                    time: str = java_new_string(str(int(calendar.getTimeInMillis())))
                     vector.add(time)
                     java_super_call(super(), "insert", vector)
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
@@ -198,7 +199,7 @@ init -100 python in org.allbinary.data.tables.user.commerce.money.payment:
                 from org.allbinary.logic.string.StringMaker import StringMaker
                 entryData: EntryData = EntryData.getInstance()
                 stringBuffer: StringMaker = StringMaker()
-                stringBuffer.append(self.sqlStrings.CREATE_TABLE).append(self.tableName).append(self.sqlStrings.START).append(PaymentData.ID).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL).append(UserData.USERNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(entryData.DEFAULT).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(PaymentData.NAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(PaymentData.TYPE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(PaymentData.EXPIRATION).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(PaymentData.NUMBER).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(entryData.ENCRYPTION).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(entryData.TIMECREATED).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(self.sqlStrings.PRIMARY_KEY).append(PaymentData.ID).append(self.sqlStrings.END)
+                stringBuffer.append(self.sqlStrings.CREATE_TABLE).append(self.tableName_pPaymentEntity).append(self.sqlStrings.START).append(PaymentData.ID).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL).append(UserData.USERNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(entryData.DEFAULT).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(PaymentData.NAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(PaymentData.TYPE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(PaymentData.EXPIRATION).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(PaymentData.NUMBER).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(entryData.ENCRYPTION).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(entryData.TIMECREATED).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(self.sqlStrings.PRIMARY_KEY).append(PaymentData.ID).append(self.sqlStrings.END)
                 return str(stringBuffer)
 
 

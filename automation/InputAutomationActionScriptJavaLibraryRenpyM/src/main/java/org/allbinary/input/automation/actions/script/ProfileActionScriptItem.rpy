@@ -21,6 +21,7 @@ init -100 python in org.allbinary.input.automation.actions.script:
     def _jdefine_ProfileActionScriptItem():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import java_bases
         # from java.awt.event.ActionListener import ActionListener
         # from javax.swing.tree.DefaultMutableTreeNode import DefaultMutableTreeNode
@@ -66,7 +67,7 @@ init -100 python in org.allbinary.input.automation.actions.script:
                 super().__init__(label)
                 __class__._init_fields(self)
                 self.init()
-                self.logUtil.putF("Label: " + label, self, self.commonStrings.CONSTRUCTOR)
+                self.logUtil.putF("Label: " + (label if label is not None else "null"), self, self.commonStrings.CONSTRUCTOR)
 
 
             def _constructor1(self, label: str) -> None:
@@ -74,7 +75,7 @@ init -100 python in org.allbinary.input.automation.actions.script:
                 super().__init__(label)
                 __class__._init_fields(self)
                 self.init()
-                self.logUtil.putF("Label: " + label, self, self.commonStrings.CONSTRUCTOR)
+                self.logUtil.putF("Label: " + (label if label is not None else "null"), self, self.commonStrings.CONSTRUCTOR)
 
 
             def init(self) -> None:
@@ -101,7 +102,7 @@ init -100 python in org.allbinary.input.automation.actions.script:
 
 
             def actionPerformed(self, actionEvent: ActionEvent) -> None:
-                if actionEvent.getActionCommand().compareTo(ProfileActionScriptItem.EDIT) == 0:
+                if java_compare_to(actionEvent.getActionCommand(), ProfileActionScriptItem.EDIT) == 0:
                     self.showDialog()
 
 

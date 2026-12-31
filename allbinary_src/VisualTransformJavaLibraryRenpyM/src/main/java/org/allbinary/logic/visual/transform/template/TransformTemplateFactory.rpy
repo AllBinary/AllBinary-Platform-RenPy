@@ -20,6 +20,7 @@ init -100 python in org.allbinary.logic.visual.transform.template:
 
     def _jdefine_TransformTemplateFactory():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -57,7 +58,7 @@ init -100 python in org.allbinary.logic.visual.transform.template:
                 except Exception as e:
                     error: str = "Failed To Get Instance"
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                        self.logUtil.put(error + templateName + "->TemplateFactory", self, "getInstance(viewName, HashMap, PageContext)", e)
+                        self.logUtil.put((error if error is not None else "null") + (templateName if templateName is not None else "null") + "->TemplateFactory", self, "getInstance(viewName, HashMap, PageContext)", e)
                     raise e
 
             def getInstance(self=None, *args):

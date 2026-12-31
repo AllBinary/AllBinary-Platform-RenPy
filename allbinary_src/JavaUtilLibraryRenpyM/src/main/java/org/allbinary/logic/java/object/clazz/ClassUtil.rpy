@@ -20,6 +20,8 @@ init -100 python in org.allbinary.logic.java.anyType.clazz:
 
     def _jdefine_ClassUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
         class ClassUtil:
@@ -60,7 +62,7 @@ init -100 python in org.allbinary.logic.java.anyType.clazz:
                     stringBuffer.append(lineBreak)
                     for index in range(0, len(classes)):
                         stringBuffer.append("Class: ")
-                        stringBuffer.append(classes[index].getName())
+                        stringBuffer.append(__import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(classes[index]))
                         stringBuffer.append(lineBreak)
                     stringBuffer.append(InterfaceUtil.viewAll(myClass, lineBreak))
                     stringBuffer.append(lineBreak)
@@ -73,10 +75,10 @@ init -100 python in org.allbinary.logic.java.anyType.clazz:
 
             @staticmethod
             def viewAll(*args):
-                if len(args) == 2 and True and (args[1] is None or isinstance(args[1], str)):
-                    return ClassUtil.viewAll_j2_1(*args)
-                if len(args) == 2:
+                if len(args) == 2 and True and not isinstance(args[0], (str, list, int, float)) and (args[1] is None or isinstance(args[1], str)):
                     return ClassUtil.viewAll_j2_2(*args)
+                if len(args) == 2:
+                    return ClassUtil.viewAll_j2_1(*args)
                 return getattr(ClassUtil, "viewAll_j" + str(len(args)))(*args)
         # from org.allbinary.logic.java.anyType.ConstructorUtil import ConstructorUtil
         # from org.allbinary.logic.java.anyType.InterfaceUtil import InterfaceUtil

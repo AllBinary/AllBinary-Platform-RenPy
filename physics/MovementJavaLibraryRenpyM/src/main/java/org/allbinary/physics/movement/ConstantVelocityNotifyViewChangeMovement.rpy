@@ -22,6 +22,7 @@ init -100 python in org.allbinary.physics.movement:
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.physics.movement.Movement import Movement
 
 
@@ -57,7 +58,7 @@ init -100 python in org.allbinary.physics.movement:
                 self.basicVelocityProperties.setVelocityWithBigDecimal(speedBasicDecimal, angleFactory.getAt(angle), angleFactory.getAt(otherAngle))
 
 
-            def moveOutsideRadius(self, layer: AllBinaryLayer, radius: int, angle: int, otherAngle: int) -> None:
+            def moveOutsideRadius(self, layer: AllBinaryLayer, radius: long, angle: int, otherAngle: int) -> None:
                 from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
                 scaleFactorValue: int = self.speedBasicDecimal.getScaledFactorValue()
                 xVector: int = int((java_divide(self.axisMathVectorUtil.calculateX(radius, angle), scaleFactorValue)))

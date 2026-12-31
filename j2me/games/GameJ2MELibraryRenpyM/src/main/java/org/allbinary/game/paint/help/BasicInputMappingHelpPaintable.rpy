@@ -22,6 +22,8 @@ init -100 python in org.allbinary.game.paint.help:
 
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from org.allbinary.game.paint.help.HelpPaintable import HelpPaintable
 
 
@@ -86,11 +88,11 @@ init -100 python in org.allbinary.game.paint.help:
                 for index in range(0, size):
                     key = keyList.objectArray[index]
                     stringBuffer.append(key.getName())
-                    if index + 1 < keyList.size():
+                    if (_jw if (_jw := index + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < keyList.size():
                         if keyList.size() == 2:
                             stringBuffer.append(commonSeps.SPACE).append(AND)
                         else:
-                            if index + 2 == keyList.size():
+                            if (_jw if (_jw := index + 2) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == keyList.size():
                                 stringBuffer.append(commonSeps.COMMA_SEP)
                                 stringBuffer.append(AND)
                             else:

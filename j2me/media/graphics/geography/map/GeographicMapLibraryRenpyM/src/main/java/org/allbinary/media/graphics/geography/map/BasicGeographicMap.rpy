@@ -23,6 +23,7 @@ init -100 python in org.allbinary.media.graphics.geography.map:
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.media.graphics.geography.map.SimpleGeographicMap import SimpleGeographicMap
         from org.allbinary.media.graphics.geography.map.GeographicMapInterface import GeographicMapInterface
@@ -35,14 +36,14 @@ init -100 python in org.allbinary.media.graphics.geography.map:
                 vars(self).setdefault("mathUtil", None)
                 vars(self).setdefault("geographicMapCellPositionFactory", None)
                 vars(self).setdefault("geographicMapCellPositionFactoryInterface", None)
-                vars(self).setdefault("geographicMapCellTypeFactory", None)
+                vars(self).setdefault("geographicMapCellTypeFactory_pBasicGeographicMap", None)
 
             def _init_fields(self) -> None:
                 from org.allbinary.logic.math.MathUtil import MathUtil
                 self.mathUtil: MathUtil = MathUtil.getInstance()
                 if "geographicMapCellPositionFactory" not in vars(self): self.geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory = None
                 if "geographicMapCellPositionFactoryInterface" not in vars(self): self.geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface = None
-                if "geographicMapCellTypeFactory" not in vars(self): self.geographicMapCellTypeFactory: GeographicMapCellTypeFactory = None
+                if "geographicMapCellTypeFactory_pBasicGeographicMap" not in vars(self): self.geographicMapCellTypeFactory_pBasicGeographicMap: GeographicMapCellTypeFactory = None
 
 
             def __init__(self, id: int, name: str, cellTypeIdToGeographicMapCellType: list[int], tiledLayer: AllBinaryTiledLayer, foregroundBasicColor: BasicColor, backgroundBasicColor: BasicColor, geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory: GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory: GeographicMapCellTypeFactory) -> None:
@@ -53,7 +54,7 @@ init -100 python in org.allbinary.media.graphics.geography.map:
                 __class__._init_fields(self)
                 self.geographicMapCellPositionFactoryInterface = geographicMapCellPositionFactoryInterface
                 self.geographicMapCellPositionFactory = geographicMapCellPositionBaseFactory.getInstance(self)
-                self.geographicMapCellTypeFactory = geographicMapCellTypeFactory
+                self.geographicMapCellTypeFactory_pBasicGeographicMap = geographicMapCellTypeFactory
 
 
             # throws Exception
@@ -134,7 +135,7 @@ init -100 python in org.allbinary.media.graphics.geography.map:
             # throws Exception
             def isOfFourDirections(self, oldGeographicMapCellPosition: GeographicMapCellPosition, newGeographicMapCellPosition: GeographicMapCellPosition) -> bool:
                 for index in range(0, 4):
-                    if newGeographicMapCellPosition == self.getCellPositionNoThrow(index, oldGeographicMapCellPosition):
+                    if newGeographicMapCellPosition is self.getCellPositionNoThrow(index, oldGeographicMapCellPosition):
                         return True
                 return False
 
@@ -199,14 +200,14 @@ init -100 python in org.allbinary.media.graphics.geography.map:
                 hasChanged: bool = False
                 size: int = len(cellPositionArray)
                 size2: int = len(cellPositionArray[0])
-                xPortion: int = java_divide(layer.getXP(), (size - 1))
-                yPortion: int = java_divide(layer.getYP(), (size - 1))
+                xPortion: int = java_divide(layer.getXP(), ((_jw if (_jw := size - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
+                yPortion: int = java_divide(layer.getYP(), ((_jw if (_jw := size - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
                 for index in range(0, size):
                     for index2 in range(0, size2):
-                        x: int = xPortion * index
-                        y: int = yPortion * index
-                        cellPositionArray[index][index2] = self.getCellPositionAtXY(x, y)
-                        if currentCellPositionArray[index][index2] != cellPositionArray[index][index2]:
+                        x: int = (_jw if (_jw := xPortion * index) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                        y: int = (_jw if (_jw := yPortion * index) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                        cellPositionArray[index].__setitem__(index2, self.getCellPositionAtXY(x, y))
+                        if currentCellPositionArray[index][index2] is not cellPositionArray[index][index2]:
                             hasChanged = True
                 return hasChanged
 
@@ -226,7 +227,7 @@ init -100 python in org.allbinary.media.graphics.geography.map:
 
 
             def getGeographicMapCellTypeFactory(self) -> GeographicMapCellTypeFactory:
-                return self.geographicMapCellTypeFactory
+                return self.geographicMapCellTypeFactory_pBasicGeographicMap
 
 
             def getId(self) -> int:

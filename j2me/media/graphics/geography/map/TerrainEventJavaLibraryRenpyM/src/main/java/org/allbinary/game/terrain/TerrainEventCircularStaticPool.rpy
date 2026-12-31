@@ -20,6 +20,8 @@ init -100 python in org.allbinary.game.terrain:
 
     def _jdefine_TerrainEventCircularStaticPool():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         import threading
         from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -30,6 +32,7 @@ init -100 python in org.allbinary.game.terrain:
 
             def _init_fields(self) -> None:
                 from org.allbinary.logic.util.event.AllBinaryEventCircularPool import AllBinaryEventCircularPool
+                self.lockObject: object = object()
                 self.EVENT_POOL: AllBinaryEventCircularPool = AllBinaryEventCircularPool(20)
 
             def __init__(self) -> None:
@@ -48,13 +51,10 @@ init -100 python in org.allbinary.game.terrain:
 
             # throws Exception
             def getNext(self, basicTerrainInfo: BasicTerrainInfo) -> TerrainEvent:
-                with self._lock:
-                    return __class__.__dict__["_getNext_unlocked"].__get__(self, __class__)(basicTerrainInfo)
-
-            def _getNext_unlocked(self, basicTerrainInfo: BasicTerrainInfo) -> TerrainEvent:
-                trackingEvent: TerrainEvent = self.EVENT_POOL.getNextInstance()
-                trackingEvent.setBasicTerrainInfoForCircularStaticPool(basicTerrainInfo)
-                return trackingEvent
+                with java_monitor(self.lockObject):
+                    trackingEvent: TerrainEvent = self.EVENT_POOL.getNextInstance()
+                    trackingEvent.setBasicTerrainInfoForCircularStaticPool(basicTerrainInfo)
+                    return trackingEvent
         # from org.allbinary.logic.util.event.AllBinaryEventCircularPool import AllBinaryEventCircularPool
 
 

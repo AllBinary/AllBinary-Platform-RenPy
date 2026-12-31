@@ -16,10 +16,11 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.logic.io:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_BufferedIOUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         class BufferedIOUtil:
@@ -48,6 +49,12 @@ init -100 python in org.allbinary.logic.io:
         # from org.allbinary.logic.io.file.AbFile import AbFile
         # from org.allbinary.logic.io.file.AbFileNativeUtil import AbFileNativeUtil
         # from org.allbinary.logic.string.StringUtil import StringUtil
+
+        # java.lang classes the module uses (Cython resolves module names when it compiles)
+        jr_publish("org.allbinary.logic.io.BufferedIOUtil", locals())
+        from java.io.BufferedWriter import BufferedWriter
+        jr_publish("org.allbinary.logic.io.BufferedIOUtil", locals())
+        from java.io.FileReader import FileReader
         return locals()
 
     jr_module("org.allbinary.logic.io.BufferedIOUtil", _jdefine_BufferedIOUtil)

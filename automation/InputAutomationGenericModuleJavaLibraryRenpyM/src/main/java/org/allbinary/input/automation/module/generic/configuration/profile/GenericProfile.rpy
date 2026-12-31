@@ -20,6 +20,8 @@ init -100 python in org.allbinary.input.automation.module.generic.configuration.
 
     def _jdefine_GenericProfile():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
         class GenericProfile:
@@ -53,13 +55,15 @@ init -100 python in org.allbinary.input.automation.module.generic.configuration.
                 self.setName(DomNodeHelper.getTextNodeValue(node))
                 self.vector = BasicArrayListD()
                 nodeList: NodeList = node.getChildNodes()
-                self.logUtil.putF("Name: " + self.getName() + " Child Nodes: " + str(nodeList.getLength()), self, "Contructor")
-                for index in range(0, nodeList.getLength()):
+                self.logUtil.putF("Name: " + (_js if (_js := self.getName()) is not None else "null") + " Child Nodes: " + java_str(nodeList.getLength()), self, "Contructor")
+                index = 0
+                while index < nodeList.getLength():
                     profileNode: Node = nodeList.item(index)
-                    if profileNode.getNodeName().compareTo(GenericProfileDataWorkerData.NAME) == 0:
+                    if java_compare_to(profileNode.getNodeName(), GenericProfileDataWorkerData.NAME) == 0:
                         genericProfileDataWorkerType: GenericProfileDataWorkerType = GenericProfileDataWorkerType.getInstance(profileNode)
-                        self.logUtil.putF("Adding GenericProfileDataWorkerType: " + str(genericProfileDataWorkerType), self, "Contructor")
+                        self.logUtil.putF("Adding GenericProfileDataWorkerType: " + (_js if (_js := str(genericProfileDataWorkerType)) is not None else "null"), self, "Contructor")
                         self.vector.add(genericProfileDataWorkerType)
+                    index += 1
 
 
             def _constructor1_2(self, name: str) -> None:

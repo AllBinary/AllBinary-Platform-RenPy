@@ -21,6 +21,7 @@ init -100 python in org.allbinary.animation.compound:
     def _jdefine_SimultaneousCompoundRotationAnimation():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.animation.RotationAnimation import RotationAnimation
 
 
@@ -46,7 +47,7 @@ init -100 python in org.allbinary.animation.compound:
 
             def setFrame(self, frameIndex: int) -> None:
                 index = len(self.animationInterfaceArray)
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     self.animationInterfaceArray[index].setFrame(frameIndex)
 
 
@@ -65,26 +66,26 @@ init -100 python in org.allbinary.animation.compound:
 
             def previousFrame(self) -> None:
                 index = len(self.animationInterfaceArray)
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     self.animationInterfaceArray[index].previousFrame()
 
 
             # throws Exception
             def nextFrame(self) -> None:
                 index = len(self.animationInterfaceArray)
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     self.animationInterfaceArray[index].nextFrame()
 
 
             def previousRotation(self) -> None:
                 index = len(self.animationInterfaceArray)
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     self.animationInterfaceArray[index].previousRotation()
 
 
             def nextRotation(self) -> None:
                 index = len(self.animationInterfaceArray)
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     self.animationInterfaceArray[index].nextRotation()
 
 
@@ -100,28 +101,28 @@ init -100 python in org.allbinary.animation.compound:
             def paintXY(self, graphics: Graphics, x: int, y: int) -> None:
                 from javax.microedition.lcdui.Graphics import Graphics
                 index = len(self.animationInterfaceArray)
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     self.animationInterfaceArray[index].paintXY(graphics, x, y)
 
 
             def paintThreedXYZ(self, graphics: Graphics, x: int, y: int, z: int) -> None:
                 from javax.microedition.lcdui.Graphics import Graphics
                 index = len(self.animationInterfaceArray)
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     self.animationInterfaceArray[index].paintThreedXYZ(graphics, x, y, z)
 
 
             def setFrameByDirection(self, direction: Direction) -> None:
                 from org.allbinary.direction.Direction import Direction
                 index = len(self.animationInterfaceArray)
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     self.animationInterfaceArray[index].setFrameByDirection(direction)
 
 
             def setFrameToAngle(self, angle: Angle) -> None:
                 from org.allbinary.math.Angle import Angle
                 index = len(self.animationInterfaceArray)
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     self.animationInterfaceArray[index].setFrameToAngle(angle)
 
 
@@ -132,7 +133,7 @@ init -100 python in org.allbinary.animation.compound:
 
             def adjustFrame(self, angle: int) -> None:
                 index = len(self.animationInterfaceArray)
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     self.animationInterfaceArray[index].adjustFrame(angle)
 
 
@@ -153,7 +154,7 @@ init -100 python in org.allbinary.animation.compound:
             def set(self, gl: GL) -> None:
                 from javax.microedition.khronos.opengles.GL import GL
                 index = len(self.animationInterfaceArray)
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     self.animationInterfaceArray[index].set(gl)
         # from javax.microedition.khronos.opengles.GL import GL
         # from javax.microedition.lcdui.Graphics import Graphics

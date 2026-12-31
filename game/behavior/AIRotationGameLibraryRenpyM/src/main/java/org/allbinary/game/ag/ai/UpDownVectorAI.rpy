@@ -21,6 +21,7 @@ init -100 python in org.allbinary.game.ag.ai:
     def _jdefine_UpDownVectorAI():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.game.ai.BasicAI import BasicAI
 
 
@@ -56,12 +57,12 @@ init -100 python in org.allbinary.game.ag.ai:
                     basicDecimal: BasicDecimal = self.velocityInterface.getVelocityYBasicDecimalP()
                     basicDecimal.setint(0)
                     basicDecimal.addint(y)
-                    self.index += 1
+                    self.index = self.index + 1 if self.index != 2147483647 else -2147483648
                 elif self.index < 10:
                     basicDecimal: BasicDecimal = self.velocityInterface.getVelocityYBasicDecimalP()
                     basicDecimal.setint(0)
                     basicDecimal.subtractint(y)
-                    self.index += 1
+                    self.index = self.index + 1 if self.index != 2147483647 else -2147483648
                 else:
                     self.index = 0
                     self.processAI(allBinaryLayerManager)

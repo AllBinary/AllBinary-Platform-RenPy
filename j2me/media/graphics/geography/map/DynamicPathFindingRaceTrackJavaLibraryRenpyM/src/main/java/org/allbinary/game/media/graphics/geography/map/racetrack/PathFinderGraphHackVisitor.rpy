@@ -21,6 +21,8 @@ init -100 python in org.allbinary.game.media.graphics.geography.map.racetrack:
     def _jdefine_PathFinderGraphHackVisitor():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
         from org.allbinary.game.media.graphics.geography.map.racetrack.BasePathFinderGraphVisitor import BasePathFinderGraphVisitor
 
 
@@ -62,12 +64,12 @@ init -100 python in org.allbinary.game.media.graphics.geography.map.racetrack:
                 from org.allbinary.media.graphics.geography.pathfinding.PathFindingNode import PathFindingNode
                 geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory = self.geographicMapInterface.getGeographicMapCellPositionFactory()
                 tiledLayer: AllBinaryTiledLayer = self.geographicMapInterface.getAllBinaryTiledLayer()
-                for index in range(startPathFindingNodeList.size() - 1, 0 - 1, -1):
+                for index in range((_jw if (_jw := startPathFindingNodeList.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                     startPathFindingNode: PathFindingNode = startPathFindingNodeList.get(index)
                     geographicMapCellPosition: GeographicMapCellPosition = startPathFindingNode.geographicMapCellPosition
                     column: int = geographicMapCellPosition.getColumn()
                     row: int = geographicMapCellPosition.getRow()
-                    nextRow: int = row + 1
+                    nextRow: int = (_jw if (_jw := row + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     if tiledLayer.isOnTileLayer(column, nextRow):
                         geographicMapCellPositionNeighbor: GeographicMapCellPosition = geographicMapCellPositionFactory.getAt(column, nextRow)
                         graph.removeEdge(geographicMapCellPosition, geographicMapCellPositionNeighbor)
@@ -85,13 +87,13 @@ init -100 python in org.allbinary.game.media.graphics.geography.map.racetrack:
                 from org.allbinary.media.graphics.geography.pathfinding.PathFindingNode import PathFindingNode
                 geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory = self.geographicMapInterface.getGeographicMapCellPositionFactory()
                 tiledLayer: AllBinaryTiledLayer = self.geographicMapInterface.getAllBinaryTiledLayer()
-                for index in range(endPathFindingNodeList.size() - 1, 0 - 1, -1):
+                for index in range((_jw if (_jw := endPathFindingNodeList.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                     endPathFindingNode: PathFindingNode = endPathFindingNodeList.get(index)
                     geographicMapCellPosition: GeographicMapCellPosition = endPathFindingNode.geographicMapCellPosition
                     graph.addVertex(geographicMapCellPosition)
                     column: int = geographicMapCellPosition.getColumn()
                     row: int = geographicMapCellPosition.getRow()
-                    nextRow: int = row + 1
+                    nextRow: int = (_jw if (_jw := row + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     if tiledLayer.isOnTileLayer(column, nextRow):
                         geographicMapCellPositionNeighbor: GeographicMapCellPosition = geographicMapCellPositionFactory.getAt(column, nextRow)
                         graph.addEdge(geographicMapCellPosition, geographicMapCellPositionNeighbor)
@@ -108,9 +110,9 @@ init -100 python in org.allbinary.game.media.graphics.geography.map.racetrack:
                 geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory = self.geographicMapInterface.getGeographicMapCellPositionFactory()
                 raceTrackGeographicMap: RaceTrackGeographicMap = self.geographicMapInterface
                 CellPositionArray: list[CellPosition] = raceTrackGeographicMap.getRaceTrackData().getOverPassGeographicMapCellPositionArray()
-                for index in range(len(CellPositionArray) - 1, 0 - 1, -1):
+                for index in range((_jw if (_jw := len(CellPositionArray) - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                     overPassGeographicMapCellPosition: CellPosition = CellPositionArray[index]
-                    self.logUtil.putF("Fixing Over Pass: " + str(overPassGeographicMapCellPosition.getColumn()) + ", " + str(overPassGeographicMapCellPosition.getRow()), self, "fixOverPassEdges")
+                    self.logUtil.putF("Fixing Over Pass: " + java_str(overPassGeographicMapCellPosition.getColumn()) + ", " + java_str(overPassGeographicMapCellPosition.getRow()), self, "fixOverPassEdges")
                     underPassGeographicMapCellPosition: GeographicMapCellPosition = geographicMapCellPositionFactory.getAt(overPassGeographicMapCellPosition.getColumn(), overPassGeographicMapCellPosition.getRow())
                     rightUnderPassGeographicMapCellPosition: GeographicMapCellPosition = geographicMapCellPositionFactory.getAt(overPassGeographicMapCellPosition.getColumn() + 1, overPassGeographicMapCellPosition.getRow())
                     leftUnderPassGeographicMapCellPosition: GeographicMapCellPosition = geographicMapCellPositionFactory.getAt(overPassGeographicMapCellPosition.getColumn() - 1, overPassGeographicMapCellPosition.getRow())
@@ -126,7 +128,7 @@ init -100 python in org.allbinary.game.media.graphics.geography.map.racetrack:
                 from org.allbinary.util.BasicArrayList import BasicArrayList
                 from org.allbinary.media.graphics.geography.map.BasicGeographicMapUtil import BasicGeographicMapUtil
                 from org.allbinary.media.graphics.geography.pathfinding.PathFindingNode import PathFindingNode
-                for index in range(startPathFindingNodeList.size() - 1, 0 - 1, -1):
+                for index in range((_jw if (_jw := startPathFindingNodeList.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                     endPathFindingNode: PathFindingNode = endPathFindingNodeList.get(index)
                     startPathFindingNode: PathFindingNode = startPathFindingNodeList.get(index)
                     if BasicGeographicMapUtil.getInstance().isSameCellPosition(startPathFindingNode.geographicMapCellPosition, endPathFindingNode.geographicMapCellPosition):
@@ -146,7 +148,7 @@ init -100 python in org.allbinary.game.media.graphics.geography.map.racetrack:
                 geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory = self.geographicMapInterface.getGeographicMapCellPositionFactory()
                 raceTrackGeographicMap: RaceTrackGeographicMap = self.geographicMapInterface
                 CellPositionArray: list[CellPosition] = raceTrackGeographicMap.getRaceTrackData().getOverPassGeographicMapCellPositionArray()
-                for index in range(len(CellPositionArray) - 1, 0 - 1, -1):
+                for index in range((_jw if (_jw := len(CellPositionArray) - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                     overPassGeographicMapCellPosition: CellPosition = CellPositionArray[index]
                     underPassGeographicMapCellPosition: GeographicMapCellPosition = geographicMapCellPositionFactory.getAt(overPassGeographicMapCellPosition.getColumn(), overPassGeographicMapCellPosition.getRow())
                     indexOf: int = pathList.indexOf(overPassGeographicMapCellPosition)

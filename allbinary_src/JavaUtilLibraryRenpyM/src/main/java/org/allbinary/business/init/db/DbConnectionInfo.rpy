@@ -20,6 +20,8 @@ init -100 python in org.allbinary.business.init.db:
 
     def _jdefine_DbConnectionInfo():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from org.allbinary.business.init.db.DatabaseConnectionInfoInterface import DatabaseConnectionInfoInterface
 
 
@@ -85,7 +87,7 @@ init -100 python in org.allbinary.business.init.db:
                 stringBuffer.append(self.getSchema())
                 stringBuffer.append(self.SCHEMA_SEP)
                 stringBuffer.append(self.getServer())
-                if self.getPort() is not None and __import__("java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.getPort()) > 1:
+                if self.getPort() is not None and len(self.getPort()) > 1:
                     stringBuffer.append(CommonSeps.getInstance().COLON)
                     stringBuffer.append(self.getPort())
                 stringBuffer.append(AbPathData.getInstance().SEPARATOR)

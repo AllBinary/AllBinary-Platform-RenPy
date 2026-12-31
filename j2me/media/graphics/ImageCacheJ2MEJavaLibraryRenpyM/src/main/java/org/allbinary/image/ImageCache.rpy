@@ -23,6 +23,8 @@ init -100 python in org.allbinary.image:
         import time
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         import threading
         from java.lang.JavaRuntimeStatic import lazy_static
         from org.allbinary.image.ImageCacheBase import ImageCacheBase
@@ -72,19 +74,19 @@ init -100 python in org.allbinary.image:
                 from javax.microedition.lcdui.NullImage import NullImage
                 foundIndex: int = self.getIndexWH(width, height)
                 image: Image = self.getFromAvailable(foundIndex, width, height)
-                if image == NullImage.NULL_IMAGE:
-                    self.volume += width * height
+                if image is NullImage.NULL_IMAGE:
+                    self.volume = (_jw if (_jw := self.volume + width * height) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     if self.volume > 32000:
                         self.tsUtil.gc()
                         self.volume = 0
                     image = self.createImage(caller, width, height)
                     widths: list[int] = self.widths
-                    if self.nextIndex > len(widths) - 1:
+                    if self.nextIndex > (_jw if (_jw := len(widths) - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                         if foundIndex == -1:
                             foundIndex = self.nextIndex
                             widths[self.nextIndex] = width
                             self.heights[self.nextIndex] = height
-                            self.nextIndex += 1
+                            self.nextIndex = self.nextIndex + 1 if self.nextIndex != 2147483647 else -2147483648
                         self.listOfList[foundIndex].add(image)
                 return image
 
@@ -100,7 +102,7 @@ init -100 python in org.allbinary.image:
                 from org.allbinary.logic.string.StringUtil import StringUtil
                 from org.allbinary.system.Memory import Memory
                 image: Image = self.getImage(key)
-                if image == NullImage.NULL_IMAGE:
+                if image is NullImage.NULL_IMAGE:
                     resourceUtil: ResourceUtil = ResourceUtil.getInstance()
                     resourceInputStream: InputStream = resourceUtil.getResourceAsStream(key)
                     if resourceInputStream is None:

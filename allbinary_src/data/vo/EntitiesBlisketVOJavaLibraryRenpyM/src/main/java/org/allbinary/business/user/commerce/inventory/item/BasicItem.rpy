@@ -20,9 +20,11 @@ init -100 python in org.allbinary.business.user.commerce.inventory.item:
 
     def _jdefine_BasicItem():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
         import datetime
         from java.util.Calendar import Calendar
-        from java.util.Date import Date
         from org.allbinary.business.user.commerce.inventory.item.ItemInterface import ItemInterface
 
 
@@ -252,7 +254,7 @@ init -100 python in org.allbinary.business.user.commerce.inventory.item:
                 from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
                 self.downloads = value
                 if not (StringValidationUtil.getInstance().isEmpty(self.downloads)):
-                    downloadInteger: int = str(self.downloads)
+                    downloadInteger: int = int(self.downloads)
                     if int(downloadInteger) != 0:
                         self.setDownloadable(True)
 
@@ -405,7 +407,7 @@ init -100 python in org.allbinary.business.user.commerce.inventory.item:
             def getTotal(self) -> Money:
                 from org.allbinary.business.user.commerce.money.Money import Money
                 itemTotal: Money = Money(self.price)
-                itemTotal.multiply(int(int(self.number)))
+                (getattr(itemTotal, "multiply_j1_2", itemTotal.multiply) if type(itemTotal).__name__ == "Money" else itemTotal.multiply)(int(int(self.number)))
                 return itemTotal
 
 
@@ -437,7 +439,7 @@ init -100 python in org.allbinary.business.user.commerce.inventory.item:
                 hashMap.put(self.basicItemData.SMALLIMAGE, self.smallImage)
                 hashMap.put(self.basicItemData.MEDIUMIMAGE, self.mediumImage)
                 hashMap.put(self.basicItemData.LARGEIMAGE, self.largeImage)
-                calendar: datetime.datetime = Calendar.getInstance()
+                calendar: Calendar = Calendar.getInstance()
                 time: str = str(int(calendar.getTimeInMillis()))
                 hashMap.put(EntryData.getInstance().LASTMODIFIED, time)
                 hashMap.put(self.basicItemData.PRICE, str(self.price))
@@ -478,7 +480,7 @@ init -100 python in org.allbinary.business.user.commerce.inventory.item:
                 values.add(self.getSmallImage())
                 values.add(self.getMediumImage())
                 values.add(self.getLargeImage())
-                calendar: datetime.datetime = Calendar.getInstance()
+                calendar: Calendar = Calendar.getInstance()
                 time: str = str(int(calendar.getTimeInMillis()))
                 values.add(time)
                 values.add(time)

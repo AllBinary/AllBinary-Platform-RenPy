@@ -20,7 +20,9 @@ init -100 python in org.allbinary.input.motion.button:
 
     def _jdefine_TouchButtonRecognizer():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         import threading
 
 
@@ -32,6 +34,8 @@ init -100 python in org.allbinary.input.motion.button:
                 from org.allbinary.game.input.event.UpGameKeyEventHandler import UpGameKeyEventHandler
                 from org.allbinary.logic.communication.log.LogUtil import LogUtil
                 from org.allbinary.math.RectangleCollisionUtil import RectangleCollisionUtil
+                from org.allbinary.thread.SynchObject import SynchObject
+                self.lockObject: SynchObject = SynchObject()
                 self.logUtil: LogUtil = LogUtil.getInstance()
                 self.rectangleCollisionUtil: RectangleCollisionUtil = RectangleCollisionUtil.getInstance()
                 self.upGameKeyEventHandler: UpGameKeyEventHandler = UpGameKeyEventHandler.getInstance()
@@ -64,68 +68,62 @@ init -100 python in org.allbinary.input.motion.button:
 
             # throws Exception
             def releaseTouchButtonInput(self, x: int, y: int, deviceId: int) -> bool:
-                with self._lock:
-                    return __class__.__dict__["_releaseTouchButtonInput_unlocked"].__get__(self, __class__)(x, y, deviceId)
-
-            def _releaseTouchButtonInput_unlocked(self, x: int, y: int, deviceId: int) -> bool:
                 from org.allbinary.input.motion.button.TouchButtonFactory import TouchButtonFactory
                 from org.allbinary.input.motion.button.BasicTouchInputFactory import BasicTouchInputFactory
                 from org.allbinary.graphics.GPoint import GPoint
                 from org.allbinary.graphics.Rectangle import Rectangle
                 from org.allbinary.util.BasicArrayList import BasicArrayList
-                touchButtonInput: TouchButtonInput = self.lastPressedTouchButtonInput
-                if self.currentlyPressedTouchButtonSingleton.contains(touchButtonInput):
-                    self.lastPressedTouchButtonInput = BasicTouchInputFactory.getInstance().NONE
-                    self.processRelease(touchButtonInput, deviceId)
-                    return True
-                else:
-                    list_: BasicArrayList = TouchButtonFactory.getInstance().getList()
-                    rectangle: Rectangle = None
-                    point: GPoint = None
-                    touchButton: TouchButton = None
-                    for index in range(list_.size() - 1, 0 - 1, -1):
-                        touchButton = list_.objectArray[index]
-                        rectangle = touchButton.getRectangle()
-                        point = rectangle.getPoint()
-                        if self.rectangleCollisionUtil.isInside(point.getX(), point.getY(), rectangle.getMaxX(), rectangle.getMaxY(), x, y):
-                            touchButtonInput = touchButton.getTouchButtonInput()
-                            self.processRelease(touchButtonInput, deviceId)
-                            return True
-                return False
+                with java_monitor(self.lockObject):
+                    touchButtonInput: TouchButtonInput = self.lastPressedTouchButtonInput
+                    if self.currentlyPressedTouchButtonSingleton.contains(touchButtonInput):
+                        self.lastPressedTouchButtonInput = BasicTouchInputFactory.getInstance().NONE
+                        self.processRelease(touchButtonInput, deviceId)
+                        return True
+                    else:
+                        list_: BasicArrayList = TouchButtonFactory.getInstance().getList()
+                        rectangle: Rectangle = None
+                        point: GPoint = None
+                        touchButton: TouchButton = None
+                        for index in range((_jw if (_jw := list_.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
+                            touchButton = list_.objectArray[index]
+                            rectangle = touchButton.getRectangle()
+                            point = rectangle.getPoint()
+                            if self.rectangleCollisionUtil.isInside(point.getX(), point.getY(), rectangle.getMaxX(), rectangle.getMaxY(), x, y):
+                                touchButtonInput = touchButton.getTouchButtonInput()
+                                self.processRelease(touchButtonInput, deviceId)
+                                return True
+                    return False
 
 
             # throws Exception
             def pressTouchButtonInput(self, x: int, y: int, deviceId: int) -> bool:
-                with self._lock:
-                    return __class__.__dict__["_pressTouchButtonInput_unlocked"].__get__(self, __class__)(x, y, deviceId)
-
-            def _pressTouchButtonInput_unlocked(self, x: int, y: int, deviceId: int) -> bool:
                 from org.allbinary.input.motion.button.TouchButtonFactory import TouchButtonFactory
                 from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
                 from org.allbinary.graphics.GPoint import GPoint
                 from org.allbinary.graphics.Rectangle import Rectangle
                 from org.allbinary.util.BasicArrayList import BasicArrayList
-                list_: BasicArrayList = TouchButtonFactory.getInstance().getList()
-                rectangle: Rectangle = None
-                point: GPoint = None
-                touchButton: TouchButton = None
-                touchButtonInput: TouchButtonInput = None
-                gameKeyEvent: GameKeyEvent = None
-                for index in range(list_.size() - 1, 0 - 1, -1):
-                    touchButton = list_.objectArray[index]
-                    rectangle = touchButton.getRectangle()
-                    point = rectangle.getPoint()
-                    if self.rectangleCollisionUtil.isInside(point.getX(), point.getY(), rectangle.getMaxX(), rectangle.getMaxY(), x, y):
-                        touchButtonInput = touchButton.getTouchButtonInput()
-                        if not (self.currentlyPressedTouchButtonSingleton.contains(touchButtonInput)):
-                            self.releaseHelper.release(touchButtonInput, deviceId)
-                            self.lastPressedTouchButtonInput = touchButtonInput
-                            self.currentlyPressedTouchButtonSingleton.add(touchButtonInput)
-                            gameKeyEvent = touchButtonInput.getGameKeyEvent()
-                            self.downGameKeyEventHandler.fireEvent(gameKeyEvent)
-                            self.downGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent)
-                        return True
-                return False
+                with java_monitor(self.lockObject):
+                    list_: BasicArrayList = TouchButtonFactory.getInstance().getList()
+                    rectangle: Rectangle = None
+                    point: GPoint = None
+                    touchButton: TouchButton = None
+                    touchButtonInput: TouchButtonInput = None
+                    gameKeyEvent: GameKeyEvent = None
+                    for index in range((_jw if (_jw := list_.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
+                        touchButton = list_.objectArray[index]
+                        rectangle = touchButton.getRectangle()
+                        point = rectangle.getPoint()
+                        if self.rectangleCollisionUtil.isInside(point.getX(), point.getY(), rectangle.getMaxX(), rectangle.getMaxY(), x, y):
+                            touchButtonInput = touchButton.getTouchButtonInput()
+                            if not (self.currentlyPressedTouchButtonSingleton.contains(touchButtonInput)):
+                                self.releaseHelper.release(touchButtonInput, deviceId)
+                                self.lastPressedTouchButtonInput = touchButtonInput
+                                self.currentlyPressedTouchButtonSingleton.add(touchButtonInput)
+                                gameKeyEvent = touchButtonInput.getGameKeyEvent()
+                                self.downGameKeyEventHandler.fireEvent(gameKeyEvent)
+                                self.downGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent)
+                            return True
+                    return False
         # from org.allbinary.game.input.event.DownGameKeyEventHandler import DownGameKeyEventHandler
         # from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
         # from org.allbinary.game.input.event.UpGameKeyEventHandler import UpGameKeyEventHandler
@@ -133,6 +131,7 @@ init -100 python in org.allbinary.input.motion.button:
         # from org.allbinary.graphics.Rectangle import Rectangle
         # from org.allbinary.logic.communication.log.LogUtil import LogUtil
         # from org.allbinary.math.RectangleCollisionUtil import RectangleCollisionUtil
+        # from org.allbinary.thread.SynchObject import SynchObject
         # from org.allbinary.util.BasicArrayList import BasicArrayList
         jr_publish("org.allbinary.input.motion.button.TouchButtonRecognizer", locals())
         from org.allbinary.input.motion.button.BasicTouchInputFactory import BasicTouchInputFactory

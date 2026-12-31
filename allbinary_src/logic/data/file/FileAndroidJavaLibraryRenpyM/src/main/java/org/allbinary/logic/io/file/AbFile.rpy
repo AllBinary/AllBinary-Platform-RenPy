@@ -16,12 +16,14 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.logic.io.file:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_AbFile():
 
         from java.lang.JavaRuntimeStatic import java_equals
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import lazy_static
         from org.allbinary.logic.io.file.AbFileInterface import AbFileInterface
 
@@ -207,7 +209,7 @@ init -100 python in org.allbinary.logic.io.file:
                 return self.file.renameTo(dest.getFile())
 
 
-            def setLastModified(self, time: int) -> bool:
+            def setLastModified(self, time: long) -> bool:
                 return self.file.setLastModified(time)
 
 
@@ -255,6 +257,9 @@ init -100 python in org.allbinary.logic.io.file:
             return AbFile.createAbFileFromRawPath(StringUtil.getInstance().EMPTY_STRING)
 
         lazy_static(AbFile, "NULL_FILE", _AbFile_NULL_FILE)
+        # java.lang classes the module uses (Cython resolves module names when it compiles)
+        jr_publish("org.allbinary.logic.io.file.AbFile", locals())
+        from java.net.URI import URI
         return locals()
 
     jr_module("org.allbinary.logic.io.file.AbFile", _jdefine_AbFile)

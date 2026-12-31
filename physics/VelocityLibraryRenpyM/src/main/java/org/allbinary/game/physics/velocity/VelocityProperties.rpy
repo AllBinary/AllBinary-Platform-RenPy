@@ -22,6 +22,7 @@ init -100 python in org.allbinary.game.physics.velocity:
 
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.game.physics.velocity.BasicVelocityProperties import BasicVelocityProperties
@@ -112,8 +113,8 @@ init -100 python in org.allbinary.game.physics.velocity:
 
 
             def limitMaxNegativeYVelocity(self, maxVelocity: int) -> None:
-                if self.velocityYBasicDecimal.getUnscaled() < -maxVelocity:
-                    self.velocityYBasicDecimal.setint(-maxVelocity)
+                if self.velocityYBasicDecimal.getUnscaled() < (_jw if (_jw := -maxVelocity) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
+                    self.velocityYBasicDecimal.setint((_jw if (_jw := -maxVelocity) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
 
 
             def limitMaxYVelocity(self, maxVelocity: int) -> None:
@@ -124,28 +125,28 @@ init -100 python in org.allbinary.game.physics.velocity:
             def limitMaxXVelocity(self, maxVelocity: int) -> None:
                 if self.velocityXBasicDecimal.getUnscaled() > maxVelocity:
                     self.velocityXBasicDecimal.setint(maxVelocity)
-                if self.velocityXBasicDecimal.getUnscaled() < -maxVelocity:
-                    self.velocityXBasicDecimal.setint(-maxVelocity)
+                if self.velocityXBasicDecimal.getUnscaled() < (_jw if (_jw := -maxVelocity) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
+                    self.velocityXBasicDecimal.setint((_jw if (_jw := -maxVelocity) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
 
 
             def isOverXYMaxVelocity(self, maxVelocity: int) -> bool:
                 if self.velocityXBasicDecimal.getUnscaled() > maxVelocity:
                     return True
-                if self.velocityXBasicDecimal.getUnscaled() < -maxVelocity:
+                if self.velocityXBasicDecimal.getUnscaled() < (_jw if (_jw := -maxVelocity) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                     return True
                 if self.velocityYBasicDecimal.getUnscaled() > maxVelocity:
                     return True
-                if self.velocityYBasicDecimal.getUnscaled() < -maxVelocity:
+                if self.velocityYBasicDecimal.getUnscaled() < (_jw if (_jw := -maxVelocity) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                     return True
                 return False
 
 
-            def setVelocityi(self, magnitude: int, angle: int, otherAngle: int) -> None:
+            def setVelocityi(self, magnitude: long, angle: int, otherAngle: int) -> None:
                 java_super_call(super(), "setVelocityi", magnitude, angle, otherAngle)
                 self.limitXYToForwardAndReverseMaxVelocity()
 
 
-            def addVelocityi(self, magnitude: int, angle: int, otherAngle: int) -> None:
+            def addVelocityi(self, magnitude: long, angle: int, otherAngle: int) -> None:
                 java_super_call(super(), "addVelocityi", magnitude, angle, otherAngle)
                 self.limitXYToForwardAndReverseMaxVelocity()
 

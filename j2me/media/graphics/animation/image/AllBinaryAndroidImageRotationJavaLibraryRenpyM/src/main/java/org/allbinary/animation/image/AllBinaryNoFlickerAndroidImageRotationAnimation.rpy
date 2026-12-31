@@ -22,6 +22,7 @@ init -100 python in org.allbinary.animation.image:
 
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.animation.image.ImageBaseRotationAnimation import ImageBaseRotationAnimation
 
 
@@ -70,7 +71,7 @@ init -100 python in org.allbinary.animation.image:
                 self.increment = ((int((self.angleInfo.getAngleIncrementInfo().getAngleIncrement())) + 32768) % 65536 - 32768)
                 self.imageToShow = image
                 self.twoImages[0] = image
-                self.twoImages[1] = ImageCopyUtil.getInstance().createImage(image)
+                self.twoImages.__setitem__(1, ImageCopyUtil.getInstance().createImage(image))
 
 
             def setBasicColorP(self, basicColor: BasicColor) -> None:
@@ -123,7 +124,7 @@ init -100 python in org.allbinary.animation.image:
                 self.circularIndexUtil.setIndex(index)
                 newFrame: int = self.circularIndexUtil.getIndex()
                 self.angleInfo.adjustAngle(newFrame)
-                self.matrix.setRotate(float((newFrame - currentFrame)) * float(self.increment), float(self.halfWidth), float(self.halfHeight))
+                self.matrix.setRotate(float(((_jw if (_jw := newFrame - currentFrame) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) * float(self.increment), float(self.halfWidth), float(self.halfHeight))
                 self.updateImage()
 
 

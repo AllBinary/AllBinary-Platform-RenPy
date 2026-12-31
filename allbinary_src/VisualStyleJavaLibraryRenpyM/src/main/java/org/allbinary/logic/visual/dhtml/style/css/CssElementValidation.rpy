@@ -21,6 +21,8 @@ init -100 python in org.allbinary.logic.visual.dhtml.style.css:
     def _jdefine_CssElementValidation():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.logic.control.validate.ValidationInterface import ValidationInterface
         from org.allbinary.logic.visual.dhtml.style.css.CssElementView import CssElementView
@@ -63,7 +65,7 @@ init -100 python in org.allbinary.logic.visual.dhtml.style.css:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
                         self.logUtil.putF("CssElementValidation", self, self.commonStrings.IS_VALID)
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                        self.logUtil.putF("CssElementValidation: " + str(valid), self, self.commonStrings.IS_VALID)
+                        self.logUtil.putF("CssElementValidation: " + java_str(valid), self, self.commonStrings.IS_VALID)
                     return valid
                 except Exception as e:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):

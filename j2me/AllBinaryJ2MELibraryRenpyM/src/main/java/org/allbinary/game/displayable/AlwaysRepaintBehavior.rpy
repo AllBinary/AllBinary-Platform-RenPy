@@ -22,6 +22,7 @@ init -100 python in org.allbinary.game.displayable:
 
         from java.lang.JavaThread import JavaThread
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         import threading
         from java.lang.JavaRuntimeStatic import lazy_static
         from org.allbinary.game.displayable.RepaintBehavior import RepaintBehavior
@@ -31,10 +32,10 @@ init -100 python in org.allbinary.game.displayable:
         class AlwaysRepaintBehavior(RepaintBehavior):
             instanceC: AlwaysRepaintBehavior = None
             def _java_defaults(self):
-                vars(self).setdefault("NAME", None)
+                vars(self).setdefault("NAME_pAlwaysRepaintBehavior", None)
 
             def _init_fields(self) -> None:
-                self.NAME: str = "AlwaysRepaintBehavior"
+                self.NAME_pAlwaysRepaintBehavior: str = "AlwaysRepaintBehavior"
 
             def __init__(self) -> None:
                 __class__._java_defaults(self)
@@ -58,7 +59,7 @@ init -100 python in org.allbinary.game.displayable:
                 if features.isFeature(openGLFeatureFactory.OPENGL):
                     DisplayInfoSingleton.getInstance().process()
                 else:
-                    thread: JavaThread = JavaThread(target=RepaintRunnable(canvas).run, name=self.NAME)
+                    thread: JavaThread = JavaThread(target=RepaintRunnable(canvas).run, name=self.NAME_pAlwaysRepaintBehavior)
                     thread.start()
 
 

@@ -20,6 +20,7 @@ init -100 python in org.allbinary.game.commands:
 
     def _jdefine_GameCommandsFactory():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -63,7 +64,7 @@ init -100 python in org.allbinary.game.commands:
             @staticmethod
             def getInstance() -> GameCommandsFactory:
                 from org.allbinary.logic.NullUtil import NullUtil
-                if GameCommandsFactory.instance == NullUtil.getInstance().NULL_OBJECT:
+                if GameCommandsFactory.instance is NullUtil.getInstance().NULL_OBJECT:
                     GameCommandsFactory.instance = GameCommandsFactory()
                 return GameCommandsFactory.instance
 

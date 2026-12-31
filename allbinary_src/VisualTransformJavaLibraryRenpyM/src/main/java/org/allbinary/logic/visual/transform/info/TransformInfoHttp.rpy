@@ -21,6 +21,8 @@ init -100 python in org.allbinary.logic.visual.transform.info:
     def _jdefine_TransformInfoHttp():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.logic.visual.transform.info.TransformInfo import TransformInfo
         from org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface import TransformInfoHttpInterface
@@ -46,9 +48,9 @@ init -100 python in org.allbinary.logic.visual.transform.info:
                     __class__._constructor1(self, *args)
 
             def __jconstructor3(self, *args) -> None:
-                if True and not isinstance(args[0], (str, list, int, float)) and (args[1] is None or any(base.__name__ == "PageContext" for base in type(args[1]).__mro__)) and isinstance(args[2], bool):
+                if True and (args[0] is None or any(base.__name__ == "HashMap" for base in type(args[0]).__mro__)) and (args[1] is None or any(base.__name__ == "PageContext" for base in type(args[1]).__mro__)) and isinstance(args[2], bool):
                     __class__._constructor3_1(self, *args)
-                elif True and (args[0] is None or any(base.__name__ == "HttpServletRequest" for base in type(args[0]).__mro__)) and not isinstance(args[1], (str, list, int, float)) and (args[2] is None or any(base.__name__ == "PageContext" for base in type(args[2]).__mro__)):
+                elif True and (args[0] is None or any(base.__name__ == "HttpServletRequest" for base in type(args[0]).__mro__)) and (args[1] is None or any(base.__name__ == "HashMap" for base in type(args[1]).__mro__)) and (args[2] is None or any(base.__name__ == "PageContext" for base in type(args[2]).__mro__)):
                     __class__._constructor3_2(self, *args)
                 else:
                     __class__._constructor3_3(self, *args)
@@ -64,7 +66,7 @@ init -100 python in org.allbinary.logic.visual.transform.info:
                 __class__._init_fields(self)
                 self.abContext = AbContext(propertiesHashMap, pageContext)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("Properties HashMap: " + str(propertiesHashMap), self, "Constructor(HashMap, PageContext, boolean)")
+                    self.logUtil.putF("Properties HashMap: " + (_js if (_js := str(propertiesHashMap)) is not None else "null"), self, "Constructor(HashMap, PageContext, boolean)")
                 self.override(propertiesHashMap)
 
 
@@ -79,7 +81,7 @@ init -100 python in org.allbinary.logic.visual.transform.info:
                 __class__._init_fields(self)
                 self.abContext = AbContext(propertiesHashMap, pageContext)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("Properties HashMap: " + str(propertiesHashMap), self, "Constructor(HttpServletRequest, HashMap, PageContext)")
+                    self.logUtil.putF("Properties HashMap: " + (_js if (_js := str(propertiesHashMap)) is not None else "null"), self, "Constructor(HttpServletRequest, HashMap, PageContext)")
                 self.set(RequestParams(request).toHashMap())
                 self.override(propertiesHashMap)
 
@@ -94,7 +96,7 @@ init -100 python in org.allbinary.logic.visual.transform.info:
                 __class__._init_fields(self)
                 self.abContext = AbContext(propertiesHashMap, pageContext)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("Properties HashMap: " + str(propertiesHashMap), self, "Constructor(HashMap, HashMap, PageContext)")
+                    self.logUtil.putF("Properties HashMap: " + (_js if (_js := str(propertiesHashMap)) is not None else "null"), self, "Constructor(HashMap, HashMap, PageContext)")
                 self.set(databaseHashMap)
 
 
@@ -108,7 +110,7 @@ init -100 python in org.allbinary.logic.visual.transform.info:
                 __class__._init_fields(self)
                 self.abContext = AbContext(propertiesHashMap, pageContext)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("Properties HashMap: " + str(propertiesHashMap), self, "Constructor(HashMap, PageContext)")
+                    self.logUtil.putF("Properties HashMap: " + (_js if (_js := str(propertiesHashMap)) is not None else "null"), self, "Constructor(HashMap, PageContext)")
                 self.set(propertiesHashMap)
 
 
@@ -131,7 +133,7 @@ init -100 python in org.allbinary.logic.visual.transform.info:
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("Properties HashMap: " + str(hashMap), self, "set()")
+                    self.logUtil.putF("Properties HashMap: " + (_js if (_js := str(hashMap)) is not None else "null"), self, "set()")
                 transformInfoData: TransformInfoData = TransformInfoData.getInstance()
                 self.setName(hashMap.get(transformInfoData.NAME))
                 self.setStoreName(hashMap.get(StoreFrontData.getInstance().NAME))
@@ -172,7 +174,7 @@ init -100 python in org.allbinary.logic.visual.transform.info:
                 from org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
                 from org.allbinary.globals.URLGLOBALS import URLGLOBALS
                 from org.allbinary.logic.io.path.AbPath import AbPath
-                return AbPath(URLGLOBALS.getMainPath() + FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH, self.getTemplateFile())
+                return AbPath((_js if (_js := URLGLOBALS.getMainPath()) is not None else "null") + (_js if (_js := FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH) is not None else "null"), self.getTemplateFile())
 
 
             # throws Exception
@@ -180,7 +182,7 @@ init -100 python in org.allbinary.logic.visual.transform.info:
                 from org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
                 from org.allbinary.globals.URLGLOBALS import URLGLOBALS
                 from org.allbinary.logic.io.path.AbPath import AbPath
-                return AbPath(URLGLOBALS.getMainPath() + FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH, self.getObjectConfigFile())
+                return AbPath((_js if (_js := URLGLOBALS.getMainPath()) is not None else "null") + (_js if (_js := FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH) is not None else "null"), self.getObjectConfigFile())
 
 
             # throws Exception
@@ -188,7 +190,7 @@ init -100 python in org.allbinary.logic.visual.transform.info:
                 from org.allbinary.globals.FREEBLISKET_PATH_GLOBALS import FREEBLISKET_PATH_GLOBALS
                 from org.allbinary.globals.URLGLOBALS import URLGLOBALS
                 from org.allbinary.logic.io.path.AbPath import AbPath
-                return AbPath(URLGLOBALS.getMainPath() + FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH, self.getDataFile())
+                return AbPath((_js if (_js := URLGLOBALS.getMainPath()) is not None else "null") + (_js if (_js := FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH) is not None else "null"), self.getDataFile())
         # from java.util.HashMap import HashMap
         # from javax.servlet.http.HttpServletRequest import HttpServletRequest
         # from javax.servlet.jsp.PageContext import PageContext

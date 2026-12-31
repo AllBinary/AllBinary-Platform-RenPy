@@ -21,6 +21,8 @@ init -100 python in org.allbinary.data.tree.dom.document:
     def _jdefine_XmlDocumentHelper():
 
         from java.lang.JavaMonitor import java_monitor, java_wait
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         import threading
         from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -31,6 +33,7 @@ init -100 python in org.allbinary.data.tree.dom.document:
 
             def _init_fields(self) -> None:
                 from org.allbinary.logic.communication.log.LogUtil import LogUtil
+                self.lockObject: object = object()
                 self.logUtil: LogUtil = LogUtil.getInstance()
                 self.INDENT_NUMBER: str = "indent-number"
                 if "indent" not in vars(self): self.indent: int = 0
@@ -48,21 +51,22 @@ init -100 python in org.allbinary.data.tree.dom.document:
 
 
             def init(self, indent: int, ignoreDeclaration: bool) -> None:
-                with self._lock:
-                    return __class__.__dict__["_init_unlocked"].__get__(self, __class__)(indent, ignoreDeclaration)
-
-            def _init_unlocked(self, indent: int, ignoreDeclaration: bool) -> None:
-                self.indent = indent
-                self.ignoreDeclaration = ignoreDeclaration
+                with java_monitor(self.lockObject):
+                    self.indent = indent
+                    self.ignoreDeclaration = ignoreDeclaration
 
 
             # throws TransformerConfigurationException
             def createTransformer_j2(self, indent: int, ignoreDeclaration: bool) -> Transformer:
                 from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
                 from org.allbinary.logic.java.characters.CharacterSetData import CharacterSetData
+                from org.allbinary.data.tree.dom.XslHelper import XslHelper
                 booleanFactory: BooleanFactory = BooleanFactory.getInstance()
-                transformerFactory: TransformerFactory = TransformerFactory.newInstance()
-                transformerFactory.setAttribute(self.INDENT_NUMBER, indent)
+                transformerFactory: TransformerFactory = XslHelper.getInstance().newTransformerFactory()
+                try:
+                    transformerFactory.setAttribute(self.INDENT_NUMBER, indent)
+                except ValueError as e:
+                    pass
                 transformer: Transformer = transformerFactory.newTransformer()
                 transformer.setOutputProperty(OutputKeys.ENCODING, CharacterSetData.getInstance().UTF_8)
                 transformer.setOutputProperty(OutputKeys.OMIT_XML_DECLARATION, (booleanFactory.YES if ignoreDeclaration else booleanFactory.NO))
@@ -74,7 +78,7 @@ init -100 python in org.allbinary.data.tree.dom.document:
             def createTransformer_j0(self) -> Transformer:
                 currentIndent: int = 0
                 currentIgnoreDeclaration: bool = False
-                with java_monitor(self):
+                with java_monitor(self.lockObject):
                     currentIndent = self.indent
                     currentIgnoreDeclaration = self.ignoreDeclaration
                 return self.createTransformer(currentIndent, currentIgnoreDeclaration)
@@ -93,6 +97,7 @@ init -100 python in org.allbinary.data.tree.dom.document:
             # throws Exception
             def formatWithTransformer(self, xmlString: str, transformer: Transformer) -> str:
                 from java.io.StringReader import StringReader
+                from java.io.StringWriter import StringWriter
                 from java.io.Writer import Writer
                 from org.w3c.dom.Document import Document
                 from org.xml.sax.InputSource import InputSource
@@ -107,12 +112,13 @@ init -100 python in org.allbinary.data.tree.dom.document:
             @staticmethod
             def toString(document: Document) -> str:
                 from java.io.ByteArrayOutputStream import ByteArrayOutputStream
+                from org.allbinary.data.tree.dom.XslHelper import XslHelper
                 from org.w3c.dom.Document import Document
                 try:
                     domSource: DOMSource = DOMSource(document)
                     byteArrayOutputStream: ByteArrayOutputStream = ByteArrayOutputStream()
                     streamResult: StreamResult = StreamResult(byteArrayOutputStream)
-                    copyTransformerFactory: TransformerFactory = TransformerFactory.newInstance()
+                    copyTransformerFactory: TransformerFactory = XslHelper.getInstance().newTransformerFactory()
                     copyTransformer: Transformer = copyTransformerFactory.newTransformer()
                     copyTransformer.transform(domSource, streamResult)
                     return str(byteArrayOutputStream)
@@ -132,6 +138,7 @@ init -100 python in org.allbinary.data.tree.dom.document:
         # from org.allbinary.logic.communication.log.LogUtil import LogUtil
         # from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
         # from org.allbinary.logic.java.characters.CharacterSetData import CharacterSetData
+        # from org.allbinary.data.tree.dom.XslHelper import XslHelper
         # from org.w3c.dom.Document import Document
         # from org.xml.sax.InputSource import InputSource
 

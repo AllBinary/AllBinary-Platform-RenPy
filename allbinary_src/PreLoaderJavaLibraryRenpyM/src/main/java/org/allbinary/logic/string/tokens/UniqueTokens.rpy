@@ -20,6 +20,8 @@ init -100 python in org.allbinary.logic.string.tokens:
 
     def _jdefine_UniqueTokens():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 
 
         class UniqueTokens:
@@ -77,20 +79,24 @@ init -100 python in org.allbinary.logic.string.tokens:
                         keywords: str = stringVector.get(index)
                         tokenizer: Tokenizer = Tokenizer(commonSeps.COMMA)
                         keywordVector: BasicArrayList = tokenizer.getTokensFromString(keywords, BasicArrayListD())
-                        for forIndex in range(0, keywordVector.size()):
+                        forIndex = 0
+                        while forIndex < keywordVector.size():
                             cleanString: str = keywordVector.get(forIndex)
-                            cleanString = cleanString.strip()
+                            cleanString = java_trim(cleanString)
                             if cleanString.find('-') != -1:
                                 cleanString = Replace("-", commonSeps.SPACE).all(cleanString)
                             hashSet.add(cleanString)
                             if cleanString.find(' ') != -1:
                                 spaceTokenizer: Tokenizer = Tokenizer(commonSeps.SPACE)
                                 subKeywordVector: BasicArrayList = spaceTokenizer.getTokensFromString(cleanString, BasicArrayListD())
-                                for spaceIndex in range(0, subKeywordVector.size()):
+                                spaceIndex = 0
+                                while spaceIndex < subKeywordVector.size():
                                     subCleanString: str = subKeywordVector.get(spaceIndex)
                                     if not (self.isSpecialCharacter(subCleanString)) and not (self.numberOnly(subCleanString)):
                                         hashSet.add(subCleanString)
-                        index += 1
+                                    spaceIndex += 1
+                            forIndex += 1
+                        index = index + 1 if index != 2147483647 else -2147483648
                     return hashSet
                 except Exception as e:
                     raise e
@@ -98,7 +104,7 @@ init -100 python in org.allbinary.logic.string.tokens:
 
             def numberOnly(self, subCleaningString: str) -> bool:
                 try:
-                    int(subCleaningString)
+                    java_parse_int(subCleaningString, 10)
                     return True
                 except ValueError as e:
                     return False
@@ -106,7 +112,7 @@ init -100 python in org.allbinary.logic.string.tokens:
 
             def isSpecialCharacter(self, subCleaningString: str) -> bool:
                 for index in range(0, self.specialCharacters.size()):
-                    if ((subCleaningString > self.specialCharacters.get(index)) - (subCleaningString < self.specialCharacters.get(index))) == 0:
+                    if java_compare_to(subCleaningString, self.specialCharacters.get(index)) == 0:
                         return True
                 return False
         # from java.util.HashSet import HashSet

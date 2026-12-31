@@ -21,6 +21,7 @@ init -100 python in org.allbinary.graphics.paint:
     def _jdefine_SimpleTextPaintable():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
         from org.allbinary.graphics.paint.Paintable import Paintable
@@ -76,7 +77,7 @@ init -100 python in org.allbinary.graphics.paint:
                 self.myFontProcessor.process(graphics)
                 width: int = self.displayInfoSingleton.getLast()[self.displayInfoSingleton.WIDTH]
                 graphics.setColor(int(self.getBasicColorP()))
-                graphics.drawString(self.text, (int(width) >> (int(1) & 31)) - self.topScoresWidth, self.fontHeight, self.anchor)
+                graphics.drawString(self.text, (_jw if (_jw := (int(width) >> (int(1) & 31)) - self.topScoresWidth) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.fontHeight, self.anchor)
 
 
             def setBasicColorP(self, basicColor: BasicColor) -> None:

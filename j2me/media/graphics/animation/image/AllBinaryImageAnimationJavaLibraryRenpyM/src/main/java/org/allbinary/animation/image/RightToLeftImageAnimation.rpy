@@ -23,6 +23,7 @@ init -100 python in org.allbinary.animation.image:
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.animation.image.ImageSegmentAnimation import ImageSegmentAnimation
 
 
@@ -31,13 +32,13 @@ init -100 python in org.allbinary.animation.image:
             def _java_defaults(self):
                 vars(self).setdefault("startWidth", 0)
                 vars(self).setdefault("currentWidth", 0)
-                vars(self).setdefault("anchor", 0)
+                vars(self).setdefault("anchor_pRightToLeftImageAnimation", 0)
 
             def _init_fields(self) -> None:
                 from org.allbinary.graphics.Anchor import Anchor
                 if "startWidth" not in vars(self): self.startWidth: int = 0
                 if "currentWidth" not in vars(self): self.currentWidth: int = 0
-                self.anchor: int = Anchor.TOP_LEFT
+                self.anchor_pRightToLeftImageAnimation: int = Anchor.TOP_LEFT
 
 
             def __init__(self, image: Image, animationBehavior: AnimationBehavior) -> None:
@@ -73,7 +74,7 @@ init -100 python in org.allbinary.animation.image:
             def paintXY(self, graphics: Graphics, x: int, y: int) -> None:
                 from javax.microedition.lcdui.Graphics import Graphics
                 from javax.microedition.lcdui.game.Sprite import Sprite
-                graphics.drawRegion(self.getImage(), self.startWidth, self.getStartY(), self.currentWidth, self.getDrawHeight(), Sprite.TRANS_NONE, x + self.startWidth, y, self.anchor)
+                graphics.drawRegion(self.getImage(), self.startWidth, self.getStartY(), self.currentWidth, self.getDrawHeight(), Sprite.TRANS_NONE, (_jw if (_jw := x + self.startWidth) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y, self.anchor_pRightToLeftImageAnimation)
         # from javax.microedition.lcdui.Graphics import Graphics
         # from javax.microedition.lcdui.Image import Image
         # from javax.microedition.lcdui.game.Sprite import Sprite

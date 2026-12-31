@@ -20,11 +20,18 @@ init -100 python in org.allbinary.graphics.font:
 
     def _jdefine_MyFontProcessor():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
         class MyFontProcessor:
             instance: MyFontProcessor = None
+
+            def _init_fields(self) -> None:
+                self.fontLoaded: bool = False
+
+            def __init__(self) -> None:
+                __class__._init_fields(self)
 
 
             @staticmethod
@@ -36,12 +43,20 @@ init -100 python in org.allbinary.graphics.font:
             @staticmethod
             def defaultStringWidth(font: Font, size: int) -> int:
                 from javax.microedition.lcdui.Font import Font
-                return MyFontProcessor.defaultCharWidth(font) * size
+                return (_jw if (_jw := MyFontProcessor.defaultCharWidth(font) * size) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 
             @staticmethod
             def getInstance() -> MyFontProcessor:
                 return MyFontProcessor.instance
+
+
+            def isFontLoaded(self) -> bool:
+                return self.fontLoaded
+
+
+            def setFontLoaded(self, fontLoaded: bool) -> None:
+                self.fontLoaded = fontLoaded
 
 
             def process(self, graphics: Graphics) -> None:

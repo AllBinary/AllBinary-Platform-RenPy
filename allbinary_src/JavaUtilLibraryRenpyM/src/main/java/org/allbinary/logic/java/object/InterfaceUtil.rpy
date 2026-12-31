@@ -20,6 +20,9 @@ init -100 python in org.allbinary.logic.java.anyType:
 
     def _jdefine_InterfaceUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 
 
         class InterfaceUtil:
@@ -39,7 +42,7 @@ init -100 python in org.allbinary.logic.java.anyType:
                 stringBuffer.append(lineBreak)
                 for index in range(0, len(interfaces)):
                     stringBuffer.append("Interface: ")
-                    stringBuffer.append(interfaces[index].getName())
+                    stringBuffer.append(__import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(interfaces[index]))
                     stringBuffer.append(lineBreak)
                 return str(stringBuffer)
 
@@ -48,7 +51,7 @@ init -100 python in org.allbinary.logic.java.anyType:
             def getClass(interfaceName: str, interfaces: list[type]) -> type:
                 if interfaceName is not None and interfaces is not None and len(interfaces) > 0:
                     for index in range(0, len(interfaces)):
-                        if interfaces[index].getName().indexOf(interfaceName) >= 0:
+                        if __import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(interfaces[index]).find(interfaceName) >= 0:
                             return interfaces[index]
                 return None
 
@@ -58,7 +61,7 @@ init -100 python in org.allbinary.logic.java.anyType:
             def isImplemented_j2_1(clazz: type, anyType: object) -> bool:
                 classes: list[type] = type(anyType).getInterfaces()
                 for index in range(0, len(classes)):
-                    if __import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(clazz).compareTo(classes[index].getName()) == 0:
+                    if java_compare_to(__import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(clazz), __import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(classes[index])) == 0:
                         return True
                 return False
 
@@ -68,7 +71,7 @@ init -100 python in org.allbinary.logic.java.anyType:
             def isImplemented_j2_2(className: str, anyType: object) -> bool:
                 classes: list[type] = type(anyType).getInterfaces()
                 for index in range(0, len(classes)):
-                    if classes[index].getName().indexOf(className) == 0:
+                    if __import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(classes[index]).find(className) == 0:
                         return True
                 return False
 
@@ -91,8 +94,8 @@ init -100 python in org.allbinary.logic.java.anyType:
                 for index in range(0, len(classes)):
                     stringBuffer.append(__import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(clazz))
                     stringBuffer.append(" should be = ")
-                    stringBuffer.append(classes[index].getName())
-                    stringBuffer.append(classes[index].getName())
+                    stringBuffer.append(__import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(classes[index]))
+                    stringBuffer.append(__import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(classes[index]))
                     stringBuffer.append(CommonSeps.getInstance().NEW_LINE)
                 return str(stringBuffer)
         # from org.allbinary.logic.string.StringMaker import StringMaker

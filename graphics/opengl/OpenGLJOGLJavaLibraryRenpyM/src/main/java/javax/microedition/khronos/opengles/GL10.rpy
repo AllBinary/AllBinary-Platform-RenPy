@@ -9,6 +9,7 @@ init -100 python in javax.microedition.khronos.opengles:
     def _jdefine_GL10():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from javax.microedition.khronos.opengles.GL import GL
 
 
@@ -299,14 +300,17 @@ init -100 python in javax.microedition.khronos.opengles:
 
 
             def glColorPointer(self, size: int, type_: int, stride: int, pointer: Buffer) -> None:
+                from java.nio.Buffer import Buffer
                 raise NotImplementedError()
 
 
             def glCompressedTexImage2D(self, target: int, level: int, internalformat: int, width: int, height: int, border: int, imageSize: int, data: Buffer) -> None:
+                from java.nio.Buffer import Buffer
                 raise NotImplementedError()
 
 
             def glCompressedTexSubImage2D(self, target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, imageSize: int, data: Buffer) -> None:
+                from java.nio.Buffer import Buffer
                 raise NotImplementedError()
 
 
@@ -327,6 +331,7 @@ init -100 python in javax.microedition.khronos.opengles:
 
 
             def glDeleteTextures_j2(self, n: int, textures: IntBuffer) -> None:
+                from java.nio.IntBuffer import IntBuffer
                 raise NotImplementedError()
 
             def glDeleteTextures(self, *args):
@@ -360,6 +365,7 @@ init -100 python in javax.microedition.khronos.opengles:
 
 
             def glDrawElements(self, mode: int, count: int, type_: int, indices: Buffer) -> None:
+                from java.nio.Buffer import Buffer
                 raise NotImplementedError()
 
 
@@ -388,6 +394,7 @@ init -100 python in javax.microedition.khronos.opengles:
 
 
             def glFogfv_j2(self, pname: int, params: FloatBuffer) -> None:
+                from java.nio.FloatBuffer import FloatBuffer
                 raise NotImplementedError()
 
             def glFogfv(self, *args):
@@ -409,6 +416,7 @@ init -100 python in javax.microedition.khronos.opengles:
 
 
             def glGenTextures_j2(self, n: int, textures: IntBuffer) -> None:
+                from java.nio.IntBuffer import IntBuffer
                 raise NotImplementedError()
 
             def glGenTextures(self, *args):
@@ -426,6 +434,7 @@ init -100 python in javax.microedition.khronos.opengles:
 
 
             def glGetIntegerv_j2(self, pname: int, params: IntBuffer) -> None:
+                from java.nio.IntBuffer import IntBuffer
                 raise NotImplementedError()
 
             def glGetIntegerv(self, *args):
@@ -451,6 +460,7 @@ init -100 python in javax.microedition.khronos.opengles:
 
 
             def glLightModelfv_j2(self, pname: int, params: FloatBuffer) -> None:
+                from java.nio.FloatBuffer import FloatBuffer
                 raise NotImplementedError()
 
             def glLightModelfv(self, *args):
@@ -468,6 +478,7 @@ init -100 python in javax.microedition.khronos.opengles:
 
 
             def glLightfv_j3(self, light: int, pname: int, params: FloatBuffer) -> None:
+                from java.nio.FloatBuffer import FloatBuffer
                 raise NotImplementedError()
 
             def glLightfv(self, *args):
@@ -489,6 +500,7 @@ init -100 python in javax.microedition.khronos.opengles:
 
 
             def glLoadMatrixf_j1(self, m: FloatBuffer) -> None:
+                from java.nio.FloatBuffer import FloatBuffer
                 raise NotImplementedError()
 
             def glLoadMatrixf(self, *args):
@@ -510,6 +522,7 @@ init -100 python in javax.microedition.khronos.opengles:
 
 
             def glMaterialfv_j3(self, face: int, pname: int, params: FloatBuffer) -> None:
+                from java.nio.FloatBuffer import FloatBuffer
                 raise NotImplementedError()
 
             def glMaterialfv(self, *args):
@@ -527,6 +540,7 @@ init -100 python in javax.microedition.khronos.opengles:
 
 
             def glMultMatrixf_j1(self, m: FloatBuffer) -> None:
+                from java.nio.FloatBuffer import FloatBuffer
                 raise NotImplementedError()
 
             def glMultMatrixf(self, *args):
@@ -544,6 +558,7 @@ init -100 python in javax.microedition.khronos.opengles:
 
 
             def glNormalPointer(self, type_: int, stride: int, pointer: Buffer) -> None:
+                from java.nio.Buffer import Buffer
                 raise NotImplementedError()
 
 
@@ -572,6 +587,7 @@ init -100 python in javax.microedition.khronos.opengles:
 
 
             def glReadPixels(self, x: int, y: int, width: int, height: int, format: int, type_: int, pixels: Buffer) -> None:
+                from java.nio.Buffer import Buffer
                 raise NotImplementedError()
 
 
@@ -616,6 +632,7 @@ init -100 python in javax.microedition.khronos.opengles:
 
 
             def glTexCoordPointer(self, size: int, type_: int, stride: int, pointer: Buffer) -> None:
+                from java.nio.Buffer import Buffer
                 raise NotImplementedError()
 
 
@@ -628,6 +645,7 @@ init -100 python in javax.microedition.khronos.opengles:
 
 
             def glTexEnvfv_j3(self, target: int, pname: int, params: FloatBuffer) -> None:
+                from java.nio.FloatBuffer import FloatBuffer
                 raise NotImplementedError()
 
             def glTexEnvfv(self, *args):
@@ -637,6 +655,7 @@ init -100 python in javax.microedition.khronos.opengles:
 
 
             def glTexImage2D(self, target: int, level: int, internalformat: int, width: int, height: int, border: int, format: int, type_: int, pixels: Buffer) -> None:
+                from java.nio.Buffer import Buffer
                 raise NotImplementedError()
 
 
@@ -649,6 +668,7 @@ init -100 python in javax.microedition.khronos.opengles:
 
 
             def glTexSubImage2D(self, target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, type_: int, pixels: Buffer) -> None:
+                from java.nio.Buffer import Buffer
                 raise NotImplementedError()
 
 
@@ -657,6 +677,7 @@ init -100 python in javax.microedition.khronos.opengles:
 
 
             def glVertexPointer(self, size: int, type_: int, stride: int, pointer: Buffer) -> None:
+                from java.nio.Buffer import Buffer
                 raise NotImplementedError()
 
 

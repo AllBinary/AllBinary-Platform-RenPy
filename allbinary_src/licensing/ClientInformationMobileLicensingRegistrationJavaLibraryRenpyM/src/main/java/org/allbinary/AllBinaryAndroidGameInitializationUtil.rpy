@@ -20,6 +20,8 @@ init -100 python in org.allbinary:
 
     def _jdefine_AllBinaryAndroidGameInitializationUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 
 
         class AllBinaryAndroidGameInitializationUtil:
@@ -34,9 +36,9 @@ init -100 python in org.allbinary:
                 resourceUtil: ResourceUtil = ResourceUtil.getInstance()
                 androidResources: AndroidResources = AndroidResources.getInstance()
                 licenseInitInfoUtil: LicenseInitInfoUtil = LicenseInitInfoUtil.getInstance()
-                resourceUtil.addResource(licenseInitInfoUtil.INITFILENAME, str(androidResources.raw.licenseinitdata))
-                resourceUtil.addResource(PartnerIdentifierFileUtil.getInstance().FILE_NAME, str(androidResources.raw.partner))
-                resourceUtil.addResource(licenseInitInfoUtil.ABOUT, str(androidResources.raw.about))
+                resourceUtil.addResource(licenseInitInfoUtil.INITFILENAME, int(androidResources.raw.licenseinitdata))
+                resourceUtil.addResource(PartnerIdentifierFileUtil.getInstance().FILE_NAME, int(androidResources.raw.partner))
+                resourceUtil.addResource(licenseInitInfoUtil.ABOUT, int(androidResources.raw.about))
         # from org.allbinary.business.init.LicenseInitInfoUtil import LicenseInitInfoUtil
         # from org.allbinary.data.resource.ResourceUtil import ResourceUtil
         # from org.allbinary.logic.system.security.licensing.PartnerIdentifierFileUtil import PartnerIdentifierFileUtil

@@ -20,6 +20,8 @@ init -100 python in org.allbinary.image:
 
     def _jdefine_ImageTypeUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -43,9 +45,9 @@ init -100 python in org.allbinary.image:
 
             def isSupported(self, mediaFileType: str) -> bool:
                 mediaFileType = mediaFileType.lower()
-                for index in range(self.list_.size() - 1, 0 - 1, -1):
+                for index in range((_jw if (_jw := self.list_.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                     name: str = self.list_.get(index)
-                    if ((mediaFileType > name) - (mediaFileType < name)) == 0:
+                    if java_compare_to(mediaFileType, name) == 0:
                         return True
                 return False
 

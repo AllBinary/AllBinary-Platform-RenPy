@@ -10,9 +10,9 @@ init -100 python in org.allbinary.time:
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         import datetime
         from java.util.Calendar import Calendar
-        from java.util.Date import Date
         from org.allbinary.time.TimeTypeUtil import TimeTypeUtil
 
 
@@ -39,7 +39,7 @@ init -100 python in org.allbinary.time:
 
             @staticmethod
             def millisForHourLocal(hour: int) -> int:
-                cal: datetime.datetime = Calendar.getInstance()
+                cal: Calendar = Calendar.getInstance()
                 cal.set(Calendar.HOUR_OF_DAY, hour)
                 cal.set(Calendar.MINUTE, 0)
                 cal.set(Calendar.SECOND, 0)
@@ -51,21 +51,27 @@ init -100 python in org.allbinary.time:
                 from org.junit.jupiter.api.Assertions import Assertions
                 from org.junit.jupiter.api.DisplayName import DisplayName
                 from org.junit.jupiter.api.Test import Test
-                """Otherwise - statement - ForEachStmt"""
+                for h in [0, 1, 2, 3, 4, 5]:
+                    util: TimeTypeUtil = TimeTypeTest.TestableTimeTypeUtil(h)
+                    Assertions.assertTrue(java_predicate(util, "isNight"), "Expected night for hour=" + str(h))
 
 
             def isNight_returnsTrue_for_hours_greater_than_18(self) -> None:
                 from org.junit.jupiter.api.Assertions import Assertions
                 from org.junit.jupiter.api.DisplayName import DisplayName
                 from org.junit.jupiter.api.Test import Test
-                """Otherwise - statement - ForEachStmt"""
+                for h in [19, 20, 21, 22, 23]:
+                    util: TimeTypeUtil = TimeTypeTest.TestableTimeTypeUtil(h)
+                    Assertions.assertTrue(java_predicate(util, "isNight"), "Expected night for hour=" + str(h))
 
 
             def isNight_returnsFalse_for_boundary_hours_6_and_18(self) -> None:
                 from org.junit.jupiter.api.Assertions import Assertions
                 from org.junit.jupiter.api.DisplayName import DisplayName
                 from org.junit.jupiter.api.Test import Test
-                """Otherwise - statement - ForEachStmt"""
+                for h in [6, 18]:
+                    util: TimeTypeUtil = TimeTypeTest.TestableTimeTypeUtil(h)
+                    Assertions.assertFalse(java_predicate(util, "isNight"), "Expected day for boundary hour=" + str(h))
 
 
             def getNightOrDay_returns_expected_label(self) -> None:
@@ -83,7 +89,9 @@ init -100 python in org.allbinary.time:
                 from org.junit.jupiter.api.DisplayName import DisplayName
                 from org.junit.jupiter.api.Test import Test
                 util: TimeTypeUtil = TimeTypeUtil()
-                """Otherwise - statement - ForEachStmt"""
+                for h in [0, 6, 12, 18, 23]:
+                    millis: int = TimeTypeTest.millisForHourLocal(h)
+                    Assertions.assertEquals(h, util.getHourOfDay(millis), "Hour mismatch for h=" + str(h))
 
 
             def isNight_long_expected_ranges(self) -> None:
@@ -91,8 +99,12 @@ init -100 python in org.allbinary.time:
                 from org.junit.jupiter.api.DisplayName import DisplayName
                 from org.junit.jupiter.api.Test import Test
                 util: TimeTypeUtil = TimeTypeUtil()
-                """Otherwise - statement - ForEachStmt"""
-                """Otherwise - statement - ForEachStmt"""
+                for h in [0, 1, 2, 3, 4, 5, 19, 20, 21, 22, 23]:
+                    millis: int = TimeTypeTest.millisForHourLocal(h)
+                    Assertions.assertTrue(util.isNight(millis), "Expected night for hour=" + str(h))
+                for h in [6, 7, 12, 18]:
+                    millis: int = TimeTypeTest.millisForHourLocal(h)
+                    Assertions.assertFalse(util.isNight(millis), "Expected day for hour=" + str(h))
 
 
             def getNightOrDay_long_consistency(self) -> None:
@@ -111,7 +123,10 @@ init -100 python in org.allbinary.time:
                 from org.junit.jupiter.api.DisplayName import DisplayName
                 from org.junit.jupiter.api.Test import Test
                 util: TimeTypeUtil = TimeTypeUtil()
-                """Otherwise - statement - ForEachStmt"""
+                for h in [6, 18]:
+                    millis: int = TimeTypeTest.millisForHourLocal(h)
+                    Assertions.assertFalse(util.isNight(millis))
+                    Assertions.assertEquals(util.DAY, util.getNightOrDay(millis))
 
 
             def constants_accessible_and_stable(self) -> None:

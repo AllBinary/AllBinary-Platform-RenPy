@@ -24,6 +24,8 @@ init -100 python in org.allbinary.game.rand:
         import time
         from java.lang.System import System
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -49,15 +51,15 @@ init -100 python in org.allbinary.game.rand:
                 self.rand = random.Random(int(time.time() * 1000))
 
 
-            def setSeed(self, seed: int) -> None:
+            def setSeed(self, seed: long) -> None:
                 from jsinterop.annotations.JsMethod import JsMethod
                 self.rand = random.Random(seed)
 
 
             def getNextInt(self, range: int) -> int:
                 from jsinterop.annotations.JsMethod import JsMethod
-                div: int = (java_divide(2147483647, range)) + 1
-                return int((java_divide(self.rand.randint(-2147483648, 2147483647), div)))
+                div: int = (_jw if (_jw := (java_idiv(2147483647, range)) + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                return (java_idiv(self.rand.randint(-2147483648, 2147483647), div))
 
 
             def getAbsoluteNextInt(self, range: int) -> int:
@@ -75,7 +77,7 @@ init -100 python in org.allbinary.game.rand:
 
             def shuffle(self, intArray: list[int]) -> None:
                 from jsinterop.annotations.JsMethod import JsMethod
-                self.shuffleTotal(intArray, len(intArray) * 7)
+                self.shuffleTotal(intArray, (_jw if (_jw := len(intArray) * 7) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
 
 
             def shuffleTotal(self, intArray: list[int], shuffleTotal: int) -> None:
@@ -94,7 +96,7 @@ init -100 python in org.allbinary.game.rand:
 
             def shuffle2(self, intArray: list[int], intArray2: list[int]) -> None:
                 from jsinterop.annotations.JsMethod import JsMethod
-                self.shuffle2Total(intArray, intArray2, len(intArray) * 7)
+                self.shuffle2Total(intArray, intArray2, (_jw if (_jw := len(intArray) * 7) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
 
 
             def shuffle2Total(self, intArray: list[int], intArray2: list[int], shuffleTotal: int) -> None:
@@ -125,8 +127,8 @@ init -100 python in org.allbinary.game.rand:
                 commonSeps: CommonSeps = CommonSeps.getInstance()
                 size2: int = 100
                 for index in range(0, size2):
-                    stringBuilder.appendint(int(randomFactory.getAbsoluteNextInt(3))).append(commonSeps.COMMA)
-                print(str(stringBuilder))
+                    stringBuilder.appendint(randomFactory.getAbsoluteNextInt(3)).append(commonSeps.COMMA)
+                print((_js if (_js := str(stringBuilder)) is not None else "null"))
                 stringBuilder.delete(0, stringBuilder.length())
                 intArray: list[int] = [0] * (52)
                 intArray2: list[int] = [0] * (52)
@@ -137,11 +139,11 @@ init -100 python in org.allbinary.game.rand:
                 randomFactory.shuffle2(intArray, intArray2)
                 for index in range(0, size):
                     stringBuilder.appendint(intArray[index]).append(commonSeps.COMMA)
-                print(str(stringBuilder))
+                print((_js if (_js := str(stringBuilder)) is not None else "null"))
                 stringBuilder.delete(0, stringBuilder.length())
                 for index in range(0, size):
                     stringBuilder.appendint(intArray2[index]).append(commonSeps.COMMA)
-                print(str(stringBuilder))
+                print((_js if (_js := str(stringBuilder)) is not None else "null"))
                 found: bool = False
                 for index in range(0, size):
                     found = False

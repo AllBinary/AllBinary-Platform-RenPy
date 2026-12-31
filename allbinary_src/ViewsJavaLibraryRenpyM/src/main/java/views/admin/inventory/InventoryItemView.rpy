@@ -22,6 +22,8 @@ init -100 python in views.admin.inventory:
 
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.logic.communication.http.request.RequestMapInterface import RequestMapInterface
         from views.business.context.modules.storefront.HttpStoreComponentView import HttpStoreComponentView
@@ -159,7 +161,7 @@ init -100 python in views.admin.inventory:
                 size: int = len(fieldNameArray)
                 for index in range(0, size):
                     fieldName: str = fieldNameArray[index]
-                    if ((fieldName > self.basicItemData.IMAGE) - (fieldName < self.basicItemData.IMAGE)) == 0:
+                    if java_compare_to(fieldName, self.basicItemData.IMAGE) == 0:
                         storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(self.getWeblisketSession().getStoreName())
                         inventoryUploadMediaUtil: InventoryUploadMediaUtil = InventoryUploadMediaUtil(storeFrontInterface, self.itemInterface)
                         fileItem: FileItem = self.getRequestHashMap().get(self.basicItemData.IMAGE)

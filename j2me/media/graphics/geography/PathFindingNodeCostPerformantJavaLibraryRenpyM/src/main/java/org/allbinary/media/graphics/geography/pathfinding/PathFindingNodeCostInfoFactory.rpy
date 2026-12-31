@@ -21,6 +21,7 @@ init -100 python in org.allbinary.media.graphics.geography.pathfinding:
     def _jdefine_PathFindingNodeCostInfoFactory():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactoryBase import PathFindingNodeCostInfoFactoryBase
 
 
@@ -33,7 +34,7 @@ init -100 python in org.allbinary.media.graphics.geography.pathfinding:
 
 
             # throws Exception
-            def create(self, geographicMapInterface: BasicGeographicMap, goingToGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition, costFromStart: int, costToEnd: int) -> None:
+            def create(self, geographicMapInterface: BasicGeographicMap, goingToGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition, costFromStart: long, costToEnd: long) -> None:
                 from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
                 from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
                 pass

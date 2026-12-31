@@ -20,9 +20,10 @@ init -100 python in org.allbinary.business.user.commerce.inventory.item.download
 
     def _jdefine_DownloadableItemView():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
         import datetime
         from java.util.Calendar import Calendar
-        from java.util.Date import Date
         from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 
 
@@ -62,7 +63,7 @@ init -100 python in org.allbinary.business.user.commerce.inventory.item.download
                     self.logUtil.putF(self.commonStrings.START, self, "toXmlNode")
                 hashMap: HashMap = self.downloadableItem.toHashMap()
                 totalTime: int = int(self.downloadableItem.getValidTime())
-                calendar: datetime.datetime = Calendar.getInstance()
+                calendar: Calendar = Calendar.getInstance()
                 year: int = calendar.get(Calendar.YEAR)
                 month: int = calendar.get(Calendar.MONTH)
                 day: int = calendar.get(Calendar.DAY_OF_MONTH)
@@ -76,12 +77,12 @@ init -100 python in org.allbinary.business.user.commerce.inventory.item.download
                 hourDelta: int = calendar.get(Calendar.HOUR)
                 minuteDelta: int = calendar.get(Calendar.MINUTE)
                 secondDelta: int = calendar.get(Calendar.SECOND)
-                hashMap.put(DownloadItemData.VALID_TIME_YEARS, str(yearDelta - year))
-                hashMap.put(DownloadItemData.VALID_TIME_MONTHS, str(monthDelta - month))
-                hashMap.put(DownloadItemData.VALID_TIME_DAYS, str(dayDelta - day))
-                hashMap.put(DownloadItemData.VALID_TIME_HOURS, str(hourDelta - hour))
-                hashMap.put(DownloadItemData.VALID_TIME_MINUTES, str(minuteDelta - minute))
-                hashMap.put(DownloadItemData.VALID_TIME_SECONDS, str(secondDelta - second))
+                hashMap.put(DownloadItemData.VALID_TIME_YEARS, ((_jw if (_jw := yearDelta - year) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
+                hashMap.put(DownloadItemData.VALID_TIME_MONTHS, ((_jw if (_jw := monthDelta - month) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
+                hashMap.put(DownloadItemData.VALID_TIME_DAYS, ((_jw if (_jw := dayDelta - day) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
+                hashMap.put(DownloadItemData.VALID_TIME_HOURS, ((_jw if (_jw := hourDelta - hour) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
+                hashMap.put(DownloadItemData.VALID_TIME_MINUTES, ((_jw if (_jw := minuteDelta - minute) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
+                hashMap.put(DownloadItemData.VALID_TIME_SECONDS, ((_jw if (_jw := secondDelta - second) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
                 keySet: Set = hashMap.keySet()
                 node: Node = document.createElement(DownloadItemData.NAME)
                 stringUtil: StringUtil = StringUtil.getInstance()
@@ -91,7 +92,7 @@ init -100 python in org.allbinary.business.user.commerce.inventory.item.download
                     name: str = nameArray[index]
                     value: str = hashMap.get(name)
                     value = stringUtil.getNonNull(value)
-                    node.appendChild(ModDomHelper.createNameValueNodes(document, name, value))
+                    node.appendChild(getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, name, value))
                 return node
 
 

@@ -21,6 +21,7 @@ init -100 python in admin.taghelpers:
     def _jdefine_WorkFlowRequestHelper():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from admin.taghelpers.ModifyTable import ModifyTable
 
 
@@ -58,13 +59,13 @@ init -100 python in admin.taghelpers:
                 try:
                     stringUtil: StringUtil = StringUtil.getInstance()
                     WorkFlowEntityFactory.getInstance().create2().delete(self.workFlowInterface.getName(), stringUtil.EMPTY_STRING)
-                    success: str = "Successfully Removed the workflow with " + str(WorkFlowData.getInstance().NAME) + "= " + self.workFlowInterface.getName() + " from "
+                    success: str = "Successfully Removed the workflow with " + (_js if (_js := WorkFlowData.getInstance().NAME) is not None else "null") + "= " + (_js if (_js := self.workFlowInterface.getName()) is not None else "null") + " from "
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
                         self.logUtil.putF(success, self, "delete()")
                     return success
                 except Exception as e:
                     try:
-                        error: str = "Failed to remove workflow with " + str(WorkFlowData.getInstance().NAME) + "= " + self.workFlowInterface.getName() + " from "
+                        error: str = "Failed to remove workflow with " + (_js if (_js := WorkFlowData.getInstance().NAME) is not None else "null") + "= " + (_js if (_js := self.workFlowInterface.getName()) is not None else "null") + " from "
                         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
                             self.logUtil.put(self.commonStrings.EXCEPTION, self, "delete()", e)
                         raise Exception(e)

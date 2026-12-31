@@ -20,8 +20,8 @@ init -100 python in org.allbinary.time:
 
     def _jdefine_TimeStampUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         import datetime
-        from java.util.Calendar import Calendar
         from java.util.Date import Date
         from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -43,7 +43,7 @@ init -100 python in org.allbinary.time:
             def getAsString(self) -> str:
                 from com.google.gwt.i18n.client.DateTimeFormat import DateTimeFormat
                 simpleDataFormat: DateTimeFormat = DateTimeFormat.getFormat("yyyy-MM-dd HH:mm:ss.SSS")
-                date: datetime.datetime = Date()
+                date: Date = Date()
                 return simpleDataFormat.format(date)
         # from com.google.gwt.i18n.client.DateTimeFormat import DateTimeFormat
         # from java.util.Date import Date

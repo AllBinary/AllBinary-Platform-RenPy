@@ -20,6 +20,8 @@ init -100 python in org.allbinary.logic.visual.transform.info:
 
     def _jdefine_TransformInfoObjectFactory():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -42,6 +44,7 @@ init -100 python in org.allbinary.logic.visual.transform.info:
 
             # throws Exception
             def getInstance_j2(self, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface) -> TransformInterface:
+                from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
                 from org.allbinary.logic.string.StringMaker import StringMaker
                 from org.allbinary.logic.system.loader.AbeFactory import AbeFactory
                 from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
@@ -53,7 +56,7 @@ init -100 python in org.allbinary.logic.visual.transform.info:
                 try:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
                         commonStrings: CommonStrings = CommonStrings.getInstance()
-                        self.logUtil.putF("Creating View: " + transformInfoInterface.getName(), self, commonStrings.GET_INSTANCE)
+                        self.logUtil.putF("Creating View: " + (_js if (_js := transformInfoInterface.getName()) is not None else "null"), self, commonStrings.GET_INSTANCE)
                     params: list[object] = [None] * (1)
                     classes: list[type] = [None] * (1)
                     classes[0] = TransformInfoInterface
@@ -73,7 +76,7 @@ init -100 python in org.allbinary.logic.visual.transform.info:
                 except LicensingException as e:
                     error: str = "Failed To Get Instance: "
                     if transformInfoInterface is not None:
-                        error = error + transformInfoInterface.getName()
+                        error = (error if error is not None else "null") + (_js if (_js := transformInfoInterface.getName()) is not None else "null")
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
                         commonStrings: CommonStrings = CommonStrings.getInstance()
                         self.logUtil.put(error, self, commonStrings.GET_INSTANCE, e)
@@ -81,7 +84,7 @@ init -100 python in org.allbinary.logic.visual.transform.info:
                 except Exception as e:
                     error: str = "Failed To Get Instance: "
                     if transformInfoInterface is not None:
-                        error = error + transformInfoInterface.getName()
+                        error = (error if error is not None else "null") + (_js if (_js := transformInfoInterface.getName()) is not None else "null")
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
                         commonStrings: CommonStrings = CommonStrings.getInstance()
                         self.logUtil.put(error, self, commonStrings.GET_INSTANCE, e)

@@ -22,6 +22,7 @@ init -100 python in org.allbinary.game.layer.geological.resources:
 
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.game.layer.waypoint.WaypointInfoHudPaintable import WaypointInfoHudPaintable
 
 
@@ -29,11 +30,11 @@ init -100 python in org.allbinary.game.layer.geological.resources:
         class GeologicalResourceInfoHudPaintable(WaypointInfoHudPaintable):
             RESOURCES: str = "Resources: "
             def _java_defaults(self):
-                vars(self).setdefault("keyvalueDrawString", None)
+                vars(self).setdefault("keyvalueDrawString_pGeologicalResourceInfoHudPaintable", None)
                 vars(self).setdefault("fontHeight", 0)
 
             def _init_fields(self) -> None:
-                if "keyvalueDrawString" not in vars(self): self.keyvalueDrawString: KeyValueDrawCharArray = None
+                if "keyvalueDrawString_pGeologicalResourceInfoHudPaintable" not in vars(self): self.keyvalueDrawString_pGeologicalResourceInfoHudPaintable: KeyValueDrawCharArray = None
                 self.fontHeight: int = 0
 
 
@@ -42,7 +43,7 @@ init -100 python in org.allbinary.game.layer.geological.resources:
                 from org.allbinary.graphics.draw.KeyValueDrawCharArray import KeyValueDrawCharArray
                 super().__init__()
                 __class__._init_fields(self)
-                self.keyvalueDrawString = KeyValueDrawCharArray(GeologicalResourceInfoHudPaintable.RESOURCES, self.textX)
+                self.keyvalueDrawString_pGeologicalResourceInfoHudPaintable = KeyValueDrawCharArray(GeologicalResourceInfoHudPaintable.RESOURCES, self.textX)
 
 
             def updateMeasurement(self, graphics: Graphics) -> None:
@@ -61,16 +62,16 @@ init -100 python in org.allbinary.game.layer.geological.resources:
                 list_: BasicArrayList = rtsLayer.geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList()
                 total: int = 0
                 index = list_.size()
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     geographicMapCellPosition: GeologicalGeographicMapCellPosition = list_.get(index)
                     total += geographicMapCellPosition.getGeologicalResource().getTotal()
-                self.keyvalueDrawString.update(self.getPrimitiveLongUtil().getCharArray(total), self.getPrimitiveLongUtil().getCurrentTotalDigits())
+                self.keyvalueDrawString_pGeologicalResourceInfoHudPaintable.update(self.getPrimitiveLongUtil().getCharArray(total), self.getPrimitiveLongUtil().getCurrentTotalDigits())
 
 
             def paint(self, graphics: Graphics) -> None:
                 from javax.microedition.lcdui.Graphics import Graphics
                 java_super_call(super(), "paint", graphics)
-                self.keyvalueDrawString.paint(graphics, (self.y + self.fontHeight))
+                self.keyvalueDrawString_pGeologicalResourceInfoHudPaintable.paint(graphics, ((_jw if (_jw := self.y + self.fontHeight) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
         # from javax.microedition.lcdui.Font import Font
         # from javax.microedition.lcdui.Graphics import Graphics
         # from org.allbinary.game.layer.RTSLayer import RTSLayer

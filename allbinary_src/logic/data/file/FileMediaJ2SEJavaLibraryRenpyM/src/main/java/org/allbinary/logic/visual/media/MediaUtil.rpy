@@ -9,6 +9,8 @@ init -100 python in org.allbinary.logic.visual.media:
     def _jdefine_MediaUtil():
 
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -48,8 +50,8 @@ init -100 python in org.allbinary.logic.visual.media:
                     raise Exception("Unable to find ImageReader for this file.")
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
                     hashMap: HashMap = self.getImageBufferPropertyHashMap(bufferedImage)
-                    self.logUtil.putF("Image Properties: " + str(hashMap), self, "saveImageFile()")
-                imageFile: AbFile = AbFile.createAbFile(category + newImageFileName)
+                    self.logUtil.putF("Image Properties: " + (_js if (_js := str(hashMap)) is not None else "null"), self, "saveImageFile()")
+                imageFile: AbFile = AbFile.createAbFile((category if category is not None else "null") + (newImageFileName if newImageFileName is not None else "null"))
                 imageFile.createNewFile()
                 imageUtil: ImageUtil = ImageUtil.getInstance()
                 newBufferedImage: BufferedImage = imageUtil.createBufferedImageForSave(bufferedImage, newWidth, newHeight)

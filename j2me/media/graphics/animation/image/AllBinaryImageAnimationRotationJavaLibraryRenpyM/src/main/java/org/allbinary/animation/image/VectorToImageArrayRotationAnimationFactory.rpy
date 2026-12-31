@@ -22,6 +22,7 @@ init -100 python in org.allbinary.animation.image:
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.animation.image.BaseImageAnimationFactory import BaseImageAnimationFactory
 
 
@@ -57,7 +58,7 @@ init -100 python in org.allbinary.animation.image:
                 from org.allbinary.media.image.ImageToRotationImageArrayUtil import ImageToRotationImageArrayUtil
                 angleFactory: AngleFactory = AngleFactory.getInstance()
                 self.angleIncrement = java_divide(angleFactory.TOTAL_ANGLE, GameConfigurationCentral.getInstance().getGameControlFidelity())
-                self.imageArray = ImageToRotationImageArrayUtil.getInstance().generate(self.getImage(), self.getAngleIncrement(), int(angleFactory.TOTAL_ANGLE))
+                self.imageArray = ImageToRotationImageArrayUtil.getInstance().generate(self.getImage(), self.getAngleIncrement(), angleFactory.TOTAL_ANGLE)
 
 
             # throws Exception
@@ -68,9 +69,9 @@ init -100 python in org.allbinary.animation.image:
                 from org.allbinary.math.AngleFactory import AngleFactory
                 from org.allbinary.math.AngleInfo import AngleInfo
                 if self.animationFactoryInitializationVisitor.dx != 0 or self.animationFactoryInitializationVisitor.dy != 0:
-                    return AdjustedImageArrayRotationAnimation(self.imageArray, AngleInfo.getInstance(((int(self.getAngleIncrement()) + 32768) % 65536 - 32768)), int(AngleFactory.getInstance().TOTAL_ANGLE), self.animationFactoryInitializationVisitor.dx, self.animationFactoryInitializationVisitor.dy, self.animationBehaviorFactory.getOrCreateInstance())
+                    return AdjustedImageArrayRotationAnimation(self.imageArray, AngleInfo.getInstance(((int(self.getAngleIncrement()) + 32768) % 65536 - 32768)), AngleFactory.getInstance().TOTAL_ANGLE, self.animationFactoryInitializationVisitor.dx, self.animationFactoryInitializationVisitor.dy, self.animationBehaviorFactory.getOrCreateInstance())
                 else:
-                    return AdjustedImageArrayRotationAnimation.createAnimation(self.imageArray, AngleInfo.getInstance(((int(self.angleIncrement) + 32768) % 65536 - 32768)), int(AngleFactory.getInstance().TOTAL_ANGLE), self.animationBehaviorFactory.getOrCreateInstance())
+                    return AdjustedImageArrayRotationAnimation.createAnimation(self.imageArray, AngleInfo.getInstance(((int(self.angleIncrement) + 32768) % 65536 - 32768)), AngleFactory.getInstance().TOTAL_ANGLE, self.animationBehaviorFactory.getOrCreateInstance())
 
 
             def getAngleIncrement(self) -> int:

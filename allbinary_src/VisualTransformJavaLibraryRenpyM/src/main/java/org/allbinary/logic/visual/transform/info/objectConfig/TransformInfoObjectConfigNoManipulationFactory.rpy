@@ -20,6 +20,7 @@ init -100 python in org.allbinary.logic.visual.transform.info.objectConfig:
 
     def _jdefine_TransformInfoObjectConfigNoManipulationFactory():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -54,7 +55,7 @@ init -100 python in org.allbinary.logic.visual.transform.info.objectConfig:
                 try:
                     transformInfoObjectConfigData: TransformInfoObjectConfigData = TransformInfoObjectConfigData.getInstance()
                     data: str = CryptFileReader(transformInfoObjectConfigData.UNCRYPTED_EXTENSION, transformInfoObjectConfigData.getInstance().ENCRYPTED_EXTENSION).get(objectConfigFileAbPath)
-                    return TransformInfoObjectConfig(transformInfoInterface, DomDocumentHelper.create(data))
+                    return TransformInfoObjectConfig(transformInfoInterface, getattr(DomDocumentHelper, "create_j1_2", DomDocumentHelper.create)(data))
                 except Exception as e:
                     commonStrings: CommonStrings = CommonStrings.getInstance()
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):

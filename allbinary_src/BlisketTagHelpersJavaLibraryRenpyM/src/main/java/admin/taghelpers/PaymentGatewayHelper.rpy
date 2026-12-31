@@ -21,6 +21,8 @@ init -100 python in admin.taghelpers:
     def _jdefine_PaymentGatewayHelper():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from admin.taghelpers.BasicTable import BasicTable
 
 
@@ -72,12 +74,12 @@ init -100 python in admin.taghelpers:
                     success: str = "Successfully Added New Payment Gateway"
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
                         self.logUtil.putF(success, self, "insert()")
-                    return success + "<br/>"
+                    return (success if success is not None else "null") + "<br/>"
                 except Exception as e:
                     error: str = "Failed to add"
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
                         self.logUtil.put(self.commonStrings.EXCEPTION, self, "add()", e)
-                    return error + "<br>" + "Exception: " + str(e) + "<br>"
+                    return (error if error is not None else "null") + "<br>" + "Exception: " + java_str(e) + "<br>"
 
 
             def update(self) -> str:
@@ -101,12 +103,12 @@ init -100 python in admin.taghelpers:
                     success: str = "Successfully Updated Payment Gateway information"
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
                         self.logUtil.putF(success, self, "update()")
-                    return success + "<br/>"
+                    return (success if success is not None else "null") + "<br/>"
                 except Exception as e:
                     error: str = "Failed to update payment gateway information"
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
                         self.logUtil.put(self.commonStrings.EXCEPTION, self, "update()", e)
-                    return error + "<br/>" + "Exception: " + str(e) + "<br/>"
+                    return (error if error is not None else "null") + "<br/>" + "Exception: " + java_str(e) + "<br/>"
 
 
             def delete(self) -> str:
@@ -131,12 +133,12 @@ init -100 python in admin.taghelpers:
                     success: str = str(stringBuffer)
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
                         self.logUtil.putF(success, self, "delete()")
-                    return success + "<br/>"
+                    return (success if success is not None else "null") + "<br/>"
                 except Exception as e:
                     error: str = "Failed to remove payment gateway from table"
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
                         self.logUtil.put(self.commonStrings.EXCEPTION, self, "remove()", e)
-                    return error + "<br/>" + "Exception: " + str(e) + "<br>"
+                    return (error if error is not None else "null") + "<br/>" + "Exception: " + java_str(e) + "<br>"
 
 
             def drop(self) -> str:

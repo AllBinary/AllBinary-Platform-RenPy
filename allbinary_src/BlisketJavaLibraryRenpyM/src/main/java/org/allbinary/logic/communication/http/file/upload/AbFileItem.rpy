@@ -20,6 +20,8 @@ init -100 python in org.allbinary.logic.communication.http.file.upload:
 
     def _jdefine_AbFileItem():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from org.apache.commons.fileupload.FileItem import FileItem
 
 
@@ -70,7 +72,8 @@ init -100 python in org.allbinary.logic.communication.http.file.upload:
 
             # throws UnsupportedEncodingException
             def getString_j1(self, encoding: str) -> str:
-                return bytes(self.byteArray, encoding).decode()
+                from java.io.UnsupportedEncodingException import UnsupportedEncodingException
+                return java_new_string(self.byteArray, encoding)
 
 
             def getString_j0(self) -> str:

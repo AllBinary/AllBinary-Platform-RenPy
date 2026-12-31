@@ -21,6 +21,7 @@ init -100 python in org.allbinary.game.displayable.canvas:
     def _jdefine_BaseGameBehavior():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
         from org.allbinary.game.displayable.canvas.DemoGameBehavior import DemoGameBehavior
 
@@ -101,7 +102,7 @@ init -100 python in org.allbinary.game.displayable.canvas:
 
 
             # throws Exception
-            def setHighScore(self, abeClientInformation: AbeClientInformationInterface, allBinaryGameCanvas: AllBinaryGameCanvas, name: str, score: int, autoSubmit: bool, isLast: bool) -> None:
+            def setHighScore(self, abeClientInformation: AbeClientInformationInterface, allBinaryGameCanvas: AllBinaryGameCanvas, name: str, score: long, autoSubmit: bool, isLast: bool) -> None:
                 from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
                 allBinaryGameCanvas.setHighScore2(abeClientInformation, name, score, autoSubmit, isLast)
         # from org.allbinary.business.advertisement.GameAdStateFactory import GameAdStateFactory

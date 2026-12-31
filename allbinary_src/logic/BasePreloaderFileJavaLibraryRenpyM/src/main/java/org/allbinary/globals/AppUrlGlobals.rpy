@@ -20,7 +20,10 @@ init -100 python in org.allbinary.globals:
 
     def _jdefine_AppUrlGlobals():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
         import threading
         from java.lang.JavaRuntimeStatic import lazy_static
         from org.allbinary.globals.UrlGlobalsInterface import UrlGlobalsInterface
@@ -32,10 +35,13 @@ init -100 python in org.allbinary.globals:
             NULL_APP_URL_GLOBALS: AppUrlGlobals = None
             _lock = threading.RLock()
             def _java_defaults(self):
+                vars(self).setdefault("lockObject", None)
                 vars(self).setdefault("path", None)
 
             def _init_fields(self) -> None:
                 from org.allbinary.logic.string.StringUtil import StringUtil
+                from org.allbinary.thread.SynchObject import SynchObject
+                self.lockObject: SynchObject = SynchObject()
                 self.path: str = StringUtil.getInstance().EMPTY_STRING
 
             def __init__(self) -> None:
@@ -53,13 +59,10 @@ init -100 python in org.allbinary.globals:
 
 
             def setWebappPath(self, path: str) -> None:
-                with self._lock:
-                    return __class__.__dict__["_setWebappPath_unlocked"].__get__(self, __class__)(path)
-
-            def _setWebappPath_unlocked(self, path: str) -> None:
-                self.path = path
-                if not (self.path.endswith("\\") or self.path.endswith("/")):
-                    self.path = self.path + "\\"
+                with java_monitor(self.lockObject):
+                    self.path = path
+                    if not (self.path.endswith("\\") or self.path.endswith("/")):
+                        self.path = (self.path if self.path is not None else "null") + "\\"
 
 
             def getTestHtmlPath(self) -> str:
@@ -71,6 +74,7 @@ init -100 python in org.allbinary.globals:
             def getMainPath(self) -> str:
                 return self.path
         # from org.allbinary.logic.string.StringUtil import StringUtil
+        # from org.allbinary.thread.SynchObject import SynchObject
 
 
         def _AppUrlGlobals_NULL_APP_URL_GLOBALS() -> object:

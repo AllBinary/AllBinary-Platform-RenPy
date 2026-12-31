@@ -20,6 +20,8 @@ init -100 python in admin.taghelpers:
 
     def _jdefine_MultipartRequestParamForwardHelper():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
         class MultipartRequestParamForwardHelper:
@@ -95,7 +97,7 @@ init -100 python in admin.taghelpers:
                 from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
                 hashMap: HashMap = self.requestMapInterface.getRequestHashMap()
                 requestCommand: str = hashMap.get(GLOBALS2.ADMINCOMMAND)
-                if StringValidationUtil.getInstance().isEmpty(self.command) or (not (StringValidationUtil.getInstance().isEmpty(requestCommand)) and ((self.command > requestCommand) - (self.command < requestCommand)) == 0):
+                if StringValidationUtil.getInstance().isEmpty(self.command) or (not (StringValidationUtil.getInstance().isEmpty(requestCommand)) and java_compare_to(self.command, requestCommand) == 0):
                     return True
                 return False
         # from java.util.HashMap import HashMap

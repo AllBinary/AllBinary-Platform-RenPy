@@ -21,6 +21,7 @@ init -100 python in org.allbinary.logic.visual.transform.data:
     def _jdefine_TransformStoreDocument():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.logic.visual.transform.data.TransformHttpRequestDocument import TransformHttpRequestDocument
 
 
@@ -52,7 +53,7 @@ init -100 python in org.allbinary.logic.visual.transform.data:
                 try:
                     storeName: str = weblisketSession.getStoreName()
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                        self.logUtil.putF("Using Session StoreName: " + storeName, self, self.commonStrings.CONSTRUCTOR)
+                        self.logUtil.putF("Using Session StoreName: " + (storeName if storeName is not None else "null"), self, self.commonStrings.CONSTRUCTOR)
                     self.getBaseNode().appendChild(StoreFrontViewFactory.getInstance(storeName).toXmlNode(self.getDoc()))
                     self.getBaseNode().appendChild(RequestParams(pageContext.getRequest()).toXmlNode(self.getDoc()))
                 except Exception as e:

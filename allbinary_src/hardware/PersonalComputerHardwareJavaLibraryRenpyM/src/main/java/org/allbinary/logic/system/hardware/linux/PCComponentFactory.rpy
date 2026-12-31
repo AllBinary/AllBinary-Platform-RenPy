@@ -20,6 +20,9 @@ init -100 python in org.allbinary.logic.system.hardware.linux:
 
     def _jdefine_PCComponentFactory():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -57,21 +60,21 @@ init -100 python in org.allbinary.logic.system.hardware.linux:
                 from org.allbinary.string.CommonStrings import CommonStrings
                 try:
                     if component is not None:
-                        if ((component > str(self.componentFactory.ETHERNET)) - (component < str(self.componentFactory.ETHERNET))) == 0:
+                        if java_compare_to(component, str(self.componentFactory.ETHERNET)) == 0:
                             return Ethernet(componentData)
-                        elif ((component > str(self.componentFactory.BRIDGE)) - (component < str(self.componentFactory.BRIDGE))) == 0:
+                        elif java_compare_to(component, str(self.componentFactory.BRIDGE)) == 0:
                             return Bridge(componentData)
-                        elif ((component > str(self.componentFactory.IDE)) - (component < str(self.componentFactory.IDE))) == 0:
+                        elif java_compare_to(component, str(self.componentFactory.IDE)) == 0:
                             return HardDriveController(componentData)
-                        elif ((component > str(self.componentFactory.MULTIMEDIA)) - (component < str(self.componentFactory.MULTIMEDIA))) == 0:
+                        elif java_compare_to(component, str(self.componentFactory.MULTIMEDIA)) == 0:
                             return Media(componentData)
-                        elif ((component > str(self.componentFactory.SCSI)) - (component < str(self.componentFactory.SCSI))) == 0:
+                        elif java_compare_to(component, str(self.componentFactory.SCSI)) == 0:
                             return HardDriveController(componentData)
-                        elif ((component > str(self.componentFactory.USB)) - (component < str(self.componentFactory.USB))) == 0:
+                        elif java_compare_to(component, str(self.componentFactory.USB)) == 0:
                             return Usb(componentData)
-                        elif ((component > str(self.componentFactory.VGA)) - (component < str(self.componentFactory.VGA))) == 0:
+                        elif java_compare_to(component, str(self.componentFactory.VGA)) == 0:
                             return Video(componentData)
-                        elif ((component > str(self.componentFactory.PCI)) - (component < str(self.componentFactory.PCI))) == 0:
+                        elif java_compare_to(component, str(self.componentFactory.PCI)) == 0:
                             return PCI(componentData)
                     return Unknown(componentData)
                 except Exception as e:
@@ -103,7 +106,7 @@ init -100 python in org.allbinary.logic.system.hardware.linux:
                     return str(self.componentFactory.USB)
                 elif component.find(str(self.componentFactory.VGA)) >= 0:
                     return str(self.componentFactory.VGA)
-                elif ((component > str(self.componentFactory.PCI)) - (component < str(self.componentFactory.PCI))) == 0:
+                elif java_compare_to(component, str(self.componentFactory.PCI)) == 0:
                     return str(self.componentFactory.PCI)
                 return str(self.componentFactory.UNKNOWN)
         # from org.allbinary.logic.communication.log.LogUtil import LogUtil

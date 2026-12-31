@@ -22,6 +22,7 @@ init -100 python in org.allbinary.game.graphics.hud:
 
         from java.lang.JavaRuntimeStatic import java_predicate
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
 
 
@@ -101,28 +102,28 @@ init -100 python in org.allbinary.game.graphics.hud:
                 anchor: int = 0
                 basicHudFactory: BasicHudFactory = BasicHudFactory.getInstance()
                 if basicHudFactory.BOTTOMLEFT == self.getLocation():
-                    x = self.bufferZone + 2
-                    y = height - maxHeight - self.bufferZone
+                    x = (_jw if (_jw := self.bufferZone + 2) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                    y = (_jw if (_jw := height - maxHeight - self.bufferZone) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     anchor = Graphics.BOTTOM & Graphics.LEFT
                 elif basicHudFactory.BOTTOMRIGHT == self.getLocation():
-                    x = width - maxWidth
-                    y = height - maxHeight - self.bufferZone
+                    x = (_jw if (_jw := width - maxWidth) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                    y = (_jw if (_jw := height - maxHeight - self.bufferZone) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     anchor = Graphics.BOTTOM & Graphics.RIGHT
                 elif basicHudFactory.TOPLEFT == self.getLocation():
-                    x = self.bufferZone + 2
+                    x = (_jw if (_jw := self.bufferZone + 2) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     y = self.bufferZoneY
                     anchor = Anchor.TOP_LEFT
                 elif basicHudFactory.TOPRIGHT == self.getLocation():
-                    x = width - maxWidth
+                    x = (_jw if (_jw := width - maxWidth) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     y = self.bufferZoneY
                     anchor = Graphics.TOP & Graphics.RIGHT
                 elif basicHudFactory.TOPCENTER == self.getLocation():
-                    x = (int((width - maxWidth) / 2))
+                    x = (java_idiv(((_jw if (_jw := width - maxWidth) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)), 2))
                     y = self.bufferZoneY
                     anchor = Graphics.TOP & Graphics.HCENTER
                 elif basicHudFactory.BOTTOMCENTER == self.getLocation():
-                    x = (int((width - maxWidth) / 2))
-                    y = height - maxHeight - self.bufferZone
+                    x = (java_idiv(((_jw if (_jw := width - maxWidth) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)), 2))
+                    y = (_jw if (_jw := height - maxHeight - self.bufferZone) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     anchor = Graphics.BOTTOM & Graphics.HCENTER
                 elif basicHudFactory.ABSOLUTE == self.getLocation():
                     x = maxHeight
@@ -159,7 +160,7 @@ init -100 python in org.allbinary.game.graphics.hud:
                 if java_predicate(J2MEUtil, "isHTML"):
                     self.bufferZoneY = self.bufferZone
                 else:
-                    self.bufferZoneY = self.bufferZone + 5
+                    self.bufferZoneY = (_jw if (_jw := self.bufferZone + 5) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 
             def setLocation(self, location: int) -> None:
@@ -209,15 +210,15 @@ init -100 python in org.allbinary.game.graphics.hud:
                 self.myFontProcessor.process(graphics)
                 self.basicSetColorUtil.setBasicColorP(graphics, self.getBasicColorP())
                 graphics.drawString(string, self.x, self.getY(), self.hudGraphicsPosition.getAnchor())
-                graphics.drawString(string2, self.x + offset, self.getY(), self.hudGraphicsPosition.getAnchor())
+                graphics.drawString(string2, (_jw if (_jw := self.x + offset) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.getY(), self.hudGraphicsPosition.getAnchor())
 
 
             def paintSSOO(self, graphics: Graphics, string: str, string2: str, offset: int, offset2: int) -> None:
                 from javax.microedition.lcdui.Graphics import Graphics
                 self.myFontProcessor.process(graphics)
                 graphics.setColor(self.getColor())
-                graphics.drawString(string, self.x + offset, self.getY(), self.hudGraphicsPosition.getAnchor())
-                graphics.drawString(string2, self.x + offset2, self.getY(), self.hudGraphicsPosition.getAnchor())
+                graphics.drawString(string, (_jw if (_jw := self.x + offset) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.getY(), self.hudGraphicsPosition.getAnchor())
+                graphics.drawString(string2, (_jw if (_jw := self.x + offset2) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.getY(), self.hudGraphicsPosition.getAnchor())
 
 
             def paintDXY(self, graphics: Graphics, charArray: list[str], offset: int, len_: int, charArray2: list[str], offset2: int, len2: int, xOffset: int, xOffset2: int) -> None:
@@ -225,8 +226,8 @@ init -100 python in org.allbinary.game.graphics.hud:
                 self.myFontProcessor.process(graphics)
                 self.basicSetColorUtil.setBasicColorP(graphics, self.getBasicColorP())
                 y: int = self.getY()
-                graphics.drawChars(charArray, offset, len_, self.x + xOffset, y, self.hudGraphicsPosition.getAnchor())
-                graphics.drawChars(charArray2, offset2, len2, self.x + xOffset2, y, self.hudGraphicsPosition.getAnchor())
+                graphics.drawChars(charArray, offset, len_, (_jw if (_jw := self.x + xOffset) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y, self.hudGraphicsPosition.getAnchor())
+                graphics.drawChars(charArray2, offset2, len2, (_jw if (_jw := self.x + xOffset2) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y, self.hudGraphicsPosition.getAnchor())
 
 
             def paintDX(self, graphics: Graphics, charArray: list[str], offset: int, len_: int, charArray2: list[str], offset2: int, len2: int, xOffset: int) -> None:
@@ -235,7 +236,7 @@ init -100 python in org.allbinary.game.graphics.hud:
                 self.basicSetColorUtil.setBasicColorP(graphics, self.getBasicColorP())
                 y: int = self.getY()
                 graphics.drawChars(charArray, offset, len_, self.x, y, self.hudGraphicsPosition.getAnchor())
-                graphics.drawChars(charArray2, offset2, len2, self.x + xOffset, y, self.hudGraphicsPosition.getAnchor())
+                graphics.drawChars(charArray2, offset2, len2, (_jw if (_jw := self.x + xOffset) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y, self.hudGraphicsPosition.getAnchor())
 
 
             def paintOffsetAndLength(self, graphics: Graphics, charArray: list[str], offset: int, len_: int) -> None:
@@ -250,7 +251,7 @@ init -100 python in org.allbinary.game.graphics.hud:
                 from javax.microedition.lcdui.Graphics import Graphics
                 self.myFontProcessor.process(graphics)
                 self.basicSetColorUtil.setBasicColorP(graphics, self.getBasicColorP())
-                y: int = self.getY() + self.offsetY
+                y: int = (_jw if (_jw := self.getY() + self.offsetY) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 graphics.drawString(string, self.x, y, self.hudGraphicsPosition.getAnchor())
         # from javax.microedition.lcdui.Graphics import Graphics
         # from org.allbinary.J2MEUtil import J2MEUtil

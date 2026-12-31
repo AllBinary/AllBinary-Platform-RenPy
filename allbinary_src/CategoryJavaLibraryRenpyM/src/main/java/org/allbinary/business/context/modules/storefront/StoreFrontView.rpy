@@ -20,6 +20,7 @@ init -100 python in org.allbinary.business.context.modules.storefront:
 
     def _jdefine_StoreFrontView():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 
 
@@ -38,7 +39,7 @@ init -100 python in org.allbinary.business.context.modules.storefront:
                 __class__._init_fields(self)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
                     commonStrings: CommonStrings = CommonStrings.getInstance()
-                    self.logUtil.putF("Constructing: StoreFrontView for: " + storeFrontInterface.getName(), self, commonStrings.GET_INSTANCE)
+                    self.logUtil.putF("Constructing: StoreFrontView for: " + (_js if (_js := storeFrontInterface.getName()) is not None else "null"), self, commonStrings.GET_INSTANCE)
                 self.storeFrontInterface = storeFrontInterface
 
 
@@ -57,7 +58,7 @@ init -100 python in org.allbinary.business.context.modules.storefront:
                 hashMap.put(storeFrontData.CURRENTHOSTNAME, self.storeFrontInterface.getCurrentHostName())
                 hashMap.put(storeFrontData.CURRENTHOSTNAMEPATH, self.storeFrontInterface.getCurrentHostNamePath())
                 hashMap.put(BasketData.NAME, self.storeFrontInterface.getBasketName())
-                node: Node = ModDomHelper.createNameValueNodes(document, storeFrontData.NAME, hashMap)
+                node: Node = getattr(ModDomHelper, "createNameValueNodes_j3_2", ModDomHelper.createNameValueNodes)(document, storeFrontData.NAME, hashMap)
                 return node
         # from java.util.HashMap import HashMap
         # from org.allbinary.business.user.commerce.inventory.basket.BasketData import BasketData

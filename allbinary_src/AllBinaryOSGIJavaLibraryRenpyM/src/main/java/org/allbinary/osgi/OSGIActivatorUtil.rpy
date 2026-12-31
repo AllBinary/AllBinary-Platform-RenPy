@@ -20,6 +20,7 @@ init -100 python in org.allbinary.osgi:
 
     def _jdefine_OSGIActivatorUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         class OSGIActivatorUtil:
@@ -48,7 +49,7 @@ init -100 python in org.allbinary.osgi:
                 serviceRegistration: ServiceRegistration = bundleContext.registerService(serviceName, anyType, properties)
                 serviceReference: ServiceReference = serviceRegistration.getReference()
                 serviceReference = bundleContext.getServiceReference(serviceName)
-                if serviceReference == NullServiceReferenceFactory.getInstance().NULL_SERVICE_REFERENCE:
+                if serviceReference is NullServiceReferenceFactory.getInstance().NULL_SERVICE_REFERENCE:
                     raise Exception("No Such Service Reference")
 
             @staticmethod

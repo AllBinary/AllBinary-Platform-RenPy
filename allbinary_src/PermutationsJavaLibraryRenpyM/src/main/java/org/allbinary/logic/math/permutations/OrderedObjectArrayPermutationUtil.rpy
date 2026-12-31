@@ -16,11 +16,12 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.logic.math.permutations:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_OrderedObjectArrayPermutationUtil():
 
         from java.lang.System import System
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -44,20 +45,20 @@ init -100 python in org.allbinary.logic.math.permutations:
             def getNext(self, data: list[object]) -> None:
                 from org.allbinary.TsUtil import TsUtil
                 length: int = len(data)
-                i: int = length - 1
+                i: int = (_jw if (_jw := length - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 tsUtil: TsUtil = TsUtil.getInstance()
                 while tsUtil.hashCode(data[i - 1]) >= tsUtil.hashCode(data[i]):
-                    i = i - 1
+                    i = (_jw if (_jw := i - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 j: int = length
                 while tsUtil.hashCode(data[j - 1]) <= tsUtil.hashCode(data[i - 1]):
-                    j = j - 1
-                self.swap(data, i - 1, j - 1)
-                i += 1
+                    j = (_jw if (_jw := j - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                self.swap(data, (_jw if (_jw := i - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if (_jw := j - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+                i = i + 1 if i != 2147483647 else -2147483648
                 j = length
                 while i < j:
-                    self.swap(data, i - 1, j - 1)
-                    i += 1
-                    j -= 1
+                    self.swap(data, (_jw if (_jw := i - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if (_jw := j - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+                    i = i + 1 if i != 2147483647 else -2147483648
+                    j = j - 1 if j != -2147483648 else 2147483647
 
 
             def swap(self, data: list[object], a: int, b: int) -> None:
@@ -70,19 +71,19 @@ init -100 python in org.allbinary.logic.math.permutations:
                 temp: int = 1
                 if dataLength > 1:
                     for i in range(1, dataLength + 1):
-                        temp *= i
+                        temp = (_jw if (_jw := temp * i) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000)
                 return temp
 
 
             def generate(self, data: list[object], visitor: Visitor) -> None:
                 from org.allbinary.logic.util.visitor.Visitor import Visitor
                 iterations: int = self.factorial(len(data))
-                print(self.TOTAL_ITERATIONS_TABLE, end="")
-                print(iterations)
-                for count in range(0, iterations - 1):
+                print((self.TOTAL_ITERATIONS_TABLE if self.TOTAL_ITERATIONS_TABLE is not None else "null"), end="")
+                print(str(iterations))
+                for count in range(0, (_jw if (_jw := iterations - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000)):
                     self.getNext(data)
                     visitor.visit(self)
-                print(self.FINISHED)
+                print((self.FINISHED if self.FINISHED is not None else "null"))
 
 
             @staticmethod
@@ -96,7 +97,7 @@ init -100 python in org.allbinary.logic.math.permutations:
                 Arrays.sort(data)
                 permutationVisitor: ObjectPermutationVisitor = ObjectPermutationVisitor(data)
                 ORIGINAL_DATA_LABEL: str = "Original Data: "
-                print(ORIGINAL_DATA_LABEL, end="")
+                print((ORIGINAL_DATA_LABEL if ORIGINAL_DATA_LABEL is not None else "null"), end="")
                 permutationVisitor.visit(data)
                 OrderedObjectArrayPermutationUtil.getInstance().generate(data, permutationVisitor)
         # from java.util.Arrays import Arrays
@@ -108,6 +109,9 @@ init -100 python in org.allbinary.logic.math.permutations:
             return OrderedObjectArrayPermutationUtil()
 
         lazy_static(OrderedObjectArrayPermutationUtil, "instance", _OrderedObjectArrayPermutationUtil_instance)
+        # java.lang classes the module uses (Cython resolves module names when it compiles)
+        jr_publish("org.allbinary.logic.math.permutations.OrderedObjectArrayPermutationUtil", locals())
+        from java.util.Arrays import Arrays
         return locals()
 
     jr_module("org.allbinary.logic.math.permutations.OrderedObjectArrayPermutationUtil", _jdefine_OrderedObjectArrayPermutationUtil)

@@ -20,6 +20,7 @@ init -100 python in org.allbinary.logic.io.file:
 
     def _jdefine_FileLockUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -48,9 +49,9 @@ init -100 python in org.allbinary.logic.io.file:
                 size: int = vector.size()
                 for index in range(0, size):
                     file: AbFile = vector.get(index)
-                    fileLock: FileLock = self.getLock(file)
+                    fileLock: FileLock = (getattr(self, "getLock_j1_1", self.getLock) if type(self).__name__ == "FileLockUtil" else self.getLock)(file)
                     if fileLock is not None:
-                        self.logUtil.putF("File Lock Obtained: " + str(file.getAbsolutePath()), self, "getAll")
+                        self.logUtil.putF("File Lock Obtained: " + (_js if (_js := file.getAbsolutePath()) is not None else "null"), self, "getAll")
                         fileLockVector.add(fileLock)
                     elif isReturnOnFailure:
                         self.logUtil.putF("Total Locks Obtained: " + str(fileLockVector.size()), self, "getAll")
@@ -81,7 +82,7 @@ init -100 python in org.allbinary.logic.io.file:
             def getLock_j1_1(self, file: AbFile) -> FileLock:
                 from org.allbinary.logic.io.AbFileOutputStream import AbFileOutputStream
                 try:
-                    return self.getLock(AbFileOutputStream.createFromAbFileAppend(file, True))
+                    return (getattr(self, "getLock_j1_2", self.getLock) if type(self).__name__ == "FileLockUtil" else self.getLock)(AbFileOutputStream.createFromAbFileAppend(file, True))
                 except Exception as e:
                     self.logUtil.put("Exception returns null", self, "getLock", e)
                     return None
@@ -95,7 +96,7 @@ init -100 python in org.allbinary.logic.io.file:
                 from org.allbinary.logic.io.AbFileOutputStream import AbFileOutputStream
                 from org.allbinary.logic.io.StreamUtil import StreamUtil
                 try:
-                    fileLock: FileLock = self.getLock(fileOutputStream.getChannel())
+                    fileLock: FileLock = (getattr(self, "getLock_j1_3", self.getLock) if type(self).__name__ == "FileLockUtil" else self.getLock)(fileOutputStream.getChannel())
                     return fileLock
                 except Exception as e:
                     self.logUtil.put("Exception returns null", self, "getLock", e)

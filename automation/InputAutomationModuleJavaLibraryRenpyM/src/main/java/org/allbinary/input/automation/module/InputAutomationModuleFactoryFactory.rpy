@@ -21,6 +21,7 @@ init -100 python in org.allbinary.input.automation.module:
     def _jdefine_InputAutomationModuleFactoryFactory():
 
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         class InputAutomationModuleFactoryFactory:
@@ -51,7 +52,7 @@ init -100 python in org.allbinary.input.automation.module:
                     inputAutomationModuleConfiguration = iterator.next()
                     self.add(inputAutomationModuleConfiguration)
                 self.defaultListModelHelper.initDefaultModelList()
-                self.logUtil.putF("Loaded " + str(self.hashMap.size()) + "/" + str(self.defaultListModelHelper.getListModel().getSize()) + " Input Automation Modules", self, "Contructor")
+                self.logUtil.putF("Loaded " + str(self.hashMap.size()) + "/" + java_str(self.defaultListModelHelper.getListModel().getSize()) + " Input Automation Modules", self, "Contructor")
 
 
             def add(self, inputAutomationModuleConfiguration: InputAutomationModuleConfiguration) -> None:
@@ -73,10 +74,10 @@ init -100 python in org.allbinary.input.automation.module:
             def getInstance(self, moduleName: str) -> InputAutomationModuleFactoryInterface:
                 from org.allbinary.string.CommonStrings import CommonStrings
                 commonStrings: CommonStrings = CommonStrings.getInstance()
-                self.logUtil.putF("Getting Module: " + moduleName, self, commonStrings.GET_INSTANCE)
+                self.logUtil.putF("Getting Module: " + (moduleName if moduleName is not None else "null"), self, commonStrings.GET_INSTANCE)
                 inputAutomationModuleFactoryInterface: InputAutomationModuleFactoryInterface = self.hashMap.get(moduleName)
                 if inputAutomationModuleFactoryInterface is None:
-                    self.logUtil.putF("Module: " + moduleName + " was null", self, commonStrings.GET_INSTANCE)
+                    self.logUtil.putF("Module: " + (moduleName if moduleName is not None else "null") + " was null", self, commonStrings.GET_INSTANCE)
                 return inputAutomationModuleFactoryInterface
         # from java.util.Collection import Collection
         # from java.util.HashMap import HashMap

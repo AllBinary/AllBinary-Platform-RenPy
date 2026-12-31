@@ -23,6 +23,7 @@ init -100 python in admin.tags:
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from admin.tags.TableTag import TableTag
 
 
@@ -72,11 +73,11 @@ init -100 python in admin.tags:
                 from org.allbinary.globals.GLOBALS2 import GLOBALS2
                 try:
                     if java_predicate(self, "isEnabled"):
-                        if self.getCommand().compareTo(GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0 or self.getCommand().compareTo(GLOBALS2.AUTHORIZEORDERANDEVALBODY) == 0 or self.getCommand().compareTo(GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0:
+                        if java_compare_to(self.getCommand(), GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0 or java_compare_to(self.getCommand(), GLOBALS2.AUTHORIZEORDERANDEVALBODY) == 0 or java_compare_to(self.getCommand(), GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0:
                             output: str = self.process()
                             if True:
-                                self.pageContext.getOut().print_(output + "<br />")
-                            if self.getCommand().compareTo(GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0:
+                                self.pageContext.getOut().print_((output if output is not None else "null") + "<br />")
+                            if java_compare_to(self.getCommand(), GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0:
                                 return self.SKIP_BODY
                             else:
                                 return self.EVAL_BODY_INCLUDE

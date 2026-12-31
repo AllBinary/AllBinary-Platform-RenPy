@@ -8,6 +8,7 @@ init -100 python in org.apache.xmlrpc:
 
     def _jdefine_XmlRpcClient():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.apache.xmlrpc.XmlRpcHandler import XmlRpcHandler
 
 
@@ -18,6 +19,7 @@ init -100 python in org.apache.xmlrpc:
 
 
             def __init__(self, url: str) -> None:
+                from java.net.MalformedURLException import MalformedURLException
                 from java.net.URL import URL
                 __class__._init_fields(self)
                 self.url = URL(url)

@@ -20,6 +20,7 @@ init -100 python in org.allbinary.game.physics.velocity:
 
     def _jdefine_BasicVelocityInterface():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         # Java interface
@@ -52,12 +53,12 @@ init -100 python in org.allbinary.game.physics.velocity:
                 raise NotImplementedError()
 
 
-            def setVelocityWithDirection(self, magnitude: int, direction: Direction, otherDirection: Direction) -> None:
+            def setVelocityWithDirection(self, magnitude: long, direction: Direction, otherDirection: Direction) -> None:
                 from org.allbinary.direction.Direction import Direction
                 raise NotImplementedError()
 
 
-            def addVelocityWithDirection(self, magnitude: int, direction: Direction, otherDirection: Direction) -> None:
+            def addVelocityWithDirection(self, magnitude: long, direction: Direction, otherDirection: Direction) -> None:
                 from org.allbinary.direction.Direction import Direction
                 raise NotImplementedError()
 
@@ -74,17 +75,17 @@ init -100 python in org.allbinary.game.physics.velocity:
                 raise NotImplementedError()
 
 
-            def setVelocity(self, magnitude: int, angle: Angle, otherAngle: Angle) -> None:
+            def setVelocity(self, magnitude: long, angle: Angle, otherAngle: Angle) -> None:
                 from org.allbinary.math.Angle import Angle
                 raise NotImplementedError()
 
 
-            def addVelocity(self, magnitude: int, angle: Angle, otherAngle: Angle) -> None:
+            def addVelocity(self, magnitude: long, angle: Angle, otherAngle: Angle) -> None:
                 from org.allbinary.math.Angle import Angle
                 raise NotImplementedError()
 
 
-            def addVelocityi(self, magnitude: int, angle: int, otherAngle: int) -> None:
+            def addVelocityi(self, magnitude: long, angle: int, otherAngle: int) -> None:
                 raise NotImplementedError()
         # from org.allbinary.direction.Direction import Direction
         # from org.allbinary.logic.math.BasicDecimal import BasicDecimal

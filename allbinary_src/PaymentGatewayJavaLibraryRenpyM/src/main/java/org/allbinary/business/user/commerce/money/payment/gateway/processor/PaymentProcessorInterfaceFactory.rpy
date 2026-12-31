@@ -20,6 +20,8 @@ init -100 python in org.allbinary.business.user.commerce.money.payment.gateway.p
 
     def _jdefine_PaymentProcessorInterfaceFactory():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         import threading
         from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -30,6 +32,8 @@ init -100 python in org.allbinary.business.user.commerce.money.payment.gateway.p
 
             def _init_fields(self) -> None:
                 from org.allbinary.logic.communication.log.LogUtil import LogUtil
+                from org.allbinary.thread.SynchObject import SynchObject
+                self.lockObject: SynchObject = SynchObject()
                 self.logUtil: LogUtil = LogUtil.getInstance()
 
 
@@ -44,10 +48,6 @@ init -100 python in org.allbinary.business.user.commerce.money.payment.gateway.p
 
             # throws Exception
             def getInstance_j1(self, transformInfoInterface: TransformInfoInterface) -> PaymentProcessorInterface:
-                with self._lock:
-                    return __class__.__dict__["_getInstance_j1_unlocked"].__get__(self, __class__)(transformInfoInterface)
-
-            def _getInstance_j1_unlocked(self, transformInfoInterface: TransformInfoInterface) -> PaymentProcessorInterface:
                 from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionInterface import PaymentTransactionInterface
                 from org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionInterfaceRequestFactory import PaymentTransactionInterfaceRequestFactory
                 from org.allbinary.business.user.commerce.money.payment.types.PaymentType import PaymentType
@@ -57,19 +57,20 @@ init -100 python in org.allbinary.business.user.commerce.money.payment.gateway.p
                 from org.allbinary.string.CommonStrings import CommonStrings
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-                try:
-                    paymentTransactionInterface: PaymentTransactionInterface = PaymentTransactionInterfaceRequestFactory.getInstance().getInstance(transformInfoInterface)
-                    gatewayName: str = paymentTransactionInterface.getOrderHistory().getPaymentMethod()
-                    if not (StringValidationUtil.getInstance().isEmpty(gatewayName)):
-                        paymentType: PaymentType = PaymentTypeUtil.getInstance().get(gatewayName)
-                        paymentProcessorInterfaceFactoryInterface: PaymentProcessorInterfaceFactoryInterface = paymentType.getPaymentProcessorInterfaceFactoryInterface()
-                        return paymentProcessorInterfaceFactoryInterface.getInstance(transformInfoInterface, paymentTransactionInterface)
-                    raise Exception("Error Getting PaymentProcessorInterface")
-                except Exception as e:
-                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENTERROR):
-                        commonStrings: CommonStrings = CommonStrings.getInstance()
-                        self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
-                    raise e
+                with java_monitor(self.lockObject):
+                    try:
+                        paymentTransactionInterface: PaymentTransactionInterface = PaymentTransactionInterfaceRequestFactory.getInstance().getInstance(transformInfoInterface)
+                        gatewayName: str = paymentTransactionInterface.getOrderHistory().getPaymentMethod()
+                        if not (StringValidationUtil.getInstance().isEmpty(gatewayName)):
+                            paymentType: PaymentType = PaymentTypeUtil.getInstance().get(gatewayName)
+                            paymentProcessorInterfaceFactoryInterface: PaymentProcessorInterfaceFactoryInterface = paymentType.getPaymentProcessorInterfaceFactoryInterface()
+                            return paymentProcessorInterfaceFactoryInterface.getInstance(transformInfoInterface, paymentTransactionInterface)
+                        raise Exception("Error Getting PaymentProcessorInterface")
+                    except Exception as e:
+                        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENTERROR):
+                            commonStrings: CommonStrings = CommonStrings.getInstance()
+                            self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
+                        raise e
 
             def getInstance(self=None, *args):
                 if self is None and not args: return __class__.getInstance_j0()
@@ -86,6 +87,7 @@ init -100 python in org.allbinary.business.user.commerce.money.payment.gateway.p
         # from org.allbinary.string.CommonStrings import CommonStrings
         # from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         # from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
+        # from org.allbinary.thread.SynchObject import SynchObject
 
 
         def _PaymentProcessorInterfaceFactory_instance() -> object:

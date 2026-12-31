@@ -20,6 +20,8 @@ init -100 python in org.allbinary.game.input.form:
 
     def _jdefine_RTSFormInput():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
         class RTSFormInput:
@@ -49,7 +51,7 @@ init -100 python in org.allbinary.game.input.form:
                 __class__._init_fields(self)
                 size: int = len(self.newUnconstructedRTSLayerInterfaceArray)
                 for index in range(0, size):
-                    self.newUnconstructedRTSLayerInterfaceArray[index] = CollidableDestroyableDamageableLayer.getNullInstance()
+                    self.newUnconstructedRTSLayerInterfaceArray.__setitem__(index, CollidableDestroyableDamageableLayer.getNullInstance())
                 self.groupInterfaceArray = groupInterfaceArray
                 self.hashtable.put(DirectionFactory.getInstance().NAME, DirectionFactory.getInstance().DOWN)
                 if groupInterfaceArray is not None:

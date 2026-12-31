@@ -21,6 +21,7 @@ init -100 python in org.allbinary.animation.special:
     def _jdefine_SpecialAnimation():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.animation.IndexedAnimation import IndexedAnimation
@@ -45,7 +46,7 @@ init -100 python in org.allbinary.animation.special:
             def nextFrame(self) -> None:
                 from org.allbinary.animation.IndexedAnimationBehavior import IndexedAnimationBehavior
                 indexedAnimationBehavior: IndexedAnimationBehavior = (self.animationBehaviorP)
-                indexedAnimationBehavior.loopIndex += 1
+                indexedAnimationBehavior.loopIndex = indexedAnimationBehavior.loopIndex + 1 if indexedAnimationBehavior.loopIndex != 2147483647 else -2147483648
 
 
             def setLastFrame(self) -> None:

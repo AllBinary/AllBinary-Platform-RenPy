@@ -20,6 +20,7 @@ init -100 python in org.allbinary.device:
 
     def _jdefine_NullGL10():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
         from javax.microedition.khronos.opengles.GL10 import GL10
 
@@ -89,14 +90,17 @@ init -100 python in org.allbinary.device:
 
 
             def glColorPointer(self, size: int, type_: int, stride: int, pointer: Buffer) -> None:
+                from java.nio.Buffer import Buffer
                 return
 
 
             def glCompressedTexImage2D(self, target: int, level: int, internalformat: int, width: int, height: int, border: int, imageSize: int, data: Buffer) -> None:
+                from java.nio.Buffer import Buffer
                 return
 
 
             def glCompressedTexSubImage2D(self, target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, imageSize: int, data: Buffer) -> None:
+                from java.nio.Buffer import Buffer
                 return
 
 
@@ -117,6 +121,7 @@ init -100 python in org.allbinary.device:
 
 
             def glDeleteTextures_j2(self, n: int, textures: IntBuffer) -> None:
+                from java.nio.IntBuffer import IntBuffer
                 return
 
             def glDeleteTextures(self, *args):
@@ -154,6 +159,7 @@ init -100 python in org.allbinary.device:
 
 
             def glDrawElements(self, mode: int, count: int, type_: int, indices: Buffer) -> None:
+                from java.nio.Buffer import Buffer
                 return
 
 
@@ -182,6 +188,7 @@ init -100 python in org.allbinary.device:
 
 
             def glFogfv_j2(self, pname: int, params: FloatBuffer) -> None:
+                from java.nio.FloatBuffer import FloatBuffer
                 return
 
             def glFogfv(self, *args):
@@ -199,6 +206,7 @@ init -100 python in org.allbinary.device:
 
 
             def glFogxv_j2(self, pname: int, params: IntBuffer) -> None:
+                from java.nio.IntBuffer import IntBuffer
                 pass
 
             def glFogxv(self, *args):
@@ -224,6 +232,7 @@ init -100 python in org.allbinary.device:
 
 
             def glGenTextures_j2(self, n: int, textures: IntBuffer) -> None:
+                from java.nio.IntBuffer import IntBuffer
                 return
 
             def glGenTextures(self, *args):
@@ -241,6 +250,7 @@ init -100 python in org.allbinary.device:
 
 
             def glGetIntegerv_j2(self, pname: int, params: IntBuffer) -> None:
+                from java.nio.IntBuffer import IntBuffer
                 return
 
             def glGetIntegerv(self, *args):
@@ -267,6 +277,7 @@ init -100 python in org.allbinary.device:
 
 
             def glLightModelfv_j2(self, pname: int, params: FloatBuffer) -> None:
+                from java.nio.FloatBuffer import FloatBuffer
                 return
 
             def glLightModelfv(self, *args):
@@ -284,6 +295,7 @@ init -100 python in org.allbinary.device:
 
 
             def glLightModelxv_j2(self, pname: int, params: IntBuffer) -> None:
+                from java.nio.IntBuffer import IntBuffer
                 pass
 
             def glLightModelxv(self, *args):
@@ -301,6 +313,7 @@ init -100 python in org.allbinary.device:
 
 
             def glLightfv_j3(self, light: int, pname: int, params: FloatBuffer) -> None:
+                from java.nio.FloatBuffer import FloatBuffer
                 return
 
             def glLightfv(self, *args):
@@ -318,6 +331,7 @@ init -100 python in org.allbinary.device:
 
 
             def glLightxv_j3(self, light: int, pname: int, params: IntBuffer) -> None:
+                from java.nio.IntBuffer import IntBuffer
                 pass
 
             def glLightxv(self, *args):
@@ -343,6 +357,7 @@ init -100 python in org.allbinary.device:
 
 
             def glLoadMatrixf_j1(self, m: FloatBuffer) -> None:
+                from java.nio.FloatBuffer import FloatBuffer
                 return
 
             def glLoadMatrixf(self, *args):
@@ -356,6 +371,7 @@ init -100 python in org.allbinary.device:
 
 
             def glLoadMatrixx_j1(self, m: IntBuffer) -> None:
+                from java.nio.IntBuffer import IntBuffer
                 pass
 
             def glLoadMatrixx(self, *args):
@@ -377,6 +393,7 @@ init -100 python in org.allbinary.device:
 
 
             def glMaterialfv_j3(self, face: int, pname: int, params: FloatBuffer) -> None:
+                from java.nio.FloatBuffer import FloatBuffer
                 return
 
             def glMaterialfv(self, *args):
@@ -394,6 +411,7 @@ init -100 python in org.allbinary.device:
 
 
             def glMaterialxv_j3(self, face: int, pname: int, params: IntBuffer) -> None:
+                from java.nio.IntBuffer import IntBuffer
                 pass
 
             def glMaterialxv(self, *args):
@@ -411,6 +429,7 @@ init -100 python in org.allbinary.device:
 
 
             def glMultMatrixf_j1(self, m: FloatBuffer) -> None:
+                from java.nio.FloatBuffer import FloatBuffer
                 return
 
             def glMultMatrixf(self, *args):
@@ -424,6 +443,7 @@ init -100 python in org.allbinary.device:
 
 
             def glMultMatrixx_j1(self, m: IntBuffer) -> None:
+                from java.nio.IntBuffer import IntBuffer
                 pass
 
             def glMultMatrixx(self, *args):
@@ -449,6 +469,7 @@ init -100 python in org.allbinary.device:
 
 
             def glNormalPointer(self, type_: int, stride: int, pointer: Buffer) -> None:
+                from java.nio.Buffer import Buffer
                 return
 
 
@@ -489,6 +510,7 @@ init -100 python in org.allbinary.device:
 
 
             def glReadPixels(self, x: int, y: int, width: int, height: int, format: int, type_: int, pixels: Buffer) -> None:
+                from java.nio.Buffer import Buffer
                 return
 
 
@@ -537,6 +559,7 @@ init -100 python in org.allbinary.device:
 
 
             def glTexCoordPointer(self, size: int, type_: int, stride: int, pointer: Buffer) -> None:
+                from java.nio.Buffer import Buffer
                 return
 
 
@@ -549,6 +572,7 @@ init -100 python in org.allbinary.device:
 
 
             def glTexEnvfv_j3(self, target: int, pname: int, params: FloatBuffer) -> None:
+                from java.nio.FloatBuffer import FloatBuffer
                 return
 
             def glTexEnvfv(self, *args):
@@ -566,6 +590,7 @@ init -100 python in org.allbinary.device:
 
 
             def glTexEnvxv_j3(self, target: int, pname: int, params: IntBuffer) -> None:
+                from java.nio.IntBuffer import IntBuffer
                 pass
 
             def glTexEnvxv(self, *args):
@@ -575,6 +600,7 @@ init -100 python in org.allbinary.device:
 
 
             def glTexImage2D(self, target: int, level: int, internalformat: int, width: int, height: int, border: int, format: int, type_: int, pixels: Buffer) -> None:
+                from java.nio.Buffer import Buffer
                 return
 
 
@@ -587,6 +613,7 @@ init -100 python in org.allbinary.device:
 
 
             def glTexSubImage2D(self, target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, type_: int, pixels: Buffer) -> None:
+                from java.nio.Buffer import Buffer
                 return
 
 
@@ -599,6 +626,7 @@ init -100 python in org.allbinary.device:
 
 
             def glVertexPointer(self, size: int, type_: int, stride: int, pointer: Buffer) -> None:
+                from java.nio.Buffer import Buffer
                 return
 
 

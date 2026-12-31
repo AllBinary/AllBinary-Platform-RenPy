@@ -20,6 +20,7 @@ init -100 python in org.allbinary.game.collision.layer:
 
     def _jdefine_AllBinaryCollisionManager():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -41,7 +42,7 @@ init -100 python in org.allbinary.game.collision.layer:
                 from org.allbinary.game.collision.CollidableInterfaceCompositeInterface import CollidableInterfaceCompositeInterface
                 from org.allbinary.layer.LayerManager import LayerManager
                 size: int = layerManager.getSize()
-                for index in range(startIndex + 1, size):
+                for index in range((_jw if (_jw := startIndex + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), size):
                     collidableInterfaceCompositeInterface2: CollidableInterfaceCompositeInterface = layerManager.getLayerAt(index)
                     self.collide(layerManager, collidableInterfaceCompositeInterface, collidableInterfaceCompositeInterface2)
 

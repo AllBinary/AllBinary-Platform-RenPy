@@ -21,6 +21,8 @@ init -100 python in org.allbinary.media.graphics.geography.map:
     def _jdefine_GeographicMapCellHistory():
 
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
         from org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
 
 
@@ -69,7 +71,7 @@ init -100 python in org.allbinary.media.graphics.geography.map:
 
 
             def getTotalNotVisited(self) -> int:
-                return self.getSize() - self.totalVisited
+                return (_jw if (_jw := self.getSize() - self.totalVisited) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 
             def getSize(self) -> int:
@@ -107,8 +109,8 @@ init -100 python in org.allbinary.media.graphics.geography.map:
                 from org.allbinary.util.BasicArrayList import BasicArrayList
                 localList: BasicArrayList = self.list_
                 index: int = localList.indexOf(geographicMapCellPosition)
-                if localList.size() > index + 1:
-                    return localList.get(index + 1)
+                if localList.size() > (_jw if (_jw := index + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
+                    return localList.get((_jw if (_jw := index + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 return geographicMapCellPosition
 
 
@@ -120,7 +122,7 @@ init -100 python in org.allbinary.media.graphics.geography.map:
                 value: bool = None
                 for index in range(0, size):
                     value = self.visitedList.get(index)
-                    if value == self.booleanFactory.FALSE:
+                    if java_box_same(value, self.booleanFactory.FALSE):
                         return localList.get(index)
                 return localList.get(0)
 
@@ -132,7 +134,7 @@ init -100 python in org.allbinary.media.graphics.geography.map:
                 value: bool = None
                 for index in range(0, size):
                     value = self.visitedList.get(index)
-                    if value == self.booleanFactory.FALSE:
+                    if java_box_same(value, self.booleanFactory.FALSE):
                         return index
                 return 0
 
@@ -155,7 +157,7 @@ init -100 python in org.allbinary.media.graphics.geography.map:
                 index: int = self.list_.indexOf(geographicMapCellPosition)
                 if index != -1:
                     value: bool = self.visitedList.get(index)
-                    if value == self.booleanFactory.TRUE:
+                    if java_box_same(value, self.booleanFactory.TRUE):
                         return True
                 else:
                     pass
@@ -168,9 +170,9 @@ init -100 python in org.allbinary.media.graphics.geography.map:
                 if index != -1:
                     value = self.visitedList.get(index)
                     TRUE: bool = self.booleanFactory.TRUE
-                    if value != TRUE:
+                    if not java_box_same(value, TRUE):
                         self.visitedList.set(index, TRUE)
-                        self.totalVisited += 1
+                        self.totalVisited = self.totalVisited + 1 if self.totalVisited != 2147483647 else -2147483648
                         return True
                 else:
                     pass
@@ -179,7 +181,7 @@ init -100 python in org.allbinary.media.graphics.geography.map:
 
             # throws Exception
             def isAllVisited(self) -> bool:
-                if self.totalVisited == self.getSize() - 1:
+                if self.totalVisited == (_jw if (_jw := self.getSize() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                     return True
                 else:
                     return False
@@ -197,9 +199,9 @@ init -100 python in org.allbinary.media.graphics.geography.map:
             def isPortionVisited(self, basicDecimal: BasicDecimal) -> bool:
                 from org.allbinary.logic.math.BasicDecimal import BasicDecimal
                 size: int = self.getSize()
-                numberRequired: int = int((((((size) << ((basicDecimal.getScaledFactor()) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) / int(basicDecimal.getUnscaled()))
-                numberNotVisited: int = self.getSize() - 1 - self.totalVisited
-                if size - numberNotVisited > numberRequired:
+                numberRequired: int = java_idiv((((((size) << ((basicDecimal.getScaledFactor()) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)), int(basicDecimal.getUnscaled()))
+                numberNotVisited: int = (_jw if (_jw := self.getSize() - 1 - self.totalVisited) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                if (_jw if (_jw := size - numberNotVisited) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) > numberRequired:
                     return True
                 else:
                     return False
@@ -211,7 +213,7 @@ init -100 python in org.allbinary.media.graphics.geography.map:
                 localVisitedList: BasicArrayList = self.visitedList
                 localFalseBoolean: bool = self.booleanFactory.FALSE
                 size: int = localVisitedList.size()
-                for index in range(size - 1, 0 - 1, -1):
+                for index in range((_jw if (_jw := size - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                     localVisitedList.set(index, localFalseBoolean)
                 self.totalVisited = 0
 
@@ -224,8 +226,8 @@ init -100 python in org.allbinary.media.graphics.geography.map:
                 y: int = point.getY() - tiledLayer.getYP()
                 if self.halfWidth == 0:
                     self.halfWidth = (graphics.getFont().stringWidth(self.MISSED_INFO) >> 1)
-                height: int = 2 * self.fontHeight
-                self.animation.paintXY(graphics, x + self.halfWidth, y + (height))
+                height: int = (_jw if (_jw := 2 * self.fontHeight) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                self.animation.paintXY(graphics, (_jw if (_jw := x + self.halfWidth) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if (_jw := y + (height)) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
 
 
             def paintNotVisited(self, graphics: Graphics, geographicMapInterface: BasicGeographicMap) -> None:
@@ -240,7 +242,7 @@ init -100 python in org.allbinary.media.graphics.geography.map:
                     geographicMapCellPosition: GeographicMapCellPosition = None
                     isCellVisitedBoolean: bool = None
                     index = size
-                    while (index := index - 1) >= 0:
+                    while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                         geographicMapCellPosition = self.list_.get(index)
                         isCellVisitedBoolean = localVisitedList.get(index)
                         if not (isCellVisitedBoolean):

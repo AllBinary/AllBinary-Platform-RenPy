@@ -21,6 +21,7 @@ init -100 python in org.allbinary.logic.communication.java.vm.stats:
     def _jdefine_JvmStatisticsView():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
         from org.allbinary.logic.communication.java.vm.stats.JvmStatisticsMapping import JvmStatisticsMapping
@@ -42,7 +43,7 @@ init -100 python in org.allbinary.logic.communication.java.vm.stats:
                 from org.w3c.dom.Document import Document
                 from org.w3c.dom.Node import Node
                 hashMap: HashMap = self.toHashMap()
-                node: Node = ModDomHelper.createNameValueNodes(document, JvmStatisticsData.NAME, hashMap)
+                node: Node = getattr(ModDomHelper, "createNameValueNodes_j3_2", ModDomHelper.createNameValueNodes)(document, JvmStatisticsData.NAME, hashMap)
                 return node
         # from java.util.HashMap import HashMap
         # from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper

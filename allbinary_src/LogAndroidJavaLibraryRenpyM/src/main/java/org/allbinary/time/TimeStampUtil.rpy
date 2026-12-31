@@ -20,6 +20,8 @@ init -100 python in org.allbinary.time:
 
     def _jdefine_TimeStampUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         import datetime
         from java.util.Calendar import Calendar
         from java.util.Date import Date
@@ -41,8 +43,8 @@ init -100 python in org.allbinary.time:
 
 
             def getAsString(self) -> str:
-                calendar: datetime.datetime = Calendar.getInstance()
-                date: datetime.datetime = calendar
+                calendar: Calendar = Calendar.getInstance()
+                date: Date = calendar.getTime()
                 return str(date)
         # from java.util.Calendar import Calendar
         # from java.util.Date import Date

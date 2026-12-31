@@ -23,6 +23,8 @@ init -100 python in org.allbinary.game.input.form:
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from org.allbinary.game.input.form.RTSFormInput import RTSFormInput
 
 
@@ -103,8 +105,8 @@ init -100 python in org.allbinary.game.input.form:
                 from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
                 from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
                 java_super_call(super(), "process", layerManager)
-                if java_predicate(self, "isStickyItemSelected") or associatedRtsLayer == CollidableDestroyableDamageableLayer.getNullInstance():
-                    if java_predicate(self, "isStickyItemSelected") and associatedRtsLayer == CollidableDestroyableDamageableLayer.getNullInstance():
+                if java_predicate(self, "isStickyItemSelected") or associatedRtsLayer is CollidableDestroyableDamageableLayer.getNullInstance():
+                    if java_predicate(self, "isStickyItemSelected") and associatedRtsLayer is CollidableDestroyableDamageableLayer.getNullInstance():
                         geographicMapCompositeInterface: GeographicMapCompositeInterface = layerManager
                         geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
                         allBinaryTiledLayer: AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
@@ -131,8 +133,8 @@ init -100 python in org.allbinary.game.input.form:
                 from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
                 from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
                 itemIndex: int = self.getSelectedStickyItemIndex()
-                if self.newUnconstructedRTSLayerInterfaceArray[itemIndex] == CollidableDestroyableDamageableLayer.getNullInstance():
-                    self.newUnconstructedRTSLayerInterfaceArray[itemIndex] = self.getInstance(layerManager, self.getSelectedStickyItem(), geographicMapCellPosition)
+                if self.newUnconstructedRTSLayerInterfaceArray[itemIndex] is CollidableDestroyableDamageableLayer.getNullInstance():
+                    self.newUnconstructedRTSLayerInterfaceArray.__setitem__(itemIndex, self.getInstance(layerManager, self.getSelectedStickyItem(), geographicMapCellPosition))
                 else:
                     cellPoint: GPoint = geographicMapCellPosition.getPoint()
                     rtsLayer: RTSLayer = self.newUnconstructedRTSLayerInterfaceArray[itemIndex]
@@ -151,7 +153,7 @@ init -100 python in org.allbinary.game.input.form:
                 from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
                 from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
                 from org.allbinary.layer.Layer import Layer
-                self.logUtil.putF("Set Sticking Item: " + str(item), self, "processSticky")
+                self.logUtil.putF("Set Sticking Item: " + java_str(item), self, "processSticky")
                 self.setSelectedStickyItem(item)
                 self.setSelectedStickyItemIndex(index)
                 self.setStickyItemSelected(True)
@@ -182,7 +184,7 @@ init -100 python in org.allbinary.game.input.form:
                 from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
                 from org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory import DropCellPositionHistory
                 from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypeFactory import RaceTrackGeographicMapCellTypeFactory
-                self.logUtil.putF("Layer: " + str(layerInterface), self, "attemptBuild")
+                self.logUtil.putF("Layer: " + java_str(layerInterface), self, "attemptBuild")
                 if layerInterface is None:
                     self.logUtil.put("Layer was null", self, "attemptBuild", Exception())
                     return False
@@ -198,7 +200,7 @@ init -100 python in org.allbinary.game.input.form:
                 raceTrackGeographicMapCellTypeFactory: RaceTrackGeographicMapCellTypeFactory = geographicMapInterface.getGeographicMapCellTypeFactory()
                 geographicMapCellType: GeographicMapCellType = None
                 index = list_.size()
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     geographicMapCellType = geographicMapInterface.getCellTypeAt(list_.get(index))
                     if raceTrackGeographicMapCellTypeFactory.isPath(geographicMapCellType):
                         rtsPlayerLayerInterface.add(ErrorSound.getInstance())
@@ -217,7 +219,7 @@ init -100 python in org.allbinary.game.input.form:
                 self.logUtil.putF(str(stringBuffer), self, "attemptBuild")
                 if cost <= capital.getTotalMoney():
                     layerInterface.construct(rtsPlayerLayerInterface)
-                    self.newUnconstructedRTSLayerInterfaceArray[itemIndex] = CollidableDestroyableDamageableLayer.getNullInstance()
+                    self.newUnconstructedRTSLayerInterfaceArray.__setitem__(itemIndex, CollidableDestroyableDamageableLayer.getNullInstance())
                     capital.removeMoney(cost)
                     WaypointCellPositionHistory.getInstance().addList(list_, layerInterface)
                     geographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXY(layerInterface.getXP(), layerInterface.getYP())

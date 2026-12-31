@@ -23,6 +23,7 @@ init -100 python in org.allbinary.media.image:
         import math
         from java.lang.JavaRuntimeStatic import java_predicate
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -72,7 +73,7 @@ init -100 python in org.allbinary.media.image:
                 from javax.microedition.lcdui.Image import Image
                 from playn.core.CanvasSurface import CanvasSurface
                 if java_predicate(image, "isMutable"):
-                    canvasSurface.rotate(float(math.radians(totalAngle)))
+                    canvasSurface.rotate(math.radians(totalAngle))
                     return image
                 else:
                     return None
@@ -83,7 +84,8 @@ init -100 python in org.allbinary.media.image:
                 from org.microemu.device.playn.PlaynImmutableImage import PlaynImmutableImage
                 from org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
                 from playn.core.CanvasSurface import CanvasSurface
-                originalPlayNImage: Image = None
+                from playn.core.CoreImage import CoreImage
+                originalPlayNImage: CoreImage = None
                 if java_predicate(originalImage, "isMutable"):
                     originalHTMLImage: PlaynMutableImage = originalImage
                     originalPlayNImage = originalHTMLImage.getImage()
@@ -107,6 +109,7 @@ init -100 python in org.allbinary.media.image:
         # from org.microemu.device.playn.PlaynMutableImage import PlaynMutableImage
         # from playn.core.CanvasImage import CanvasImage
         # from playn.core.CanvasSurface import CanvasSurface
+        # from playn.core.CoreImage import CoreImage
 
 
         def _ImageRotationUtil_instance() -> object:

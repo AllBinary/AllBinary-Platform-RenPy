@@ -21,6 +21,7 @@ init -100 python in org.allbinary.input.automation.configuration:
     def _jdefine_InputAutomationConfigurationFactory():
 
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -46,6 +47,8 @@ init -100 python in org.allbinary.input.automation.configuration:
             def init(self, abeClientInformation: AbeClientInformationInterface) -> None:
                 from org.allbinary.input.automation.configuration.InputAutomationConfiguration import InputAutomationConfiguration
                 from org.allbinary.input.automation.configuration.InputAutomationConfiguration import InputAutomationConfiguration
+                from org.allbinary.input.automation.configuration.InputAutomationConfiguration import InputAutomationConfiguration
+                from org.allbinary.input.automation.configuration.InputAutomationConfiguration import InputAutomationConfiguration
                 from java.io.File import File
                 from java.io.FileInputStream import FileInputStream
                 from java.util.List import List
@@ -64,7 +67,7 @@ init -100 python in org.allbinary.input.automation.configuration:
                     root: JAXBElement[InputAutomationConfiguration] = unmarshaller.unmarshal(StreamSource(FileInputStream(file)), InputAutomationConfiguration)
                     self.inputAutomationConfiguration = root.getValue()
                     inputAutomationModuleConfigurationList: List[InputAutomationModuleConfiguration] = self.inputAutomationConfiguration.getInputAutomationModuleConfigurationList()
-                    logUtil.putF("isInstalled: " + str(java_predicate(self.inputAutomationConfiguration, "isInstalled")) + " inputAutomationModuleConfigurationList: " + str(inputAutomationModuleConfigurationList), INPUT_AUTOMATION_CONFIGURATION, commonStrings.INIT)
+                    logUtil.putF("isInstalled: " + java_str(java_predicate(self.inputAutomationConfiguration, "isInstalled")) + " inputAutomationModuleConfigurationList: " + java_str(inputAutomationModuleConfigurationList), INPUT_AUTOMATION_CONFIGURATION, commonStrings.INIT)
                     if inputAutomationModuleConfigurationList is not None:
                         size: int = inputAutomationModuleConfigurationList.size()
                         inputAutomationModuleConfiguration: InputAutomationModuleConfiguration = None

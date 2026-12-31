@@ -22,6 +22,8 @@ init -100 python in org.allbinary.business.init:
 
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from org.allbinary.business.init.InitSql import InitSql
 
 
@@ -30,7 +32,7 @@ init -100 python in org.allbinary.business.init:
             def _java_defaults(self):
                 vars(self).setdefault("NAME", None)
                 vars(self).setdefault("NOTHING", None)
-                vars(self).setdefault("tableName", None)
+                vars(self).setdefault("tableName_pInitInfoEntity", None)
                 vars(self).setdefault("tableData", None)
                 vars(self).setdefault("NOT_IN_DB", None)
                 vars(self).setdefault("METHOD_GET", None)
@@ -42,7 +44,7 @@ init -100 python in org.allbinary.business.init:
             def _init_fields(self) -> None:
                 self.NAME: str = "InitInfoEntity"
                 self.NOTHING: str = "NOTHING"
-                self.tableName: str = "initdata"
+                self.tableName_pInitInfoEntity: str = "initdata"
                 if "tableData" not in vars(self): self.tableData: str = None
                 self.NOT_IN_DB: str = "Not In DB"
                 self.METHOD_GET: str = "get()"
@@ -63,7 +65,7 @@ init -100 python in org.allbinary.business.init:
                 __class__._init_fields(self)
                 stringBuffer: StringMaker = StringMaker()
                 stringBuffer.append(self.sqlStrings.CREATE_TABLE)
-                stringBuffer.append(self.tableName)
+                stringBuffer.append(self.tableName_pInitInfoEntity)
                 stringBuffer.append(self.sqlStrings.START)
                 stringBuffer.append(self.NOTHING)
                 stringBuffer.append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
@@ -77,7 +79,7 @@ init -100 python in org.allbinary.business.init:
                 stringBuffer.append(self.NOTHING)
                 stringBuffer.append(self.sqlStrings.END)
                 self.tableData = str(stringBuffer)
-                self.setTable(self.tableName)
+                self.setTable(self.tableName_pInitInfoEntity)
 
 
             def get(self) -> bool:
@@ -156,7 +158,7 @@ init -100 python in org.allbinary.business.init:
                 from org.allbinary.logic.io.path.AbPathData import AbPathData
                 from org.allbinary.logic.string.StringMaker import StringMaker
                 if java_super_call(super(), "createTable", self.tableData):
-                    return self.tableName + self.CREATED_SUCCESS
+                    return (self.tableName_pInitInfoEntity if self.tableName_pInitInfoEntity is not None else "null") + (self.CREATED_SUCCESS if self.CREATED_SUCCESS is not None else "null")
                 else:
                     stringBuffer: StringMaker = StringMaker()
                     stringBuffer.append(self.FAILED_TO_CREATE)

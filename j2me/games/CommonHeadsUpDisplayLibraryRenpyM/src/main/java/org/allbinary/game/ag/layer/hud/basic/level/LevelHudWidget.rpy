@@ -20,8 +20,11 @@ init -100 python in org.allbinary.game.ag.layer.hud.basic.level:
 
     def _jdefine_LevelHudWidget():
 
+        import math
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_fmax, java_fmin
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.game.graphics.hud.BasicHud import BasicHud
         from org.allbinary.graphics.paint.PaintableInterface import PaintableInterface
@@ -73,9 +76,10 @@ init -100 python in org.allbinary.game.ag.layer.hud.basic.level:
             def updateMeasurement(self, graphics: Graphics) -> None:
                 from javax.microedition.lcdui.Font import Font
                 from javax.microedition.lcdui.Graphics import Graphics
+                from org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
                 font: Font = graphics.getFont()
-                self.updateMaxWidth = font.getSize() * 4
                 self.offset = font.charsWidth(self.levelString, 0, len(self.levelString)) + font.getSize()
+                self.updateMaxWidth = max(font.getSize() * 4, self.offset + MyFontProcessor.defaultStringWidth(font, 2))
                 java_super_call(super(), "updateMeasurement", graphics)
 
 
@@ -90,12 +94,12 @@ init -100 python in org.allbinary.game.ag.layer.hud.basic.level:
 
 
             def nextLevel(self) -> None:
-                self.level += 1
+                self.level = self.level + 1 if self.level != 2147483647 else -2147483648
                 self.update()
 
 
             def previousLevel(self) -> None:
-                self.level -= 1
+                self.level = self.level - 1 if self.level != -2147483648 else 2147483647
                 if self.level < 0:
                     self.level = 0
                 self.update()
@@ -119,6 +123,7 @@ init -100 python in org.allbinary.game.ag.layer.hud.basic.level:
         # from javax.microedition.lcdui.Font import Font
         # from javax.microedition.lcdui.Graphics import Graphics
         # from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
+        # from org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
         # from org.allbinary.logic.NullUtil import NullUtil
         # from org.allbinary.logic.math.PrimitiveLongUtil import PrimitiveLongUtil
         return locals()

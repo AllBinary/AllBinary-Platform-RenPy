@@ -20,6 +20,8 @@ init -100 python in org.allbinary.logic.visual.dhtml.style.css.property:
 
     def _jdefine_CssPropertyValues():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 
 
@@ -67,7 +69,7 @@ init -100 python in org.allbinary.logic.visual.dhtml.style.css.property:
                     valueNode: Node = DomSearchHelper.getNode(DomData.VALUE, cssPropertyValueNode.getChildNodes())
                     propertyValue: str = DomNodeHelper.getTextNodeValue(valueNode)
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().STYLE):
-                        self.logUtil.putF("Property Value: " + propertyValue, self, "CssProperties()")
+                        self.logUtil.putF("Property Value: " + (propertyValue if propertyValue is not None else "null"), self, "CssProperties()")
                     indexNode: Node = DomSearchHelper.getNode(DomData.INDEX, cssPropertyValueNode.getChildNodes())
                     indexValue: str = DomNodeHelper.getTextNodeValue(indexNode)
                     indexPropertyValueHashMap.put(indexValue, propertyValue)
@@ -98,7 +100,7 @@ init -100 python in org.allbinary.logic.visual.dhtml.style.css.property:
                     stringBuffer.appendint(index)
                     stringBuffer.append(commonSeps.BRACKET_CLOSE)
                     hashMap.put(str(stringBuffer), value)
-                    index += 1
+                    index = index + 1 if index != 2147483647 else -2147483648
                     index += 1
                 return hashMap
 
@@ -115,8 +117,8 @@ init -100 python in org.allbinary.logic.visual.dhtml.style.css.property:
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
                     hashMap: HashMap = self.toHashMap()
-                    self.logUtil.putF("CssPropertyValues HashMap: " + str(hashMap), self, "toXmlNode()")
-                return ModDomHelper.createNameValueIndexNodes(document, CssPropertyData.getInstance().VALUES, CssPropertyValueData.getInstance().NAME, self.propertyValueVector)
+                    self.logUtil.putF("CssPropertyValues HashMap: " + (_js if (_js := str(hashMap)) is not None else "null"), self, "toXmlNode()")
+                return getattr(ModDomHelper, "createNameValueIndexNodes_j4_2", ModDomHelper.createNameValueIndexNodes)(document, CssPropertyData.getInstance().VALUES, CssPropertyValueData.getInstance().NAME, self.propertyValueVector)
         # from java.util.HashMap import HashMap
         # from org.allbinary.util.BasicArrayList import BasicArrayList
         # from org.allbinary.util.BasicArrayListD import BasicArrayListD

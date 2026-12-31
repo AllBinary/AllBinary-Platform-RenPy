@@ -21,16 +21,17 @@ init -100 python in admin.tags:
     def _jdefine_BasicOptionItemsTag():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from admin.tags.TableTag import TableTag
 
 
         @java_inherited_overloads
         class BasicOptionItemsTag(TableTag):
             def _java_defaults(self):
-                vars(self).setdefault("propertiesHashMap", None)
+                vars(self).setdefault("propertiesHashMap_pBasicOptionItemsTag", None)
 
             def _init_fields(self) -> None:
-                if "propertiesHashMap" not in vars(self): self.propertiesHashMap: HashMap = None
+                if "propertiesHashMap_pBasicOptionItemsTag" not in vars(self): self.propertiesHashMap_pBasicOptionItemsTag: HashMap = None
 
 
             def __init__(self) -> None:

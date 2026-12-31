@@ -22,6 +22,7 @@ init -100 python in org.allbinary.game.layer:
 
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior import CollidableDestroyableDamageableBehavior
 
 
@@ -38,9 +39,9 @@ init -100 python in org.allbinary.game.layer:
                 from org.allbinary.game.collision.CollisionTypeFactory import CollisionTypeFactory
                 collisionTypeFactory: CollisionTypeFactory = CollisionTypeFactory.getInstance()
                 collisionType: CollisionType = collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer)
-                if collisionType == collisionTypeFactory.PICKUP:
+                if collisionType is collisionTypeFactory.PICKUP:
                     pass
-                elif collisionType == collisionTypeFactory.COLLISION:
+                elif collisionType is collisionTypeFactory.COLLISION:
                     return java_super_call(super(), "isCollision", ownerLayer, collidableInterfaceCompositeInterface)
                 else:
                     if collidableInterfaceCompositeInterface.getX2() <= ownerLayer.getXP() or collidableInterfaceCompositeInterface.getY2() <= ownerLayer.getYP() or collidableInterfaceCompositeInterface.getYP() >= ownerLayer.getY2() or collidableInterfaceCompositeInterface.getXP() >= ownerLayer.getX2():
@@ -56,9 +57,9 @@ init -100 python in org.allbinary.game.layer:
                 from org.allbinary.game.collision.CollisionTypeFactory import CollisionTypeFactory
                 collisionTypeFactory: CollisionTypeFactory = CollisionTypeFactory.getInstance()
                 collisionType: CollisionType = collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer)
-                if collisionType == collisionTypeFactory.PICKUP:
+                if collisionType is collisionTypeFactory.PICKUP:
                     pass
-                elif collisionType == collisionTypeFactory.COLLISION:
+                elif collisionType is collisionTypeFactory.COLLISION:
                     java_super_call(super(), "collide", ownerLayer, collidableInterfaceCompositeInterface)
                 else:
                     self.collideNone(ownerLayer, collidableInterfaceCompositeInterface)

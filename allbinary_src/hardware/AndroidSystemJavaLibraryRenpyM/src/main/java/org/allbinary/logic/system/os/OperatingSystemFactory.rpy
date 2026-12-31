@@ -20,6 +20,10 @@ init -100 python in org.allbinary.logic.system.os:
 
     def _jdefine_OperatingSystemFactory():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
         import threading
         from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -30,6 +34,7 @@ init -100 python in org.allbinary.logic.system.os:
 
             def _init_fields(self) -> None:
                 from org.allbinary.logic.communication.log.LogUtil import LogUtil
+                self.lockObject: object = object()
                 self.logUtil: LogUtil = LogUtil.getInstance()
                 self.genericOperatingSystem: GenericOperatingSystem = NoOperatingSystem.NO_OPERATING_SYSTEM
                 self.hasDetected: bool = False
@@ -45,10 +50,6 @@ init -100 python in org.allbinary.logic.system.os:
 
 
             def getOperatingSystemInstance(self) -> GenericOperatingSystem:
-                with self._lock:
-                    return __class__.__dict__["_getOperatingSystemInstance_unlocked"].__get__(self, __class__)()
-
-            def _getOperatingSystemInstance_unlocked(self) -> GenericOperatingSystem:
                 from org.allbinary.logic.system.os.SystemProperties import SystemProperties
                 from org.allbinary.logic.system.os.OperatingSystems import OperatingSystems
                 from org.allbinary.logic.system.os.OperatingSystems import OperatingSystems
@@ -56,26 +57,27 @@ init -100 python in org.allbinary.logic.system.os:
                 from org.allbinary.logic.system.os.android.AndroidOperatingSystemFactory import AndroidOperatingSystemFactory
                 from org.allbinary.logic.string.StringMaker import StringMaker
                 from org.allbinary.string.CommonStrings import CommonStrings
-                commonStrings: CommonStrings = CommonStrings.getInstance()
-                try:
-                    systemProperties: SystemProperties = SystemProperties.getInstance()
-                    osName: str = systemProperties.getName()
-                    if not (self.hasDetected):
-                        self.hasDetected = True
-                        if osName.find(OperatingSystems.getInstance().ANDROID) >= 0:
-                            self.logUtil.putF("Found a Android OS", self, commonStrings.GET_INSTANCE)
-                            self.genericOperatingSystem = AndroidOperatingSystemFactory.getInstance().getOperatingSystemInstance()
-                            self.logUtil.putF(str(StringMaker().append("Operating System Info: ").append(str(self.genericOperatingSystem))), self, commonStrings.GET_INSTANCE)
-                        elif osName.find(OperatingSystems.getInstance().HARMONY) >= 0:
-                            self.logUtil.putF("Found a Harmony OS", self, commonStrings.GET_INSTANCE)
-                            self.genericOperatingSystem = AndroidOperatingSystemFactory.getInstance().getOperatingSystemInstance()
-                            self.logUtil.putF(str(StringMaker().append("Operating System Info: ").append(str(self.genericOperatingSystem))), self, commonStrings.GET_INSTANCE)
-                        else:
-                            raise Exception(str(StringMaker().append("OS Not Supported: ").append(osName)))
-                except Exception as e:
-                    self.genericOperatingSystem = NoOperatingSystem.NO_OPERATING_SYSTEM
-                    self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
-                return self.genericOperatingSystem
+                with java_monitor(self.lockObject):
+                    commonStrings: CommonStrings = CommonStrings.getInstance()
+                    try:
+                        systemProperties: SystemProperties = SystemProperties.getInstance()
+                        osName: str = systemProperties.getName()
+                        if not (self.hasDetected):
+                            self.hasDetected = True
+                            if osName.find(OperatingSystems.getInstance().ANDROID) >= 0:
+                                self.logUtil.putF("Found a Android OS", self, commonStrings.GET_INSTANCE)
+                                self.genericOperatingSystem = AndroidOperatingSystemFactory.getInstance().getOperatingSystemInstance()
+                                self.logUtil.putF(str(StringMaker().append("Operating System Info: ").append(str(self.genericOperatingSystem))), self, commonStrings.GET_INSTANCE)
+                            elif osName.find(OperatingSystems.getInstance().HARMONY) >= 0:
+                                self.logUtil.putF("Found a Harmony OS", self, commonStrings.GET_INSTANCE)
+                                self.genericOperatingSystem = AndroidOperatingSystemFactory.getInstance().getOperatingSystemInstance()
+                                self.logUtil.putF(str(StringMaker().append("Operating System Info: ").append(str(self.genericOperatingSystem))), self, commonStrings.GET_INSTANCE)
+                            else:
+                                raise Exception(str(StringMaker().append("OS Not Supported: ").append(osName)))
+                    except Exception as e:
+                        self.genericOperatingSystem = NoOperatingSystem.NO_OPERATING_SYSTEM
+                        self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
+                    return self.genericOperatingSystem
         # from org.allbinary.logic.system.os.android.AndroidOperatingSystemFactory import AndroidOperatingSystemFactory
         # from org.allbinary.logic.communication.log.LogUtil import LogUtil
         # from org.allbinary.logic.string.StringMaker import StringMaker

@@ -20,6 +20,8 @@ init -100 python in org.allbinary.logic.visual.dhtml.html:
 
     def _jdefine_HtmlForm():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
         class HtmlForm:
@@ -70,17 +72,17 @@ init -100 python in org.allbinary.logic.visual.dhtml.html:
                 inputArray: list[object] = self.inputs.toArray()
                 inputSize: int = len(inputArray)
                 result = self.FORMBEGIN
-                result += str(self.METHOD)
-                result += str(self.method)
-                result += "\" "
-                result += str(self.ACTION)
-                result += str(self.action)
-                result += "\" "
-                result += str(self.END)
+                result = result if result is not None else "null"; result += java_str(self.METHOD)
+                result = result if result is not None else "null"; result += java_str(self.method)
+                result = result if result is not None else "null"; result += "\" "
+                result = result if result is not None else "null"; result += java_str(self.ACTION)
+                result = result if result is not None else "null"; result += java_str(self.action)
+                result = result if result is not None else "null"; result += "\" "
+                result = result if result is not None else "null"; result += java_str(self.END)
                 for i in range(0, inputSize):
-                    result += str(str(inputArray[i]))
-                    result += " "
-                result += str(self.FORMEND)
+                    result = result if result is not None else "null"; result += java_str(str(inputArray[i]))
+                    result = result if result is not None else "null"; result += " "
+                result = result if result is not None else "null"; result += java_str(self.FORMEND)
                 return result
 
             def __str__(self) -> str:

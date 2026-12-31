@@ -22,6 +22,8 @@ init -100 python in org.allbinary.input.automation.module.game:
 
         from java.lang.JavaRuntimeStatic import java_predicate
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from org.allbinary.input.automation.module.game.MeteredGameObjectInterface import MeteredGameObjectInterface
 
 
@@ -47,10 +49,10 @@ init -100 python in org.allbinary.input.automation.module.game:
                 self.setMinX(minX)
                 self.setMaxX(maxX)
                 self.setY(y)
-                self.setSize(maxX - minX)
+                self.setSize((_jw if (_jw := maxX - minX) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 for index in range(0, len(bufferedImage)):
                     nominator: float = GraphicsAnalysisUtil.getNominator(bufferedImage[index], self.getMinX(), self.getMaxX(), self.getY())
-                    self.getRatios()[index] = float(nominator / self.getSize())
+                    self.getRatios().__setitem__(index, float(java_fdiv(nominator, float(self.getSize()))))
                 if float(self.getRatios()[len(bufferedImage) - 1]) > 0.93:
                     self.setGood(True)
                 else:
@@ -88,10 +90,12 @@ init -100 python in org.allbinary.input.automation.module.game:
                 commonSeps: CommonSeps = CommonSeps.getInstance()
                 stringBuffer.append(commonSeps.NEW_LINE)
                 stringBuffer.append(self.RATIOS_LABEL)
-                for index in range(0, len(self.getRatios())):
+                index = 0
+                while index < len(self.getRatios()):
                     stringBuffer.append(str(self.getRatios()[index]))
-                    if index < len(self.getRatios()) - 1:
+                    if index < (_jw if (_jw := len(self.getRatios()) - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                         stringBuffer.append(commonSeps.COMMA_SEP)
+                    index += 1
                 stringBuffer.append(commonSeps.NEW_LINE)
                 stringBuffer.append(self.IS_GOOD_LABEL)
                 stringBuffer.appendboolean(java_predicate(self, "isGood"))

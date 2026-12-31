@@ -8,6 +8,7 @@ init -100 python in org.allbinary.thread:
 
     def _jdefine_ThreadObjectUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -36,7 +37,7 @@ init -100 python in org.allbinary.thread:
 
 
             # throws Exception
-            def waitObjectFor(self, anyType: object, delay: int) -> None:
+            def waitObjectFor(self, anyType: object, delay: long) -> None:
                 pass
 
 

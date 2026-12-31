@@ -20,6 +20,7 @@ init -100 python in org.allbinary.input.motion.gesture:
 
     def _jdefine_MirrorMotionGestureEventUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -55,9 +56,9 @@ init -100 python in org.allbinary.input.motion.gesture:
             def getNewX(self, x: int, halfWidth: int) -> int:
                 newX: int = 0
                 if x > halfWidth:
-                    newX = halfWidth - (x - halfWidth)
+                    newX = (_jw if (_jw := halfWidth - (x - halfWidth)) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 else:
-                    newX = halfWidth + (halfWidth - x)
+                    newX = (_jw if (_jw := halfWidth + (halfWidth - x)) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 return newX
 
 

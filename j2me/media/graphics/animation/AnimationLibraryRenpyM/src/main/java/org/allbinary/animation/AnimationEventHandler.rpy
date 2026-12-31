@@ -20,7 +20,9 @@ init -100 python in org.allbinary.animation:
 
     def _jdefine_AnimationEventHandler():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         import threading
         from java.lang.JavaRuntimeStatic import lazy_static
         from org.allbinary.logic.util.event.handler.BasicEventHandler import BasicEventHandler
@@ -28,6 +30,7 @@ init -100 python in org.allbinary.animation:
 
         @java_inherited_overloads
         class AnimationEventHandler(BasicEventHandler):
+            CLASS_LOCK_OBJECT: SynchObject = None
             eventHandler: AnimationEventHandler = None
             _lock = threading.RLock()
 
@@ -38,13 +41,16 @@ init -100 python in org.allbinary.animation:
 
             @staticmethod
             def getInstance() -> AnimationEventHandler:
-                with AnimationEventHandler._lock:
-                    return AnimationEventHandler._getInstance_unlocked()
+                with java_monitor(AnimationEventHandler.CLASS_LOCK_OBJECT):
+                    return AnimationEventHandler.eventHandler
+        # from org.allbinary.thread.SynchObject import SynchObject
 
-            @staticmethod
-            def _getInstance_unlocked() -> AnimationEventHandler:
-                return AnimationEventHandler.eventHandler
 
+        def _AnimationEventHandler_CLASS_LOCK_OBJECT() -> object:
+            from org.allbinary.thread.SynchObject import SynchObject
+            return SynchObject()
+
+        lazy_static(AnimationEventHandler, "CLASS_LOCK_OBJECT", _AnimationEventHandler_CLASS_LOCK_OBJECT)
 
         def _AnimationEventHandler_eventHandler() -> object:
             return AnimationEventHandler()

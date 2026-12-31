@@ -16,10 +16,12 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.logic.system.security.crypt.jcehelper:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_AbBasicCrypt():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from org.allbinary.init.crypt.jcehelper.CryptInterface import CryptInterface
 
 
@@ -38,7 +40,7 @@ init -100 python in org.allbinary.logic.system.security.crypt.jcehelper:
                 __class__._init_fields(self)
                 try:
                     self.algorithm = algorithm
-                    self.key = key.getBytes()
+                    self.key = java_get_bytes(key)
                     self.init()
                 except Exception as e:
                     commonStrings: CommonStrings = CommonStrings.getInstance()
@@ -69,7 +71,7 @@ init -100 python in org.allbinary.logic.system.security.crypt.jcehelper:
                     self.cipher.init(Cipher.ENCRYPT_MODE, self.secretKey)
                     ivArray: list[int] = self.secretKey.getEncoded()
                     encrypted: list[int] = self.cipher.doFinal(array)
-                    result: list[int] = [0] * (len(ivArray) + len(encrypted))
+                    result: list[int] = [0] * (((((len(ivArray) + len(encrypted)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                     PreLogUtil.put("ivArray Length: " + str(len(ivArray)), self, "encrypt")
                     for index in range(0, len(ivArray)):
                         result[index] = ivArray[index]
@@ -89,7 +91,7 @@ init -100 python in org.allbinary.logic.system.security.crypt.jcehelper:
                     for index in range(0, 8):
                         ivArray[index] = array[index]
                     PreLogUtil.put("ivArray Length: " + str(len(ivArray)), self, "encrypt")
-                    result: list[int] = [0] * (len(array) - len(ivArray))
+                    result: list[int] = [0] * (((((len(array) - len(ivArray)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                     for index in range(len(ivArray), len(array)):
                         result[index - len(ivArray)] = array[index]
                     decrypted: list[int] = self.cipher.doFinal(result)
@@ -106,6 +108,14 @@ init -100 python in org.allbinary.logic.system.security.crypt.jcehelper:
         # from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         # from org.allbinary.string.CommonStrings import CommonStrings
         # from com.sun.crypto.provider.SunJCE import SunJCE
+
+        # java.lang classes the module uses (Cython resolves module names when it compiles)
+        jr_publish("org.allbinary.logic.system.security.crypt.jcehelper.AbBasicCrypt", locals())
+        from java.security.Security import Security
+        jr_publish("org.allbinary.logic.system.security.crypt.jcehelper.AbBasicCrypt", locals())
+        from javax.crypto.Cipher import Cipher
+        jr_publish("org.allbinary.logic.system.security.crypt.jcehelper.AbBasicCrypt", locals())
+        from javax.crypto.SecretKeyFactory import SecretKeyFactory
         return locals()
 
     jr_module("org.allbinary.logic.system.security.crypt.jcehelper.AbBasicCrypt", _jdefine_AbBasicCrypt)

@@ -20,6 +20,7 @@ init -100 python in org.allbinary.logic.java.anyType.clazz.loader:
 
     def _jdefine_ClassLoaderUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.ClassLoader import ClassLoader
 
 
@@ -35,7 +36,7 @@ init -100 python in org.allbinary.logic.java.anyType.clazz.loader:
             def getName(anyType: object) -> str:
                 classLoader: ClassLoader = __import__("java.lang.ClassLoader", fromlist=["ClassLoader"]).ClassLoader.getSystemClassLoader()
                 if classLoader is not None:
-                    return "ClassLoader: " + __import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(classLoader))
+                    return "ClassLoader: " + (_js if (_js := __import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(classLoader))) is not None else "null")
                 raise Exception("Unable to get ClassLoader")
         return locals()
 

@@ -21,6 +21,8 @@ init -100 python in org.allbinary.game.displayable.canvas:
     def _jdefine_StartIntermissionPaintable():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
         from org.allbinary.graphics.paint.InitUpdatePaintable import InitUpdatePaintable
@@ -108,9 +110,9 @@ init -100 python in org.allbinary.game.displayable.canvas:
                 displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
                 self.basicSetColorUtil.setBasicColorP3(graphics, self.basicColor, self.color)
                 beginWidth: int = 0
-                for index in range(len(self.lineYOffsetArray) - 1, 0 - 1, -1):
+                for index in range((_jw if (_jw := len(self.lineYOffsetArray) - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                     if self.hasChanged:
-                        self.lastWidth[index] = (graphics.getFont().stringWidth(self.stringArray[index]) >> 1)
+                        self.lastWidth.__setitem__(index, (graphics.getFont().stringWidth(self.stringArray[index]) >> 1))
                     beginWidth = self.lastWidth[index]
                     graphics.drawString(self.stringArray[index], displayInfo.getLastHalfWidth() - beginWidth, displayInfo.getLastHalfHeight() - self.lineYOffsetArray[index], self.anchor)
                 self.hasChanged = False
@@ -120,8 +122,8 @@ init -100 python in org.allbinary.game.displayable.canvas:
             def update(self) -> None:
                 from org.allbinary.logic.string.StringMaker import StringMaker
                 level: int = self.gameCanvas.getLayerManager().getGameInfo().getCurrentLevel()
-                self.stringArray[0] = str(StringMaker().append(self.BEGIN_LEVEL).appendint(level))
-                for index in range(len(self.stringArray) - 1, 1 - 1, -1):
+                self.stringArray.__setitem__(0, str(StringMaker().append(self.BEGIN_LEVEL).appendint(level)))
+                for index in range((_jw if (_jw := len(self.stringArray) - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 1 - 1, -1):
                     self.stringArray[index] = self.EMPTY_STRING
 
 

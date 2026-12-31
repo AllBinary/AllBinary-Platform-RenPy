@@ -23,6 +23,7 @@ init -100 python in org.allbinary.image.opengles:
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.image.opengles.OpenGLESImage import OpenGLESImage
 
 
@@ -38,6 +39,8 @@ init -100 python in org.allbinary.image.opengles:
                 vars(self).setdefault("regionTextureVertexFloatBuffer", None)
 
             def _init_fields(self) -> None:
+                from java.nio.ByteBuffer import ByteBuffer
+                from java.nio.ByteOrder import ByteOrder
                 from org.allbinary.opengles.GLUtil import GLUtil
                 self.glUtil: GLUtil = GLUtil.getInstance()
                 self.textureVertexFloatBuffer: FloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 2).order(ByteOrder.nativeOrder()).asFloatBuffer()
@@ -49,6 +52,7 @@ init -100 python in org.allbinary.image.opengles:
 
             def __init__(self, image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory) -> None:
                 __class__._java_defaults(self)
+                from java.nio.FloatBuffer import FloatBuffer
                 from javax.microedition.lcdui.Image import Image
                 from org.allbinary.platform.graphics.PlatformBitmapBaseFactory import PlatformBitmapBaseFactory
                 from org.allbinary.platform.opengles.PlatformTextureBaseFactory import PlatformTextureBaseFactory
@@ -85,19 +89,19 @@ init -100 python in org.allbinary.image.opengles:
             def drawRegion(self, gl: GL10, viewHeight: int, x_src: float, y_src: float, width: float, height: float, x: int, y: int, z: int) -> None:
                 from javax.microedition.khronos.opengles.GL10 import GL10
                 self.regionRectangleFloatArray[0] = float(x)
-                self.regionRectangleFloatArray[7] = float(viewHeight - y)
+                self.regionRectangleFloatArray[7] = float((_jw if (_jw := viewHeight - y) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 self.regionRectangleFloatArray[1] = self.regionRectangleFloatArray[7] - height
                 self.regionRectangleFloatArray[3] = float(x) + width
                 self.regionRectangleFloatArray[4] = self.regionRectangleFloatArray[1]
                 self.regionRectangleFloatArray[6] = float(x)
                 self.regionRectangleFloatArray[9] = self.regionRectangleFloatArray[3]
                 self.regionRectangleFloatArray[10] = self.regionRectangleFloatArray[7]
-                self.regionTextureRectangleFloatArray[0] = x_src / self.getWidth()
-                self.regionTextureRectangleFloatArray[1] = (y_src + height) / self.getHeight()
-                self.regionTextureRectangleFloatArray[2] = (x_src + width) / self.getWidth()
+                self.regionTextureRectangleFloatArray.__setitem__(0, java_fdiv(x_src, self.getWidth()))
+                self.regionTextureRectangleFloatArray.__setitem__(1, java_fdiv((y_src + height), self.getHeight()))
+                self.regionTextureRectangleFloatArray.__setitem__(2, java_fdiv((x_src + width), self.getWidth()))
                 self.regionTextureRectangleFloatArray[3] = self.regionTextureRectangleFloatArray[1]
                 self.regionTextureRectangleFloatArray[4] = self.regionTextureRectangleFloatArray[0]
-                self.regionTextureRectangleFloatArray[5] = y_src / self.getHeight()
+                self.regionTextureRectangleFloatArray.__setitem__(5, java_fdiv(y_src, self.getHeight()))
                 self.regionTextureRectangleFloatArray[6] = self.regionTextureRectangleFloatArray[2]
                 self.regionTextureRectangleFloatArray[7] = self.regionTextureRectangleFloatArray[5]
                 self.glUtil.position(self.regionRectangleVertexFloatBuffer, 0)
@@ -118,9 +122,9 @@ init -100 python in org.allbinary.image.opengles:
                 from javax.microedition.khronos.opengles.GL10 import GL10
                 from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
                 self.regionRectangleFloatArray[0] = float(x)
-                self.regionRectangleFloatArray[7] = float((DisplayInfoSingleton.getInstance().getLastHeight() - y))
-                self.regionRectangleFloatArray[1] = self.regionRectangleFloatArray[7] - self.getHeight()
-                self.regionRectangleFloatArray[3] = float((x + self.getWidth()))
+                self.regionRectangleFloatArray.__setitem__(7, float((DisplayInfoSingleton.getInstance().getLastHeight() - y)))
+                self.regionRectangleFloatArray.__setitem__(1, self.regionRectangleFloatArray[7] - self.getHeight())
+                self.regionRectangleFloatArray.__setitem__(3, float((x + self.getWidth())))
                 self.regionRectangleFloatArray[4] = self.regionRectangleFloatArray[1]
                 self.regionRectangleFloatArray[6] = float(x)
                 self.regionRectangleFloatArray[9] = self.regionRectangleFloatArray[3]

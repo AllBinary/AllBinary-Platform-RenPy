@@ -23,6 +23,8 @@ init -100 python in views.admin.inventory.download:
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
         from views.admin.inventory.download.DownloadableInventoryItemView import DownloadableInventoryItemView
@@ -73,9 +75,9 @@ init -100 python in views.admin.inventory.download:
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
                 try:
                     command: str = self.getRequestHashMap().get(GLOBALS2.ADMINCOMMAND)
-                    if StringValidationUtil.getInstance().isEmpty(command) or (((command > AddFileValidationView.ADDPRODUCT) - (command < AddFileValidationView.ADDPRODUCT)) != 0 and ((command > AddFileValidationView.ADDANOTHERDOWNLOADABLE) - (command < AddFileValidationView.ADDANOTHERDOWNLOADABLE)) != 0):
+                    if StringValidationUtil.getInstance().isEmpty(command) or (java_compare_to(command, AddFileValidationView.ADDPRODUCT) != 0 and java_compare_to(command, AddFileValidationView.ADDANOTHERDOWNLOADABLE) != 0):
                         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                            self.logUtil.putF("Invalid AdminCommand=" + command, self, self.commonStrings.IS_VALID)
+                            self.logUtil.putF("Invalid AdminCommand=" + (command if command is not None else "null"), self, self.commonStrings.IS_VALID)
                         return False
                     try:
                         inventoryEntity: InventoryEntity = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
@@ -96,14 +98,14 @@ init -100 python in views.admin.inventory.download:
                     categoryFile: AbFile = AbFile.createAbFile(fullCategory)
                     if not (java_predicate(categoryFile, "isDirectory")):
                         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                            self.logUtil.putF("Category Does Not Exist: " + fullCategory, self, self.commonStrings.IS_VALID)
+                            self.logUtil.putF("Category Does Not Exist: " + (fullCategory if fullCategory is not None else "null"), self, self.commonStrings.IS_VALID)
                         return False
                     downloadableFileObject: object = self.getRequestHashMap().get(DownloadItemData.FILE)
                     if HttpFileUploadUtil.getInstance().isValid(downloadableFileObject):
                         fileItem: FileItem = downloadableFileObject
                         fileName: str = fileItem.getName()
                         size: int = fileItem.getSize()
-                        HttpFileUploadUtil.log(fileItem)
+                        getattr(HttpFileUploadUtil, "log_j1_2", HttpFileUploadUtil.log)(fileItem)
                         if self.isValid(fileName, size) == False:
                             return False
                         else:
@@ -116,7 +118,7 @@ init -100 python in views.admin.inventory.download:
                         fileItem: FileItem = licenseFileObject
                         fileName: str = fileItem.getName()
                         size: int = fileItem.getSize()
-                        HttpFileUploadUtil.log(fileItem)
+                        getattr(HttpFileUploadUtil, "log_j1_2", HttpFileUploadUtil.log)(fileItem)
                         if self.isValid(fileName, size) == False:
                             pass
                         else:
@@ -128,7 +130,7 @@ init -100 python in views.admin.inventory.download:
                         fileItem: FileItem = extraFilesObject
                         fileName: str = fileItem.getName()
                         size: int = fileItem.getSize()
-                        HttpFileUploadUtil.log(fileItem)
+                        getattr(HttpFileUploadUtil, "log_j1_2", HttpFileUploadUtil.log)(fileItem)
                         if self.isValid(fileName, size) == False:
                             pass
                         else:
@@ -191,7 +193,7 @@ init -100 python in views.admin.inventory.download:
                 try:
                     stringBuffer: StringMaker = StringMaker()
                     command: str = self.getRequestHashMap().get(GLOBALS2.ADMINCOMMAND)
-                    if StringValidationUtil.getInstance().isEmpty(command) or (((command > AddFileValidationView.ADDPRODUCT) - (command < AddFileValidationView.ADDPRODUCT)) != 0 and ((command > AddFileValidationView.ADDANOTHERDOWNLOADABLE) - (command < AddFileValidationView.ADDANOTHERDOWNLOADABLE)) != 0):
+                    if StringValidationUtil.getInstance().isEmpty(command) or (java_compare_to(command, AddFileValidationView.ADDPRODUCT) != 0 and java_compare_to(command, AddFileValidationView.ADDANOTHERDOWNLOADABLE) != 0):
                         return StringUtil.getInstance().EMPTY_STRING
                     if self.itemInterface is None:
                         ITEM_NOT_FOUND: str = "Item Does Not Exist"
@@ -205,7 +207,7 @@ init -100 python in views.admin.inventory.download:
                     storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(self.getWeblisketSession().getStoreName())
                     fullCategory: str = str(StringMaker().append(URLGLOBALS.getWebappPath()).append(storeFrontInterface.getCurrentHostNamePath()).append(self.itemInterface.getCategory()))
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                        self.logUtil.putF("Category: " + fullCategory, self, "validationInfo()")
+                        self.logUtil.putF("Category: " + (fullCategory if fullCategory is not None else "null"), self, "validationInfo()")
                     categoryFile: AbFile = AbFile.createAbFile(fullCategory)
                     if not (java_predicate(categoryFile, "isDirectory")):
                         stringBuffer.append("Category ")
@@ -253,7 +255,7 @@ init -100 python in views.admin.inventory.download:
 
 
             # throws Exception
-            def isValid_j2(self, fileName: str, size: int) -> bool:
+            def isValid_j2(self, fileName: str, size: long) -> bool:
                 from org.allbinary.logic.io.file.FileData import FileData
                 from org.allbinary.logic.string.StringMaker import StringMaker
                 from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
@@ -277,7 +279,7 @@ init -100 python in views.admin.inventory.download:
                             stringBuffer.append("File Size To Large: ")
                             stringBuffer.appendlong(size)
                             stringBuffer.append(">")
-                            stringBuffer.appendint(int(fileData.MAXDOWNLOADABLEFILESIZE))
+                            stringBuffer.appendint(fileData.MAXDOWNLOADABLEFILESIZE)
                             self.logUtil.putF(str(stringBuffer), self, self.commonStrings.IS_VALID)
                         return False
                 else:
@@ -286,7 +288,7 @@ init -100 python in views.admin.inventory.download:
                         stringBuffer.append("File Size To Small: ")
                         stringBuffer.appendlong(size)
                         stringBuffer.append(">")
-                        stringBuffer.appendint(int(fileData.MINDOWNLOADABLEFILESIZE))
+                        stringBuffer.appendint(fileData.MINDOWNLOADABLEFILESIZE)
                         self.logUtil.putF(str(stringBuffer), self, self.commonStrings.IS_VALID)
                     return False
                 return True
@@ -297,7 +299,7 @@ init -100 python in views.admin.inventory.download:
                 return super().isValid(*args)
 
 
-            def validationInfo_j3(self, stringBuffer: StringMaker, fileName: str, size: int) -> None:
+            def validationInfo_j3(self, stringBuffer: StringMaker, fileName: str, size: long) -> None:
                 from org.allbinary.logic.io.file.FileData import FileData
                 from org.allbinary.logic.string.StringMaker import StringMaker
                 from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
@@ -306,9 +308,9 @@ init -100 python in views.admin.inventory.download:
                     if size < fileData.MAXDOWNLOADABLEFILESIZE:
                         if not (StringValidationUtil.getInstance().isValidRequired(fileName, fileData.MINLEN, fileData.MAXLEN)):
                             stringBuffer.append("File Name must be more than ")
-                            stringBuffer.appendint(int(fileData.MINLEN))
+                            stringBuffer.appendint(fileData.MINLEN)
                             stringBuffer.append(" and less than ")
-                            stringBuffer.appendint(int(fileData.MAXLEN))
+                            stringBuffer.appendint(fileData.MAXLEN)
                             stringBuffer.append(" characters in length: ")
                             stringBuffer.append(fileName)
                             stringBuffer.append("<br/>")
@@ -316,9 +318,9 @@ init -100 python in views.admin.inventory.download:
                             pass
                     else:
                         stringBuffer.append("File Is Not The Right Size. ")
-                        stringBuffer.appendint(int(fileData.MINDOWNLOADABLEFILESIZE))
+                        stringBuffer.appendint(fileData.MINDOWNLOADABLEFILESIZE)
                         stringBuffer.append("< >")
-                        stringBuffer.appendint(int(fileData.MAXDOWNLOADABLEFILESIZE))
+                        stringBuffer.appendint(fileData.MAXDOWNLOADABLEFILESIZE)
                         stringBuffer.append("<br/>")
 
             def validationInfo(self, *args):

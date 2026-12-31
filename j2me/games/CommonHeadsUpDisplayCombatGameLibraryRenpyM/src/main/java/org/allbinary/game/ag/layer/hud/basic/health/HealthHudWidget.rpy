@@ -24,6 +24,7 @@ init -100 python in org.allbinary.game.ag.layer.hud.basic.health:
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.game.graphics.hud.BasicHud import BasicHud
         from org.allbinary.game.health.HealthListenerInterface import HealthListenerInterface
@@ -81,7 +82,7 @@ init -100 python in org.allbinary.game.ag.layer.hud.basic.health:
             def update(self) -> None:
                 if self.xArray is not None:
                     for index in range(0, len(self.xArray)):
-                        self.xArray[index] = self.getX() + (index * 16)
+                        self.xArray.__setitem__(index, self.getX() + ((_jw if (_jw := index * 16) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
 
 
             def setX(self, x: int) -> None:
@@ -95,9 +96,9 @@ init -100 python in org.allbinary.game.ag.layer.hud.basic.health:
                 self.timeDelayHelper = NoTimeDelayHelper.SINGLETON
                 if self.max <= 1 and java_predicate(self.healthInterface, "isAlive"):
                     self.max = 1
-                    if self.healthScale - self.healthInterface.getHealth() > int((self.healthScale * 2) / 3):
+                    if self.healthScale - self.healthInterface.getHealth() > java_idiv(((_jw if (_jw := self.healthScale * 2) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)), 3):
                         self.timeDelayHelper = self.slowBeatTimeDelayHelper
-                    elif self.healthScale - self.healthInterface.getHealth() > int(self.healthScale / 3):
+                    elif self.healthScale - self.healthInterface.getHealth() > java_idiv(self.healthScale, 3):
                         self.timeDelayHelper = self.mediumBeatTimeDelayHelper
                     else:
                         self.timeDelayHelper = self.fastBeatTimeDelayHelper

@@ -20,6 +20,7 @@ init -100 python in org.allbinary.animation:
 
     def _jdefine_VectorAnimationUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -70,12 +71,12 @@ init -100 python in org.allbinary.animation:
             def toFrameArrayFromPointBasicArrayList(self, list_: BasicArrayList) -> list[list[int]]:
                 from org.allbinary.graphics.GPoint import GPoint
                 from org.allbinary.util.BasicArrayList import BasicArrayList
-                points: list[list[int]] = [[0] * (2) for _ in range(list_.size())]
+                points: list[list[int]] = (lambda _jd1, _jd2: [[0] * _jd2 for _ in range(_jd1)])(list_.size(), 2)
                 size: int = list_.size()
                 for index in range(0, size):
                     nextPoint: GPoint = list_.objectArray[index]
-                    points[index][0] = nextPoint.getX()
-                    points[index][1] = nextPoint.getY()
+                    points[index].__setitem__(0, nextPoint.getX())
+                    points[index].__setitem__(1, nextPoint.getY())
                 return points
         # from org.allbinary.graphics.GPoint import GPoint
         # from org.allbinary.util.BasicArrayList import BasicArrayList

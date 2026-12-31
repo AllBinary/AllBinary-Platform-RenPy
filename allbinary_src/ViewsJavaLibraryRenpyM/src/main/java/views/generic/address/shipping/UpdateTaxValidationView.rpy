@@ -22,6 +22,7 @@ init -100 python in views.generic.address.shipping:
 
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
         from views.generic.address.shipping.ShippingAddressView import ShippingAddressView
@@ -57,8 +58,8 @@ init -100 python in views.generic.address.shipping:
                 size: int = streetAddressList.size()
                 for index in range(0, size):
                     aStreetAddress: StreetAddress = streetAddressList.get(index)
-                    if aStreetAddress.getName().compareTo(ShippingAddressData.TAX) == 0:
-                        count += 1
+                    if java_compare_to(aStreetAddress.getName(), ShippingAddressData.TAX) == 0:
+                        count = count + 1 if count != 2147483647 else -2147483648
                 if count != 1:
                     return False
                 return True

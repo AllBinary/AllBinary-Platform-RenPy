@@ -23,6 +23,7 @@ init -100 python in org.allbinary.game.layer.waypoint:
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.game.layer.building.event.BuildingEventListenerInterface import BuildingEventListenerInterface
         from org.allbinary.game.layer.waypoint.WaypointBase import WaypointBase
@@ -78,10 +79,10 @@ init -100 python in org.allbinary.game.layer.waypoint:
                 from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
                 endList: BasicArrayList = self.ownerLayer.getEndGeographicMapCellPositionList()
                 endGeographicMapCellPosition: GeographicMapCellPosition = BasicArrayListUtil.getInstance().getRandom(endList)
-                if startGeographicMapCellPosition == endGeographicMapCellPosition:
-                    for index in range(endList.size() - 1, 0 - 1, -1):
+                if startGeographicMapCellPosition is endGeographicMapCellPosition:
+                    for index in range((_jw if (_jw := endList.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                         endGeographicMapCellPosition = endList.get(index)
-                        if startGeographicMapCellPosition != endGeographicMapCellPosition:
+                        if startGeographicMapCellPosition is not endGeographicMapCellPosition:
                             break
                 return endGeographicMapCellPosition
 
@@ -102,11 +103,11 @@ init -100 python in org.allbinary.game.layer.waypoint:
                 endGeographicMapCellPosition: GeographicMapCellPosition = self.getEndGeographicMapCellPosition(startGeographicMapCellPosition)
                 if endGeographicMapCellPosition is None:
                     return BasicArrayListUtil.getInstance().getImmutableInstance()
-                if startGeographicMapCellPosition == endGeographicMapCellPosition:
+                if startGeographicMapCellPosition is endGeographicMapCellPosition:
                     if self.ownerLayer.shouldHandleStartSameAsEnd():
                         return BasicArrayListUtil.getInstance().getImmutableInstance()
                     else:
-                        raise Exception("Start should not be End: " + str(endGeographicMapCellPosition))
+                        raise Exception("Start should not be End: " + java_str(endGeographicMapCellPosition))
                 geographicMapCompositeInterface: GeographicMapCompositeInterface = self.allBinaryGameLayerManagerP
                 geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
                 raceTrackGeographicMap: RaceTrackGeographicMap = geographicMapInterface
@@ -114,8 +115,8 @@ init -100 python in org.allbinary.game.layer.waypoint:
                 customMapGenerator: CustomMapGenerator = raceTrackGeographicMap.getCustomMapGenerator()
                 customMapGenerator.copyMapIntoCustomMap()
                 customMapArray: list[list[int]] = customMapGenerator.getCustomMapArray()
-                customMapArray[startGeographicMapCellPosition.getRow()][startGeographicMapCellPosition.getColumn()] = raceTrackGeographicMapCellTypeFactory.getStartType()
-                customMapArray[endGeographicMapCellPosition.getRow()][endGeographicMapCellPosition.getColumn()] = raceTrackGeographicMapCellTypeFactory.getEndType()
+                customMapArray[startGeographicMapCellPosition.getRow()].__setitem__(startGeographicMapCellPosition.getColumn(), raceTrackGeographicMapCellTypeFactory.getStartType())
+                customMapArray[endGeographicMapCellPosition.getRow()].__setitem__(endGeographicMapCellPosition.getColumn(), raceTrackGeographicMapCellTypeFactory.getEndType())
                 pathFindingInfo: PathFindingInfo = PathFindingInfoFactory.getInstance().getInstancePathFindingInfo(raceTrackGeographicMap, customMapArray)
                 list_: BasicArrayList = PathGenerator.getInstance().getInstanceNoCache(geographicMapInterface, pathFindingInfo, 2)
                 if list_.size() < 1:

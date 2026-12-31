@@ -22,6 +22,8 @@ init -100 python in org.allbinary.game.input:
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from org.allbinary.game.input.PlayerGameInput import PlayerGameInput
 
 
@@ -110,7 +112,7 @@ init -100 python in org.allbinary.game.input:
                 from org.allbinary.game.layer.hud.event.GameNotificationEventHandler import GameNotificationEventHandler
                 from org.allbinary.media.audio.ErrorSound import ErrorSound
                 anyChanged: bool = False
-                for index in range(self.selectedRTSLayersList.size() - 1, 0 - 1, -1):
+                for index in range((_jw if (_jw := self.selectedRTSLayersList.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                     rtsLayer: RTSLayer = self.selectedRTSLayersList.get(index)
                     if java_predicate(rtsLayer, "isUpgradeable"):
                         capital: Capital = self.rtsPlayerLayerInterface.getCapital()
@@ -139,7 +141,7 @@ init -100 python in org.allbinary.game.input:
                 from org.allbinary.game.layer.hud.event.GameNotificationEventHandler import GameNotificationEventHandler
                 anyChanged: bool = False
                 index = self.selectedRTSLayersList.size()
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     rtsLayer: RTSLayer = self.selectedRTSLayersList.get(index)
                     if java_predicate(rtsLayer, "isDowngradeable"):
                         anyChanged = True
@@ -160,8 +162,8 @@ init -100 python in org.allbinary.game.input:
                 from org.allbinary.game.input.SelectedRTSLayersPlayerDowngradeGameInputProcessor import SelectedRTSLayersPlayerDowngradeGameInputProcessor
                 from org.allbinary.game.input.GameInputProcessorUtil import GameInputProcessorUtil
                 from javax.microedition.lcdui.Canvas import Canvas
-                self.inputProcessorArray[Canvas.KEY_NUM1] = SelectedRTSLayersPlayerUpgradeGameInputProcessor(self)
-                self.inputProcessorArray[Canvas.KEY_NUM3] = SelectedRTSLayersPlayerDowngradeGameInputProcessor(self)
+                self.inputProcessorArray.__setitem__(Canvas.KEY_NUM1, SelectedRTSLayersPlayerUpgradeGameInputProcessor(self))
+                self.inputProcessorArray.__setitem__(Canvas.KEY_NUM3, SelectedRTSLayersPlayerDowngradeGameInputProcessor(self))
                 GameInputProcessorUtil.init(self.inputProcessorArray)
 
 
@@ -202,7 +204,7 @@ init -100 python in org.allbinary.game.input:
                 from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
                 from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
                 self.paintSelectedRTSLayersList = BasicArrayListUtil.getInstance().getImmutableInstance()
-                if selectedLayer == CollidableDestroyableDamageableLayer.getNullInstance():
+                if selectedLayer is CollidableDestroyableDamageableLayer.getNullInstance():
                     self.deselectAll()
                     self.selectedRTSLayersList.clear()
                 else:
@@ -230,7 +232,7 @@ init -100 python in org.allbinary.game.input:
                     self.preSelectedRTSLayersList = self.selectedRTSLayersList
                     self.selectedRTSLayersList = tempList
                     self.logUtil.putF(str(StringMaker().append("Preselected: ").append(str(self.preSelectedRTSLayersList))), self, "setSelectedRTSLayer")
-                if selectedLayer != CollidableDestroyableDamageableLayer.getNullInstance():
+                if selectedLayer is not CollidableDestroyableDamageableLayer.getNullInstance():
                     self.selectedRTSLayersList.add(selectedLayer)
                 self.paintSelectedRTSLayersList = self.selectedRTSLayersList
 
@@ -238,7 +240,7 @@ init -100 python in org.allbinary.game.input:
             def getLastSelectedRtsLayer(self) -> CollidableDestroyableDamageableLayer:
                 from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
                 if java_predicate(self, "isAnyRTSLayerSelected"):
-                    return self.selectedRTSLayersList.get(self.selectedRTSLayersList.size() - 1)
+                    return self.selectedRTSLayersList.get((_jw if (_jw := self.selectedRTSLayersList.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 else:
                     return CollidableDestroyableDamageableLayer.getNullInstance()
 
@@ -250,7 +252,7 @@ init -100 python in org.allbinary.game.input:
                 stringBuffer.append("Select all Preselected: ")
                 stringBuffer.append(str(self.preSelectedRTSLayersList))
                 self.logUtil.putF(str(stringBuffer), self, "selectAllPreselected")
-                for index in range(self.preSelectedRTSLayersList.size() - 1, 0 - 1, -1):
+                for index in range((_jw if (_jw := self.preSelectedRTSLayersList.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                     rtsLayer: RTSLayer = self.preSelectedRTSLayersList.get(index)
                     rtsLayer.select()
 
@@ -262,7 +264,7 @@ init -100 python in org.allbinary.game.input:
                 stringBuffer.append("Deselect all Preselected: ")
                 stringBuffer.append(str(self.preSelectedRTSLayersList))
                 self.logUtil.putF(str(stringBuffer), self, "deselectAllPreselected")
-                for index in range(self.preSelectedRTSLayersList.size() - 1, 0 - 1, -1):
+                for index in range((_jw if (_jw := self.preSelectedRTSLayersList.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                     rtsLayer: RTSLayer = self.preSelectedRTSLayersList.get(index)
                     rtsLayer.deselect()
                 self.preSelectedRTSLayersList.clear()
@@ -270,7 +272,7 @@ init -100 python in org.allbinary.game.input:
 
             def deselectAll(self) -> None:
                 from org.allbinary.game.layer.RTSLayer import RTSLayer
-                for index in range(self.selectedRTSLayersList.size() - 1, 0 - 1, -1):
+                for index in range((_jw if (_jw := self.selectedRTSLayersList.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                     rtsLayer: RTSLayer = self.selectedRTSLayersList.get(index)
                     rtsLayer.deselect()
 

@@ -23,6 +23,7 @@ init -100 python in admin.tags:
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from admin.tags.TableTag import TableTag
 
 
@@ -31,13 +32,13 @@ init -100 python in admin.tags:
             def _java_defaults(self):
                 vars(self).setdefault("logUtil", None)
                 vars(self).setdefault("storeName", None)
-                vars(self).setdefault("propertiesHashMap", None)
+                vars(self).setdefault("propertiesHashMap_pPaymentTag", None)
 
             def _init_fields(self) -> None:
                 from org.allbinary.logic.communication.log.LogUtil import LogUtil
                 self.logUtil: LogUtil = LogUtil.getInstance()
                 if "storeName" not in vars(self): self.storeName: str = None
-                if "propertiesHashMap" not in vars(self): self.propertiesHashMap: HashMap = None
+                if "propertiesHashMap_pPaymentTag" not in vars(self): self.propertiesHashMap_pPaymentTag: HashMap = None
 
 
             def __init__(self) -> None:
@@ -85,13 +86,13 @@ init -100 python in admin.tags:
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
                 try:
                     if java_predicate(self, "isEnabled"):
-                        self.propertiesHashMap = StdUtil.getInstance().createHashMap()
-                        self.propertiesHashMap.put(StoreFrontData.getInstance().NAME, self.storeName)
+                        self.propertiesHashMap_pPaymentTag = StdUtil.getInstance().createHashMap()
+                        self.propertiesHashMap_pPaymentTag.put(StoreFrontData.getInstance().NAME, self.storeName)
                         if self.getCommand() is not None:
-                            if self.getCommand().compareTo(PaymentData.SELECT) == 0:
+                            if java_compare_to(self.getCommand(), PaymentData.SELECT) == 0:
                                 output: str = self.select()
                                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
-                                    self.pageContext.getOut().print_(output + "<br />")
+                                    self.pageContext.getOut().print_((output if output is not None else "null") + "<br />")
                                 return self.EVAL_BODY_INCLUDE
                             else:
                                 return java_super_call(super(), "doStartTag")

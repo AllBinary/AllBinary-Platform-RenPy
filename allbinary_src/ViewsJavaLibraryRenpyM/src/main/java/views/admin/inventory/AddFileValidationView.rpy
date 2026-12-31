@@ -23,6 +23,8 @@ init -100 python in views.admin.inventory:
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import lazy_static
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.logic.control.validate.ValidationComponentInterface import ValidationComponentInterface
@@ -67,7 +69,7 @@ init -100 python in views.admin.inventory:
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
                 try:
                     command: str = self.getRequestHashMap().get(GLOBALS2.ADMINCOMMAND)
-                    if StringValidationUtil.getInstance().isEmpty(command) or (((command > AddFileValidationView.ADDPRODUCT) - (command < AddFileValidationView.ADDPRODUCT)) != 0 and ((command > AddFileValidationView.NEXTSTEP) - (command < AddFileValidationView.NEXTSTEP)) != 0):
+                    if StringValidationUtil.getInstance().isEmpty(command) or (java_compare_to(command, AddFileValidationView.ADDPRODUCT) != 0 and java_compare_to(command, AddFileValidationView.NEXTSTEP) != 0):
                         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
                             stringBuffer: StringMaker = StringMaker()
                             stringBuffer.append("Invalid AdminCommand: ")
@@ -84,12 +86,12 @@ init -100 python in views.admin.inventory:
                             self.logUtil.putF(basicItemValidation.validationInfo(), self, self.commonStrings.IS_VALID)
                         return False
                     storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(self.getWeblisketSession().getStoreName())
-                    self.itemInterface.setCategory(storeFrontInterface.getCategoryPath() + self.itemInterface.getCategory())
+                    self.itemInterface.setCategory((_js if (_js := storeFrontInterface.getCategoryPath()) is not None else "null") + (_js if (_js := self.itemInterface.getCategory()) is not None else "null"))
                     fullCategory: str = str(StringMaker().append(URLGLOBALS.getWebappPath()).append(storeFrontInterface.getCurrentHostNamePath()).append(self.itemInterface.getCategory()))
                     categoryFile: AbFile = AbFile.createAbFile(fullCategory)
                     if not (java_predicate(categoryFile, "isDirectory")):
                         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                            self.logUtil.putF("Category Does Not Exist: " + fullCategory, self, self.commonStrings.IS_VALID)
+                            self.logUtil.putF("Category Does Not Exist: " + (fullCategory if fullCategory is not None else "null"), self, self.commonStrings.IS_VALID)
                         return False
                     if InventoryEntityFactory.getInstance().getInventoryEntityInstance().getItem(self.itemInterface.getId()) is not None:
                         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
@@ -100,7 +102,7 @@ init -100 python in views.admin.inventory:
                         fileItem: FileItem = imageFileItemObject
                         fileName: str = fileItem.getName()
                         size: int = fileItem.getSize()
-                        HttpFileUploadUtil.log(fileItem)
+                        getattr(HttpFileUploadUtil, "log_j1_2", HttpFileUploadUtil.log)(fileItem)
                         if self.isValid(fileName, size) == False:
                             return False
                     return True
@@ -140,7 +142,7 @@ init -100 python in views.admin.inventory:
                 try:
                     stringBuffer: StringMaker = StringMaker()
                     command: str = self.getRequestHashMap().get(GLOBALS2.ADMINCOMMAND)
-                    if StringValidationUtil.getInstance().isEmpty(command) or (((command > AddFileValidationView.ADDPRODUCT) - (command < AddFileValidationView.ADDPRODUCT)) != 0 and ((command > AddFileValidationView.NEXTSTEP) - (command < AddFileValidationView.NEXTSTEP)) != 0):
+                    if StringValidationUtil.getInstance().isEmpty(command) or (java_compare_to(command, AddFileValidationView.ADDPRODUCT) != 0 and java_compare_to(command, AddFileValidationView.NEXTSTEP) != 0):
                         return StringUtil.getInstance().EMPTY_STRING
                     basicItemValidation: BasicItemValidation = BasicItemValidation(self.itemInterface)
                     if java_predicate(basicItemValidation, "isValid") == False:
@@ -149,7 +151,7 @@ init -100 python in views.admin.inventory:
                     storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(self.getWeblisketSession().getStoreName())
                     fullCategory: str = str(StringMaker().append(URLGLOBALS.getWebappPath()).append(storeFrontInterface.getCurrentHostNamePath()).append(self.itemInterface.getCategory()))
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                        self.logUtil.putF("Category: " + fullCategory, self, "validationInfo()")
+                        self.logUtil.putF("Category: " + (fullCategory if fullCategory is not None else "null"), self, "validationInfo()")
                     categoryFile: AbFile = AbFile.createAbFile(fullCategory)
                     if not (java_predicate(categoryFile, "isDirectory")):
                         stringBuffer.append("Category ")
@@ -176,7 +178,7 @@ init -100 python in views.admin.inventory:
 
 
             # throws Exception
-            def isValid_j2(self, fileName: str, size: int) -> bool:
+            def isValid_j2(self, fileName: str, size: long) -> bool:
                 from org.allbinary.logic.communication.http.file.upload.media.UploadMediaSingleton import UploadMediaSingleton
                 from org.allbinary.logic.io.file.FileData import FileData
                 from org.allbinary.logic.io.path.AbPathData import AbPathData
@@ -201,7 +203,7 @@ init -100 python in views.admin.inventory:
                             stringBuffer.append("File Size To Large: ")
                             stringBuffer.appendlong(size)
                             stringBuffer.append(">")
-                            stringBuffer.appendint(int(fileData.MAXIMAGEFILESIZE))
+                            stringBuffer.appendint(fileData.MAXIMAGEFILESIZE)
                             self.logUtil.putF(str(stringBuffer), self, self.commonStrings.IS_VALID)
                         return False
                     self.processImageFiles()
@@ -211,7 +213,7 @@ init -100 python in views.admin.inventory:
                         stringBuffer.append("File Size To Small: ")
                         stringBuffer.appendlong(size)
                         stringBuffer.append(">")
-                        stringBuffer.appendint(int(fileData.MINIMAGEFILESIZE))
+                        stringBuffer.appendint(fileData.MINIMAGEFILESIZE)
                         self.logUtil.putF(str(stringBuffer), self, self.commonStrings.IS_VALID)
                     return False
                 return True
@@ -222,7 +224,7 @@ init -100 python in views.admin.inventory:
                 return super().isValid(*args)
 
 
-            def validationInfo_j4(self, stringBuffer: StringMaker, fileName: str, fileItemFieldName: str, size: int) -> None:
+            def validationInfo_j4(self, stringBuffer: StringMaker, fileName: str, fileItemFieldName: str, size: long) -> None:
                 from org.allbinary.logic.communication.http.file.upload.media.UploadMediaSingleton import UploadMediaSingleton
                 from org.allbinary.logic.io.file.FileData import FileData
                 from org.allbinary.logic.io.path.AbPathData import AbPathData
@@ -230,13 +232,13 @@ init -100 python in views.admin.inventory:
                 from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
                 fileData: FileData = FileData.getInstance()
                 if size > fileData.MINIMAGEFILESIZE:
-                    if ((fileItemFieldName > self.basicItemData.IMAGE) - (fileItemFieldName < self.basicItemData.IMAGE)) == 0:
+                    if java_compare_to(fileItemFieldName, self.basicItemData.IMAGE) == 0:
                         if size < fileData.MAXIMAGEFILESIZE:
                             if not (StringValidationUtil.getInstance().isValidRequired(fileName, fileData.MINLEN, fileData.MAXLEN)):
                                 stringBuffer.append("FileName must be >")
-                                stringBuffer.appendint(int(fileData.MINLEN))
+                                stringBuffer.appendint(fileData.MINLEN)
                                 stringBuffer.append(" and <")
-                                stringBuffer.appendint(int(fileData.MAXLEN))
+                                stringBuffer.appendint(fileData.MAXLEN)
                                 stringBuffer.append("<br/>")
                             else:
                                 pathData: AbPathData = AbPathData.getInstance()
@@ -248,15 +250,15 @@ init -100 python in views.admin.inventory:
                                     stringBuffer.append(" not supported.<br />")
                         else:
                             stringBuffer.append("Image File Is To Large. ")
-                            stringBuffer.appendint(int(fileData.MINIMAGEFILESIZE))
+                            stringBuffer.appendint(fileData.MINIMAGEFILESIZE)
                             stringBuffer.append(" < > ")
-                            stringBuffer.appendint(int(fileData.MAXIMAGEFILESIZE))
+                            stringBuffer.appendint(fileData.MAXIMAGEFILESIZE)
                             stringBuffer.append("<br/>")
                 else:
                     stringBuffer.append("Image File Is To Small. ")
-                    stringBuffer.appendint(int(fileData.MINIMAGEFILESIZE))
+                    stringBuffer.appendint(fileData.MINIMAGEFILESIZE)
                     stringBuffer.append(" < > ")
-                    stringBuffer.appendint(int(fileData.MAXIMAGEFILESIZE))
+                    stringBuffer.appendint(fileData.MAXIMAGEFILESIZE)
                     stringBuffer.append("<br/>")
 
             def validationInfo(self, *args):
@@ -297,7 +299,7 @@ init -100 python in views.admin.inventory:
 
         def _AddFileValidationView_NEXTSTEP() -> object:
             from org.allbinary.string.CommonLabels import CommonLabels
-            return str(CommonLabels.getInstance().NEXT) + " Step"
+            return java_str(CommonLabels.getInstance().NEXT) + " Step"
 
         lazy_static(AddFileValidationView, "NEXTSTEP", _AddFileValidationView_NEXTSTEP)
         return locals()

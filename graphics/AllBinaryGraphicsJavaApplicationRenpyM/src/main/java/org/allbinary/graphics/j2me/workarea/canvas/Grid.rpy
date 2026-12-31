@@ -20,14 +20,15 @@ init -100 python in org.allbinary.graphics.j2me.workarea.canvas:
 
     def _jdefine_Grid():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         class Grid:
 
             def _init_fields(self) -> None:
                 if "grid" not in vars(self): self.grid: GPoint = None
-                self.isGridOn: bool = True
-                self.isGridPossible: bool = False
+                self.isGridOn_field: bool = True
+                self.isGridPossible_field: bool = False
                 self.zoom: int = 3
                 self.isChanged: bool = True
 
@@ -45,17 +46,17 @@ init -100 python in org.allbinary.graphics.j2me.workarea.canvas:
             def _constructor1(self, grid: Grid) -> None:
                 __class__._init_fields(self)
                 self.grid = grid.grid
-                self.showGrid(grid.isGridOn)
-                self.isGridPossible = grid.isGridPossible
+                self.showGrid(grid.isGridOn_field)
+                self.isGridPossible_field = grid.isGridPossible_field
                 self.setZoom(grid.getZoom())
 
 
             def isGridOn(self) -> bool:
-                return self.isGridOn
+                return self.isGridOn_field
 
 
             def isGridPossible(self) -> bool:
-                return self.isGridPossible
+                return self.isGridPossible_field
 
 
             def getGrid(self) -> GPoint:
@@ -68,7 +69,7 @@ init -100 python in org.allbinary.graphics.j2me.workarea.canvas:
 
 
             def showGrid(self, value: bool) -> None:
-                self.isGridOn = value
+                self.isGridOn_field = value
 
 
             def setZoom(self, zoom: int) -> None:

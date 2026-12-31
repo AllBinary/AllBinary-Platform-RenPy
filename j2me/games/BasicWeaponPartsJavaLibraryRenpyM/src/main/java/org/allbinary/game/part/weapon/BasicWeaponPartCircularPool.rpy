@@ -20,6 +20,8 @@ init -100 python in org.allbinary.game.part.weapon:
 
     def _jdefine_BasicWeaponPartCircularPool():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         import threading
         from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -29,6 +31,8 @@ init -100 python in org.allbinary.game.part.weapon:
             _lock = threading.RLock()
 
             def _init_fields(self) -> None:
+                from org.allbinary.thread.SynchObject import SynchObject
+                self.lockObject: SynchObject = SynchObject()
                 self.basicWeaponPart: BasicWeaponPart = BasicWeaponPart.NULL_BASIC_WEAPON_PART
 
             def __init__(self) -> None:
@@ -42,20 +46,18 @@ init -100 python in org.allbinary.game.part.weapon:
 
             # throws Exception
             def getInstance(self, sourceLayerInterface: AllBinaryLayer, weaponProperties: WeaponProperties, scoreableInterface: ScoreableInterface, relativeRelationship: RelativeRelationship) -> BasicWeaponPart:
-                with self._lock:
-                    return __class__.__dict__["_getInstance_unlocked"].__get__(self, __class__)(sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship)
-
-            def _getInstance_unlocked(self, sourceLayerInterface: AllBinaryLayer, weaponProperties: WeaponProperties, scoreableInterface: ScoreableInterface, relativeRelationship: RelativeRelationship) -> BasicWeaponPart:
                 from org.allbinary.game.combat.weapon.WeaponProperties import WeaponProperties
                 from org.allbinary.game.score.ScoreableInterface import ScoreableInterface
                 from org.allbinary.graphics.RelativeRelationship import RelativeRelationship
                 from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-                self.basicWeaponPart.init(sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship)
-                return self.basicWeaponPart
+                with java_monitor(self.lockObject):
+                    self.basicWeaponPart.init(sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship)
+                    return self.basicWeaponPart
         # from org.allbinary.game.combat.weapon.WeaponProperties import WeaponProperties
         # from org.allbinary.game.score.ScoreableInterface import ScoreableInterface
         # from org.allbinary.graphics.RelativeRelationship import RelativeRelationship
         # from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
+        # from org.allbinary.thread.SynchObject import SynchObject
         jr_publish("org.allbinary.game.part.weapon.BasicWeaponPartCircularPool", locals())
         from org.allbinary.game.part.weapon.BasicWeaponPart import BasicWeaponPart
 

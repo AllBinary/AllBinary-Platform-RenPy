@@ -21,6 +21,7 @@ init -100 python in org.allbinary.game.behavior.topview:
     def _jdefine_TopViewGameLayerBehavior():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.game.layer.behavior.GameLayerBehavior import GameLayerBehavior
 
 
@@ -50,7 +51,7 @@ init -100 python in org.allbinary.game.behavior.topview:
 
             def gravity(self) -> None:
                 if self.gravityActionIndex == 0:
-                    self.gravityActionIndex += 1
+                    self.gravityActionIndex = self.gravityActionIndex + 1 if self.gravityActionIndex != 2147483647 else -2147483648
                     self.isFallingWithoutJumpAttempt = True
 
 
@@ -75,7 +76,7 @@ init -100 python in org.allbinary.game.behavior.topview:
                         acceleration2: int = -acceleration.getForward() * accelerationMultiplier
                         velocityProperties.getVelocityYBasicDecimalP().addint(acceleration2)
                         velocityProperties.limitXYToForwardAndReverseMaxVelocity()
-                        self.gravityActionIndex += 1
+                        self.gravityActionIndex = self.gravityActionIndex + 1 if self.gravityActionIndex != 2147483647 else -2147483648
                     else:
                         pass
                 else:

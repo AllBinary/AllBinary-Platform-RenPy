@@ -20,6 +20,7 @@ init -100 python in org.allbinary.input.automation:
 
     def _jdefine_PointFactory():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         # from java.awt.Point import Point
 
 
@@ -35,8 +36,7 @@ init -100 python in org.allbinary.input.automation:
             def getInstance(x: int, y: int) -> Point:
                 point: Point = PointFactory.pointArray[x][y]
                 if point is None:
-                    PointFactory.pointArray[x][y] = Point(x, y)
-                    point = PointFactory.pointArray[x][y]
+                    point = ((_ja1 := PointFactory.pointArray[x]).__setitem__((_ji1 := y), (_jv1 := Point(x, y))) or _jv1)
                 return point
         return locals()
 

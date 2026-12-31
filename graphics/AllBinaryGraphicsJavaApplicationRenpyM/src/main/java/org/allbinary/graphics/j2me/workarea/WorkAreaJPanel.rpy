@@ -21,10 +21,12 @@ init -100 python in org.allbinary.graphics.j2me.workarea:
     def _jdefine_WorkAreaJPanel():
 
         import time
+        from java.lang.JavaMonitor import java_monitor, java_wait
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         import threading
         from java.lang.JavaRuntimeStatic import java_bases
         from java.util.EventListener import EventListener
@@ -38,6 +40,7 @@ init -100 python in org.allbinary.graphics.j2me.workarea:
             document: Document = None
             _lock = threading.RLock()
             def _java_defaults(self):
+                vars(self).setdefault("lockObject", None)
                 vars(self).setdefault("logUtil", None)
                 vars(self).setdefault("canvasJPanelList", None)
                 vars(self).setdefault("canvasHolderJPanel", None)
@@ -50,6 +53,7 @@ init -100 python in org.allbinary.graphics.j2me.workarea:
 
             def _init_fields(self) -> None:
                 from org.allbinary.logic.communication.log.LogUtil import LogUtil
+                self.lockObject: object = [None] * (0)
                 self.logUtil: LogUtil = LogUtil.getInstance()
                 if "canvasJPanelList" not in vars(self): self.canvasJPanelList: LinkedList = None
                 if "canvasHolderJPanel" not in vars(self): self.canvasHolderJPanel: JPanel = None
@@ -117,6 +121,7 @@ init -100 python in org.allbinary.graphics.j2me.workarea:
 
             def initMyComponents(self, dimension: Dimension) -> None:
                 from org.allbinary.graphics.j2me.workarea.WorkAreaJTreeJPanel import WorkAreaJTreeJPanel
+                from java.util.LinkedList import LinkedList
                 from org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventService import MyCanvasEventService
                 from org.allbinary.graphics.j2me.workarea.properties.PropertiesJPanel import PropertiesJPanel
                 from org.allbinary.graphics.j2me.workarea.tools.ToolJPanel import ToolJPanel
@@ -173,27 +178,18 @@ init -100 python in org.allbinary.graphics.j2me.workarea:
 
 
             def play(self) -> None:
-                with self._lock:
-                    return __class__.__dict__["_play_unlocked"].__get__(self, __class__)()
-
-            def _play_unlocked(self) -> None:
-                self.isPlaying_field = True
+                with java_monitor(self.lockObject):
+                    self.isPlaying_field = True
 
 
             def stop(self) -> None:
-                with self._lock:
-                    return __class__.__dict__["_stop_unlocked"].__get__(self, __class__)()
-
-            def _stop_unlocked(self) -> None:
-                self.isPlaying_field = False
+                with java_monitor(self.lockObject):
+                    self.isPlaying_field = False
 
 
             def isPlaying(self) -> bool:
-                with self._lock:
-                    return __class__.__dict__["_isPlaying_unlocked"].__get__(self, __class__)()
-
-            def _isPlaying_unlocked(self) -> bool:
-                return self.isPlaying_field
+                with java_monitor(self.lockObject):
+                    return self.isPlaying_field
 
 
             def getName(self) -> str:
@@ -241,7 +237,7 @@ init -100 python in org.allbinary.graphics.j2me.workarea:
                 from org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel import CanvasJPanel
                 if newCanvasJPanel is not None:
                     self.canvasJPanelList.add(newCanvasJPanel)
-                    self.select(self.canvasJPanelList.size() - 1)
+                    (getattr(self, "select_j1_1", self.select) if type(self).__name__ == "WorkAreaJPanel" else self.select)((_jw if (_jw := self.canvasJPanelList.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
 
 
             # throws Exception
@@ -259,11 +255,11 @@ init -100 python in org.allbinary.graphics.j2me.workarea:
             # throws Exception
             def autoRotate(self, increments: int, totalAngle: int) -> None:
                 from org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel import CanvasJPanel
-                incrementAngle: int = (int(totalAngle / increments))
+                incrementAngle: int = (java_idiv(totalAngle, increments))
                 for index in range(1, increments):
                     canvasJPanel: CanvasJPanel = self.getCurrentFrame()
                     newCanvasJPanel: CanvasJPanel = canvasJPanel.duplicate()
-                    newCanvasJPanel.setAngle(incrementAngle * index)
+                    newCanvasJPanel.setAngle(float((_jw if (_jw := incrementAngle * index) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
                     self.initDuplicate(newCanvasJPanel)
 
 
@@ -279,7 +275,7 @@ init -100 python in org.allbinary.graphics.j2me.workarea:
                 for index in range(1, numberOfFrames):
                     canvasJPanel: CanvasJPanel = self.getCurrentFrame()
                     newCanvasJPanel: CanvasJPanel = canvasJPanel.duplicate()
-                    newCanvasJPanel.explode(index + 1, explodeType)
+                    newCanvasJPanel.explode((_jw if (_jw := index + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), explodeType)
                     self.initDuplicate(newCanvasJPanel)
 
 
@@ -294,20 +290,17 @@ init -100 python in org.allbinary.graphics.j2me.workarea:
 
             # Java overloaded method with the same parameter count: Python keeps the last definition
             def select_j1_1(self, index: int) -> None:
-                with self._lock:
-                    return __class__.__dict__["_select_j1_1_unlocked"].__get__(self, __class__)(index)
-
-            def _select_j1_1_unlocked(self, index: int) -> None:
                 from org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel import CanvasJPanel
-                if index < self.canvasJPanelList.size():
-                    canvasJPanel: CanvasJPanel = self.canvasJPanelList.get(index)
-                    if canvasJPanel is not None:
-                        self.canvasHolderJPanel.removeAll()
-                        self.canvasHolderJPanel.add(canvasJPanel)
-                        self.selectedFrame = index
-                        canvasJPanel.changed()
-                        self.canvasHolderJPanel.repaint()
-                        canvasJPanel.repaint()
+                with java_monitor(self.lockObject):
+                    if index < self.canvasJPanelList.size():
+                        canvasJPanel: CanvasJPanel = self.canvasJPanelList.get(index)
+                        if canvasJPanel is not None:
+                            self.canvasHolderJPanel.removeAll()
+                            self.canvasHolderJPanel.add(canvasJPanel)
+                            self.selectedFrame = index
+                            canvasJPanel.changed()
+                            self.canvasHolderJPanel.repaint()
+                            canvasJPanel.repaint()
 
 
             # Java overloaded method with the same parameter count: Python keeps the last definition
@@ -316,7 +309,7 @@ init -100 python in org.allbinary.graphics.j2me.workarea:
                 canvasJPanelHashMap: HashMap = self.getCanvasHashMap()
                 frameInteger: int = canvasJPanelHashMap.get(treeNode)
                 if frameInteger is not None:
-                    self.select(int(frameInteger))
+                    (getattr(self, "select_j1_1", self.select) if type(self).__name__ == "WorkAreaJPanel" else self.select)(int(frameInteger))
 
 
             @staticmethod
@@ -354,7 +347,7 @@ init -100 python in org.allbinary.graphics.j2me.workarea:
                 self.innerJPanel = JPanel()
                 self.setLayout(GridLayout(1, 1))
                 _java_listener_owner = self
-                class _JavaListenerN73513(KeyAdapter):
+                class _JavaListenerN73642(KeyAdapter):
 
 
 
@@ -368,7 +361,7 @@ init -100 python in org.allbinary.graphics.j2me.workarea:
 
                     def keyReleased(self, evt: KeyEvent) -> None:
                         (self if hasattr(self, "innerJPanelKeyReleased") else _java_listener_owner).innerJPanelKeyReleased(evt)
-                self.innerJPanel.addKeyListener(_JavaListenerN73513()
+                self.innerJPanel.addKeyListener(_JavaListenerN73642()
                     )
                 self.add(self.innerJPanel)
 
@@ -408,14 +401,14 @@ init -100 python in org.allbinary.graphics.j2me.workarea:
                     self.canvasHolderJPanel.removeAll()
                     frameInt: int = canvasJPanelHashMap.get(evt.getTreeNode())
                     self.canvasJPanelList.remove(int(frameInt))
-                    self.select(int(frameInt))
+                    (getattr(self, "select_j1_1", self.select) if type(self).__name__ == "WorkAreaJPanel" else self.select)(int(frameInt))
 
 
             # throws Exception
             # Java overloaded method with the same parameter count: Python keeps the last definition
             def duplicate_j1_2(self, evt: MyCanvasEvent) -> None:
                 from org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent import MyCanvasEvent
-                self.duplicate(evt.getTreeNode())
+                (getattr(self, "duplicate_j1_1", self.duplicate) if type(self).__name__ == "WorkAreaJPanel" else self.duplicate)(evt.getTreeNode())
 
             def duplicate(self, *args):
                 if len(args) == 1 and True and (args[0] is None or any(base.__name__ == "MutableTreeNode" for base in type(args[0]).__mro__)):
@@ -431,7 +424,7 @@ init -100 python in org.allbinary.graphics.j2me.workarea:
             def select_j1_3(self, evt: MyCanvasEvent) -> None:
                 from org.allbinary.graphics.j2me.StatusFactory import StatusFactory
                 from org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent import MyCanvasEvent
-                self.select(evt.getTreeNode())
+                (getattr(self, "select_j1_2", self.select) if type(self).__name__ == "WorkAreaJPanel" else self.select)(evt.getTreeNode())
                 StatusFactory.getInstance().setStatus("Frame Selected")
 
             def select(self, *args):
@@ -457,7 +450,7 @@ init -100 python in org.allbinary.graphics.j2me.workarea:
                 canvasJPanel: CanvasJPanel = self.canvasJPanelList.get(int(frameInt))
                 if canvasJPanel is not None:
                     canvasJPanel.addAngle(evt.getAngle())
-                    self.select(int(frameInt))
+                    (getattr(self, "select_j1_1", self.select) if type(self).__name__ == "WorkAreaJPanel" else self.select)(int(frameInt))
                 StatusFactory.getInstance().setStatus("Canvas Rotated")
 
 
@@ -503,7 +496,7 @@ init -100 python in org.allbinary.graphics.j2me.workarea:
                             for index in range(0, size):
                                 if not (java_predicate(self, "isPlaying")):
                                     break
-                                self.select(index)
+                                (getattr(self, "select_j1_1", self.select) if type(self).__name__ == "WorkAreaJPanel" else self.select)(index)
                                 time.sleep((100) / 1000)
                         else:
                             time.sleep((500) / 1000)

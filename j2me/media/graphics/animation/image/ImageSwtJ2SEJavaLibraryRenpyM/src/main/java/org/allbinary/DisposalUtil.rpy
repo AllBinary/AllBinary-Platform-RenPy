@@ -22,6 +22,7 @@ init -100 python in org.allbinary:
 
         from java.lang.System import System
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -57,7 +58,7 @@ init -100 python in org.allbinary:
             def disposeResource(self, resource: Resource) -> None:
                 from org.eclipse.swt.graphics.Resource import Resource
                 if not (java_predicate(resource, "isDisposed")):
-                    print(self.commonStrings.CLOSE)
+                    print((self.commonStrings.CLOSE if self.commonStrings.CLOSE is not None else "null"))
                     resource.dispose()
         # from javax.microedition.lcdui.Image import Image
         # from org.allbinary.string.CommonStrings import CommonStrings

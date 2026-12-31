@@ -21,6 +21,9 @@ init -100 python in org.allbinary.logic.io.path:
     def _jdefine_AbPath():
 
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 
 
         class AbPath:
@@ -74,7 +77,7 @@ init -100 python in org.allbinary.logic.io.path:
                 beginIndex: int = aPath.find(self.commonSeps.COLON)
                 if beginIndex >= 0:
                     self.hasSchemaP = True
-                    return aPath[0:beginIndex]
+                    return java_substring(aPath, 0, beginIndex)
                 self.hasSchemaP = False
                 return self.EMPTY_STRING
 
@@ -93,13 +96,13 @@ init -100 python in org.allbinary.logic.io.path:
                 else:
                     beginIndex: int = tempPath.find(self.commonSeps.COLON)
                     if beginIndex >= 0:
-                        beginIndex += 1
+                        beginIndex = beginIndex + 1 if beginIndex != 2147483647 else -2147483648
                         while tempPath[beginIndex] == self.abPathData.SEPARATORCHAR or tempPath[beginIndex] == filePathData.SEPARATORCHAR:
-                            beginIndex += 1
-                            self.numberOfSeps += 1
+                            beginIndex = beginIndex + 1 if beginIndex != 2147483647 else -2147483648
+                            self.numberOfSeps = self.numberOfSeps + 1 if self.numberOfSeps != 2147483647 else -2147483648
                             if self.numberOfSeps > 2:
                                 raise Exception("Should Not Have More Than Two Seps")
-                        tempPath = tempPath[beginIndex:len(tempPath)]
+                        tempPath = java_substring(tempPath, beginIndex, len(tempPath))
                 return tempPath
 
 
@@ -139,7 +142,7 @@ init -100 python in org.allbinary.logic.io.path:
                     stringBuffer.append(self.nameP)
                     return str(stringBuffer)
                 else:
-                    return str(FilePathUtil.adjust(self.getPath())) + self.nameP
+                    return (_js if (_js := FilePathUtil.adjust(self.getPath())) is not None else "null") + (self.nameP if self.nameP is not None else "null")
 
 
             def getPath(self) -> str:

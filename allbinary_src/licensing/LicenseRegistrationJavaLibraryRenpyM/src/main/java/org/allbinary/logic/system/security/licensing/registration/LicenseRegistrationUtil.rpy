@@ -20,10 +20,14 @@ init -100 python in org.allbinary.logic.system.security.licensing.registration:
 
     def _jdefine_LicenseRegistrationUtil():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         import threading
+        from java.lang.JavaRuntimeStatic import lazy_static
 
 
         class LicenseRegistrationUtil:
+            CLASS_LOCK_OBJECT: SynchObject = None
             _lock = threading.RLock()
 
 
@@ -33,11 +37,6 @@ init -100 python in org.allbinary.logic.system.security.licensing.registration:
 
             @staticmethod
             def process(abeClientInformation: AbeClientInformationInterface, registrationId: str) -> None:
-                with LicenseRegistrationUtil._lock:
-                    return LicenseRegistrationUtil._process_unlocked(abeClientInformation, registrationId)
-
-            @staticmethod
-            def _process_unlocked(abeClientInformation: AbeClientInformationInterface, registrationId: str) -> None:
                 from org.allbinary.logic.system.security.licensing.registration.RegistrationConfiguration import RegistrationConfiguration
                 from org.allbinary.logic.system.security.licensing.registration.RegistrationConfiguration import RegistrationConfiguration
                 from org.allbinary.logic.system.security.licensing.registration.XmlRpcRemoteLicenseRegistrationClient import XmlRpcRemoteLicenseRegistrationClient
@@ -47,24 +46,33 @@ init -100 python in org.allbinary.logic.system.security.licensing.registration:
                 from org.allbinary.canvas.SpecialMessageUtil import SpecialMessageUtil
                 from org.allbinary.string.CommonLabels import CommonLabels
                 from org.allbinary.util.ABHashtable import ABHashtable
-                try:
-                    commonStrings: CommonStrings = CommonStrings.getInstance()
-                    PreLogUtil.put(str(CommonLabels.getInstance().START_LABEL) + "License Registration", "LicenseRegistrationUtil", commonStrings.PROCESS)
-                    registrationConfiguration: RegistrationConfiguration = RegistrationConfiguration.getInstance()
-                    registrationConfiguration.setRegistrationCode(registrationId)
-                    registrationConfiguration.write()
-                    hashtable: ABHashtable[object, object] = abeClientInformation.toHashtable()
-                    hashtable.put(RegistrationConfiguration.getInstance().NAME, registrationId)
-                    hashtable.put("message", SpecialMessageUtil.getInstance().get())
-                    XmlRpcRemoteLicenseRegistrationClient(abeClientInformation).get(hashtable)
-                except Exception as e:
-                    PreLogUtil.putOE("License Registration Exception", "LicenseRegistrationUtil", "License Registration", e)
+                with java_monitor(LicenseRegistrationUtil.CLASS_LOCK_OBJECT):
+                    try:
+                        commonStrings: CommonStrings = CommonStrings.getInstance()
+                        PreLogUtil.put((_js if (_js := CommonLabels.getInstance().START_LABEL) is not None else "null") + "License Registration", "LicenseRegistrationUtil", commonStrings.PROCESS)
+                        registrationConfiguration: RegistrationConfiguration = RegistrationConfiguration.getInstance()
+                        registrationConfiguration.setRegistrationCode(registrationId)
+                        registrationConfiguration.write()
+                        hashtable: ABHashtable[object, object] = abeClientInformation.toHashtable()
+                        hashtable.put(RegistrationConfiguration.getInstance().NAME, registrationId)
+                        hashtable.put("message", SpecialMessageUtil.getInstance().get())
+                        XmlRpcRemoteLicenseRegistrationClient(abeClientInformation).get(hashtable)
+                    except Exception as e:
+                        PreLogUtil.putOE("License Registration Exception", "LicenseRegistrationUtil", "License Registration", e)
         # from org.allbinary.string.CommonStrings import CommonStrings
         # from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
         # from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
         # from org.allbinary.canvas.SpecialMessageUtil import SpecialMessageUtil
         # from org.allbinary.string.CommonLabels import CommonLabels
+        # from org.allbinary.thread.SynchObject import SynchObject
         # from org.allbinary.util.ABHashtable import ABHashtable
+
+
+        def _LicenseRegistrationUtil_CLASS_LOCK_OBJECT() -> object:
+            from org.allbinary.thread.SynchObject import SynchObject
+            return SynchObject()
+
+        lazy_static(LicenseRegistrationUtil, "CLASS_LOCK_OBJECT", _LicenseRegistrationUtil_CLASS_LOCK_OBJECT)
         return locals()
 
     jr_module("org.allbinary.logic.system.security.licensing.registration.LicenseRegistrationUtil", _jdefine_LicenseRegistrationUtil)

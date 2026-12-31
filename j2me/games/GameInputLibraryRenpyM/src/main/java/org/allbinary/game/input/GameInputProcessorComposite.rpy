@@ -20,8 +20,11 @@ init -100 python in org.allbinary.game.input:
 
     def _jdefine_GameInputProcessorComposite():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         import threading
         from org.allbinary.game.input.PlayerGameInput import PlayerGameInput
 
@@ -50,16 +53,13 @@ init -100 python in org.allbinary.game.input:
 
 
             def update(self) -> None:
-                with self._lock:
-                    return __class__.__dict__["_update_unlocked"].__get__(self, __class__)()
-
-            def _update_unlocked(self) -> None:
                 from org.allbinary.util.BasicArrayList import BasicArrayList
-                try:
-                    list_: BasicArrayList = self.getGameKeyEventList()
-                    self.gameInputProcessorInterface.onInput(list_)
-                except Exception as e:
-                    self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.UPDATE, e)
+                with java_monitor(self.lockObject):
+                    try:
+                        list_: BasicArrayList = self.getGameKeyEventList()
+                        self.gameInputProcessorInterface.onInput(list_)
+                    except Exception as e:
+                        self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.UPDATE, e)
 
 
             def toString(self) -> str:

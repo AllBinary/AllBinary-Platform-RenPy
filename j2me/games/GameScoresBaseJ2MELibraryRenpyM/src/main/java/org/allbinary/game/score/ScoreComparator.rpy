@@ -16,10 +16,11 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.game.score:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_ScoreComparator():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from javax.microedition.rms.RecordComparator import RecordComparator
 
 
@@ -70,7 +71,7 @@ init -100 python in org.allbinary.game.score:
                     return self.getLowTooHigh(scoreOne, scoreTwo)
 
 
-            def getHighTooLow(self, scoreOne: int, scoreTwo: int) -> int:
+            def getHighTooLow(self, scoreOne: long, scoreTwo: long) -> int:
                 if scoreOne > scoreTwo:
                     return RecordComparator.PRECEDES
                 elif scoreOne < scoreTwo:
@@ -79,7 +80,7 @@ init -100 python in org.allbinary.game.score:
                     return RecordComparator.EQUIVALENT
 
 
-            def getLowTooHigh(self, scoreOne: int, scoreTwo: int) -> int:
+            def getLowTooHigh(self, scoreOne: long, scoreTwo: long) -> int:
                 if scoreOne < scoreTwo:
                     return RecordComparator.PRECEDES
                 elif scoreOne > scoreTwo:
@@ -92,6 +93,10 @@ init -100 python in org.allbinary.game.score:
         # from java.io.IOException import IOException
         # from org.allbinary.logic.communication.log.LogUtil import LogUtil
         # from org.allbinary.string.CommonStrings import CommonStrings
+
+        # java.lang classes the module uses (Cython resolves module names when it compiles)
+        jr_publish("org.allbinary.game.score.ScoreComparator", locals())
+        from java.io.EOFException import EOFException
         return locals()
 
     jr_module("org.allbinary.game.score.ScoreComparator", _jdefine_ScoreComparator)

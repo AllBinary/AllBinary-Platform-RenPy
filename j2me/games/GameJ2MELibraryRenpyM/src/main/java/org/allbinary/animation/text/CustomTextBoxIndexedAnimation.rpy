@@ -20,8 +20,10 @@ init -100 python in org.allbinary.animation.text:
 
     def _jdefine_CustomTextBoxIndexedAnimation():
 
+        from java.lang.JavaRuntimeStatic import java_equals
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.animation.IndexedAnimation import IndexedAnimation
         from org.allbinary.game.input.event.RawKeyEventListener import RawKeyEventListener
@@ -79,7 +81,7 @@ init -100 python in org.allbinary.animation.text:
 
 
             def setText(self, text: str) -> None:
-                if self.lastText != text:
+                if self.lastText != text or (text is not None and not (java_equals(text, self.getText()))):
                     self.hasChanged = True
                     self.lastText = text
                     self.customTextBox.getTextFieldItem().setString(text)

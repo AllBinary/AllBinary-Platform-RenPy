@@ -16,12 +16,13 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.business.category.store.theme:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_StoreThemeCategoryView():
 
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.business.category.CategoryView import CategoryView
         from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
@@ -54,6 +55,10 @@ init -100 python in org.allbinary.business.category.store.theme:
         # from org.allbinary.logic.visual.theme.ThemeValidation import ThemeValidation
         # from org.w3c.dom.Document import Document
         # from org.w3c.dom.Node import Node
+
+        # java.lang classes the module uses (Cython resolves module names when it compiles)
+        jr_publish("org.allbinary.business.category.store.theme.StoreThemeCategoryView", locals())
+        from java.util.Arrays import Arrays
         return locals()
 
     jr_module("org.allbinary.business.category.store.theme.StoreThemeCategoryView", _jdefine_StoreThemeCategoryView)

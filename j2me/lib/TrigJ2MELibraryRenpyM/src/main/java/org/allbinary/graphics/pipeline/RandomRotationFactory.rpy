@@ -20,6 +20,7 @@ init -100 python in org.allbinary.graphics.pipeline:
 
     def _jdefine_RandomRotationFactory():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -52,7 +53,7 @@ init -100 python in org.allbinary.graphics.pipeline:
 
 
             def getNextRandomAngle(self, howMuch: int) -> int:
-                return self.myRandomFactory.getNextInt(howMuch * 10)
+                return self.myRandomFactory.getNextInt((_jw if (_jw := howMuch * 10) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         # from org.allbinary.game.rand.MyRandomFactory import MyRandomFactory
         # from org.allbinary.math.AngleFactory import AngleFactory
         # from org.allbinary.util.BasicArrayList import BasicArrayList

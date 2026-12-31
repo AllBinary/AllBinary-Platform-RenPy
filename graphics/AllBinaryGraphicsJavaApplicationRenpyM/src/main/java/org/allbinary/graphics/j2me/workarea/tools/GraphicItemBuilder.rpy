@@ -20,6 +20,7 @@ init -100 python in org.allbinary.graphics.j2me.workarea.tools:
 
     def _jdefine_GraphicItemBuilder():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         class GraphicItemBuilder:
@@ -36,10 +37,10 @@ init -100 python in org.allbinary.graphics.j2me.workarea.tools:
                 from org.allbinary.graphics.j2me.workarea.tools.LinesGraphicItem import LinesGraphicItem
                 from org.w3c.dom.Node import Node
                 graphicItemName: str = node.getNodeName()
-                if ((graphicItemName > PointsDomUtil.getInstance().LINES) - (graphicItemName < PointsDomUtil.getInstance().LINES)) == 0:
+                if java_compare_to(graphicItemName, PointsDomUtil.getInstance().LINES) == 0:
                     return LinesGraphicItem(node)
                 else:
-                    raise Exception("Graphic Item Does Not Exist: " + graphicItemName)
+                    raise Exception("Graphic Item Does Not Exist: " + (graphicItemName if graphicItemName is not None else "null"))
         # from org.w3c.dom.Node import Node
         return locals()
 

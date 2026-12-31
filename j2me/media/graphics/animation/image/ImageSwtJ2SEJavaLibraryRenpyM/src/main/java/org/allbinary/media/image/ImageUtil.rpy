@@ -21,6 +21,8 @@ init -100 python in org.allbinary.media.image:
     def _jdefine_ImageUtil():
 
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -70,8 +72,8 @@ init -100 python in org.allbinary.media.image:
                 for index in range(0, size):
                     bufferedImage = bufferedImageArray[index]
                     imageData = bufferedImage.getImageData()
-                    newWidth: int = int((java_divide(imageData.width * percent, 100)))
-                    newHeight: int = int((java_divide(imageData.height * percent, 100)))
+                    newWidth: int = (java_idiv((_jw if (_jw := imageData.width * percent) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 100))
+                    newHeight: int = (java_idiv((_jw if (_jw := imageData.height * percent) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 100))
                     scaledBufferedImageArray[index] = self.createBufferedImage5(bufferedImage, newWidth, newHeight, scale)
                 return scaledBufferedImageArray
 
@@ -87,8 +89,8 @@ init -100 python in org.allbinary.media.image:
                 for index in range(0, size):
                     bufferedImage = bufferedImageArray[index]
                     imageData = bufferedImage.getImageData()
-                    newWidth: int = int((imageData.width * percent))
-                    newHeight: int = int((imageData.height * percent))
+                    newWidth: int = java_d2i((float(imageData.width) * percent))
+                    newHeight: int = java_d2i((float(imageData.height) * percent))
                     scaledBufferedImageArray[index] = self.createBufferedImage5(bufferedImage, newWidth, newHeight, scale)
                 return scaledBufferedImageArray
 
@@ -125,12 +127,12 @@ init -100 python in org.allbinary.media.image:
                 from org.microemu.app.BareMain import BareMain
                 from org.eclipse.swt.graphics.Image import Image
                 imageData: ImageData = bufferedImage.getImageData()
-                width: float = imageData.width
-                height: float = imageData.height
+                width: float = float(imageData.width)
+                height: float = float(imageData.height)
                 d_newWidth: float = float(newWidth)
                 d_newHeight: float = float(newHeight)
-                widthRatio: float = d_newWidth / width
-                heightRatio: float = d_newHeight / height
+                widthRatio: float = (d_newWidth / width if width else java_fdiv(d_newWidth, width))
+                heightRatio: float = (d_newHeight / height if height else java_fdiv(d_newHeight, height))
                 ratioX: float = 1.0
                 ratioY: float = 1.0
                 if scale:
@@ -178,7 +180,7 @@ init -100 python in org.allbinary.media.image:
                         from org.eclipse.swt.graphics.Transform import Transform
                         gc: GC = event.gc
                         affineTransform: Transform = Transform(gc.getDevice())
-                        affineTransform.translate(dx, dy)
+                        affineTransform.translate(float(dx), float(dy))
                         gc.setAntialias(SWT.ON)
                         gc.setInterpolation(SWT.HIGH)
                         gc.drawImage(image, 0, 0, image.getBounds().width, image.getBounds().height, 0, 0, width, height)
@@ -197,11 +199,11 @@ init -100 python in org.allbinary.media.image:
                 imageData: ImageData = bufferedImage.getImageData()
                 stringBuffer.append(" org.eclipse.swt.graphics.Image: ")
                 stringBuffer.append(commonLabels.WIDTH_LABEL)
-                stringBuffer.appendint(int(imageData.width))
+                stringBuffer.appendint(imageData.width)
                 stringBuffer.append(commonLabels.HEIGHT_LABEL)
-                stringBuffer.appendint(int(imageData.height))
+                stringBuffer.appendint(imageData.height)
                 stringBuffer.append(" Type: ")
-                stringBuffer.appendint(int(imageData.type_))
+                stringBuffer.appendint(imageData.type_)
                 return str(stringBuffer)
         # from org.eclipse.swt.SWT import SWT
         # from org.eclipse.swt.widgets.Canvas import Canvas

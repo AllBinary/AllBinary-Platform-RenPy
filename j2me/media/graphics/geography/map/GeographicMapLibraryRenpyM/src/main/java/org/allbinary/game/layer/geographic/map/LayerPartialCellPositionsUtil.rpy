@@ -20,6 +20,7 @@ init -100 python in org.allbinary.game.layer.geographic.map:
 
     def _jdefine_LayerPartialCellPositionsUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -39,13 +40,13 @@ init -100 python in org.allbinary.game.layer.geographic.map:
                 topRightGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(layerInterface.getXP() + layerInterface.getWidth(), layerInterface.getYP())
                 bottomLeftGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(layerInterface.getXP(), layerInterface.getYP() + layerInterface.getHeight())
                 bottomRightGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(layerInterface.getXP() + layerInterface.getWidth(), layerInterface.getYP() + layerInterface.getHeight())
-                if topLeftGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
+                if topLeftGeographicMapCellPosition is not SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
                     reusableList.add(topLeftGeographicMapCellPosition)
-                if topRightGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION and topLeftGeographicMapCellPosition != topRightGeographicMapCellPosition:
+                if topRightGeographicMapCellPosition is not SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION and topLeftGeographicMapCellPosition is not topRightGeographicMapCellPosition:
                     reusableList.add(topRightGeographicMapCellPosition)
-                if bottomLeftGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION and not (reusableList.contains(bottomLeftGeographicMapCellPosition)):
+                if bottomLeftGeographicMapCellPosition is not SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION and not (reusableList.contains(bottomLeftGeographicMapCellPosition)):
                     reusableList.add(bottomLeftGeographicMapCellPosition)
-                if bottomRightGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION and not (reusableList.contains(bottomRightGeographicMapCellPosition)):
+                if bottomRightGeographicMapCellPosition is not SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION and not (reusableList.contains(bottomRightGeographicMapCellPosition)):
                     reusableList.add(bottomRightGeographicMapCellPosition)
                 return reusableList
 
@@ -62,13 +63,13 @@ init -100 python in org.allbinary.game.layer.geographic.map:
                 topRightGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(layerInterface.getXP() + layerInterface.getWidth() + dx, layerInterface.getYP() + dy)
                 bottomLeftGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(layerInterface.getXP() + dx, layerInterface.getYP() + layerInterface.getHeight() + dy)
                 bottomRightGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(layerInterface.getXP() + layerInterface.getWidth() + dx, layerInterface.getYP() + layerInterface.getHeight() + dy)
-                if topLeftGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
+                if topLeftGeographicMapCellPosition is not SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
                     reusableList.add(topLeftGeographicMapCellPosition)
-                if topRightGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION and topLeftGeographicMapCellPosition != topRightGeographicMapCellPosition:
+                if topRightGeographicMapCellPosition is not SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION and topLeftGeographicMapCellPosition is not topRightGeographicMapCellPosition:
                     reusableList.add(topRightGeographicMapCellPosition)
-                if bottomLeftGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION and not (reusableList.contains(bottomLeftGeographicMapCellPosition)):
+                if bottomLeftGeographicMapCellPosition is not SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION and not (reusableList.contains(bottomLeftGeographicMapCellPosition)):
                     reusableList.add(bottomLeftGeographicMapCellPosition)
-                if bottomRightGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION and not (reusableList.contains(bottomRightGeographicMapCellPosition)):
+                if bottomRightGeographicMapCellPosition is not SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION and not (reusableList.contains(bottomRightGeographicMapCellPosition)):
                     reusableList.add(bottomRightGeographicMapCellPosition)
                 return reusableList
 

@@ -20,6 +20,8 @@ init -100 python in org.allbinary.business.backup:
 
     def _jdefine_BlisketBackupFactory():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -52,7 +54,7 @@ init -100 python in org.allbinary.business.backup:
                 from org.allbinary.util.BasicArrayList import BasicArrayList
                 path: AbPath = AbPath(pathString, self.stringUtil.EMPTY_STRING)
                 file: AbFile = AbFile.createAbFileFromAbPath(path)
-                return self.directory.search(file, True)
+                return (getattr(self.directory, "search_j2_2", self.directory.search) if type(self.directory).__name__ == "Directory" else self.directory.search)(file, True)
 
 
             def backup_j0(self) -> None:
@@ -69,7 +71,7 @@ init -100 python in org.allbinary.business.backup:
                     backupPath: str = str(stringBuffer)
                     path: AbPath = AbPath(backupPath, self.stringUtil.EMPTY_STRING)
                     fileBasicArrayList: BasicArrayList = self.getFileBasicArrayList(backupPath)
-                    self.backup(fileBasicArrayList, str(path.toFileSystemString()) + "backup.zip")
+                    self.backup(fileBasicArrayList, (_js if (_js := path.toFileSystemString()) is not None else "null") + "backup.zip")
                 except Exception as e:
                     self.logUtil.put(self.commonStrings.EXCEPTION, self, "backup()", e)
 
@@ -111,7 +113,7 @@ init -100 python in org.allbinary.business.backup:
                         stringBuffer.append(viewsPath)
                         PreLogUtil.put(str(stringBuffer), self, "backupViews()")
                         fileBasicArrayList.addAllList(self.getFileBasicArrayList(viewsPath))
-                    self.backup(fileBasicArrayList, str(path.toFileSystemString()) + "backupViews.zip")
+                    self.backup(fileBasicArrayList, (_js if (_js := path.toFileSystemString()) is not None else "null") + "backupViews.zip")
                 except Exception as e:
                     self.logUtil.put(self.commonStrings.EXCEPTION, self, "backupViews()", e)
 
@@ -156,7 +158,7 @@ init -100 python in org.allbinary.business.backup:
                         stringBuffer.append(resourcesPath)
                         PreLogUtil.put(str(stringBuffer), self, "backupResources()")
                         fileBasicArrayList.addAllList(self.getFileBasicArrayList(resourcesPath))
-                    self.backup(fileBasicArrayList, str(path.toFileSystemString()) + "backupResources.zip")
+                    self.backup(fileBasicArrayList, (_js if (_js := path.toFileSystemString()) is not None else "null") + "backupResources.zip")
                 except Exception as e:
                     self.logUtil.put(self.commonStrings.EXCEPTION, self, "backupResources()", e)
 
@@ -185,12 +187,12 @@ init -100 python in org.allbinary.business.backup:
                     nextStore: str = None
                     for index in range(0, size):
                         nextStore = storeFrontNamesBasicArrayList.get(index)
-                        PreLogUtil.put("Backup Store Jsps: " + nextStore, self, "backupJsps()")
+                        PreLogUtil.put("Backup Store Jsps: " + (nextStore if nextStore is not None else "null"), self, "backupJsps()")
                         stringBuffer.delete(0, stringBuffer.length())
                         stringBuffer.append(URLGLOBALS.getWebappPath())
                         stringBuffer.append(nextStore)
                         fileBasicArrayList.addAllList(self.getFileBasicArrayList(str(stringBuffer)))
-                    self.backup(fileBasicArrayList, str(path.toFileSystemString()) + "backupJsps.zip")
+                    self.backup(fileBasicArrayList, (_js if (_js := path.toFileSystemString()) is not None else "null") + "backupJsps.zip")
                 except Exception as e:
                     self.logUtil.put(self.commonStrings.EXCEPTION, self, "backupJsps()", e)
 
@@ -207,7 +209,7 @@ init -100 python in org.allbinary.business.backup:
                     stringBuffer.append(zipFile)
                     stringBuffer.append(" BasicArrayList: ")
                     stringBuffer.appendint(fileBasicArrayList.size())
-                    PreLogUtil.put("Creating Backup Zip File: " + str(stringBuffer), self, "backup()")
+                    PreLogUtil.put("Creating Backup Zip File: " + (_js if (_js := str(stringBuffer)) is not None else "null"), self, "backup()")
                     ZipFileUtil.getInstance().create(zipFile, fileBasicArrayList)
                     self.logUtil.putF("Created Backup Zip File", self, "backup()")
                 except Exception as e:

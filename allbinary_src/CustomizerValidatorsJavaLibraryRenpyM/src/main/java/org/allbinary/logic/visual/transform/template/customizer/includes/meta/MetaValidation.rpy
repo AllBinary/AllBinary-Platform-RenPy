@@ -22,6 +22,8 @@ init -100 python in org.allbinary.logic.visual.transform.template.customizer.inc
 
         from java.lang.JavaRuntimeStatic import java_equals
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
         from org.allbinary.logic.control.validate.Validation import Validation
@@ -117,7 +119,7 @@ init -100 python in org.allbinary.logic.visual.transform.template.customizer.inc
                 from org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetaData import HtmlMetaData
                 hashMap: HashMap = StdUtil.getInstance().createHashMap()
                 htmlMetaAttributeDataFactory: HtmlMetaAttributeDataFactory = HtmlMetaAttributeDataFactory.getInstance()
-                hashMap.put(str(HtmlMetaData.getInstance().LABEL), self.label)
+                hashMap.put(HtmlMetaData.getInstance().LABEL, self.label)
                 hashMap.put(str(htmlMetaAttributeDataFactory.NAME), self.name)
                 hashMap.put(str(htmlMetaAttributeDataFactory.HTTP_EQUIV), self.httpEquiv)
                 hashMap.put(str(htmlMetaAttributeDataFactory.CONTENT), self.content)
@@ -130,7 +132,7 @@ init -100 python in org.allbinary.logic.visual.transform.template.customizer.inc
                 from org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetaData import HtmlMetaData
                 from org.w3c.dom.Document import Document
                 from org.w3c.dom.Node import Node
-                node: Node = ModDomHelper.createNameValueNodes(document, str(HtmlMetaData.getInstance().NAME), self.toHashMap())
+                node: Node = getattr(ModDomHelper, "createNameValueNodes_j3_2", ModDomHelper.createNameValueNodes)(document, HtmlMetaData.getInstance().NAME, self.toHashMap())
                 return node
         # from java.util.HashMap import HashMap
         # from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper

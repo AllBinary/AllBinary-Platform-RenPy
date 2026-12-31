@@ -22,6 +22,8 @@ init -100 python in org.allbinary.logic.communication.http.request:
 
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from org.allbinary.logic.communication.http.request.RequestParams import RequestParams
 
 
@@ -72,7 +74,8 @@ init -100 python in org.allbinary.logic.communication.http.request:
                 from org.allbinary.logic.communication.http.file.upload.AbFileUploadFactory import AbFileUploadFactory
                 from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
                 from org.apache.commons.fileupload.FileItem import FileItem
-                from org.apache.commons.fileupload.FileUploadBase.InvalidContentTypeException import InvalidContentTypeException
+                from org.apache.commons.fileupload.FileUploadBase import FileUploadBase
+                InvalidContentTypeException = FileUploadBase.InvalidContentTypeException
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
                 try:
@@ -91,7 +94,7 @@ init -100 python in org.allbinary.logic.communication.http.request:
                             else:
                                 specialRequest.put(fileItem.getFieldName(), fileItem)
                         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
-                            self.logUtil.putF("Special Request Data: " + str(specialRequest), self, "processMultipartRequest()")
+                            self.logUtil.putF("Special Request Data: " + (_js if (_js := str(specialRequest)) is not None else "null"), self, "processMultipartRequest()")
                         self.setSpecial()
                         self.setMap(specialRequest)
                 except InvalidContentTypeException as e:

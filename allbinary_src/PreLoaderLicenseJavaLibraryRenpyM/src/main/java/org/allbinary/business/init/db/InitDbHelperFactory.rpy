@@ -20,6 +20,7 @@ init -100 python in org.allbinary.business.init.db:
 
     def _jdefine_InitDbHelperFactory():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         class InitDbHelperFactory:
@@ -33,6 +34,7 @@ init -100 python in org.allbinary.business.init.db:
             # throws LicensingException
             @staticmethod
             def getInstance_j2(abeClientInformation: AbeClientInformationInterface, databaseConnectionInfoInterface: DatabaseConnectionInfoInterface) -> object:
+                from org.allbinary.business.init.db.DatabaseConnectionInfoInterface import DatabaseConnectionInfoInterface
                 from org.allbinary.logic.system.loader.AbeFactory import AbeFactory
                 from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
                 from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException

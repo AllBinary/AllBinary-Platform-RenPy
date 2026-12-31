@@ -20,6 +20,8 @@ init -100 python in org.allbinary.input.motion.button:
 
     def _jdefine_TouchButtonFactory():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         import threading
         from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -30,6 +32,8 @@ init -100 python in org.allbinary.input.motion.button:
 
             def _init_fields(self) -> None:
                 from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
+                from org.allbinary.thread.SynchObject import SynchObject
+                self.lockObject: SynchObject = SynchObject()
                 self.LIST: BasicArrayList = BasicArrayListUtil.getInstance().getImmutableInstance()
                 self.list_: BasicArrayList = self.LIST
                 self.savedList: BasicArrayList = self.LIST
@@ -51,27 +55,24 @@ init -100 python in org.allbinary.input.motion.button:
 
 
             def toggle(self, save: bool, list_: BasicArrayList) -> None:
-                with self._lock:
-                    return __class__.__dict__["_toggle_unlocked"].__get__(self, __class__)(save, list_)
-
-            def _toggle_unlocked(self, save: bool, list_: BasicArrayList) -> None:
                 from org.allbinary.util.BasicArrayList import BasicArrayList
                 from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-                if list_ != BasicArrayListUtil.getInstance().getImmutableInstance():
-                    self.savedList = list_
-                    if not (self.saved):
-                        self.list_ = self.savedList
-                else:
-                    if save:
+                with java_monitor(self.lockObject):
+                    if list_ is not BasicArrayListUtil.getInstance().getImmutableInstance():
+                        self.savedList = list_
                         if not (self.saved):
-                            self.saved = True
-                            self.savedList = self.list_
-                            self.list_ = self.LIST
-                        else:
-                            pass
+                            self.list_ = self.savedList
                     else:
-                        self.list_ = self.savedList
-                        self.saved = False
+                        if save:
+                            if not (self.saved):
+                                self.saved = True
+                                self.savedList = self.list_
+                                self.list_ = self.LIST
+                            else:
+                                pass
+                        else:
+                            self.list_ = self.savedList
+                            self.saved = False
 
 
             # throws Exception
@@ -87,6 +88,7 @@ init -100 python in org.allbinary.input.motion.button:
                 return self.list_
         # from org.allbinary.util.BasicArrayList import BasicArrayList
         # from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
+        # from org.allbinary.thread.SynchObject import SynchObject
 
 
         def _TouchButtonFactory_SINGLETON() -> object:

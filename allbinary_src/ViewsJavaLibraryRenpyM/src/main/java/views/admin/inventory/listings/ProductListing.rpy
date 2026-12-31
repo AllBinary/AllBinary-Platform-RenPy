@@ -20,6 +20,8 @@ init -100 python in views.admin.inventory.listings:
 
     def _jdefine_ProductListing():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from views.admin.inventory.listings.ProductListingInterface import ProductListingInterface
 
 
@@ -66,7 +68,7 @@ init -100 python in views.admin.inventory.listings:
                 size: int = subStoreVector.size()
                 for index in range(0, size):
                     subStore: str = subStoreVector.get(index)
-                    substoreKeywords: BasicArrayList = inventoryColumnUtil.getColumnWhereLike(self.inventory, str(AbPathData.getInstance().SEPARATOR) + subStore, self.basicItemData.CATEGORY)
+                    substoreKeywords: BasicArrayList = inventoryColumnUtil.getColumnWhereLike(self.inventory, (_js if (_js := AbPathData.getInstance().SEPARATOR) is not None else "null") + (subStore if subStore is not None else "null"), self.basicItemData.CATEGORY)
                     keywords.addAllList(substoreKeywords)
                 uniqueTokens: UniqueTokens = UniqueTokens()
                 keywordHashSet: HashSet = uniqueTokens.getWhithoutDashesAndSkipNumberOnlyTokens(keywords)
@@ -82,7 +84,7 @@ init -100 python in views.admin.inventory.listings:
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING):
-                    self.logUtil.putF("Creating File: " + file, self, "generateAll()")
+                    self.logUtil.putF("Creating File: " + (file if file is not None else "null"), self, "generateAll()")
                 newFile: AbFile = AbFile.createAbFile(file)
                 if newFile.exists():
                     newFile.delete()
@@ -95,7 +97,7 @@ init -100 python in views.admin.inventory.listings:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING):
                         self.logUtil.putF("Wrote Total Bytes: " + str(newFile.length()), self, "generateAll()")
                 else:
-                    raise Exception("Could Not Create: " + file)
+                    raise Exception("Could Not Create: " + (file if file is not None else "null"))
 
 
             # throws Exception
@@ -138,7 +140,7 @@ init -100 python in views.admin.inventory.listings:
                     indexStr: str = StringUtil.getInstance().EMPTY_STRING
                     if index > 0:
                         indexStr = str(int(index))
-                    keywordFilenameHashMap.put(keywordData, pageName + indexStr)
+                    keywordFilenameHashMap.put(keywordData, (pageName if pageName is not None else "null") + (indexStr if indexStr is not None else "null"))
                     stringBuffer.delete(0, stringBuffer.length())
                     stringBuffer.append(str(staticPath))
                     stringBuffer.append(pageName)
@@ -146,8 +148,8 @@ init -100 python in views.admin.inventory.listings:
                     stringBuffer.append(AbPathData.getInstance().EXTENSION_SEP)
                     stringBuffer.append(InputOutputTypeData.getInstance().DEFAULT)
                     file: str = str(stringBuffer)
-                    if not (self.directory.create(staticPath)):
-                        raise Exception("Could Not Create Directory: " + str(staticPath))
+                    if not ((getattr(self.directory, "create_j1_1", self.directory.create) if type(self.directory).__name__ == "Directory" else self.directory.create)(staticPath)):
+                        raise Exception("Could Not Create Directory: " + java_str(staticPath))
                     self.savePage(file, productListingPages[index])
 
 
@@ -196,7 +198,7 @@ init -100 python in views.admin.inventory.listings:
                     stringBuffer.append(storeFront.getStaticPath())
                     staticPath: AbPath = AbPath(str(stringBuffer), StringUtil.getInstance().EMPTY_STRING)
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING):
-                        self.logUtil.putF("Store Static Pages Path: " + str(staticPath), self, "generateAll()")
+                        self.logUtil.putF("Store Static Pages Path: " + java_str(staticPath), self, "generateAll()")
                     keywordHashSet: HashSet = self.getHashSet(storeFront)
                     keywordArray: list[object] = keywordHashSet.toArray()
                     size: int = len(keywordArray)
@@ -234,7 +236,7 @@ init -100 python in views.admin.inventory.listings:
                 try:
                     stringBuffer: StringMaker = StringMaker()
                     if storeName is not None:
-                        if ((storeName > GLOBALS2.GENERATEALLSTORES) - (storeName < GLOBALS2.GENERATEALLSTORES)) != 0:
+                        if java_compare_to(storeName, GLOBALS2.GENERATEALLSTORES) != 0:
                             self.searchRequest.setStoreFront(self.storeFronts.getStoreFrontInterface(storeName))
                             stringBuffer.append(self.generateAll())
                             stringBuffer.append("<br />")

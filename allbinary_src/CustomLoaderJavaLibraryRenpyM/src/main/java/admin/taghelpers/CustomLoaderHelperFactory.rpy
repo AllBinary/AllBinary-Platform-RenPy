@@ -20,6 +20,7 @@ init -100 python in admin.taghelpers:
 
     def _jdefine_CustomLoaderHelperFactory():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from admin.taghelpers.TagHelperFactoryInterface import TagHelperFactoryInterface
 
 
@@ -40,7 +41,7 @@ init -100 python in admin.taghelpers:
                 from org.allbinary.logic.system.security.licensing.LicensingException import LicensingException
                 from org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory import ServiceClientInformationInterfaceFactory
                 abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
-                return HelperFactory.getInstance(abeClientInformation, CustomLoaderHelperFactory.FACTORYNAME, CustomLoaderHelperFactory.CLASSNAME, hashMap, pageContext)
+                return getattr(HelperFactory, "getInstance_j5_2", HelperFactory.getInstance)(abeClientInformation, CustomLoaderHelperFactory.FACTORYNAME, CustomLoaderHelperFactory.CLASSNAME, hashMap, pageContext)
 
 
             # throws LicensingException

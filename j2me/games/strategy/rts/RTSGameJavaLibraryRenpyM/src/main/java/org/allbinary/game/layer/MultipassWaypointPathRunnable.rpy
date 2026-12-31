@@ -22,6 +22,7 @@ init -100 python in org.allbinary.game.layer:
 
         from java.lang.JavaRuntimeStatic import java_new_inner
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.thread.ARunnable import ARunnable
         from org.allbinary.game.layer.WaypointPathRunnableBase import WaypointPathRunnableBase
 
@@ -107,9 +108,9 @@ init -100 python in org.allbinary.game.layer:
                 self.done: bool = False
                 self.list_: BasicArrayList = self.basicArrayListUtil.getImmutableInstance()
                 self.pathFindingInfo: object = NullUtil.getInstance().NULL_OBJECT
-                self.FIRST_RUNNABLE: object = java_new_inner(self, FirstRunnable, self)
-                self.SECOND_RUNNABLE: object = java_new_inner(self, SecondRunnable, self)
-                self.END_RUNNABLE: object = java_new_inner(self, EndRunnable, self)
+                self.FIRST_RUNNABLE: object = java_new_inner(self, MultipassWaypointPathRunnable.FirstRunnable, self)
+                self.SECOND_RUNNABLE: object = java_new_inner(self, MultipassWaypointPathRunnable.SecondRunnable, self)
+                self.END_RUNNABLE: object = java_new_inner(self, MultipassWaypointPathRunnable.EndRunnable, self)
                 _java_listener_owner = self
                 class _JavaListenerN66915(ARunnable):
 
@@ -184,7 +185,7 @@ init -100 python in org.allbinary.game.layer:
                     self.pathFindingInfo = self.targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathFindingInfo(geographicMapCellPosition)
                     localPathFindingInfo: PathFindingInfo = self.pathFindingInfo
                     self.list_ = self.targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathsList(geographicMapCellPosition, localPathFindingInfo, self.multipassState)
-                    if self.list_ != self.basicArrayListUtil.getImmutableInstance():
+                    if self.list_ is not self.basicArrayListUtil.getImmutableInstance():
                         self.END_RUNNABLE.run()
                     else:
                         self.currentPassRunnable = self.SECOND_RUNNABLE
@@ -203,7 +204,7 @@ init -100 python in org.allbinary.game.layer:
                     geographicMapCellPosition: GeographicMapCellPosition = self.pathFindingLayer.getCurrentGeographicMapCellPosition()
                     localPathFindingInfo: PathFindingInfo = self.pathFindingInfo
                     self.list_ = self.targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathsList(geographicMapCellPosition, localPathFindingInfo, self.multipassState)
-                    if self.list_ != self.basicArrayListUtil.getImmutableInstance():
+                    if self.list_ is not self.basicArrayListUtil.getImmutableInstance():
                         self.END_RUNNABLE.run()
                 except Exception as e:
                     commonStrings: CommonStrings = CommonStrings.getInstance()

@@ -22,6 +22,9 @@ init -100 python in org.allbinary.input.automation.actions.script.condition.proc
 
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.input.automation.actions.script.condition.processors.BasicProfileActionScriptProcessor import BasicProfileActionScriptProcessor
         from org.allbinary.input.automation.actions.script.condition.processors.input.ProfileActionScriptInputInterface import ProfileActionScriptInputInterface
@@ -57,13 +60,13 @@ init -100 python in org.allbinary.input.automation.actions.script.condition.proc
                 from org.w3c.dom.Node import Node
                 super().__init__(label, node)
                 __class__._init_fields(self)
-                self.logUtil.putF(str(self.commonStrings.START) + label, self, self.commonStrings.CONSTRUCTOR)
+                self.logUtil.putF((self.commonStrings.START if self.commonStrings.START is not None else "null") + (label if label is not None else "null"), self, self.commonStrings.CONSTRUCTOR)
                 actionNode: Node = DomSearchHelper.getNode(GenericProfileActionScriptInputData.TYPE, node.getChildNodes())
                 inputTypeString: str = DomNodeHelper.getTextNodeValue(actionNode)
                 timeNode: Node = DomSearchHelper.getNodeNoThrow(GenericProfileActionScriptInputData.DELAY, node.getChildNodes())
                 if timeNode is not None:
                     delayString: str = DomNodeHelper.getTextNodeValue(timeNode)
-                    self.setTime(int(str(delayString)))
+                    self.setTime(int(int(delayString)))
                 else:
                     self.setTime(0)
                 self.setInputRobotInterface(InputRobotFactory.getInstance().get(inputTypeString))
@@ -77,7 +80,7 @@ init -100 python in org.allbinary.input.automation.actions.script.condition.proc
                 from org.allbinary.util.ABHashtable import ABHashtable
                 super().__init__(label)
                 __class__._init_fields(self)
-                self.logUtil.putF(str(self.commonStrings.START) + label, self, self.commonStrings.CONSTRUCTOR)
+                self.logUtil.putF((self.commonStrings.START if self.commonStrings.START is not None else "null") + (label if label is not None else "null"), self, self.commonStrings.CONSTRUCTOR)
                 inputRobotFactory: InputRobotFactory = InputRobotFactory.getInstance()
                 hashtable: ABHashtable[object, object] = inputRobotFactory.get()
                 set: Set = hashtable.keySet()
@@ -101,8 +104,8 @@ init -100 python in org.allbinary.input.automation.actions.script.condition.proc
                 from org.allbinary.logic.StdUtil import StdUtil
                 hashMap: HashMap = StdUtil.getInstance().createHashMap()
                 hashMap.put(GenericProfileActionScriptInputData.TYPE, self.getInputRobotInterface().getName())
-                hashMap.put(GenericProfileActionScriptInputData.DELAY, str(self.getTime()))
-                self.logUtil.putF("HashMap: " + str(hashMap), self, "toHashMap()")
+                hashMap.put(GenericProfileActionScriptInputData.DELAY, java_str(self.getTime()))
+                self.logUtil.putF("HashMap: " + (_js if (_js := str(hashMap)) is not None else "null"), self, "toHashMap()")
                 return hashMap
 
 
@@ -112,7 +115,7 @@ init -100 python in org.allbinary.input.automation.actions.script.condition.proc
                 from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
                 from org.w3c.dom.Document import Document
                 from org.w3c.dom.Node import Node
-                node: Node = ModDomHelper.createNodeWithValueNodes(document, GenericProfileActionScriptInputData.NAME, self.BasicProfileActionScriptInput_toHashMap())
+                node: Node = getattr(ModDomHelper, "createNodeWithValueNodes_j3_1", ModDomHelper.createNodeWithValueNodes)(document, GenericProfileActionScriptInputData.NAME, self.BasicProfileActionScriptInput_toHashMap())
                 return node
 
 

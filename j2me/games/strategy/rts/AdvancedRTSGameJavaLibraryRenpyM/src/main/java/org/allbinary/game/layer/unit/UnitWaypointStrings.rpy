@@ -20,6 +20,7 @@ init -100 python in org.allbinary.game.layer.unit:
 
     def _jdefine_UnitWaypointStrings():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -41,7 +42,7 @@ init -100 python in org.allbinary.game.layer.unit:
                 self.ALL_VISITED: str = "All Visited"
                 self.ALREADY_THERE_SHORT: str = "Again?"
                 self.ALREADY_THERE: str = "Already There"
-                self.NEXT_PATH_NODE: str = str(CommonLabels.getInstance().NEXT) + " Path Node"
+                self.NEXT_PATH_NODE: str = java_str(CommonLabels.getInstance().NEXT) + " Path Node"
                 self._ALL_VISITED_SHORT: str = " Arrived"
                 self._ALREADY_THERE_SHORT: str = " Again?"
                 self.VISITED_MOST_OF_THE_PATH: str = " visited most of the path"

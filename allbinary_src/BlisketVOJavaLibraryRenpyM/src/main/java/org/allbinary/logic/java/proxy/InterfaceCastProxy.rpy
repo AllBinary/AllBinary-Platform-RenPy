@@ -21,6 +21,7 @@ init -100 python in org.allbinary.logic.java.proxy:
     def _jdefine_InterfaceCastProxy():
 
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.reflect.InvocationHandler import InvocationHandler
 
 
@@ -37,6 +38,7 @@ init -100 python in org.allbinary.logic.java.proxy:
 
             @staticmethod
             def newInstance(anyType: object) -> object:
+                from java.lang.reflect.Proxy import Proxy
                 return Proxy.newProxyInstance(__import__("java.lang.ClassLoader", fromlist=["ClassLoader"]).ClassLoader.getSystemClassLoader(), type(anyType).getInterfaces(), InterfaceCastProxy(anyType))
 
 

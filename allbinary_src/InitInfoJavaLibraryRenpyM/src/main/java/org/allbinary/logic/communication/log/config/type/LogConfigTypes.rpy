@@ -20,11 +20,14 @@ init -100 python in org.allbinary.logic.communication.log.config.type:
 
     def _jdefine_LogConfigTypes():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         import threading
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
         class LogConfigTypes:
+            CLASS_LOCK_OBJECT: object = None
             JSP_ERROR_NO_FUNCTION: str = "in JSP Not In Function"
             LOGGING: BasicArrayList = None
             _lock = threading.RLock()
@@ -41,27 +44,23 @@ init -100 python in org.allbinary.logic.communication.log.config.type:
 
             @staticmethod
             def init() -> None:
-                with LogConfigTypes._lock:
-                    return LogConfigTypes._init_unlocked()
-
-            @staticmethod
-            def _init_unlocked() -> None:
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
                 from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
                 from org.allbinary.logic.communication.log.config.LoggingInitInfo import LoggingInitInfo
                 from org.allbinary.util.BasicArrayList import BasicArrayList
-                try:
-                    PreLogUtil.put("Initialize LogconfigTypes", "LogConfigTypes", "init()")
-                    LogConfigTypeFactory.getInstance()
-                    loggingInitInfo: LoggingInitInfo = LoggingInitInfo()
-                    logConfigTypeVector: BasicArrayList = loggingInitInfo.getTypeList()
-                    PreLogUtil.put("Number Of Log Configs: " + str(loggingInitInfo.getNumberOfLogConfigs()), "LogConfigTypes", "init()")
-                    PreLogUtil.put("Number Of Log Config Type Names: " + str(logConfigTypeVector.size()), "LogConfigTypes", "init()")
-                    LogConfigTypes.LOGGING.addAllList(logConfigTypeVector)
-                    LogConfigTypes.LOGGING.add(LogConfigTypeFactory.getInstance().NETBEANS_MODULE)
-                except Exception as e:
-                    PreLogUtil.putSE("Unable to initialize LogConfigTypes", "LogConfigTypes", "init()", e)
+                with java_monitor(LogConfigTypes.CLASS_LOCK_OBJECT):
+                    try:
+                        PreLogUtil.put("Initialize LogconfigTypes", "LogConfigTypes", "init()")
+                        LogConfigTypeFactory.getInstance()
+                        loggingInitInfo: LoggingInitInfo = LoggingInitInfo()
+                        logConfigTypeVector: BasicArrayList = loggingInitInfo.getTypeList()
+                        PreLogUtil.put("Number Of Log Configs: " + java_str(loggingInitInfo.getNumberOfLogConfigs()), "LogConfigTypes", "init()")
+                        PreLogUtil.put("Number Of Log Config Type Names: " + str(logConfigTypeVector.size()), "LogConfigTypes", "init()")
+                        LogConfigTypes.LOGGING.addAllList(logConfigTypeVector)
+                        LogConfigTypes.LOGGING.add(LogConfigTypeFactory.getInstance().NETBEANS_MODULE)
+                    except Exception as e:
+                        PreLogUtil.putSE("Unable to initialize LogConfigTypes", "LogConfigTypes", "init()", e)
 
 
             # throws Exception
@@ -84,9 +83,9 @@ init -100 python in org.allbinary.logic.communication.log.config.type:
                 logConfigType: LogConfigType = None
                 for index in range(0, size):
                     logConfigType = availableLogConfigTypes.get(index)
-                    if logConfigType.getName().compareTo(name) == 0:
+                    if java_compare_to(logConfigType.getName(), name) == 0:
                         return logConfigType
-                raise Exception("No Such LogConfigType: " + name)
+                raise Exception("No Such LogConfigType: " + (name if name is not None else "null"))
         # from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
         # from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
         # from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
@@ -95,6 +94,11 @@ init -100 python in org.allbinary.logic.communication.log.config.type:
         # from org.allbinary.util.BasicArrayListD import BasicArrayListD
         # from org.w3c.dom.Node import Node
 
+
+        def _LogConfigTypes_CLASS_LOCK_OBJECT() -> object:
+            return object()
+
+        lazy_static(LogConfigTypes, "CLASS_LOCK_OBJECT", _LogConfigTypes_CLASS_LOCK_OBJECT)
 
         def _LogConfigTypes_LOGGING() -> object:
             from org.allbinary.util.BasicArrayList import BasicArrayList

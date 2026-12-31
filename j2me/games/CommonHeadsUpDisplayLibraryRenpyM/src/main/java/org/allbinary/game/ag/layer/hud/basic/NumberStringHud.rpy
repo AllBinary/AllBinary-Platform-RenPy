@@ -22,6 +22,7 @@ init -100 python in org.allbinary.game.ag.layer.hud.basic:
 
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.game.graphics.hud.BasicHud import BasicHud
         from org.allbinary.graphics.paint.PaintableInterface import PaintableInterface
@@ -61,7 +62,7 @@ init -100 python in org.allbinary.game.ag.layer.hud.basic:
                 self.prependString = prependString
                 self.PREPEND_STRING = list(prependString)
                 self.valueString = PrimitiveLongSingleton.getInstance().NUMBER_CHAR_ARRAYS[0]
-                self.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(max + 1)
+                self.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen((_jw if (_jw := max + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 self.max = max
                 self.value = 0
                 if direction == 0:
@@ -82,7 +83,7 @@ init -100 python in org.allbinary.game.ag.layer.hud.basic:
 
 
             def add(self, value: int) -> None:
-                self.set(self.value + value)
+                self.set((_jw if (_jw := self.value + value) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
 
 
             def set(self, value: int) -> None:
@@ -94,7 +95,7 @@ init -100 python in org.allbinary.game.ag.layer.hud.basic:
 
 
             def reduce(self, value: int) -> None:
-                self.set(self.value - value)
+                self.set((_jw if (_jw := self.value - value) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
 
 
             def paint(self, graphics: Graphics) -> None:
@@ -111,7 +112,7 @@ init -100 python in org.allbinary.game.ag.layer.hud.basic:
                 len2: int = self.valueTotalDigits
                 self.basicSetColorUtil.setBasicColorP(graphics, self.getBasicColorP())
                 graphics.drawChars(charArray, 0, len_, x, y, 0)
-                graphics.drawChars(charArray2, 0, len2, x - self.offset, y, 0)
+                graphics.drawChars(charArray2, 0, len2, (_jw if (_jw := x - self.offset) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y, 0)
 
 
             def paintThreed(self, graphics: Graphics) -> None:

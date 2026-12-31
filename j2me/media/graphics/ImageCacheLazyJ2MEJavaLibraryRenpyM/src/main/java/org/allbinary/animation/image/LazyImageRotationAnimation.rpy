@@ -20,9 +20,12 @@ init -100 python in org.allbinary.animation.image:
 
     def _jdefine_LazyImageRotationAnimation():
 
+        from java.lang.JavaRuntimeStatic import java_new_inner
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from org.allbinary.animation.RotationAnimation import RotationAnimation
 
 
@@ -88,7 +91,7 @@ init -100 python in org.allbinary.animation.image:
                         from org.allbinary.math.AngleFactory import AngleFactory
                         from org.allbinary.math.AngleInfo import AngleInfo
                         from org.allbinary.util.CircularIndexUtil import CircularIndexUtil
-                        super().__init__(AngleInfo.getInstance(AngleFactory.getInstance().QUARTER_TOTAL_ANGLE), CircularIndexUtil.createInstance(4), self.animationBehavior)
+                        super().__init__(AngleInfo.getInstance(AngleFactory.getInstance().QUARTER_TOTAL_ANGLE), CircularIndexUtil.createInstance(4), animationBehavior)
                         __class__._init_fields(self)
                         self.lazyImageRotationAnimation = lazyImageRotationAnimation
 
@@ -106,7 +109,7 @@ init -100 python in org.allbinary.animation.image:
                         from org.allbinary.image.ImageCacheFactory import ImageCacheFactory
                         from org.allbinary.logic.communication.log.LogUtil import LogUtil
                         try:
-                            ImageCacheFactory.getInstance().insertFirst(self)
+                            ImageCacheFactory.getInstance().insertFirst(self._java_outer)
                             self.lazyImageRotationAnimation.animation = self.lazyImageRotationAnimation.NULL_INDEX_ANIMATION
                         except Exception as e:
                             logUtil: LogUtil = LogUtil.getInstance()
@@ -118,7 +121,7 @@ init -100 python in org.allbinary.animation.image:
                         from org.allbinary.image.ImageCacheFactory import ImageCacheFactory
                         from org.allbinary.logic.communication.log.LogUtil import LogUtil
                         try:
-                            ImageCacheFactory.getInstance().insertFirst(self)
+                            ImageCacheFactory.getInstance().insertFirst(self._java_outer)
                             self.lazyImageRotationAnimation.animation = self.lazyImageRotationAnimation.NULL_INDEX_ANIMATION
                         except Exception as e:
                             logUtil: LogUtil = LogUtil.getInstance()
@@ -131,8 +134,16 @@ init -100 python in org.allbinary.animation.image:
                 try:
                     animation: IndexedAnimation = self.animation
                     self.animationInterfaceFactoryInterface.setInitialScale(self.scaleProperties)
-                    self.animation = self.animationInterfaceFactoryInterface.getInstance(self.instanceId)
-                    self.animation.setState(animation)
+                    loaded: IndexedAnimation = self.animationInterfaceFactoryInterface.getInstance(self.instanceId)
+                    frame: int = animation.getFrame()
+                    size: int = loaded.getSize()
+                    if size > 0 and frame >= size:
+                        loaded.setFrame(java_irem(frame, size))
+                        loaded.setDx(animation.getDx())
+                        loaded.setDy(animation.getDy())
+                    else:
+                        loaded.setState(animation)
+                    self.animation = loaded
                 except Exception as e:
                     self.logUtil.put(self.commonStrings.EXCEPTION, self, LazyImageRotationAnimation.SET_REAL_ANIMATION, e)
 

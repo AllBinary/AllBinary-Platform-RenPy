@@ -20,6 +20,7 @@ init -100 python in org.allbinary.logic.visual.transform.info:
 
     def _jdefine_TransformInfoHttpFactory():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         class TransformInfoHttpFactory:
@@ -51,7 +52,7 @@ init -100 python in org.allbinary.logic.visual.transform.info:
                         if storeFrontInterface is not None:
                             return TransformInfoHttpStore(storeFrontInterface, propertiesHashMap, pageContext)
                         else:
-                            raise Exception("No StoreFront with: " + str(weblisketSession.getStoreName()))
+                            raise Exception("No StoreFront with: " + (_js if (_js := weblisketSession.getStoreName()) is not None else "null"))
                     else:
                         return TransformInfoHttpContext(propertiesHashMap, pageContext)
                 except Exception as e:

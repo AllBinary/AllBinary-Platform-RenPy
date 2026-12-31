@@ -21,6 +21,8 @@ init -100 python in org.allbinary.logic.visual.dhtml.html.table:
     def _jdefine_HtmlCell():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from org.allbinary.logic.visual.dhtml.html.HtmlTag import HtmlTag
 
 
@@ -55,10 +57,10 @@ init -100 python in org.allbinary.logic.visual.dhtml.html.table:
                 __class__._java_defaults(self)
                 super().__init__()
                 __class__._init_fields(self)
-                self.before = str(before)
-                self.after = str(after)
-                self.height = str(height)
-                self.width = str(width)
+                self.before = java_new_string(before)
+                self.after = java_new_string(after)
+                self.height = java_new_string(height)
+                self.width = java_new_string(width)
                 self.addAttribute(self.HEIGHT, self.height)
                 self.addAttribute(self.WIDTH, self.width)
 
@@ -74,20 +76,20 @@ init -100 python in org.allbinary.logic.visual.dhtml.html.table:
                 attributeKeys: list[object] = self.otherAttributes.keySet().toArray()
                 attributeSize: int = len(attributeKeys)
                 result = self.before
-                result += str(self.START)
-                result += " "
+                result = result if result is not None else "null"; result += java_str(self.START)
+                result = result if result is not None else "null"; result += " "
                 for i in range(0, attributeSize):
                     key: str = attributeKeys[i]
                     value: str = self.otherAttributes.get(key)
-                    if value is not None and ((value > stringUtil.EMPTY_STRING) - (value < stringUtil.EMPTY_STRING)) != 0:
-                        result += str(key)
-                        result += "=\""
-                        result += str(value)
-                        result += "\" "
-                result += str(self.END)
-                result += str(self.body)
-                result += str(self.ENDTAG)
-                result += str(self.after)
+                    if value is not None and java_compare_to(value, stringUtil.EMPTY_STRING) != 0:
+                        result = result if result is not None else "null"; result += java_str(key)
+                        result = result if result is not None else "null"; result += "=\""
+                        result = result if result is not None else "null"; result += java_str(value)
+                        result = result if result is not None else "null"; result += "\" "
+                result = result if result is not None else "null"; result += java_str(self.END)
+                result = result if result is not None else "null"; result += java_str(self.body)
+                result = result if result is not None else "null"; result += java_str(self.ENDTAG)
+                result = result if result is not None else "null"; result += java_str(self.after)
                 return result
 
             def __str__(self) -> str:

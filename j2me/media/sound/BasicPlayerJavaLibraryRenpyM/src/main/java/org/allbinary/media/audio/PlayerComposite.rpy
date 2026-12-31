@@ -20,6 +20,8 @@ init -100 python in org.allbinary.media.audio:
 
     def _jdefine_PlayerComposite():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         import threading
         from java.lang.JavaRuntimeStatic import java_bases
         from javax.microedition.media.Controllable import Controllable
@@ -35,6 +37,7 @@ init -100 python in org.allbinary.media.audio:
                 from org.allbinary.string.CommonStrings import CommonStrings
                 from org.allbinary.time.GameTickTimeDelayHelperFactory import GameTickTimeDelayHelperFactory
                 from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
+                self.lockObject: object = object()
                 self.logUtil: LogUtil = LogUtil.getInstance()
                 self.commonStrings: CommonStrings = CommonStrings.getInstance()
                 if "player" not in vars(self): self.player: Player = None
@@ -49,12 +52,9 @@ init -100 python in org.allbinary.media.audio:
 
 
             def addPlayerListener(self, playerListener: PlayerListener) -> None:
-                with self._lock:
-                    return __class__.__dict__["_addPlayerListener_unlocked"].__get__(self, __class__)(playerListener)
-
-            def _addPlayerListener_unlocked(self, playerListener: PlayerListener) -> None:
                 from javax.microedition.media.PlayerListener import PlayerListener
-                self.player.addPlayerListener(playerListener)
+                with java_monitor(self.lockObject):
+                    self.player.addPlayerListener(playerListener)
 
 
             def removePlayerListener(self, playerListener: PlayerListener) -> None:
@@ -104,7 +104,7 @@ init -100 python in org.allbinary.media.audio:
                 self.player.setLoopCount(count)
 
 
-            def setMediaTime(self, now: int) -> int:
+            def setMediaTime(self, now: long) -> int:
                 try:
                     return self.player.setMediaTime(now)
                 except Exception as e:

@@ -22,9 +22,10 @@ init -100 python in org.allbinary.business.context.modules.storefront:
 
         from java.lang.JavaRuntimeStatic import java_predicate
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         import datetime
         from java.util.Calendar import Calendar
-        from java.util.Date import Date
         from java.lang.JavaRuntimeStatic import lazy_static
         from org.allbinary.business.context.modules.storefront.StoreFrontInterface import StoreFrontInterface
 
@@ -118,14 +119,14 @@ init -100 python in org.allbinary.business.context.modules.storefront:
                 self.getFormData(hashMap)
                 domDocumentString: str = hashMap.get(StoreFrontData.getInstance().CONFIGURATION)
                 if domDocumentString is None:
-                    document: Document = DomDocumentHelper.create(domDocumentString)
+                    document: Document = getattr(DomDocumentHelper, "create_j1_2", DomDocumentHelper.create)(domDocumentString)
                     self.setContextConfigurationInterface(ContextConfigurationInterfaceFactory.getInstance().getInstance(document))
 
 
             def isColumn(self, columnName: str) -> bool:
                 from org.allbinary.business.context.modules.storefront.StoreFrontData import StoreFrontData
                 from org.allbinary.business.user.UserData import UserData
-                if ((columnName > StoreFrontData.getInstance().NAME) - (columnName < StoreFrontData.getInstance().NAME)) == 0 or ((columnName > UserData.MAINEMAIL) - (columnName < UserData.MAINEMAIL)) == 0:
+                if java_compare_to(columnName, StoreFrontData.getInstance().NAME) == 0 or java_compare_to(columnName, UserData.MAINEMAIL) == 0:
                     return True
                 else:
                     return False
@@ -165,7 +166,7 @@ init -100 python in org.allbinary.business.context.modules.storefront:
                     return self.EMPTY_STRING
                 else:
                     if self.isColumn(path):
-                        return str(hashMap.get(path)) + append
+                        return (_js if (_js := hashMap.get(path)) is not None else "null") + (append if append is not None else "null")
                     else:
                         return path
 
@@ -188,7 +189,7 @@ init -100 python in org.allbinary.business.context.modules.storefront:
                 self.testHostName = storeHashMap.get(storeFrontData.TESTHOSTNAME)
                 self.testHostNamePath = self.createPath(storeFrontData.TESTHOSTNAMEPATH, storeHashMap)
                 self.imagePath = self.createPath(StoreFront.RESOURCES, storeFrontData.IMAGEPATH, storeHashMap)
-                self.staticPath = self.createPath(" Products" + str(AbPathData.getInstance().SEPARATOR), storeFrontData.STATICPATH, storeHashMap)
+                self.staticPath = self.createPath(" Products" + (_js if (_js := AbPathData.getInstance().SEPARATOR) is not None else "null"), storeFrontData.STATICPATH, storeHashMap)
                 self.categoryPath = self.createPath(StoreFront.RESOURCES, storeFrontData.CATEGORYPATH, storeHashMap)
                 self.inventoryControl = storeHashMap.get(storeFrontData.INVENTORYCONTROL)
                 self.subStores = storeHashMap.get(storeFrontData.SUBSTORES)
@@ -218,7 +219,7 @@ init -100 python in org.allbinary.business.context.modules.storefront:
                 else:
                     isEscapedCharactersContained: bool = False
                     storeNameEscaped: str = StringEscapeUtils.escapeHtml3(self.name)
-                    if ((self.name > storeNameEscaped) - (self.name < storeNameEscaped)) != 0:
+                    if java_compare_to(self.name, storeNameEscaped) != 0:
                         isEscapedCharactersContained = True
                     stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
                     isSpacesContained: bool = False
@@ -379,7 +380,7 @@ init -100 python in org.allbinary.business.context.modules.storefront:
 
             def getTestHtmlPath(self) -> str:
                 from org.allbinary.globals.URLGLOBALS import URLGLOBALS
-                return URLGLOBALS.getTestHtmlPath() + self.getCurrentHostNamePath()
+                return (_js if (_js := URLGLOBALS.getTestHtmlPath()) is not None else "null") + (_js if (_js := self.getCurrentHostNamePath()) is not None else "null")
 
 
             def getCurrentHostName(self) -> str:
@@ -687,12 +688,12 @@ init -100 python in org.allbinary.business.context.modules.storefront:
                 from org.allbinary.globals.URLGLOBALS import URLGLOBALS
                 from org.allbinary.logic.io.path.AbPath import AbPath
                 from org.allbinary.logic.string.StringUtil import StringUtil
-                storeAbPath: AbPath = AbPath(URLGLOBALS.getWebappPath() + self.getCurrentHomeHostNamePath(), StringUtil.getInstance().EMPTY_STRING)
-                if not (self.directory.create(storeAbPath)):
+                storeAbPath: AbPath = AbPath((_js if (_js := URLGLOBALS.getWebappPath()) is not None else "null") + (_js if (_js := self.getCurrentHomeHostNamePath()) is not None else "null"), StringUtil.getInstance().EMPTY_STRING)
+                if not ((getattr(self.directory, "create_j1_1", self.directory.create) if type(self.directory).__name__ == "Directory" else self.directory.create)(storeAbPath)):
                     return False
-                if not (self.directory.create(AbPath(storeAbPath + self.getCategoryPath(), StringUtil.getInstance().EMPTY_STRING))):
+                if not ((getattr(self.directory, "create_j1_1", self.directory.create) if type(self.directory).__name__ == "Directory" else self.directory.create)(AbPath(java_str(storeAbPath) + (_js if (_js := self.getCategoryPath()) is not None else "null"), StringUtil.getInstance().EMPTY_STRING))):
                     return False
-                if not (self.directory.create(AbPath(storeAbPath + self.getStaticPath(), StringUtil.getInstance().EMPTY_STRING))):
+                if not ((getattr(self.directory, "create_j1_1", self.directory.create) if type(self.directory).__name__ == "Directory" else self.directory.create)(AbPath(java_str(storeAbPath) + (_js if (_js := self.getStaticPath()) is not None else "null"), StringUtil.getInstance().EMPTY_STRING))):
                     return False
                 return True
 
@@ -731,24 +732,24 @@ init -100 python in org.allbinary.business.context.modules.storefront:
                     stringBuffer.append(AbPathData.getInstance().SEPARATOR)
                     toDirectoryAbPath: AbPath = AbPath(str(stringBuffer), StringUtil.getInstance().EMPTY_STRING)
                     if current == 0:
-                        if not (self.directory.create(toDirectoryAbPath)):
-                            raise Exception("Unable to create store view directory: " + str(toDirectoryAbPath))
-                    viewTotal: int = int((total * 85) / 100)
-                    installTotal: int = int((total * 93) / 100)
+                        if not ((getattr(self.directory, "create_j1_1", self.directory.create) if type(self.directory).__name__ == "Directory" else self.directory.create)(toDirectoryAbPath)):
+                            raise Exception("Unable to create store view directory: " + (_js if (_js := str(toDirectoryAbPath)) is not None else "null"))
+                    viewTotal: int = java_idiv(((_jw if (_jw := total * 85) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)), 100)
+                    installTotal: int = java_idiv(((_jw if (_jw := total * 93) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)), 100)
                     if current < viewTotal:
                         file: AbFile = AbFile.createAbFileFromAbPath(fromSpecialDirectoryAbPath)
                         if java_predicate(file, "isDirectory"):
-                            halfViewTotal: int = int(viewTotal / 2)
+                            halfViewTotal: int = java_idiv(viewTotal, 2)
                             if current < halfViewTotal:
                                 self.installViews(fromSpecialDirectoryAbPath, toDirectoryAbPath, current, halfViewTotal)
                             elif current < viewTotal:
-                                self.installViews(fromDirectoryAbPath, toDirectoryAbPath, current - halfViewTotal, viewTotal - halfViewTotal)
+                                self.installViews(fromDirectoryAbPath, toDirectoryAbPath, (_jw if (_jw := current - halfViewTotal) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if (_jw := viewTotal - halfViewTotal) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                         else:
                             self.installViews(fromDirectoryAbPath, toDirectoryAbPath, current, viewTotal)
                     elif current < installTotal:
-                        self.installResources(fromDirectoryAbPath, current - viewTotal, installTotal - viewTotal)
+                        self.installResources(fromDirectoryAbPath, (_jw if (_jw := current - viewTotal) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if (_jw := installTotal - viewTotal) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                     else:
-                        self.installMedia(fromDirectoryAbPath, current - installTotal, total - installTotal)
+                        self.installMedia(fromDirectoryAbPath, (_jw if (_jw := current - installTotal) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if (_jw := total - installTotal) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 except Exception as e:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
                         self.logUtil.put(self.commonStrings.EXCEPTION, self, "install()", e)
@@ -801,7 +802,7 @@ init -100 python in org.allbinary.business.context.modules.storefront:
                 stringBuffer.append("images")
                 stringBuffer.append(AbPathData.getInstance().SEPARATOR)
                 viewStoreImagesDirectoryAbPath: AbPath = AbPath(str(stringBuffer), StringUtil.getInstance().EMPTY_STRING)
-                storeAbPath: AbPath = AbPath(URLGLOBALS.getWebappPath() + self.getCurrentHomeHostNamePath(), StringUtil.getInstance().EMPTY_STRING)
+                storeAbPath: AbPath = AbPath((_js if (_js := URLGLOBALS.getWebappPath()) is not None else "null") + (_js if (_js := self.getCurrentHomeHostNamePath()) is not None else "null"), StringUtil.getInstance().EMPTY_STRING)
                 FileUtil.getInstance().copyDirectoryPortion(viewStoreImagesDirectoryAbPath, storeAbPath, True, False, current, total)
 
 
@@ -839,8 +840,8 @@ init -100 python in org.allbinary.business.context.modules.storefront:
                 dataVector.add(str(self.testFtpPath))
                 dataVector.add(self.testFtpUserName)
                 dataVector.add(self.testFtpPassword)
-                calendar: datetime.datetime = Calendar.getInstance()
-                time: str = str(str(int(calendar.getTimeInMillis())))
+                calendar: Calendar = Calendar.getInstance()
+                time: str = java_new_string(str(int(calendar.getTimeInMillis())))
                 dataVector.add(time)
                 dataVector.add(time)
                 return dataVector
@@ -881,8 +882,8 @@ init -100 python in org.allbinary.business.context.modules.storefront:
                 dataHashMap.put(storeFrontData.TESTFTPPATH, str(self.testFtpPath))
                 dataHashMap.put(storeFrontData.TESTFTPUSERNAME, self.testFtpUserName)
                 dataHashMap.put(storeFrontData.TESTFTPPASSWORD, self.testFtpPassword)
-                calendar: datetime.datetime = Calendar.getInstance()
-                time: str = str(str(int(calendar.getTimeInMillis())))
+                calendar: Calendar = Calendar.getInstance()
+                time: str = java_new_string(str(int(calendar.getTimeInMillis())))
                 dataHashMap.put(EntryData.getInstance().LASTMODIFIED, time)
                 return dataHashMap
 
@@ -940,7 +941,7 @@ init -100 python in org.allbinary.business.context.modules.storefront:
 
         def _StoreFront_RESOURCES() -> object:
             from org.allbinary.logic.io.path.AbPathData import AbPathData
-            return " Resources" + str(AbPathData.getInstance().SEPARATOR)
+            return " Resources" + java_str(AbPathData.getInstance().SEPARATOR)
 
         lazy_static(StoreFront, "RESOURCES", _StoreFront_RESOURCES)
         return locals()

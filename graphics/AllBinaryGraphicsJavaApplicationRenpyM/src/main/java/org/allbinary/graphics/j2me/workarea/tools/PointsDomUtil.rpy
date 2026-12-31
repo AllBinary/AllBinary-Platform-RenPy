@@ -20,6 +20,8 @@ init -100 python in org.allbinary.graphics.j2me.workarea.tools:
 
     def _jdefine_PointsDomUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -64,7 +66,7 @@ init -100 python in org.allbinary.graphics.j2me.workarea.tools:
                 if index < size and index < size2:
                     rotatedFirstPoint = tempPointVector.get(index)
                     firstPoint = pointVector.get(index)
-                    index += 1
+                    index = index + 1 if index != 2147483647 else -2147483648
                 while index < size and index < size2:
                     lineNode: Node = document.createElement(self.LINE)
                     rotatedSecondPoint: GPoint = tempPointVector.get(index)
@@ -80,7 +82,7 @@ init -100 python in org.allbinary.graphics.j2me.workarea.tools:
                     firstPoint = secondPoint
                     rotatedFirstPoint = rotatedSecondPoint
                     linesNode.appendChild(lineNode)
-                    index += 1
+                    index = index + 1 if index != 2147483647 else -2147483648
                 return linesNode
 
 
@@ -93,10 +95,10 @@ init -100 python in org.allbinary.graphics.j2me.workarea.tools:
                 document: Document = WorkAreaJPanel.getDocument()
                 pointNode: Node = document.createElement(pointName)
                 xNode: Node = document.createElement(PositionStrings.getInstance().X)
-                xTextNode: Node = document.createTextNode(str(point.getX()))
+                xTextNode: Node = document.createTextNode(java_str(point.getX()))
                 xNode.appendChild(xTextNode)
                 yNode: Node = document.createElement(PositionStrings.getInstance().Y)
-                yTextNode: Node = document.createTextNode(str(point.getY()))
+                yTextNode: Node = document.createTextNode(java_str(point.getY()))
                 yNode.appendChild(yTextNode)
                 pointNode.appendChild(xNode)
                 pointNode.appendChild(yNode)

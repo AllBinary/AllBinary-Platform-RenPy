@@ -21,6 +21,8 @@ init -100 python in org.allbinary.graphics.j2me.workarea.canvas:
     def _jdefine_CanvasDom():
 
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
         class CanvasDom:
@@ -66,10 +68,10 @@ init -100 python in org.allbinary.graphics.j2me.workarea.canvas:
                 from org.w3c.dom.Node import Node
                 __class__._init_fields(self)
                 self.grid = Grid()
-                self.grid.grid = PointFactory.getInstance().createXY(0, 0)
+                setattr(self.grid, "grid", PointFactory.getInstance().createXY(0, 0))
                 self.dimension = IntegerDimension(0, 0)
                 name: str = canvasNode.getNodeName()
-                if ((name > CanvasDom.FRAME) - (name < CanvasDom.FRAME)) == 0:
+                if java_compare_to(name, CanvasDom.FRAME) == 0:
                     self.graphicItemHashMap = StdUtil.getInstance().createHashMap()
                     angleNode: Node = DomHelper.getInstance().searchNodeList(CanvasDom.ROTATE, canvasNode.getChildNodes())
                     angleTextNode: Node = angleNode.getFirstChild()
@@ -100,12 +102,12 @@ init -100 python in org.allbinary.graphics.j2me.workarea.canvas:
                     self.grid.showGrid(enableTextNode.getNodeValue())
                     possibleNode: Node = DomHelper.getInstance().searchNodeList(CanvasDom.POSSIBLE, gridNode.getChildNodes())
                     possibleTextNode: Node = possibleNode.getFirstChild()
-                    self.grid.isGridPossible = possibleTextNode.getNodeValue()
+                    setattr(self.grid, "isGridPossible_field", possibleTextNode.getNodeValue())
                     graphicItemNodeList: BasicArrayList = DomHelper.getInstance().getChildrenWithoutTextNodes(CanvasDom.GRAPHICITEMS, canvasNode.getChildNodes())
                     if graphicItemNodeList is not None:
                         self.graphicItemHashMap = GraphicItemFactory.getInstance().getInstance(graphicItemNodeList)
                 else:
-                    raise Exception("Frame Element Not Found but Found: " + name)
+                    raise Exception("Frame Element Not Found but Found: " + (name if name is not None else "null"))
 
 
             def _constructor1_2(self, canvasJPanel: CanvasJPanel) -> None:
@@ -140,7 +142,7 @@ init -100 python in org.allbinary.graphics.j2me.workarea.canvas:
             # throws Exception
             def setGrid(self, gridX: int, gridY: int) -> None:
                 from org.allbinary.graphics.PointFactory import PointFactory
-                self.grid.grid = PointFactory.getInstance().createXY(gridX, gridY)
+                setattr(self.grid, "grid", PointFactory.getInstance().createXY(gridX, gridY))
 
 
             def getPointNode(self, point: GPoint, pointName: str) -> Node:
@@ -151,10 +153,10 @@ init -100 python in org.allbinary.graphics.j2me.workarea.canvas:
                 document: Document = WorkAreaJPanel.getDocument()
                 pointNode: Node = document.createElement(pointName)
                 xNode: Node = document.createElement(CanvasDom.X)
-                xTextNode: Node = document.createTextNode(str(point.getX()))
+                xTextNode: Node = document.createTextNode(java_str(point.getX()))
                 xNode.appendChild(xTextNode)
                 yNode: Node = document.createElement(CanvasDom.Y)
-                yTextNode: Node = document.createTextNode(str(point.getY()))
+                yTextNode: Node = document.createTextNode(java_str(point.getY()))
                 yNode.appendChild(yTextNode)
                 pointNode.appendChild(xNode)
                 pointNode.appendChild(yNode)
@@ -194,11 +196,11 @@ init -100 python in org.allbinary.graphics.j2me.workarea.canvas:
                 vectorCenterGenerator: VectorCenterGenerator = VectorCenterGenerator()
                 vectorCenterGenerator.calculate(self.getGraphicItemHashMap())
                 widthNode: Node = document.createElement(self.graphicsStrings.WIDTH)
-                widthTextNode: Node = document.createTextNode(str(vectorCenterGenerator.getWidth()))
+                widthTextNode: Node = document.createTextNode(java_str(vectorCenterGenerator.getWidth()))
                 widthNode.appendChild(widthTextNode)
                 realSizeNode.appendChild(widthNode)
                 heightNode: Node = document.createElement(self.graphicsStrings.HEIGHT)
-                heightTextNode: Node = document.createTextNode(str(vectorCenterGenerator.getHeight()))
+                heightTextNode: Node = document.createTextNode(java_str(vectorCenterGenerator.getHeight()))
                 heightNode.appendChild(heightTextNode)
                 realSizeNode.appendChild(heightNode)
                 frameNode.appendChild(angleNode)

@@ -13,6 +13,8 @@ init -100 python in org.allbinary.media.image:
     def _jdefine_ImagePersistanceUtil():
 
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -47,13 +49,13 @@ init -100 python in org.allbinary.media.image:
                 finally:
                     fileOutputStream.flush()
                     StreamUtil.getInstance().close(fileOutputStream)
-                self.logUtil.putF("Wrote Image: " + str(file.getAbsolutePath()), self, self.commonStrings.SAVE)
+                self.logUtil.putF("Wrote Image: " + (_js if (_js := file.getAbsolutePath()) is not None else "null"), self, self.commonStrings.SAVE)
 
 
             # Java overloaded method with the same parameter count: Python keeps the last definition
             def saveWithImageIO_j2_1(self, filePath: str, bufferedImage: BufferedImage) -> None:
                 from java.io.File import File
-                self.saveWithImageIO(File(filePath), bufferedImage)
+                (getattr(self, "saveWithImageIO_j2_2", self.saveWithImageIO) if type(self).__name__ == "ImagePersistanceUtil" else self.saveWithImageIO)(File(filePath), bufferedImage)
 
 
             # Java overloaded method with the same parameter count: Python keeps the last definition
@@ -74,7 +76,7 @@ init -100 python in org.allbinary.media.image:
                     iwp.setCompressionMode(ImageWriteParam.MODE_EXPLICIT)
                     iwp.setCompressionQuality(0.95)
                     writer.write(None, IIOImage(bufferedImage, None, None), iwp)
-                    self.logUtil.putF("Wrote Image: " + str(file.getAbsolutePath()), self, self.commonStrings.SAVE)
+                    self.logUtil.putF("Wrote Image: " + (_js if (_js := file.getAbsolutePath()) is not None else "null"), self, self.commonStrings.SAVE)
                 except Exception as e:
                     self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.SAVE, e)
                 finally:

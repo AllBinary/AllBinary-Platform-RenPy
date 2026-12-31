@@ -22,6 +22,8 @@ init -100 python in org.allbinary.game.input.mapping:
 
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import lazy_static
         from org.allbinary.game.input.mapping.InputMapping import InputMapping
 
@@ -48,7 +50,7 @@ init -100 python in org.allbinary.game.input.mapping:
             @staticmethod
             def getNullInstance() -> InputToGameKeyMapping:
                 from org.allbinary.logic.NullUtil import NullUtil
-                if InputToGameKeyMapping.instance == NullUtil.getInstance().NULL_OBJECT:
+                if InputToGameKeyMapping.instance is NullUtil.getInstance().NULL_OBJECT:
                     InputToGameKeyMapping.instance = InputToGameKeyMapping()
                 return InputToGameKeyMapping.instance
 
@@ -62,7 +64,7 @@ init -100 python in org.allbinary.game.input.mapping:
 
 
             def clear(self) -> None:
-                for index in range(len(self.platformToGameKeyMapping) - 1, 0 - 1, -1):
+                for index in range((_jw if (_jw := len(self.platformToGameKeyMapping) - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                     self.platformToGameKeyMapping[index] = self.gameKeyFactory.NONE
 
 
@@ -73,16 +75,16 @@ init -100 python in org.allbinary.game.input.mapping:
 
             def addMapping(self, inputToGameKeyMapping: InputToGameKeyMapping) -> None:
                 from org.allbinary.game.input.Input import Input
-                for index in range(inputToGameKeyMapping.getMaxMappable() - 1, 0 - 1, -1):
+                for index in range((_jw if (_jw := inputToGameKeyMapping.getMaxMappable() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                     input: Input = inputToGameKeyMapping.getInstance(index)
-                    if input != self.gameKeyFactory.NONE:
+                    if input is not self.gameKeyFactory.NONE:
                         self.addAll(input, inputToGameKeyMapping.getMappedInput(input))
 
 
             def addAll(self, input: Input, list_: BasicArrayList) -> None:
                 from org.allbinary.game.input.Input import Input
                 from org.allbinary.util.BasicArrayList import BasicArrayList
-                for index in range(list_.size() - 1, 0 - 1, -1):
+                for index in range((_jw if (_jw := list_.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                     mappedToInput: Input = list_.objectArray[index]
                     self.add(input, mappedToInput)
 
@@ -138,10 +140,10 @@ init -100 python in org.allbinary.game.input.mapping:
                 from org.allbinary.logic.string.StringMaker import StringMaker
                 from org.allbinary.string.CommonSeps import CommonSeps
                 key: int = canvas.getKeyCode(gameKey.getId())
-                if key < 0 and -key < len(self.negativePlatformToGameKeyMapping):
-                    self.negativePlatformToGameKeyMapping[-key] = gameKey
+                if key < 0 and (_jw if (_jw := -key) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < len(self.negativePlatformToGameKeyMapping):
+                    self.negativePlatformToGameKeyMapping[(_jw if (_jw := -key) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)] = gameKey
                 elif key > 0:
-                    if self.platformToGameKeyMapping[key] == self.gameKeyFactory.NONE:
+                    if self.platformToGameKeyMapping[key] is self.gameKeyFactory.NONE:
                         self.platformToGameKeyMapping[key] = gameKey
                 else:
                     PreLogUtil.putOE(str(StringMaker().append(str(gameKey)).append(CommonSeps.getInstance().COLON_SEP).appendint(key)), self, self.commonStrings.INIT, Exception())
@@ -153,7 +155,7 @@ init -100 python in org.allbinary.game.input.mapping:
                 nextKey: int = 0
                 smallestKey: int = 0
                 index = len(self.mappedGameKeys)
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     nextKey = canvas.getKeyCode(self.mappedGameKeys[index].getId())
                     if nextKey < smallestKey:
                         smallestKey = nextKey
@@ -167,16 +169,16 @@ init -100 python in org.allbinary.game.input.mapping:
                     negativePlatformToGameKeyMapping: list[GameKey] = [None] * (0)
                     smallestKey: int = self.getSmallestCanvasGameKeyCode(canvas)
                     if smallestKey < 0:
-                        smallestKey -= 1
+                        smallestKey = smallestKey - 1 if smallestKey != -2147483648 else 2147483647
                         if smallestKey < -256:
                             smallestKey = -256
-                        negativePlatformToGameKeyMapping = [None] * (-smallestKey)
+                        negativePlatformToGameKeyMapping = [None] * (((((-smallestKey) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                         index = len(negativePlatformToGameKeyMapping)
-                        while (index := index - 1) >= 0:
+                        while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                             negativePlatformToGameKeyMapping[index] = self.gameKeyFactory.NONE
                         self.negativePlatformToGameKeyMapping = negativePlatformToGameKeyMapping
                     index = len(self.mappedGameKeys)
-                    while (index := index - 1) >= 0:
+                    while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                         self.initGameKey(canvas, self.mappedGameKeys[index])
                 except BaseException as t:
                     self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.INIT, t)
@@ -187,8 +189,8 @@ init -100 python in org.allbinary.game.input.mapping:
                 from org.allbinary.game.input.GameKey import GameKey
                 if id >= 0 and id < len(self.platformToGameKeyMapping):
                     return self.platformToGameKeyMapping[id]
-                elif id < 0 and -id < len(self.negativePlatformToGameKeyMapping):
-                    return self.negativePlatformToGameKeyMapping[-id]
+                elif id < 0 and (_jw if (_jw := -id) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < len(self.negativePlatformToGameKeyMapping):
+                    return self.negativePlatformToGameKeyMapping[(_jw if (_jw := -id) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)]
                 else:
                     return self.gameKeyFactory.NONE
 
@@ -197,8 +199,8 @@ init -100 python in org.allbinary.game.input.mapping:
                 from org.allbinary.game.input.GameKey import GameKey
                 if id >= 0 and id < len(self.platformToGameKeyMapping):
                     return self.platformToGameKeyMapping[id]
-                elif id < 0 and -id < len(self.negativePlatformToGameKeyMapping):
-                    return self.negativePlatformToGameKeyMapping[-id]
+                elif id < 0 and (_jw if (_jw := -id) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < len(self.negativePlatformToGameKeyMapping):
+                    return self.negativePlatformToGameKeyMapping[(_jw if (_jw := -id) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)]
                 else:
                     return self.gameKeyFactory.NONE
         # from javax.microedition.lcdui.Canvas import Canvas

@@ -23,6 +23,8 @@ init -100 python in admin.taghelpers:
         from java.lang.JavaRuntimeStatic import java_equals
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from admin.taghelpers.TagHelper import TagHelper
 
 
@@ -47,7 +49,7 @@ init -100 python in admin.taghelpers:
                     __class__.__jconstructor2(self, *args)
 
             def __jconstructor2(self, *args) -> None:
-                if True and not isinstance(args[0], (str, list, int, float)) and (args[1] is None or any(base.__name__ == "PageContext" for base in type(args[1]).__mro__)):
+                if True and (args[0] is None or any(base.__name__ == "HashMap" for base in type(args[0]).__mro__)) and (args[1] is None or any(base.__name__ == "PageContext" for base in type(args[1]).__mro__)):
                     __class__._constructor2_1(self, *args)
                 else:
                     __class__._constructor2_2(self, *args)
@@ -76,9 +78,9 @@ init -100 python in admin.taghelpers:
             # throws Exception
             def generateNewPassword(self) -> str:
                 if self.weblisketSession is not None and self.weblisketSession.getId() is not None:
-                    startIndex: int = __import__("java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(self.weblisketSession.getId())
+                    startIndex: int = len(self.weblisketSession.getId())
                     if startIndex >= 8:
-                        return self.weblisketSession.getId().substring(startIndex - 8)
+                        return java_substring(self.weblisketSession.getId(), (_jw if (_jw := startIndex - 8) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                     else:
                         raise Exception("Error Generating New Password")
                 else:
@@ -99,11 +101,11 @@ init -100 python in admin.taghelpers:
                     userName: str = self.request.getParameter(WeblisketSessionData.REMOVABLEUSERNAME)
                     email: str = self.request.getParameter(UserData.MAINEMAIL)
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
-                        self.logUtil.putF("Generating New Password For: " + userName, self, "newPassword()")
+                        self.logUtil.putF("Generating New Password For: " + (userName if userName is not None else "null"), self, "newPassword()")
                     userEntityInterface: UserEntityInterface = UserEntityFactory.getInstance()
                     userInterface: UserInterface = userEntityInterface.getUser(userName)
-                    if userInterface.getMainEmail().compareTo(email) != 0:
-                        if userInterface.getSecondaryEmail() is not None and userInterface.getSecondaryEmail().compareTo(email) != 0:
+                    if java_compare_to(userInterface.getMainEmail(), email) != 0:
+                        if userInterface.getSecondaryEmail() is not None and java_compare_to(userInterface.getSecondaryEmail(), email) != 0:
                             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
                                 self.logUtil.putF("Requested Email Is Not In User Profile", self, "newPassword()")
                             return False
@@ -113,7 +115,7 @@ init -100 python in admin.taghelpers:
                     UserEntityFactory.getInstance().update(userName, newPasswordHashMap)
                     NewPasswordEmail(self.abeClientInformation, userInterface, newPassword).process()
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
-                        self.logUtil.putF("Generated New Password For: " + userName, self, "newPassword()")
+                        self.logUtil.putF("Generated New Password For: " + (userName if userName is not None else "null"), self, "newPassword()")
                     return True
                 except Exception as e:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):
@@ -138,13 +140,13 @@ init -100 python in admin.taghelpers:
                     newPassword: str = self.request.getParameter(WeblisketSessionData.REMOVABLENEWPASSWORD)
                     newReenteredPassword: str = self.request.getParameter(WeblisketSessionData.REMOVABLEREENTERNEWPASSWORD)
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
-                        self.logUtil.putF("Changing Password For User: " + userName, self, "changePassword()")
+                        self.logUtil.putF("Changing Password For User: " + (userName if userName is not None else "null"), self, "changePassword()")
                     password: Password = Password(newPassword)
                     if not (java_predicate(password, "isValid")):
                         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
                             self.logUtil.putF("New Password Is Not Valid", self, "changePassword()")
                         return False
-                    if ((newPassword > newReenteredPassword) - (newPassword < newReenteredPassword)) != 0:
+                    if java_compare_to(newPassword, newReenteredPassword) != 0:
                         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
                             self.logUtil.putF("New Password Fields Do Not Match", self, "changePassword()")
                         return False
@@ -152,7 +154,7 @@ init -100 python in admin.taghelpers:
                     userEntityInterface: UserEntityInterface = UserEntityFactory.getInstance()
                     userInterface: UserInterface = userEntityInterface.getUser(userName)
                     login: str = userEntityInterface.login(userName, passwordString)
-                    if ((login > GLOBALS2.LOGINSUCCESS) - (login < GLOBALS2.LOGINSUCCESS)) == 0:
+                    if java_compare_to(login, GLOBALS2.LOGINSUCCESS) == 0:
                         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
                             self.logUtil.putF("Authentication Successful", self, "changePassword()")
                         newPasswordHashMap: HashMap = password.toHashMap(None)
@@ -184,7 +186,7 @@ init -100 python in admin.taghelpers:
                     userInterface: UserInterface = userEntityInterface.getUser(userName)
                     if userInterface.getRole() is None:
                         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
-                            self.logUtil.putF("Role is null: " + str(userInterface.getRole()) + " Valid Roles: " + str(roles), self, "isRoleValid()")
+                            self.logUtil.putF("Role is null: " + java_str(userInterface.getRole()) + " Valid Roles: " + (_js if (_js := str(roles)) is not None else "null"), self, "isRoleValid()")
                         return False
                     basicUserRoleArray: list[object] = roles.toArray()
                     size: int = len(basicUserRoleArray)

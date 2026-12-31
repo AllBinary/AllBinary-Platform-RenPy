@@ -21,6 +21,7 @@ init -100 python in org.allbinary.game.displayable.canvas:
     def _jdefine_BufferedGameCanvasPaintHelper():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.graphics.paint.ProcessPaintable import ProcessPaintable
 
 
@@ -45,7 +46,7 @@ init -100 python in org.allbinary.game.displayable.canvas:
                 self.offScreenImage: list[Image] = [None] * (BufferedGameCanvasPaintHelper.MAX_IMAGES)
                 self.previousImage: Image = NullImage.NULL_IMAGE
                 self.circularIndexUtil: CircularIndexUtil = CircularIndexUtil.createInstance(BufferedGameCanvasPaintHelper.MAX_IMAGES)
-                self.drawCircularIndexUtil: CircularIndexUtil = CircularIndexUtil.createInstanceAt(BufferedGameCanvasPaintHelper.MAX_IMAGES - 1, BufferedGameCanvasPaintHelper.MAX_IMAGES)
+                self.drawCircularIndexUtil: CircularIndexUtil = CircularIndexUtil.createInstanceAt(((((BufferedGameCanvasPaintHelper.MAX_IMAGES - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), BufferedGameCanvasPaintHelper.MAX_IMAGES)
                 self.anchor: int = Anchor.TOP_LEFT
 
 

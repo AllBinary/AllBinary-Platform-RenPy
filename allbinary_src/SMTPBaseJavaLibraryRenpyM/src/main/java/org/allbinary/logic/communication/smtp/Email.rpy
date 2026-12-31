@@ -20,6 +20,8 @@ init -100 python in org.allbinary.logic.communication.smtp:
 
     def _jdefine_Email():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from org.allbinary.logic.communication.smtp.EmailInterface import EmailInterface
 
 
@@ -76,7 +78,7 @@ init -100 python in org.allbinary.logic.communication.smtp:
                         internetHeaders.addHeader("Content-Type", "text/html")
                         if not (stringValidationUtil.isEmpty(contentBase)):
                             internetHeaders.addHeader("Content-Base", contentBase)
-                        mimeBodyParts[1] = MimeBodyPart(internetHeaders, list(htmlAttachment.encode()))
+                        mimeBodyParts[1] = MimeBodyPart(internetHeaders, java_get_bytes(htmlAttachment))
                     self.init(server, None, [InternetAddress(from_)], [InternetAddress(to)], None, None, subject, mimeBodyParts)
                 except Exception as e:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR):
@@ -137,14 +139,14 @@ init -100 python in org.allbinary.logic.communication.smtp:
 
             def getDebugInfo(self) -> str:
                 if self.isDebug:
-                    return "More Logging Before This To Standard Out: " + str(str(str(self.bs)))
+                    return "More Logging Before This To Standard Out: " + java_str(java_new_string(str(self.bs)))
                 else:
                     return "Debugging Is Off"
 
 
             # throws Exception
             def log(self) -> str:
-                return "\nHashMap: " + str(self.toHashMap())
+                return "\nHashMap: " + (_js if (_js := str(self.toHashMap())) is not None else "null")
 
 
             # throws Exception
@@ -182,9 +184,11 @@ init -100 python in org.allbinary.logic.communication.smtp:
                     hashMap.put(EmailData.SUBJECT, self.msg.getSubject())
                     mimeMultipart: MimeMultipart = self.msg.getContent()
                     if mimeMultipart is not None:
-                        for index in range(0, mimeMultipart.getCount()):
+                        index = 0
+                        while index < mimeMultipart.getCount():
                             content: str = mimeMultipart.getBodyPart(index).getContent()
                             hashMap.put(EmailData.CONTENT, content)
+                            index += 1
                     return hashMap
                 except Exception as e:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR):
@@ -198,7 +202,7 @@ init -100 python in org.allbinary.logic.communication.smtp:
                 from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
                 from org.w3c.dom.Document import Document
                 from org.w3c.dom.Node import Node
-                node: Node = ModDomHelper.createNameValueNodes(document, EmailData.NAME, self.toHashMap())
+                node: Node = getattr(ModDomHelper, "createNameValueNodes_j3_2", ModDomHelper.createNameValueNodes)(document, EmailData.NAME, self.toHashMap())
                 return node
 
 

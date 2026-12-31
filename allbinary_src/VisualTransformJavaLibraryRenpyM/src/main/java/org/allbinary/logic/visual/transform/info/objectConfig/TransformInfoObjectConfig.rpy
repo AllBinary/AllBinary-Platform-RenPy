@@ -20,6 +20,8 @@ init -100 python in org.allbinary.logic.visual.transform.info.objectConfig:
 
     def _jdefine_TransformInfoObjectConfig():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface import TransformInfoObjectConfigInterface
 
 
@@ -159,7 +161,7 @@ init -100 python in org.allbinary.logic.visual.transform.info.objectConfig:
                     viewNode: Node = viewNodeList.item(index)
                     viewAttributes: NamedNodeMap = viewNode.getAttributes()
                     attrNode: Attr = viewAttributes.getNamedItem(TransformInfoData.getInstance().NAME)
-                    if transformInfoInterface.getName().compareTo(attrNode.getValue()) == 0:
+                    if java_compare_to(transformInfoInterface.getName(), attrNode.getValue()) == 0:
                         return True
                 return False
 
@@ -259,7 +261,7 @@ init -100 python in org.allbinary.logic.visual.transform.info.objectConfig:
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                    self.logUtil.putF("Started: " + group, self, "getTransformsGroup()")
+                    self.logUtil.putF("Started: " + (group if group is not None else "null"), self, "getTransformsGroup()")
                 viewVector: BasicArrayList = BasicArrayListD()
                 GROUP: str = TransformInfosData.getInstance().GROUP
                 componentsNodeList: NodeList = self.document.getElementsByTagName(GROUP)
@@ -271,7 +273,7 @@ init -100 python in org.allbinary.logic.visual.transform.info.objectConfig:
                         attributes: NamedNodeMap = node.getAttributes()
                         attrNode: Attr = attributes.getNamedItem(GROUP)
                         value: str = attrNode.getValue()
-                        if ((value > group) - (value < group)) == 0:
+                        if java_compare_to(value, group) == 0:
                             componentsNode = node
                             break
                     viewNodeVector: BasicArrayList = DomSearchHelper.getAllNodes(TransformInfoData.getInstance().NAME, componentsNode.getChildNodes())

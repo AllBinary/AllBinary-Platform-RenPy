@@ -20,8 +20,10 @@ init -100 python in org.allbinary.graphics.displayable:
 
     def _jdefine_MyCanvas():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         import threading
         from java.lang.JavaRuntimeStatic import java_bases
         from javax.microedition.lcdui.Canvas import Canvas
@@ -33,6 +35,7 @@ init -100 python in org.allbinary.graphics.displayable:
         class MyCanvas(*java_bases(Canvas, DisplayableInterface, MyCommandInterface)):
             _lock = threading.RLock()
             def _java_defaults(self):
+                vars(self).setdefault("lockObject", None)
                 vars(self).setdefault("logUtil", None)
                 vars(self).setdefault("commonStrings", None)
                 vars(self).setdefault("canvasStrings", None)
@@ -51,6 +54,8 @@ init -100 python in org.allbinary.graphics.displayable:
                 from org.allbinary.logic.communication.log.LogUtil import LogUtil
                 from org.allbinary.logic.string.StringUtil import StringUtil
                 from org.allbinary.string.CommonStrings import CommonStrings
+                from org.allbinary.thread.SynchObject import SynchObject
+                self.lockObject: SynchObject = SynchObject()
                 self.logUtil: LogUtil = LogUtil.getInstance()
                 self.commonStrings: CommonStrings = CommonStrings.getInstance()
                 self.canvasStrings: CanvasStrings = CanvasStrings.getInstance()
@@ -104,44 +109,32 @@ init -100 python in org.allbinary.graphics.displayable:
 
 
             def isCommand(self, command: Command) -> bool:
-                with self._lock:
-                    return __class__.__dict__["_isCommand_unlocked"].__get__(self, __class__)(command)
-
-            def _isCommand_unlocked(self, command: Command) -> bool:
                 from javax.microedition.lcdui.Command import Command
-                return self.commandStack.contains(command)
+                with java_monitor(self.lockObject):
+                    return self.commandStack.contains(command)
 
 
             def addCommand(self, command: Command) -> None:
-                with self._lock:
-                    return __class__.__dict__["_addCommand_unlocked"].__get__(self, __class__)(command)
-
-            def _addCommand_unlocked(self, command: Command) -> None:
                 from javax.microedition.lcdui.Command import Command
-                if not (self.commandStack.contains(command)):
-                    self.commandStack.push(command)
-                    java_super_call(super(), "addCommand", command)
+                with java_monitor(self.lockObject):
+                    if not (self.commandStack.contains(command)):
+                        self.commandStack.push(command)
+                        java_super_call(super(), "addCommand", command)
 
 
             def removeCommand(self, command: Command) -> None:
-                with self._lock:
-                    return __class__.__dict__["_removeCommand_unlocked"].__get__(self, __class__)(command)
-
-            def _removeCommand_unlocked(self, command: Command) -> None:
                 from javax.microedition.lcdui.Command import Command
-                self.commandStack.removeElement(command)
-                java_super_call(super(), "removeCommand", command)
+                with java_monitor(self.lockObject):
+                    self.commandStack.removeElement(command)
+                    java_super_call(super(), "removeCommand", command)
 
 
             def removeAllCommands(self) -> None:
-                with self._lock:
-                    return __class__.__dict__["_removeAllCommands_unlocked"].__get__(self, __class__)()
-
-            def _removeAllCommands_unlocked(self) -> None:
                 from javax.microedition.lcdui.Command import Command
-                size: int = self.commandStack.size()
-                for index in range(0, size):
-                    java_super_call(super(), "removeCommand", self.commandStack.pop())
+                with java_monitor(self.lockObject):
+                    size: int = self.commandStack.size()
+                    for index in range(0, size):
+                        java_super_call(super(), "removeCommand", self.commandStack.pop())
 
 
             def setCommandListener(self, l: CommandListener) -> None:
@@ -156,11 +149,8 @@ init -100 python in org.allbinary.graphics.displayable:
 
 
             def isPaused(self) -> bool:
-                with self._lock:
-                    return __class__.__dict__["_isPaused_unlocked"].__get__(self, __class__)()
-
-            def _isPaused_unlocked(self) -> bool:
-                return self.paused
+                with java_monitor(self.lockObject):
+                    return self.paused
 
 
             def removePauseCommand(self) -> None:
@@ -169,27 +159,21 @@ init -100 python in org.allbinary.graphics.displayable:
 
 
             def pause(self) -> None:
-                with self._lock:
-                    return __class__.__dict__["_pause_unlocked"].__get__(self, __class__)()
-
-            def _pause_unlocked(self) -> None:
                 from org.allbinary.graphics.displayable.command.MyCommandsFactory import MyCommandsFactory
-                self.logUtil.putF(self.commonStrings.START, self, self.canvasStrings.PAUSE)
-                self.removePauseCommand()
-                self.addCommand(MyCommandsFactory.getInstance().RESUME_COMMAND)
-                self.setPaused(True)
+                with java_monitor(self.lockObject):
+                    self.logUtil.putF(self.commonStrings.START, self, self.canvasStrings.PAUSE)
+                    self.removePauseCommand()
+                    self.addCommand(MyCommandsFactory.getInstance().RESUME_COMMAND)
+                    self.setPaused(True)
 
 
             def unPause(self) -> None:
-                with self._lock:
-                    return __class__.__dict__["_unPause_unlocked"].__get__(self, __class__)()
-
-            def _unPause_unlocked(self) -> None:
                 from org.allbinary.graphics.displayable.command.MyCommandsFactory import MyCommandsFactory
-                self.logUtil.putF(self.commonStrings.START, self, self.canvasStrings.UN_PAUSE)
-                self.removeCommand(MyCommandsFactory.getInstance().RESUME_COMMAND)
-                self.addCommand(MyCommandsFactory.getInstance().PAUSE_COMMAND)
-                self.setPaused(False)
+                with java_monitor(self.lockObject):
+                    self.logUtil.putF(self.commonStrings.START, self, self.canvasStrings.UN_PAUSE)
+                    self.removeCommand(MyCommandsFactory.getInstance().RESUME_COMMAND)
+                    self.addCommand(MyCommandsFactory.getInstance().PAUSE_COMMAND)
+                    self.setPaused(False)
 
 
             # throws Exception
@@ -258,6 +242,7 @@ init -100 python in org.allbinary.graphics.displayable:
         # from org.allbinary.string.CommonStrings import CommonStrings
         # from org.allbinary.util.BasicArrayList import BasicArrayList
         # from org.allbinary.logic.StdUtil import StdUtil
+        # from org.allbinary.thread.SynchObject import SynchObject
         # from org.allbinary.util.ABStack import ABStack
         jr_publish("org.allbinary.graphics.displayable.MyCanvas", locals())
         from org.allbinary.graphics.displayable.CanvasStrings import CanvasStrings

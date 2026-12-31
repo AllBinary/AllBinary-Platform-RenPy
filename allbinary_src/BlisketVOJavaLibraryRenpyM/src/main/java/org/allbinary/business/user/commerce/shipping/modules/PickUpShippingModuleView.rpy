@@ -21,6 +21,7 @@ init -100 python in org.allbinary.business.user.commerce.shipping.modules:
     def _jdefine_PickUpShippingModuleView():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
         from org.allbinary.business.user.commerce.shipping.modules.PickUpShippingModule import PickUpShippingModule
@@ -71,8 +72,8 @@ init -100 python in org.allbinary.business.user.commerce.shipping.modules:
                 from org.w3c.dom.Document import Document
                 try:
                     shippingMethodNode: Node = document.createElement(ShippingMethodData.NAME)
-                    shippingMethodNode.appendChild(ModDomHelper.createNameValueNodes(document, ShippingMethodData.NAME, self.getName()))
-                    shippingMethodNode.appendChild(ModDomHelper.createNameValueNodes(document, ShippingMethodData.DESCRIPTION, self.getDescription()))
+                    shippingMethodNode.appendChild(getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, ShippingMethodData.NAME, self.getName()))
+                    shippingMethodNode.appendChild(getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, ShippingMethodData.DESCRIPTION, self.getDescription()))
                     return shippingMethodNode
                 except Exception as e:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):

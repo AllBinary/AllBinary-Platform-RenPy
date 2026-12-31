@@ -21,6 +21,7 @@ init -100 python in org.allbinary.graphics.pipeline:
     def _jdefine_BasicGraphicsPipeline():
 
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         class BasicGraphicsPipeline:
@@ -95,7 +96,7 @@ init -100 python in org.allbinary.graphics.pipeline:
                         y = secondPoint.getY() * sin
                         secondX = (secondPoint.getX() * cos) - y
                         secondY = (secondPoint.getX() * sin) + (secondPoint.getY() * cos)
-                        point = pointFactory.createXY(int(secondX / 10000), int(secondY / 10000))
+                        point = pointFactory.createXY(java_idiv((_jw if (_jw := secondX) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 10000), java_idiv((_jw if (_jw := secondY) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 10000))
                         newBasicArrayList.add(point)
                     else:
                         newBasicArrayList.add(secondPoint)

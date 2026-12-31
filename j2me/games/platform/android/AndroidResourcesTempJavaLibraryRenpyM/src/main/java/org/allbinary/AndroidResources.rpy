@@ -8,6 +8,7 @@ init -100 python in org.allbinary:
 
     def _jdefine_AndroidResources():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -16,11 +17,11 @@ init -100 python in org.allbinary:
 
             def _init_fields(self) -> None:
                 from org.allbinary.game.testgamedemo.R import R
-                self.drawable: drawable = drawable()
-                self.id: id = id()
-                self.layout: layout = layout()
-                self.raw: raw = raw()
-                self.string: string = string()
+                self.drawable: drawable = R.drawable()
+                self.id: id = R.id()
+                self.layout: layout = R.layout()
+                self.raw: raw = R.raw()
+                self.string: string = R.string()
 
             def __init__(self) -> None:
                 __class__._init_fields(self)

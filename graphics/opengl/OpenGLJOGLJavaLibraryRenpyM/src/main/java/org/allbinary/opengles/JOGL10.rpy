@@ -20,6 +20,7 @@ init -100 python in org.allbinary.opengles:
 
     def _jdefine_JOGL10():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from javax.microedition.khronos.opengles.GL10 import GL10
 
 
@@ -105,15 +106,18 @@ init -100 python in org.allbinary.opengles:
 
 
             def glColorPointer(self, size: int, type_: int, stride: int, pointer: Buffer) -> None:
-                self.gl10.glColorPointer(size, type_, stride, pointer)
+                from java.nio.Buffer import Buffer
+                (getattr(self.gl10, "glColorPointer_j4_1", self.gl10.glColorPointer) if type(self.gl10).__name__ == "GL2" else self.gl10.glColorPointer)(size, type_, stride, pointer)
 
 
             def glCompressedTexImage2D(self, target: int, level: int, internalformat: int, width: int, height: int, border: int, imageSize: int, data: Buffer) -> None:
-                self.gl10.glCompressedTexImage2D(target, level, internalformat, width, height, border, imageSize, data)
+                from java.nio.Buffer import Buffer
+                (getattr(self.gl10, "glCompressedTexImage2D_j8_1", self.gl10.glCompressedTexImage2D) if type(self.gl10).__name__ == "GL2" else self.gl10.glCompressedTexImage2D)(target, level, internalformat, width, height, border, imageSize, data)
 
 
             def glCompressedTexSubImage2D(self, target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, imageSize: int, data: Buffer) -> None:
-                self.gl10.glCompressedTexSubImage2D(target, level, xoffset, yoffset, width, height, format, imageSize, data)
+                from java.nio.Buffer import Buffer
+                (getattr(self.gl10, "glCompressedTexSubImage2D_j9_1", self.gl10.glCompressedTexSubImage2D) if type(self.gl10).__name__ == "GL2" else self.gl10.glCompressedTexSubImage2D)(target, level, xoffset, yoffset, width, height, format, imageSize, data)
 
 
             def glCopyTexImage2D(self, target: int, level: int, internalformat: int, x: int, y: int, width: int, height: int, border: int) -> None:
@@ -133,6 +137,7 @@ init -100 python in org.allbinary.opengles:
 
 
             def glDeleteTextures_j2(self, n: int, textures: IntBuffer) -> None:
+                from java.nio.IntBuffer import IntBuffer
                 self.gl10.glDeleteTextures(n, textures)
 
             def glDeleteTextures(self, *args):
@@ -166,7 +171,8 @@ init -100 python in org.allbinary.opengles:
 
 
             def glDrawElements(self, mode: int, count: int, type_: int, indices: Buffer) -> None:
-                self.gl10.glDrawElements(mode, count, type_, indices)
+                from java.nio.Buffer import Buffer
+                getattr(self.gl10, "glDrawElements_jsig_int_int_int_Buffer", self.gl10.glDrawElements)(mode, count, type_, indices)
 
 
             def glEnable(self, cap: int) -> None:
@@ -194,6 +200,7 @@ init -100 python in org.allbinary.opengles:
 
 
             def glFogfv_j2(self, pname: int, params: FloatBuffer) -> None:
+                from java.nio.FloatBuffer import FloatBuffer
                 self.gl10.glFogfv(pname, params)
 
             def glFogfv(self, *args):
@@ -215,6 +222,7 @@ init -100 python in org.allbinary.opengles:
 
 
             def glGenTextures_j2(self, n: int, textures: IntBuffer) -> None:
+                from java.nio.IntBuffer import IntBuffer
                 self.gl10.glGenTextures(n, textures)
 
             def glGenTextures(self, *args):
@@ -232,6 +240,7 @@ init -100 python in org.allbinary.opengles:
 
 
             def glGetIntegerv_j2(self, pname: int, params: IntBuffer) -> None:
+                from java.nio.IntBuffer import IntBuffer
                 self.gl10.glGetIntegerv(pname, params)
 
             def glGetIntegerv(self, *args):
@@ -257,6 +266,7 @@ init -100 python in org.allbinary.opengles:
 
 
             def glLightModelfv_j2(self, pname: int, params: FloatBuffer) -> None:
+                from java.nio.FloatBuffer import FloatBuffer
                 self.gl10.glLightModelfv(pname, params)
 
             def glLightModelfv(self, *args):
@@ -274,6 +284,7 @@ init -100 python in org.allbinary.opengles:
 
 
             def glLightfv_j3(self, light: int, pname: int, params: FloatBuffer) -> None:
+                from java.nio.FloatBuffer import FloatBuffer
                 self.gl10.glLightfv(light, pname, params)
 
             def glLightfv(self, *args):
@@ -295,6 +306,7 @@ init -100 python in org.allbinary.opengles:
 
 
             def glLoadMatrixf_j1(self, m: FloatBuffer) -> None:
+                from java.nio.FloatBuffer import FloatBuffer
                 self.gl10.glLoadMatrixf(m)
 
             def glLoadMatrixf(self, *args):
@@ -316,6 +328,7 @@ init -100 python in org.allbinary.opengles:
 
 
             def glMaterialfv_j3(self, face: int, pname: int, params: FloatBuffer) -> None:
+                from java.nio.FloatBuffer import FloatBuffer
                 self.gl10.glMaterialfv(face, pname, params)
 
             def glMaterialfv(self, *args):
@@ -333,6 +346,7 @@ init -100 python in org.allbinary.opengles:
 
 
             def glMultMatrixf_j1(self, m: FloatBuffer) -> None:
+                from java.nio.FloatBuffer import FloatBuffer
                 self.gl10.glMultMatrixf(m)
 
             def glMultMatrixf(self, *args):
@@ -350,7 +364,8 @@ init -100 python in org.allbinary.opengles:
 
 
             def glNormalPointer(self, type_: int, stride: int, pointer: Buffer) -> None:
-                self.gl10.glNormalPointer(type_, stride, pointer)
+                from java.nio.Buffer import Buffer
+                (getattr(self.gl10, "glNormalPointer_j3_1", self.gl10.glNormalPointer) if type(self.gl10).__name__ == "GL2" else self.gl10.glNormalPointer)(type_, stride, pointer)
 
 
             def glOrthof(self, left: float, right: float, bottom: float, top: float, zNear: float, zFar: float) -> None:
@@ -378,7 +393,8 @@ init -100 python in org.allbinary.opengles:
 
 
             def glReadPixels(self, x: int, y: int, width: int, height: int, format: int, type_: int, pixels: Buffer) -> None:
-                self.gl10.glReadPixels(x, y, width, height, format, type_, pixels)
+                from java.nio.Buffer import Buffer
+                (getattr(self.gl10, "glReadPixels_j7_1", self.gl10.glReadPixels) if type(self.gl10).__name__ == "GL2" else self.gl10.glReadPixels)(x, y, width, height, format, type_, pixels)
 
 
             def glRotatef(self, angle: float, x: float, y: float, z: float) -> None:
@@ -386,7 +402,7 @@ init -100 python in org.allbinary.opengles:
 
 
             def glRotatex(self, angle: int, x: int, y: int, z: int) -> None:
-                self.gl10.glRotatef(angle, x, y, z)
+                self.gl10.glRotatef(float(angle), float(x), float(y), float(z))
 
 
             def glSampleCoverage(self, value: float, invert: bool) -> None:
@@ -398,7 +414,7 @@ init -100 python in org.allbinary.opengles:
 
 
             def glScalex(self, x: int, y: int, z: int) -> None:
-                self.gl10.glScalef(x, y, z)
+                self.gl10.glScalef(float(x), float(y), float(z))
 
 
             def glScissor(self, x: int, y: int, width: int, height: int) -> None:
@@ -422,7 +438,8 @@ init -100 python in org.allbinary.opengles:
 
 
             def glTexCoordPointer(self, size: int, type_: int, stride: int, pointer: Buffer) -> None:
-                self.gl10.glTexCoordPointer(size, type_, stride, pointer)
+                from java.nio.Buffer import Buffer
+                (getattr(self.gl10, "glTexCoordPointer_j4_1", self.gl10.glTexCoordPointer) if type(self.gl10).__name__ == "GL2" else self.gl10.glTexCoordPointer)(size, type_, stride, pointer)
 
 
             def glTexEnvf(self, target: int, pname: int, param: float) -> None:
@@ -434,6 +451,7 @@ init -100 python in org.allbinary.opengles:
 
 
             def glTexEnvfv_j3(self, target: int, pname: int, params: FloatBuffer) -> None:
+                from java.nio.FloatBuffer import FloatBuffer
                 self.gl10.glTexEnvfv(target, pname, params)
 
             def glTexEnvfv(self, *args):
@@ -443,7 +461,8 @@ init -100 python in org.allbinary.opengles:
 
 
             def glTexImage2D(self, target: int, level: int, internalformat: int, width: int, height: int, border: int, format: int, type_: int, pixels: Buffer) -> None:
-                self.gl10.glTexImage2D(target, level, internalformat, width, height, border, format, type_, pixels)
+                from java.nio.Buffer import Buffer
+                (getattr(self.gl10, "glTexImage2D_j9_1", self.gl10.glTexImage2D) if type(self.gl10).__name__ == "GL2" else self.gl10.glTexImage2D)(target, level, internalformat, width, height, border, format, type_, pixels)
 
 
             def glTexParameterf(self, target: int, pname: int, param: float) -> None:
@@ -455,7 +474,8 @@ init -100 python in org.allbinary.opengles:
 
 
             def glTexSubImage2D(self, target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, type_: int, pixels: Buffer) -> None:
-                self.gl10.glTexSubImage2D(target, level, xoffset, yoffset, width, height, format, type_, pixels)
+                from java.nio.Buffer import Buffer
+                (getattr(self.gl10, "glTexSubImage2D_j9_1", self.gl10.glTexSubImage2D) if type(self.gl10).__name__ == "GL2" else self.gl10.glTexSubImage2D)(target, level, xoffset, yoffset, width, height, format, type_, pixels)
 
 
             def glTranslatef(self, x: float, y: float, z: float) -> None:
@@ -463,7 +483,8 @@ init -100 python in org.allbinary.opengles:
 
 
             def glVertexPointer(self, size: int, type_: int, stride: int, pointer: Buffer) -> None:
-                self.gl10.glVertexPointer(size, type_, stride, pointer)
+                from java.nio.Buffer import Buffer
+                (getattr(self.gl10, "glVertexPointer_j4_1", self.gl10.glVertexPointer) if type(self.gl10).__name__ == "GL2" else self.gl10.glVertexPointer)(size, type_, stride, pointer)
 
 
             def glViewport(self, x: int, y: int, width: int, height: int) -> None:

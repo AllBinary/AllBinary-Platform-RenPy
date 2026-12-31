@@ -22,6 +22,7 @@ init -100 python in org.allbinary.media.graphics.geography.map.platform:
 
         from java.lang.JavaRuntimeStatic import java_equals
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory import GeographicMapCellTypeFactory
 
 
@@ -49,7 +50,6 @@ init -100 python in org.allbinary.media.graphics.geography.map.platform:
                 from org.allbinary.media.graphics.geography.map.platform.BasicPlatormGeographicMapCellType import BasicPlatormGeographicMapCellType
                 from java.util.Enumeration import Enumeration
                 from org.allbinary.string.CommonStrings import CommonStrings
-                from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
                 from org.allbinary.util.ABHashtable import ABHashtable
                 from org.allbinary.util.BasicArrayList import BasicArrayList
                 super().__init__()
@@ -57,7 +57,7 @@ init -100 python in org.allbinary.media.graphics.geography.map.platform:
                 commonStrings: CommonStrings = CommonStrings.getInstance()
                 self.logUtil.putF(commonStrings.START, self, commonStrings.INIT)
                 self.maxTileId = maxTileId
-                GeographicMapCellType(0, 0)
+                GeographicMapCellTypeFactory.getOrCreate(0)
                 BLOCK_CELL_TYPE: BasicPlatormGeographicMapCellType = BasicPlatormGeographicMapCellType.createType(1)
                 JUMP_THRU_CELL_TYPE: BasicPlatormGeographicMapCellType = BLOCK_CELL_TYPE
                 LADDER_CELL_TYPE: BasicPlatormGeographicMapCellType = BLOCK_CELL_TYPE
@@ -82,16 +82,18 @@ init -100 python in org.allbinary.media.graphics.geography.map.platform:
                 self.BLOCK_CELL_TYPE = BLOCK_CELL_TYPE
                 self.JUMP_THRU_CELL_TYPE = JUMP_THRU_CELL_TYPE
                 self.LADDER_CELL_TYPE = LADDER_CELL_TYPE
-                GeographicMapCellType(self.maxTileId - 1, 0)
-                GeographicMapCellType(self.maxTileId - 2, 0)
+                if self.maxTileId >= 1:
+                    GeographicMapCellTypeFactory.getOrCreate((_jw if (_jw := self.maxTileId - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+                if self.maxTileId >= 2:
+                    GeographicMapCellTypeFactory.getOrCreate((_jw if (_jw := self.maxTileId - 2) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
 
 
             def getStartType(self) -> int:
-                return self.maxTileId - 1
+                return (_jw if (_jw := self.maxTileId - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 
             def getEndType(self) -> int:
-                return self.maxTileId - 2
+                return (_jw if (_jw := self.maxTileId - 2) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 
             def getEmptyType(self) -> int:

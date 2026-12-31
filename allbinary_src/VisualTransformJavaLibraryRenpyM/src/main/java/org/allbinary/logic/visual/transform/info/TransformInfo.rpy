@@ -20,9 +20,10 @@ init -100 python in org.allbinary.logic.visual.transform.info:
 
     def _jdefine_TransformInfo():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         import datetime
         from java.util.Calendar import Calendar
-        from java.util.Date import Date
         from org.allbinary.logic.visual.transform.info.TransformInfoInterface import TransformInfoInterface
 
 
@@ -122,18 +123,18 @@ init -100 python in org.allbinary.logic.visual.transform.info:
                 aObject: str = hashMap.get(transformInfoData.OBJECT)
                 if not (stringValidationUtil.isEmpty(aObject)):
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                        self.logUtil.putF("TransformInfo override view Object for: " + self.getName(), self, "override(HashMap hashMap)")
+                        self.logUtil.putF("TransformInfo override view Object for: " + (_js if (_js := self.getName()) is not None else "null"), self, "override(HashMap hashMap)")
                     fileDataString: str = CryptFileReader(TransformInfoObjectData.getInstance().UNCRYPTED_EXTENSION, TransformInfoObjectData.getInstance().ENCRYPTED_EXTENSION).get(AbPath(str(fileAbPath), aObject))
                     if fileDataString is not None:
                         self.anyType = fileDataString
                 if not (stringValidationUtil.isEmpty(hashMap.get(transformInfoData.OBJECTCONFIG))):
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                        self.logUtil.putF("TransformInfo override ObjectConfig for: " + self.getName(), self, "override(HashMap hashMap)")
+                        self.logUtil.putF("TransformInfo override ObjectConfig for: " + (_js if (_js := self.getName()) is not None else "null"), self, "override(HashMap hashMap)")
                     self.setObjectConfig(hashMap.get(transformInfoData.OBJECTCONFIG))
                 objectConfigFileName: str = hashMap.get(transformInfoData.OBJECTCONFIGFILENAME)
                 if not (stringValidationUtil.isEmpty(objectConfigFileName)):
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                        self.logUtil.putF("TransformInfo override ObjectConfig File for: " + self.getName(), self, "override(HashMap hashMap)")
+                        self.logUtil.putF("TransformInfo override ObjectConfig File for: " + (_js if (_js := self.getName()) is not None else "null"), self, "override(HashMap hashMap)")
                     self.setObjectConfigFile(objectConfigFileName)
                 type_: str = hashMap.get(OutputTypeData.getInstance().NAME)
                 if not (stringValidationUtil.isEmpty(type_)):
@@ -146,7 +147,7 @@ init -100 python in org.allbinary.logic.visual.transform.info:
                 aTemplate: str = hashMap.get(transformInfoData.TEMPLATE)
                 if not (stringValidationUtil.isEmpty(aTemplate)):
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                        self.logUtil.putF("TransformInfo override Template for: " + self.getName(), self, "override(HashMap hashMap)")
+                        self.logUtil.putF("TransformInfo override Template for: " + (_js if (_js := self.getName()) is not None else "null"), self, "override(HashMap hashMap)")
                     fileDataString: str = CryptFileReader(TransformInfoTemplateData.getInstance().UNCRYPTED_EXTENSION, TransformInfoTemplateData.getInstance().ENCRYPTED_EXTENSION).get(AbPath(str(fileAbPath), aTemplate))
                     if not (stringValidationUtil.isEmpty(fileDataString)):
                         self.template = fileDataString
@@ -156,7 +157,7 @@ init -100 python in org.allbinary.logic.visual.transform.info:
                 aData: str = hashMap.get(transformInfoData.DATA)
                 if not (stringValidationUtil.isEmpty(aData)):
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                        self.logUtil.putF("TransformInfo override Data for: " + self.getName(), self, "override(HashMap hashMap)")
+                        self.logUtil.putF("TransformInfo override Data for: " + (_js if (_js := self.getName()) is not None else "null"), self, "override(HashMap hashMap)")
                     fileDataString: str = CryptFileReader(TransformInfoDataData.getInstance().UNCRYPTED_EXTENSION, TransformInfoDataData.getInstance().ENCRYPTED_EXTENSION).get(AbPath(str(fileAbPath), aData))
                     if not (stringValidationUtil.isEmpty(fileDataString)):
                         self.data = fileDataString
@@ -250,7 +251,7 @@ init -100 python in org.allbinary.logic.visual.transform.info:
                 from org.allbinary.data.tree.dom.document.DomDocumentHelper import DomDocumentHelper
                 from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactory import TransformInfoObjectConfigAndManipulatorFactory
                 from org.w3c.dom.Document import Document
-                document: Document = DomDocumentHelper.create(value)
+                document: Document = getattr(DomDocumentHelper, "create_j1_2", DomDocumentHelper.create)(value)
                 self.setObjectConfigInterface(TransformInfoObjectConfigAndManipulatorFactory.getInstance().getInstance(self.abeClientInformation, self, document))
 
 
@@ -323,15 +324,15 @@ init -100 python in org.allbinary.logic.visual.transform.info:
                         fileData: str = CryptFileReader(TransformInfoDataData.getInstance().UNCRYPTED_EXTENSION, TransformInfoDataData.getInstance().ENCRYPTED_EXTENSION).get(self.getDataFilePath())
                         if not (stringValidationUtil.isEmpty(self.data)):
                             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                                self.logUtil.putF("Data File overriding existing data: " + str(self.getDataFilePath()), self, "getData()")
+                                self.logUtil.putF("Data File overriding existing data: " + java_str(self.getDataFilePath()), self, "getData()")
                         self.data = fileData
                     except Exception as e:
                         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
-                            self.logUtil.put("Could Not Load Data from: " + str(self.getDataFile()), self, "getData()", e)
+                            self.logUtil.put("Could Not Load Data from: " + (_js if (_js := self.getDataFile()) is not None else "null"), self, "getData()", e)
                 try:
                     if not (stringValidationUtil.isEmpty(self.data)):
                         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
-                            self.logUtil.putF("Data: " + XmlDocumentHelper.toString(DomDocumentHelper.create(self.data)), self, "getData()")
+                            self.logUtil.putF("Data: " + (_js if (_js := XmlDocumentHelper.toString(getattr(DomDocumentHelper, "create_j1_2", DomDocumentHelper.create)(self.data))) is not None else "null"), self, "getData()")
                     else:
                         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
                             stringBuffer: StringMaker = StringMaker()
@@ -345,7 +346,7 @@ init -100 python in org.allbinary.logic.visual.transform.info:
                                 self.logUtil.putF(str(stringBuffer), self, "getData()")
                 except Exception as e:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
-                        self.logUtil.put("Could Not Preview Data: " + self.data, self, "getData()", e)
+                        self.logUtil.put("Could Not Preview Data: " + (self.data if self.data is not None else "null"), self, "getData()", e)
                 return self.data
 
 
@@ -363,7 +364,7 @@ init -100 python in org.allbinary.logic.visual.transform.info:
                         self.logUtil.putF("No Data So Creating New Document", self, "getDataDocument()")
                     return DomDocumentHelper.create()
                 else:
-                    document: Document = DomDocumentHelper.create(localData)
+                    document: Document = getattr(DomDocumentHelper, "create_j1_2", DomDocumentHelper.create)(localData)
                     return document
 
 
@@ -385,13 +386,13 @@ init -100 python in org.allbinary.logic.visual.transform.info:
                 hashMap.put(transformInfoData.OBJECTFILENAME, self.objectFileName)
                 hashMap.put(transformInfoData.OBJECT, self.anyType)
                 hashMap.put(transformInfoData.OBJECTCONFIGFILENAME, self.getObjectConfigFile())
-                hashMap.put(transformInfoData.OBJECTCONFIG, Encoder.encode(list(str(self.getObjectConfigInterface()).encode())))
+                hashMap.put(transformInfoData.OBJECTCONFIG, Encoder.encode(java_get_bytes(str(self.getObjectConfigInterface()))))
                 hashMap.put(transformInfoData.TEMPLATEFILENAME, self.templateFileName)
                 hashMap.put(transformInfoData.TEMPLATE, self.template)
                 hashMap.put(transformInfoData.DATAFILENAME, self.dataFileName)
-                hashMap.put(transformInfoData.DATA, Encoder.encode(list(self.data.encode())))
-                calendar: datetime.datetime = Calendar.getInstance()
-                time: str = str(str(int(calendar.getTimeInMillis())))
+                hashMap.put(transformInfoData.DATA, Encoder.encode(java_get_bytes(self.data)))
+                calendar: Calendar = Calendar.getInstance()
+                time: str = java_new_string(str(int(calendar.getTimeInMillis())))
                 hashMap.put(EntryData.getInstance().LASTMODIFIED, time)
                 return hashMap
 
@@ -406,13 +407,13 @@ init -100 python in org.allbinary.logic.visual.transform.info:
                 vector.add(self.objectFileName)
                 vector.add(self.anyType)
                 vector.add(self.getObjectConfigFile())
-                vector.add(Encoder.encode(list(str(self.getObjectConfigInterface()).encode())))
+                vector.add(Encoder.encode(java_get_bytes(str(self.getObjectConfigInterface()))))
                 vector.add(self.templateFileName)
                 vector.add(self.template)
                 vector.add(self.dataFileName)
-                vector.add(Encoder.encode(list(self.data.encode())))
-                calendar: datetime.datetime = Calendar.getInstance()
-                time: str = str(str(int(calendar.getTimeInMillis())))
+                vector.add(Encoder.encode(java_get_bytes(self.data)))
+                calendar: Calendar = Calendar.getInstance()
+                time: str = java_new_string(str(int(calendar.getTimeInMillis())))
                 vector.add(time)
                 vector.add(time)
                 return vector

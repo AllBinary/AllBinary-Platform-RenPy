@@ -20,6 +20,8 @@ init -100 python in org.allbinary.input.automation.module.generic.configuration.
 
     def _jdefine_GenericProfileAction():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 
 
@@ -75,7 +77,7 @@ init -100 python in org.allbinary.input.automation.module.generic.configuration.
                 from org.allbinary.logic.StdUtil import StdUtil
                 hashMap: HashMap = StdUtil.getInstance().createHashMap()
                 hashMap.put(GenericProfileActionData.NAME, self.name)
-                self.logUtil.putF("HashMap: " + str(hashMap), self, "toHashMap()")
+                self.logUtil.putF("HashMap: " + (_js if (_js := str(hashMap)) is not None else "null"), self, "toHashMap()")
                 return hashMap
 
 
@@ -85,7 +87,7 @@ init -100 python in org.allbinary.input.automation.module.generic.configuration.
                 from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
                 from org.w3c.dom.Document import Document
                 from org.w3c.dom.Node import Node
-                node: Node = ModDomHelper.createNodeWithValueNodes(document, GenericProfileActionData.NAME, self.toHashMap())
+                node: Node = getattr(ModDomHelper, "createNodeWithValueNodes_j3_1", ModDomHelper.createNodeWithValueNodes)(document, GenericProfileActionData.NAME, self.toHashMap())
                 node.appendChild(self.getGenericProfileActionScript().toXmlNode(document))
                 return node
 

@@ -9,6 +9,8 @@ init -100 python in org.allbinary.util:
     def _jdefine_ArrayUtil():
 
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -99,9 +101,9 @@ init -100 python in org.allbinary.util:
 
             def reverse(self, intArray: list[int]) -> None:
                 from jsinterop.annotations.JsMethod import JsMethod
-                length: int = len(intArray) - 1
+                length: int = (_jw if (_jw := len(intArray) - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 temp: int = 0
-                size: int = int(length / 2)
+                size: int = java_idiv(length, 2)
                 for index in range(0, size + 1):
                     temp = intArray[index]
                     intArray[index] = intArray[length - index]
@@ -110,14 +112,14 @@ init -100 python in org.allbinary.util:
 
             def flip(self, intArray: list[int], width: int, height: int) -> None:
                 from jsinterop.annotations.JsMethod import JsMethod
-                length: int = height - 1
+                length: int = (_jw if (_jw := height - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 temp: int = 0
                 index: int = 0
                 rowIndex: int = 0
-                for y in range(0, int(length / 2) + 1):
+                for y in range(0, java_idiv(length, 2) + 1):
                     for x in range(0, width):
-                        rowIndex = ((length - y) * width)
-                        index = x + (y * width)
+                        rowIndex = ((_jw if (_jw := (length - y) * width) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+                        index = (_jw if (_jw := x + (y * width)) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                         temp = intArray[index]
                         intArray[index] = intArray[rowIndex + x]
                         intArray[rowIndex + x] = temp
@@ -134,7 +136,7 @@ init -100 python in org.allbinary.util:
                 for index in range(0, endIndex):
                     stringBuffer.append(commonSeps.BRACE_OPEN)
                     for index2 in range(0, endIndex2):
-                        stringBuffer.appendint(int(twoDimensionalIntArray[index][index2]))
+                        stringBuffer.appendint(twoDimensionalIntArray[index][index2])
                         stringBuffer.append(commonSeps.COMMA_SEP)
                     stringBuffer.append(commonSeps.BRACE_CLOSE)
                     stringBuffer.append(commonSeps.NEW_LINE)

@@ -21,6 +21,7 @@ init -100 python in org.allbinary.input.automation.module.configuration:
     def _jdefine_BlankModuleConfigurationJPanel():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         # from javax.swing.JPanel import JPanel
 
 
@@ -45,8 +46,8 @@ init -100 python in org.allbinary.input.automation.module.configuration:
                 self.jLabel1.setText("No Configuration Available")
                 layout: GroupLayout = GroupLayout(self)
                 self.setLayout(layout)
-                layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(GroupLayout.Alignment.TRAILING, layout.createSequentialGroup().addContainerGap(231, Short.MAX_VALUE).addComponent(self.jLabel1).addGap(225, 225, 225)))
-                layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addComponent(self.jLabel1).addContainerGap(362, Short.MAX_VALUE)))
+                layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(GroupLayout.Alignment.TRAILING, layout.createSequentialGroup().addContainerGap(231, 32767).addComponent(self.jLabel1).addGap(225, 225, 225)))
+                layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addComponent(self.jLabel1).addContainerGap(362, 32767)))
         # from javax.swing.GroupLayout import GroupLayout
         # from javax.swing.JLabel import JLabel
         return locals()

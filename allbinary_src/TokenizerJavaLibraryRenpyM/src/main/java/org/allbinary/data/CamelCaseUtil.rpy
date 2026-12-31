@@ -20,6 +20,9 @@ init -100 python in org.allbinary.data:
 
     def _jdefine_CamelCaseUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -55,7 +58,7 @@ init -100 python in org.allbinary.data:
                 word: str = None
                 for i in range(0, size):
                     word = list_.get(i)
-                    word = (word if stringValidationUtil.isEmpty(word) else str(StringMaker().appendchar(word[0].upper()).append(word[1:].lower())))
+                    word = (word if stringValidationUtil.isEmpty(word) else str(StringMaker().appendchar(word[0].upper()).append(java_substring(word, 1).lower())))
                     stringBuilder.append(word)
                 return str(stringBuilder)
         # from org.allbinary.logic.string.StringMaker import StringMaker

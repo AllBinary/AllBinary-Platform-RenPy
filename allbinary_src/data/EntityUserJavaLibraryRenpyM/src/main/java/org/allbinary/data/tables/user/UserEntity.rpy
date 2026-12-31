@@ -22,6 +22,8 @@ init -100 python in org.allbinary.data.tables.user:
 
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
         from org.allbinary.data.tables.user.UserEntityInterface import UserEntityInterface
@@ -31,7 +33,7 @@ init -100 python in org.allbinary.data.tables.user:
         class UserEntity(*java_bases(AbSqlBean, UserEntityInterface)):
             def _java_defaults(self):
                 vars(self).setdefault("logUtil", None)
-                vars(self).setdefault("tableName", None)
+                vars(self).setdefault("tableName_pUserEntity", None)
                 vars(self).setdefault("COMMAND_SUCCESS_FOR_USER", None)
                 vars(self).setdefault("PASSWORD_LABEL", None)
                 vars(self).setdefault("EQUALS", None)
@@ -44,7 +46,7 @@ init -100 python in org.allbinary.data.tables.user:
                 from org.allbinary.logic.communication.log.LogUtil import LogUtil
                 from org.allbinary.string.CommonSeps import CommonSeps
                 self.logUtil: LogUtil = LogUtil.getInstance()
-                self.tableName: str = "user"
+                self.tableName_pUserEntity: str = "user"
                 self.COMMAND_SUCCESS_FOR_USER: str = "Command Success for user: "
                 self.PASSWORD_LABEL: str = " Password: "
                 self.EQUALS: str = "=="
@@ -59,7 +61,7 @@ init -100 python in org.allbinary.data.tables.user:
                 from org.allbinary.business.init.db.UserDbInitInfo import UserDbInitInfo
                 super().__init__(UserDbInitInfo())
                 __class__._init_fields(self)
-                self.setTableName(self.tableName)
+                self.setTableName(self.tableName_pUserEntity)
 
 
             def insert(self, values: BasicArrayList) -> None:
@@ -95,7 +97,7 @@ init -100 python in org.allbinary.data.tables.user:
                 from org.allbinary.logic.StdUtil import StdUtil
                 keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
                 usersVector: BasicArrayList = BasicArrayListD()
-                keysAndValues.put(str(UserRoleData.NAME), str(UserRoleFactory.getInstance().STOREMANAGER))
+                keysAndValues.put(UserRoleData.NAME, str(UserRoleFactory.getInstance().STOREMANAGER))
                 keysAndValues.put(UserData.PERMISSIONS, storeFrontInterface.getName())
                 usersHashMapVector: BasicArrayList = java_super_call(super(), "getRows", keysAndValues)
                 size: int = usersHashMapVector.size()
@@ -124,7 +126,7 @@ init -100 python in org.allbinary.data.tables.user:
                 from org.allbinary.logic.StdUtil import StdUtil
                 keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
                 usersVector: BasicArrayList = BasicArrayListD()
-                keysAndValues.put(str(UserRoleData.NAME), str(userRole))
+                keysAndValues.put(UserRoleData.NAME, str(userRole))
                 usersHashMapVector: BasicArrayList = java_super_call(super(), "getRows", keysAndValues)
                 size: int = usersHashMapVector.size()
                 for index in range(0, size):
@@ -195,11 +197,11 @@ init -100 python in org.allbinary.data.tables.user:
                     isUserNameAndPasswordCorrect: int = 0
                     result: str = java_super_call(super(), "getField", UserData.USERNAME, userName, UserData.PASSWORD)
                     encryption: str = java_super_call(super(), "getField", UserData.USERNAME, userName, EntryData.getInstance().ENCRYPTION)
-                    if encryption is not None and ((encryption > self.stringUtil.EMPTY_STRING) - (encryption < self.stringUtil.EMPTY_STRING)) != 0:
-                        isUserNameAndPasswordCorrect = ((result > SuperCrypt(int(int(encryption))).encrypt(password)) - (result < SuperCrypt(int(int(encryption))).encrypt(password)))
+                    if encryption is not None and java_compare_to(encryption, self.stringUtil.EMPTY_STRING) != 0:
+                        isUserNameAndPasswordCorrect = java_compare_to(result, SuperCrypt(int(int(encryption))).encrypt(password))
                     else:
                         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                            self.logUtil.putF("Command Success but login failed for user: " + userName + " because user did not exist", self, "login")
+                            self.logUtil.putF("Command Success but login failed for user: " + (userName if userName is not None else "null") + " because user did not exist", self, "login")
                         return GLOBALS2.LOGINFAILED
                     if isUserNameAndPasswordCorrect == 0:
                         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
@@ -247,7 +249,7 @@ init -100 python in org.allbinary.data.tables.user:
                 from org.allbinary.logic.string.StringMaker import StringMaker
                 entryData: EntryData = EntryData.getInstance()
                 stringBuffer: StringMaker = StringMaker()
-                stringBuffer.append(self.sqlStrings.CREATE_TABLE).append(self.tableName).append(self.sqlStrings.START).append(UserData.USERNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(UserData.PREFIXNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.FIRSTNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.LASTNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.MIDDLENAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.SUFFIXNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.COMPANY).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.POSITIONATCOMPANY).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.MAINEMAIL).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(UserData.SECONDARYEMAIL).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.HOMEPHONE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.CELLPHONE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.WORKPHONE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.OTHERCONTACT).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.ELECTRONICDEVICE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.FAX).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(str(UserRoleData.NAME)).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(UserData.CONFIGURATION).append(self.sqlTypeStrings.BLOB_NOT_NULL).append(UserData.PERMISSIONS).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(entryData.ENCRYPTION).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(UserData.SECRET).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.PASSWORD).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(entryData.ENABLE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(entryData.TIMECREATED).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(entryData.LASTMODIFIED).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(self.sqlStrings.PRIMARY_KEY).append(UserData.USERNAME).append(self.sqlStrings.END)
+                stringBuffer.append(self.sqlStrings.CREATE_TABLE).append(self.tableName_pUserEntity).append(self.sqlStrings.START).append(UserData.USERNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(UserData.PREFIXNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.FIRSTNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.LASTNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.MIDDLENAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.SUFFIXNAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.COMPANY).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.POSITIONATCOMPANY).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.MAINEMAIL).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(UserData.SECONDARYEMAIL).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.HOMEPHONE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.CELLPHONE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.WORKPHONE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.OTHERCONTACT).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.ELECTRONICDEVICE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.FAX).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserRoleData.NAME).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(UserData.CONFIGURATION).append(self.sqlTypeStrings.BLOB_NOT_NULL).append(UserData.PERMISSIONS).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(entryData.ENCRYPTION).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(UserData.SECRET).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(UserData.PASSWORD).append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(entryData.ENABLE).append(self.sqlTypeStrings.MAX_CHAR_COLUMN).append(entryData.TIMECREATED).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(entryData.LASTMODIFIED).append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(self.sqlStrings.PRIMARY_KEY).append(UserData.USERNAME).append(self.sqlStrings.END)
                 return str(stringBuffer)
 
 

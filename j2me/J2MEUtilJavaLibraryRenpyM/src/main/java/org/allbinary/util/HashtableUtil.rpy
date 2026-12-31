@@ -20,6 +20,7 @@ init -100 python in org.allbinary.util:
 
     def _jdefine_HashtableUtil():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -58,7 +59,7 @@ init -100 python in org.allbinary.util:
                 index: int = 0
                 enumeration: Enumeration = hashtable.keys()
                 while self.enumerationUtil.hasMoreElements(enumeration):
-                    objectArray[((index := index + 1) - 1)] = self.enumerationUtil.nextElement(enumeration)
+                    objectArray[((index := index + 1) - 1 if index < 1073741823 else ((index := index + 1) - 1 if index != 2147483647 else (index := -2147483648) + 4294967295))] = self.enumerationUtil.nextElement(enumeration)
                 return objectArray
 
 

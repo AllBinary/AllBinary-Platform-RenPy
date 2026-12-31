@@ -20,6 +20,8 @@ init -100 python in org.allbinary.logic.io.file.visitor:
 
     def _jdefine_BooleanFileVisitor():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from org.allbinary.logic.util.visitor.VisitorInterface import VisitorInterface
 
 
@@ -36,13 +38,13 @@ init -100 python in org.allbinary.logic.io.file.visitor:
                 from org.allbinary.util.BasicArrayList import BasicArrayList
                 __class__._init_fields(self)
                 self.setFilterStringBasicArrayList(filterStringBasicArrayList)
-                PreLogUtil.put("Filter BasicArrayList: " + str(self.getFilterStringBasicArrayList()), self, self.commonStrings.CONSTRUCTOR)
+                PreLogUtil.put("Filter BasicArrayList: " + (_js if (_js := str(self.getFilterStringBasicArrayList())) is not None else "null"), self, self.commonStrings.CONSTRUCTOR)
 
 
             # Java overloaded method with the same parameter count: Python keeps the last definition
             def visit_j1_1(self, anyType: object) -> object:
                 from org.allbinary.logic.io.file.AbFile import AbFile
-                return self.visit(anyType)
+                return (getattr(self, "visit_j1_2", self.visit) if type(self).__name__ == "BooleanFileVisitor" else self.visit)(anyType)
 
 
             # Java overloaded method with the same parameter count: Python keeps the last definition
@@ -74,10 +76,10 @@ init -100 python in org.allbinary.logic.io.file.visitor:
                 return False
 
             def visit(self, *args):
-                if len(args) == 1 and True:
-                    return __class__.__dict__["visit_j1_1"].__get__(self, __class__)(*args)
-                if len(args) == 1:
+                if len(args) == 1 and True and (args[0] is None or any(base.__name__ == "AbFile" for base in type(args[0]).__mro__)):
                     return __class__.__dict__["visit_j1_2"].__get__(self, __class__)(*args)
+                if len(args) == 1:
+                    return __class__.__dict__["visit_j1_1"].__get__(self, __class__)(*args)
                 implementation = __class__.__dict__.get("visit_j" + str(len(args)))
                 if implementation is not None: return implementation.__get__(self, __class__)(*args)
                 return super().visit(*args)

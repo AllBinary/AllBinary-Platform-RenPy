@@ -21,6 +21,9 @@ init -100 python in org.allbinary.media.image.analysis:
     def _jdefine_ImageAnalysis():
 
         from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -47,10 +50,10 @@ init -100 python in org.allbinary.media.image.analysis:
                 from org.allbinary.string.CommonLabels import CommonLabels
                 from org.allbinary.string.CommonStrings import CommonStrings
                 commonStrings: CommonStrings = CommonStrings.getInstance()
-                self.logUtil.putF(str(CommonLabels.getInstance().START) + str(colorRangeInterface), self, commonStrings.PROCESS)
+                self.logUtil.putF((_js if (_js := CommonLabels.getInstance().START) is not None else "null") + (_js if (_js := str(colorRangeInterface)) is not None else "null"), self, commonStrings.PROCESS)
                 imageAnalysisResultsArray: list[ImageAnalysisResults] = [None] * (len(bufferedImageArray))
                 for index in range(0, len(bufferedImageArray)):
-                    imageAnalysisResultsArray[index] = ImageAnalysis.process(bufferedImageArray[index], colorRangeInterface)
+                    imageAnalysisResultsArray[index] = getattr(ImageAnalysis, "process_j2_2", ImageAnalysis.process)(bufferedImageArray[index], colorRangeInterface)
                 return imageAnalysisResultsArray
 
 
@@ -67,7 +70,7 @@ init -100 python in org.allbinary.media.image.analysis:
                 blueTotal: int = 0
                 for indexY in range(0, bufferedImage.getHeight()):
                     for indexX in range(0, bufferedImage.getWidth()):
-                        keyInteger: int = str(bufferedImage.getRGB(indexX, indexY))
+                        keyInteger: int = int(bufferedImage.getRGB(indexX, indexY))
                         colorCacheable: ColorCacheable = ColorCacheFactory.getInstance().get(keyInteger)
                         color: Color = colorCacheable.getColor()
                         ImageAnalysis.processColorRangeResults(imageAnalysisResults, colorRangeInterface, color)
@@ -77,9 +80,9 @@ init -100 python in org.allbinary.media.image.analysis:
                         blueTotal += color.getBlue()
                 totalPixels: int = imageAnalysisResults.getImageColorRangeResults().getTotalPixelsChecked()
                 colorAverage: ColorAverage = imageAnalysisResults.getImageColorResults().getColorAverage()
-                colorAverage.setAvgRed(float(redTotal) / float(totalPixels))
-                colorAverage.setAvgGreen(float(greenTotal) / float(totalPixels))
-                colorAverage.setAvgBlue(float(blueTotal) / float(totalPixels))
+                colorAverage.setAvgRed((float(redTotal) / float(totalPixels) if float(totalPixels) else java_fdiv(float(redTotal), float(totalPixels))))
+                colorAverage.setAvgGreen((float(greenTotal) / float(totalPixels) if float(totalPixels) else java_fdiv(float(greenTotal), float(totalPixels))))
+                colorAverage.setAvgBlue((float(blueTotal) / float(totalPixels) if float(totalPixels) else java_fdiv(float(blueTotal), float(totalPixels))))
                 return imageAnalysisResults
 
             def process(self, *args):

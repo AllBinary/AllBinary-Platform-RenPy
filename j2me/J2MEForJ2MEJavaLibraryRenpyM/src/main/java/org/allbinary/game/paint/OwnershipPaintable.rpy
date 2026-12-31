@@ -21,6 +21,7 @@ init -100 python in org.allbinary.game.paint:
     def _jdefine_OwnershipPaintable():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
         from org.allbinary.graphics.paint.Paintable import Paintable
@@ -95,7 +96,7 @@ init -100 python in org.allbinary.game.paint:
                 graphics.setColor(self.color)
                 halfWidth: int = self.displayInfo.getLastHalfWidth()
                 height: int = self.displayInfo.getLastHeight()
-                graphics.drawString(self.COPYRIGHT, halfWidth - self.beginWidth, height - self.COPYRIGHT_Y, self.anchor)
+                graphics.drawString(self.COPYRIGHT, (_jw if (_jw := halfWidth - self.beginWidth) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if (_jw := height - self.COPYRIGHT_Y) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.anchor)
         # from javax.microedition.lcdui.Font import Font
         # from javax.microedition.lcdui.Graphics import Graphics
         # from org.allbinary.graphics.Anchor import Anchor

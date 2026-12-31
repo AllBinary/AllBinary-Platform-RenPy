@@ -20,6 +20,7 @@ init -100 python in org.allbinary.media.graphics.geography.map.platform:
 
     def _jdefine_BasicPlatormGeographicMapCellType():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
         class BasicPlatormGeographicMapCellType:
@@ -40,7 +41,7 @@ init -100 python in org.allbinary.media.graphics.geography.map.platform:
 
 
             def __init__(self, types: BasicArrayList) -> None:
-                from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
+                from org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory import GeographicMapCellTypeFactory
                 from org.allbinary.util.BasicArrayList import BasicArrayList
                 __class__._init_fields(self)
                 size: int = types.size()
@@ -50,7 +51,7 @@ init -100 python in org.allbinary.media.graphics.geography.map.platform:
                 for index in range(0, size):
                     typeAsInteger = (types.get(index))
                     type_ = int(typeAsInteger)
-                    GeographicMapCellType(type_, 0)
+                    GeographicMapCellTypeFactory.getOrCreate(type_)
                     typeArray[index] = type_
                 self.types = typeArray
 
@@ -68,6 +69,7 @@ init -100 python in org.allbinary.media.graphics.geography.map.platform:
                 return False
         # from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
         # from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
+        # from org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory import GeographicMapCellTypeFactory
         # from org.allbinary.util.BasicArrayList import BasicArrayList
         # from org.allbinary.util.BasicArrayListS import BasicArrayListS
         return locals()

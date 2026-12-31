@@ -23,6 +23,9 @@ init -100 python in org.allbinary.input.automation.actions.script.condition:
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.input.automation.actions.script.condition.BasicProfileActionScriptCondition import BasicProfileActionScriptCondition
         from org.allbinary.input.automation.actions.script.condition.TimeIntervalActionScriptConditionInterface import TimeIntervalActionScriptConditionInterface
@@ -65,9 +68,9 @@ init -100 python in org.allbinary.input.automation.actions.script.condition:
                     nodeList: NodeList = actionNode.getChildNodes()
                     for index in range(0, nodeList.getLength()):
                         childNode: Node = nodeList.item(index)
-                        if childNode.getNodeName().compareTo(TimeIntervalActionScriptConditionData.TIME) == 0:
+                        if java_compare_to(childNode.getNodeName(), TimeIntervalActionScriptConditionData.TIME) == 0:
                             interval: str = DomNodeHelper.getTextNodeValue(childNode)
-                            self.setTimeDelayHelper(TimeDelayHelper(str(interval)))
+                            self.setTimeDelayHelper(TimeDelayHelper(int(interval)))
                         else:
                             raise Exception("Time Interval Action Script Condition Unknown Node")
                 else:
@@ -98,8 +101,8 @@ init -100 python in org.allbinary.input.automation.actions.script.condition:
                 from java.util.HashMap import HashMap
                 from org.allbinary.logic.StdUtil import StdUtil
                 hashMap: HashMap = StdUtil.getInstance().createHashMap()
-                hashMap.put(TimeIntervalActionScriptConditionData.TIME, str(self.timeHelper.delay))
-                self.logUtil.putF("HashMap: " + str(hashMap), self, "toHashMap()")
+                hashMap.put(TimeIntervalActionScriptConditionData.TIME, java_str(self.timeHelper.delay))
+                self.logUtil.putF("HashMap: " + (_js if (_js := str(hashMap)) is not None else "null"), self, "toHashMap()")
                 return hashMap
 
 
@@ -110,7 +113,7 @@ init -100 python in org.allbinary.input.automation.actions.script.condition:
                 from org.w3c.dom.Document import Document
                 from org.w3c.dom.Node import Node
                 node: Node = java_super_call(super(), "toXmlNode", document)
-                node.appendChild(ModDomHelper.createNodeWithValueNodes(document, TimeIntervalActionScriptConditionData.NAME, self.toHashMap()))
+                node.appendChild(getattr(ModDomHelper, "createNodeWithValueNodes_j3_1", ModDomHelper.createNodeWithValueNodes)(document, TimeIntervalActionScriptConditionData.NAME, self.toHashMap()))
                 return node
 
 

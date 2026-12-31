@@ -21,6 +21,7 @@ init -100 python in org.allbinary.media.image:
     def _jdefine_ImageCompleteUtil():
 
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -56,7 +57,7 @@ init -100 python in org.allbinary.media.image:
                 playnImage: PlaynImage = image
                 if not (java_predicate(playnImage.getImage(), "isReady")) and playnImage.getImage().width() + playnImage.getImage().height() == 0:
                     if java_predicate(timeDelayHelper, "isTime"):
-                        raise Exception("isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " + name)
+                        raise Exception("isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " + (name if name is not None else "null"))
                     return False
                 return True
 
@@ -69,7 +70,7 @@ init -100 python in org.allbinary.media.image:
                 playnImage: PlaynImage = image
                 while not (java_predicate(playnImage.getImage(), "isReady")) and playnImage.getImage().width() + playnImage.getImage().height() == 0:
                     if java_predicate(timeDelayHelper, "isTime"):
-                        raise Exception("waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " + name)
+                        raise Exception("waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " + (name if name is not None else "null"))
 
 
             # throws Exception

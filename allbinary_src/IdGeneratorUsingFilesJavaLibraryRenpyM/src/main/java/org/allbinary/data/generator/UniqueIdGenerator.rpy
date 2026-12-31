@@ -20,6 +20,9 @@ init -100 python in org.allbinary.data.generator:
 
     def _jdefine_UniqueIdGenerator():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         import threading
         from org.allbinary.data.generator.IdGeneratorInterface import IdGeneratorInterface
 
@@ -30,6 +33,7 @@ init -100 python in org.allbinary.data.generator:
 
             def _init_fields(self) -> None:
                 from org.allbinary.logic.communication.log.LogUtil import LogUtil
+                self.lockObject: object = object()
                 self.logUtil: LogUtil = LogUtil.getInstance()
                 if "newFile" not in vars(self): self.newFile: AbFile = None
                 self.id: int = 0
@@ -57,20 +61,13 @@ init -100 python in org.allbinary.data.generator:
 
             # throws Exception
             def setFile(self, filePathName: str, name: str) -> None:
-                with self._lock:
-                    return __class__.__dict__["_setFile_unlocked"].__get__(self, __class__)(filePathName, name)
-
-            def _setFile_unlocked(self, filePathName: str, name: str) -> None:
                 from org.allbinary.logic.io.file.AbFile import AbFile
-                self.newFile = AbFile.createAbFile(filePathName)
+                with java_monitor(self.lockObject):
+                    self.newFile = AbFile.createAbFile(filePathName)
 
 
             # throws IOException
             def getNext(self) -> str:
-                with self._lock:
-                    return __class__.__dict__["_getNext_unlocked"].__get__(self, __class__)()
-
-            def _getNext_unlocked(self) -> str:
                 from org.allbinary.logic.io.AbDataInputStream import AbDataInputStream
                 from org.allbinary.logic.io.AbDataOutputStream import AbDataOutputStream
                 from org.allbinary.logic.io.AbFileInputStream import AbFileInputStream
@@ -79,25 +76,26 @@ init -100 python in org.allbinary.data.generator:
                 from org.allbinary.string.CommonStrings import CommonStrings
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
                 from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-                idData: AbDataInputStream = None
-                idOutData: AbDataOutputStream = None
-                try:
-                    idFile: AbFileInputStream = AbFileInputStream.createFromAbFile(self.newFile)
-                    idData = AbDataInputStream(idFile)
-                    self.id = idData.readLong()
-                    idOutFile: AbFileOutputStream = AbFileOutputStream.createFromAbFile(self.newFile)
-                    idOutData = AbDataOutputStream(idOutFile)
-                    idOutData.writeLong(self.id + 1)
-                    idLong: int = int(self.id)
-                    return str(idLong)
-                except Exception as e:
-                    if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().IDLOGGING):
-                        commonStrings: CommonStrings = CommonStrings.getInstance()
-                        self.logUtil.put(commonStrings.EXCEPTION, self, "getNext", e)
-                    return "Error"
-                finally:
-                    StreamUtil.getInstance().close(idData)
-                    StreamUtil.getInstance().close(idOutData)
+                with java_monitor(self.lockObject):
+                    idData: AbDataInputStream = None
+                    idOutData: AbDataOutputStream = None
+                    try:
+                        idFile: AbFileInputStream = AbFileInputStream.createFromAbFile(self.newFile)
+                        idData = AbDataInputStream(idFile)
+                        self.id = idData.readLong()
+                        idOutFile: AbFileOutputStream = AbFileOutputStream.createFromAbFile(self.newFile)
+                        idOutData = AbDataOutputStream(idOutFile)
+                        idOutData.writeLong((_jw if (_jw := self.id + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000))
+                        idLong: int = int(self.id)
+                        return str(idLong)
+                    except Exception as e:
+                        if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().IDLOGGING):
+                            commonStrings: CommonStrings = CommonStrings.getInstance()
+                            self.logUtil.put(commonStrings.EXCEPTION, self, "getNext", e)
+                        return "Error"
+                    finally:
+                        StreamUtil.getInstance().close(idData)
+                        StreamUtil.getInstance().close(idOutData)
         # from java.io.IOException import IOException
         # from org.allbinary.logic.communication.log.LogUtil import LogUtil
         # from org.allbinary.logic.io.AbDataInputStream import AbDataInputStream

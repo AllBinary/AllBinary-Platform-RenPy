@@ -21,6 +21,8 @@ init -100 python in taghelpers:
     def _jdefine_StoreTagWorkFlowHelper():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from admin.taghelpers.TagHelper import TagHelper
 
 
@@ -48,7 +50,7 @@ init -100 python in taghelpers:
                 super().__init__()
                 __class__._init_fields(self)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
-                    self.logUtil.putF("Properties: " + str(hashMap), self, "StoreTagWorkFlowHelper()")
+                    self.logUtil.putF("Properties: " + (_js if (_js := str(hashMap)) is not None else "null"), self, "StoreTagWorkFlowHelper()")
                 self.storeWorkFlowInterface = StoreTagWorkFlowFactory.getInstance().getInstance(self.abeClientInformation, hashMap, pageContext)
 
 

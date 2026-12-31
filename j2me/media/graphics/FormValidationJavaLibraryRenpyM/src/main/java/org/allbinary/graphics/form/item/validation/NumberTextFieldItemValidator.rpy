@@ -21,6 +21,9 @@ init -100 python in org.allbinary.graphics.form.item.validation:
     def _jdefine_NumberTextFieldItemValidator():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
         from org.allbinary.logic.control.validate.ValidatorBase import ValidatorBase
 
 
@@ -68,7 +71,7 @@ init -100 python in org.allbinary.graphics.form.item.validation:
                 textLength: int = len(string)
                 if textLength > 0 and textLength < self.maxChars:
                     try:
-                        int(self.textFieldItem.getString())
+                        java_parse_int(self.textFieldItem.getString(), 10)
                     except ValueError as e:
                         result = BooleanFactory.getInstance().FALSE
                 else:
@@ -88,12 +91,12 @@ init -100 python in org.allbinary.graphics.form.item.validation:
                 string: str = self.textFieldItem.getString()
                 textLength: int = len(string)
                 label: str = self.textFieldItem.getLabel()
-                name: str = label[0:len(label) - 2]
+                name: str = java_substring(label, 0, (_jw if (_jw := len(label) - 2) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 smallIntegerSingletonFactory: SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
                 stringMaker: StringMaker = StringMaker()
                 if textLength > 0 and textLength < self.maxChars:
                     try:
-                        number: int = smallIntegerSingletonFactory.createInstance(int(self.textFieldItem.getString()))
+                        number: int = smallIntegerSingletonFactory.createInstance(java_parse_int(self.textFieldItem.getString(), 10))
                         if int(number) > self.min:
                             stringMaker.delete(0, stringMaker.length())
                             list_.add(str(stringMaker.append(name).append(" is to small")))

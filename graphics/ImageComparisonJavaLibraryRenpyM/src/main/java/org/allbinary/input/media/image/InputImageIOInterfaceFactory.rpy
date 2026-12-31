@@ -20,6 +20,8 @@ init -100 python in org.allbinary.input.media.image:
 
     def _jdefine_InputImageIOInterfaceFactory():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
         class InputImageIOInterfaceFactory:
@@ -39,14 +41,14 @@ init -100 python in org.allbinary.input.media.image:
                 from org.allbinary.media.image.comparison.ComparisonImageInputOutput import ComparisonImageInputOutput
                 from org.allbinary.media.image.comparison.motion.MotionRectanglesImageInputOutput import MotionRectanglesImageInputOutput
                 from org.allbinary.media.image.io.ImageIOInterface import ImageIOInterface
-                if imageType == InputImageType.CAPTURE:
+                if imageType is InputImageType.CAPTURE:
                     return CapturedImageInputOutput()
-                elif imageType == InputImageType.COMPARISON:
+                elif imageType is InputImageType.COMPARISON:
                     return ComparisonImageInputOutput()
-                elif imageType == InputImageType.MOTION:
+                elif imageType is InputImageType.MOTION:
                     return MotionRectanglesImageInputOutput()
                 else:
-                    raise Exception("No ImageIOInterface for: " + str(imageType))
+                    raise Exception("No ImageIOInterface for: " + (_js if (_js := str(imageType)) is not None else "null"))
         # from org.allbinary.input.media.image.capture.CapturedImageInputOutput import CapturedImageInputOutput
         # from org.allbinary.media.image.comparison.ComparisonImageInputOutput import ComparisonImageInputOutput
         # from org.allbinary.media.image.comparison.motion.MotionRectanglesImageInputOutput import MotionRectanglesImageInputOutput

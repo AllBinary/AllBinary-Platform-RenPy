@@ -20,7 +20,9 @@ init -100 python in org.allbinary.logic.io:
 
     def _jdefine_AbFileInputStream():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         import threading
         from java.io.InputStream import InputStream
 
@@ -29,9 +31,11 @@ init -100 python in org.allbinary.logic.io:
         class AbFileInputStream(InputStream):
             _lock = threading.RLock()
             def _java_defaults(self):
+                vars(self).setdefault("lockObject", None)
                 vars(self).setdefault("fileInputStream", None)
 
             def _init_fields(self) -> None:
+                self.lockObject: object = object()
                 if "fileInputStream" not in vars(self): self.fileInputStream: FileInputStream = None
 
 
@@ -54,11 +58,8 @@ init -100 python in org.allbinary.logic.io:
 
             # throws IOException
             def reset(self) -> None:
-                with self._lock:
-                    return __class__.__dict__["_reset_unlocked"].__get__(self, __class__)()
-
-            def _reset_unlocked(self) -> None:
-                self.fileInputStream.reset()
+                with java_monitor(self.lockObject):
+                    self.fileInputStream.reset()
 
 
             # throws IOException
@@ -96,7 +97,7 @@ init -100 python in org.allbinary.logic.io:
 
 
             # throws IOException
-            def skip(self, n: int) -> int:
+            def skip(self, n: long) -> int:
                 return self.fileInputStream.skip(n)
         # from java.io.FileInputStream import FileInputStream
         # from java.io.FileNotFoundException import FileNotFoundException

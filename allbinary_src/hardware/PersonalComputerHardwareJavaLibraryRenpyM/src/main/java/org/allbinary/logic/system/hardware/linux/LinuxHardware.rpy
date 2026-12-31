@@ -16,11 +16,14 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.logic.system.hardware.linux:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_LinuxHardware():
 
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
         from org.allbinary.logic.system.hardware.HardwareInterface import HardwareInterface
 
 
@@ -72,7 +75,7 @@ init -100 python in org.allbinary.logic.system.hardware.linux:
                     self.cpuInterfaceVector.add(cpu)
                     self.componentInterfaceVector.add(cpu)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OS):
-                    self.logUtil.putF("Hardware Data: " + str(self), self, self.commonStrings.CONSTRUCTOR)
+                    self.logUtil.putF("Hardware Data: " + (_js if (_js := str(self)) is not None else "null"), self, self.commonStrings.CONSTRUCTOR)
 
 
             # throws Exception
@@ -84,7 +87,7 @@ init -100 python in org.allbinary.logic.system.hardware.linux:
                     self.init(lineNumberReader, filePath)
                 except Exception as e:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OS):
-                        self.logUtil.put("Hardware Data: " + str(self), self, self.commonStrings.CONSTRUCTOR, e)
+                        self.logUtil.put("Hardware Data: " + (_js if (_js := str(self)) is not None else "null"), self, self.commonStrings.CONSTRUCTOR, e)
                     raise e
 
 
@@ -286,6 +289,10 @@ init -100 python in org.allbinary.logic.system.hardware.linux:
         # from org.allbinary.string.CommonStrings import CommonStrings
         # from org.allbinary.util.ABHashtable import ABHashtable
         # from org.allbinary.util.BasicArrayList import BasicArrayList
+
+        # java.lang classes the module uses (Cython resolves module names when it compiles)
+        jr_publish("org.allbinary.logic.system.hardware.linux.LinuxHardware", locals())
+        from java.io.FileReader import FileReader
         return locals()
 
     jr_module("org.allbinary.logic.system.hardware.linux.LinuxHardware", _jdefine_LinuxHardware)

@@ -22,6 +22,8 @@ init -100 python in org.allbinary.game.resource:
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import lazy_static
         from org.allbinary.game.resource.FeaturedResourceFactory import FeaturedResourceFactory
 
@@ -59,7 +61,7 @@ init -100 python in org.allbinary.game.resource:
                     featureInterface: ResourceRelativeRelationshipFactoryInterface = featureReleaseList.objectArray[index]
                     if java_predicate(featureInterface, "isFeature"):
                         list_: BasicArrayList = featureInterface.getResourceRelativeRelationshipList(resource)
-                        if list_ != self.basicArrayListUtil.getImmutableInstance():
+                        if list_ is not self.basicArrayListUtil.getImmutableInstance():
                             return self.duplicate(list_, layer)
                 raise Exception(str(StringMaker().append("Not available for current feature selection or Resource: ").append(resource)))
 

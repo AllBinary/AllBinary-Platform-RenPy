@@ -20,6 +20,9 @@ init -100 python in org.allbinary.logic.communication.sql:
 
     def _jdefine_AbSqlTableUtil():
 
+        from java.lang.JavaMonitor import java_monitor, java_wait
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         import threading
         from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -32,6 +35,7 @@ init -100 python in org.allbinary.logic.communication.sql:
                 from org.allbinary.logic.string.StringUtil import StringUtil
                 from org.allbinary.string.CommonSeps import CommonSeps
                 from org.allbinary.string.CommonStrings import CommonStrings
+                self.lockObject: object = object()
                 self.TABLE_LABEL: str = "Table: "
                 self.stringUtil: StringUtil = StringUtil.getInstance()
                 self.commonStrings: CommonStrings = CommonStrings.getInstance()
@@ -48,27 +52,21 @@ init -100 python in org.allbinary.logic.communication.sql:
 
 
             def backupTable(self, abSqlTable: AbSqlTable) -> str:
-                with self._lock:
-                    return __class__.__dict__["_backupTable_unlocked"].__get__(self, __class__)(abSqlTable)
-
-            def _backupTable_unlocked(self, abSqlTable: AbSqlTable) -> str:
-                tableName: str = abSqlTable.getTableName()
-                return self.TABLE_LABEL + tableName + " Backup Failed"
+                with java_monitor(self.lockObject):
+                    tableName: str = abSqlTable.getTableName()
+                    return (self.TABLE_LABEL if self.TABLE_LABEL is not None else "null") + (tableName if tableName is not None else "null") + " Backup Failed"
 
 
             def restoreTable(self, abSqlTable: AbSqlTable, portion: Portion) -> str:
-                with self._lock:
-                    return __class__.__dict__["_restoreTable_unlocked"].__get__(self, __class__)(abSqlTable, portion)
-
-            def _restoreTable_unlocked(self, abSqlTable: AbSqlTable, portion: Portion) -> str:
                 from org.allbinary.business.installer.Portion import Portion
                 from org.allbinary.logic.string.StringMaker import StringMaker
-                tableName: str = abSqlTable.getTableName()
-                stringBuffer: StringMaker = StringMaker()
-                stringBuffer.append(self.TABLE_LABEL)
-                stringBuffer.append(tableName)
-                stringBuffer.append(" Restoration Failed")
-                return str(stringBuffer)
+                with java_monitor(self.lockObject):
+                    tableName: str = abSqlTable.getTableName()
+                    stringBuffer: StringMaker = StringMaker()
+                    stringBuffer.append(self.TABLE_LABEL)
+                    stringBuffer.append(tableName)
+                    stringBuffer.append(" Restoration Failed")
+                    return str(stringBuffer)
         # from org.allbinary.business.installer.Portion import Portion
         # from org.allbinary.logic.string.StringMaker import StringMaker
         # from org.allbinary.logic.string.StringUtil import StringUtil

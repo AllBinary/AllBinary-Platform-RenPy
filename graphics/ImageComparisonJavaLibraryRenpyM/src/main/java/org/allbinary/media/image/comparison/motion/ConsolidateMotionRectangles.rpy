@@ -21,6 +21,7 @@ init -100 python in org.allbinary.media.image.comparison.motion:
     def _jdefine_ConsolidateMotionRectangles():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.media.image.comparison.motion.MotionRectangles import MotionRectangles
 
 
@@ -57,7 +58,8 @@ init -100 python in org.allbinary.media.image.comparison.motion:
                 size: int = vector.size()
                 for index in range(0, size):
                     motionRectangle: MotionRectangle = vector.get(index)
-                    for i in range(index + 1, vector.size()):
+                    i = (_jw if (_jw := index + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                    while i < vector.size():
                         motionRectangle2: MotionRectangle = vector.get(i)
                         rectangle: Rectangle = motionRectangle.getRectangle()
                         rectangle2: Rectangle = motionRectangle2.getRectangle()
@@ -67,6 +69,7 @@ init -100 python in org.allbinary.media.image.comparison.motion:
                         bottomY: int = rectangle2.y + rectangle2.height
                         if rectangle.x <= rectangle2.x and rectangle.y <= rectangle2.y and x2 >= rightX and y2 >= bottomY:
                             removeVector.add(motionRectangle2)
+                        i += 1
                 self.remove(removeVector)
 
 

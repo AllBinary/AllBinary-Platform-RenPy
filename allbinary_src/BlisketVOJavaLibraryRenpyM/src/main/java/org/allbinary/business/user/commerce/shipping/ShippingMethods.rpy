@@ -20,6 +20,7 @@ init -100 python in org.allbinary.business.user.commerce.shipping:
 
     def _jdefine_ShippingMethods():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from org.allbinary.business.user.commerce.shipping.ShippingMethodsInterface import ShippingMethodsInterface
 
 
@@ -58,9 +59,9 @@ init -100 python in org.allbinary.business.user.commerce.shipping:
                 size: int = self.shippingVector.size()
                 for index in range(0, size):
                     shipping = self.shippingVector.get(index)
-                    if ((name > shipping.getName()) - (name < shipping.getName())) == 0:
+                    if java_compare_to(name, shipping.getName()) == 0:
                         return shipping
-                error: str = "Error Finding Shipping: " + name
+                error: str = "Error Finding Shipping: " + (name if name is not None else "null")
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SHIPPINGERROR):
                     self.logUtil.putF(self.commonStrings.EXCEPTION, self, "getShippingInterface(String name)")
                 raise Exception(error)

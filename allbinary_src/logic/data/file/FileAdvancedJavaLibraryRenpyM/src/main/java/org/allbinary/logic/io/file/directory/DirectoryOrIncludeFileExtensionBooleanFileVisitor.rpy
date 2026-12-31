@@ -23,6 +23,8 @@ init -100 python in org.allbinary.logic.io.file.directory:
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
         from org.allbinary.logic.io.file.visitor.IncludeFileExtensionsBooleanFileVisitor import IncludeFileExtensionsBooleanFileVisitor
 
 
@@ -61,7 +63,7 @@ init -100 python in org.allbinary.logic.io.file.directory:
                 from org.allbinary.logic.io.file.AbFile import AbFile
                 if java_predicate(file, "isDirectory"):
                     return True
-                if self.includesString is None or file.getAbsolutePath().indexOf(self.includesString) >= 0:
+                if self.includesString is None or file.getAbsolutePath().find(self.includesString) >= 0:
                     return java_super_call(super(), "visit", file)
                 else:
                     return False

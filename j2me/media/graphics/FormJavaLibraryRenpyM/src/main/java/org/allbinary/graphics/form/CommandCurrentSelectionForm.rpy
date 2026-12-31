@@ -16,13 +16,15 @@
 # Ren'Py script: the Python module of the Java class (Python XSL), defined by allbinary_renpy the first time it is imported
 init -100 python in org.allbinary.graphics.form:
     from __future__ import annotations
-    from allbinary_renpy import jr_module
+    from allbinary_renpy import jr_module, jr_publish
 
     def _jdefine_CommandCurrentSelectionForm():
 
         from java.lang.JavaRuntimeStatic import java_super_call
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
         from java.lang.JavaRuntimeStatic import java_predicate
+        from java.lang.JavaRuntimeStatic import java_divide
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
         from org.allbinary.graphics.form.ScrollCurrentSelectionForm import ScrollCurrentSelectionForm
@@ -30,14 +32,32 @@ init -100 python in org.allbinary.graphics.form:
 
         @java_inherited_overloads
         class CommandCurrentSelectionForm(*java_bases(ScrollCurrentSelectionForm, UpdateMyFontInterface)):
+            BUTTON_GAP: int = 3
             def _java_defaults(self):
+                vars(self).setdefault("commandFormColors", None)
                 vars(self).setdefault("selectedAnimationArray", None)
                 vars(self).setdefault("unSelectedAnimationArray", None)
 
             def _init_fields(self) -> None:
                 from org.allbinary.animation.Animation import Animation
+                self.commandFormColors: CommandFormColors = CommandFormColors.getInstance()
                 self.selectedAnimationArray: list[Animation] = [None] * (16)
                 self.unSelectedAnimationArray: list[Animation] = [None] * (16)
+
+
+            def centeredLeft(self, width: int) -> int:
+                return java_divide((self.rectangle.getMaxX() - width), 2)
+
+
+            def getXVerticalForm(self, index: int, item: ABCustomItem, dx: int, dy: int) -> int:
+                from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
+                buttonWidth: int = item.getMinimumWidth() + self.border - CommandCurrentSelectionForm.BUTTON_GAP
+                return (_jw if (_jw := self.centeredLeft(buttonWidth) - dx + self.halfBorder + CommandCurrentSelectionForm.BUTTON_GAP) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+
+
+            def getSelectedIndexForPointVerticalDx(self, index: int, item: ABCustomItem, dx: int, dy: int) -> int:
+                from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
+                return self.centeredLeft(item.getMinimumWidth() + self.border)
 
 
             def __init__(self, title: str, items: list[ABCustomItem], border: int, moveForSmallScreen: bool, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor) -> None:
@@ -62,17 +82,17 @@ init -100 python in org.allbinary.graphics.form:
                 from org.allbinary.animation.NullAnimationFactory import NullAnimationFactory
                 nullAnimation: Animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
                 index = len(self.selectedAnimationArray)
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     self.selectedAnimationArray[index] = nullAnimation
                 index = len(self.unSelectedAnimationArray)
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     self.unSelectedAnimationArray[index] = nullAnimation
 
 
             def addAll(self, items: list[ABCustomItem]) -> None:
                 from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
                 index = len(items)
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     self.addAt(index, items[index])
 
 
@@ -88,26 +108,26 @@ init -100 python in org.allbinary.graphics.form:
                 selectedButtonColor: BasicColor = basicColorFactory.TRANSPARENT_RED
                 width: int = item.getMinimumWidth()
                 height: int = item.getMinimumHeight()
-                adjustedBorder: int = 3
-                offset: int = -self.halfBorder + adjustedBorder
-                rectWidth: int = width + self.border - adjustedBorder
-                rectHeight: int = height + self.border - adjustedBorder
+                adjustedBorder: int = CommandCurrentSelectionForm.BUTTON_GAP
+                offset: int = (_jw if (_jw := -(_jw if (_jw := self.halfBorder + adjustedBorder) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                rectWidth: int = (_jw if (_jw := width + self.border - adjustedBorder) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                rectHeight: int = (_jw if (_jw := height + self.border - adjustedBorder) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 if java_predicate(J2MEUtil, "isJ2ME") or java_predicate(J2MEUtil, "isHTML"):
-                    self.selectedAnimationArray[index] = RectangleAdjustedAnimation(rectWidth, rectHeight, offset, offset, selectedButtonColor)
+                    self.selectedAnimationArray.__setitem__(index, RectangleAdjustedAnimation(rectWidth, rectHeight, offset, offset, selectedButtonColor))
                 else:
-                    self.selectedAnimationArray[index] = RectangleFilledAdjustedAnimation(rectWidth, rectHeight, offset, offset, selectedButtonColor)
+                    self.selectedAnimationArray.__setitem__(index, RectangleFilledAdjustedAnimation(rectWidth, rectHeight, offset, offset, selectedButtonColor))
                 adjustedBorder = 4
                 if java_predicate(J2MEUtil, "isJ2ME") or java_predicate(J2MEUtil, "isHTML"):
-                    self.unSelectedAnimationArray[index] = RectangleAdjustedAnimation(rectWidth, rectHeight, offset, offset, buttonColor)
+                    self.unSelectedAnimationArray.__setitem__(index, RectangleAdjustedAnimation(rectWidth, rectHeight, offset, offset, buttonColor))
                 else:
-                    self.unSelectedAnimationArray[index] = RectangleFilledAdjustedAnimation(rectWidth, rectHeight, offset, offset, buttonColor)
+                    self.unSelectedAnimationArray.__setitem__(index, RectangleFilledAdjustedAnimation(rectWidth, rectHeight, offset, offset, buttonColor))
 
 
             def updateAll(self, graphics: Graphics, items: list[ABCustomItem]) -> None:
                 from javax.microedition.lcdui.Graphics import Graphics
                 from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
                 index = len(items)
-                while (index := index - 1) >= 0:
+                while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
                     items[index].preMeasurement(graphics)
                     self.updateAt(index, items[index])
 
@@ -124,10 +144,10 @@ init -100 python in org.allbinary.graphics.form:
                 selectedButtonColor: BasicColor = basicColorFactory.TRANSPARENT_RED
                 width: int = item.getMinimumWidth()
                 height: int = item.getMinimumHeight()
-                adjustedBorder: int = 3
-                offset: int = -self.halfBorder + adjustedBorder
-                rectWidth: int = width + self.border - adjustedBorder
-                rectHeight: int = height + self.border - adjustedBorder
+                adjustedBorder: int = CommandCurrentSelectionForm.BUTTON_GAP
+                offset: int = (_jw if (_jw := -(_jw if (_jw := self.halfBorder + adjustedBorder) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                rectWidth: int = (_jw if (_jw := width + self.border - adjustedBorder) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                rectHeight: int = (_jw if (_jw := height + self.border - adjustedBorder) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 if java_predicate(J2MEUtil, "isJ2ME") or java_predicate(J2MEUtil, "isHTML"):
                     rectangleAdjustedAnimation: RectangleAdjustedAnimation = self.selectedAnimationArray[index]
                     rectangleAdjustedAnimation.setWidth(rectWidth)
@@ -200,9 +220,27 @@ init -100 python in org.allbinary.graphics.form:
 
 
             # throws Exception
+            def paintButton(self, graphics: Graphics, index: int, item: ABCustomItem, x: int, y: int, buttonBasicColor: BasicColor) -> int:
+                from javax.microedition.lcdui.Graphics import Graphics
+                from org.allbinary.graphics.color.BasicColor import BasicColor
+                from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
+                offset: int = (_jw if (_jw := self.halfBorder + CommandCurrentSelectionForm.BUTTON_GAP) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                width: int = item.getMinimumWidth() + self.border - CommandCurrentSelectionForm.BUTTON_GAP
+                height: int = item.getMinimumHeight() + self.border - CommandCurrentSelectionForm.BUTTON_GAP
+                graphics.setColor(int(buttonBasicColor))
+                graphics.fillRect((_jw if (_jw := x - offset) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if (_jw := y - offset) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), width, height)
+                graphics.setColor(int(self.commandFormColors.getTextBasicColor()))
+                graphics.drawRect((_jw if (_jw := x - offset) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if (_jw := y - offset) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), width, height)
+                item.paintUnselected(graphics, (_jw if (_jw := x - offset) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + ((width - graphics.getFont().stringWidth(item.getLabel())) >> 1), (_jw if (_jw := y - offset) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + ((height - item.getMinimumHeight()) >> 1))
+                return self.scrollSelectionFormFormTypeItemIndexPaintable.paint(graphics, index, item, x, y)
+
+
+            # throws Exception
             def paintItem(self, graphics: Graphics, index: int, item: ABCustomItem, x: int, y: int) -> int:
                 from javax.microedition.lcdui.Graphics import Graphics
                 from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
+                if java_predicate(self.commandFormColors, "isSet"):
+                    return self.paintButton(graphics, index, item, x, y, self.commandFormColors.getSelectedButtonBasicColor())
                 self.selectedAnimationArray[index].paintXY(graphics, x, y)
                 return java_super_call(super(), "paintItem", graphics, index, item, x, y)
 
@@ -211,6 +249,8 @@ init -100 python in org.allbinary.graphics.form:
             def paintUnselectedItem(self, graphics: Graphics, index: int, item: ABCustomItem, x: int, y: int) -> int:
                 from javax.microedition.lcdui.Graphics import Graphics
                 from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
+                if java_predicate(self.commandFormColors, "isSet"):
+                    return self.paintButton(graphics, index, item, x, y, self.commandFormColors.getButtonBasicColor())
                 self.unSelectedAnimationArray[index].paintXY(graphics, x, y)
                 return java_super_call(super(), "paintUnselectedItem", graphics, index, item, x, y)
         # from javax.microedition.lcdui.Command import Command
@@ -224,6 +264,8 @@ init -100 python in org.allbinary.graphics.form:
         # from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
         # from org.allbinary.graphics.form.item.CommandTextItem import CommandTextItem
         # from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
+        jr_publish("org.allbinary.graphics.form.CommandCurrentSelectionForm", locals())
+        from org.allbinary.graphics.form.CommandFormColors import CommandFormColors
         return locals()
 
     jr_module("org.allbinary.graphics.form.CommandCurrentSelectionForm", _jdefine_CommandCurrentSelectionForm)

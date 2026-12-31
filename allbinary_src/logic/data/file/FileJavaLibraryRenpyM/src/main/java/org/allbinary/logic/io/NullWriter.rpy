@@ -21,6 +21,7 @@ init -100 python in org.allbinary.logic.io:
     def _jdefine_NullWriter():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
         from java.io.Writer import Writer
 
@@ -59,10 +60,10 @@ init -100 python in org.allbinary.logic.io:
             def write(self, *args):
                 if len(args) == 1 and True and isinstance(args[0], int) and not isinstance(args[0], bool):
                     return __class__.__dict__["write_j1_1"].__get__(self, __class__)(*args)
-                if len(args) == 3 and True and (args[0] is None or isinstance(args[0], list)) and isinstance(args[1], int) and not isinstance(args[1], bool) and isinstance(args[2], int) and not isinstance(args[2], bool):
-                    return __class__.__dict__["write_j3_1"].__get__(self, __class__)(*args)
                 if len(args) == 1:
                     return __class__.__dict__["write_j1_2"].__get__(self, __class__)(*args)
+                if len(args) == 3 and True and (args[0] is None or (isinstance(args[0], list) and (len(args[0]) == 0 or isinstance(args[0][0], str)))) and isinstance(args[1], int) and not isinstance(args[1], bool) and isinstance(args[2], int) and not isinstance(args[2], bool):
+                    return __class__.__dict__["write_j3_1"].__get__(self, __class__)(*args)
                 if len(args) == 3:
                     return __class__.__dict__["write_j3_2"].__get__(self, __class__)(*args)
                 implementation = __class__.__dict__.get("write_j" + str(len(args)))

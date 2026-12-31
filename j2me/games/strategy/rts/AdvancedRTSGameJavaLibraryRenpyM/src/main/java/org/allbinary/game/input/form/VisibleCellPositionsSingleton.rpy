@@ -20,6 +20,7 @@ init -100 python in org.allbinary.game.input.form:
 
     def _jdefine_VisibleCellPositionsSingleton():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.game.layer.building.event.BuildingEventListenerInterface import BuildingEventListenerInterface
@@ -88,7 +89,7 @@ init -100 python in org.allbinary.game.input.form:
             def addStationaryCellPositions(self, list_: BasicArrayList) -> None:
                 from org.allbinary.util.BasicArrayList import BasicArrayList
                 from org.allbinary.graphics.CellPosition import CellPosition
-                for index in range(list_.size() - 1, 0 - 1, -1):
+                for index in range((_jw if (_jw := list_.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                     cellPosition: CellPosition = list_.get(index)
                     self.stationaryVisibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()] += 1
 
@@ -96,7 +97,7 @@ init -100 python in org.allbinary.game.input.form:
             def removeStationaryCellPositions(self, list_: BasicArrayList) -> None:
                 from org.allbinary.util.BasicArrayList import BasicArrayList
                 from org.allbinary.graphics.CellPosition import CellPosition
-                for index in range(list_.size() - 1, 0 - 1, -1):
+                for index in range((_jw if (_jw := list_.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                     cellPosition: CellPosition = list_.get(index)
                     self.stationaryVisibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()] -= 1
 
@@ -106,10 +107,10 @@ init -100 python in org.allbinary.game.input.form:
                     temp: list[list[int]] = self.currentlyVisibleCellPositions
                     self.currentlyVisibleCellPositions = self.visibleCellPositions
                     self.visibleCellPositions = temp
-                    for index in range(len(self.visibleCellPositions) - 1, 0 - 1, -1):
-                        for index2 in range(len(self.visibleCellPositions[0]) - 1, 0 - 1, -1):
+                    for index in range((_jw if (_jw := len(self.visibleCellPositions) - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
+                        for index2 in range((_jw if (_jw := len(self.visibleCellPositions[0]) - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                             self.visibleCellPositions[index][index2] = self.stationaryVisibleCellPositions[index][index2]
-                self.currentIndex += 1
+                self.currentIndex = self.currentIndex + 1 if self.currentIndex != 2147483647 else -2147483648
                 if self.currentIndex > 10:
                     self.currentIndex = 0
 
@@ -124,7 +125,7 @@ init -100 python in org.allbinary.game.input.form:
             def addCellPositions(self, list_: BasicArrayList) -> None:
                 from org.allbinary.util.BasicArrayList import BasicArrayList
                 from org.allbinary.graphics.CellPosition import CellPosition
-                for index in range(list_.size() - 1, 0 - 1, -1):
+                for index in range((_jw if (_jw := list_.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                     cellPosition: CellPosition = list_.get(index)
                     self.visibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()] += 1
 

@@ -21,6 +21,8 @@ init -100 python in org.allbinary.logic.visual.transform.template.customizer.bod
     def _jdefine_GenericBodyValidation():
 
         from java.lang.JavaRuntimeStatic import java_inherited_overloads
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+        from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
         from java.lang.JavaRuntimeStatic import java_bases
         from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
         from org.allbinary.logic.control.validate.Validation import Validation
@@ -104,7 +106,7 @@ init -100 python in org.allbinary.logic.visual.transform.template.customizer.bod
                     if not (StringValidationUtil.getInstance().isValidNotRequired(self.body, BodyData.getInstance().MIN, AbSqlData.MAXBLOB)):
                         isValid = False
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                        self.logUtil.putF("BodyValidation: " + str(isValid), self, self.commonStrings.IS_VALID)
+                        self.logUtil.putF("BodyValidation: " + java_str(isValid), self, self.commonStrings.IS_VALID)
                     return isValid
                 except Exception as e:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
@@ -122,9 +124,9 @@ init -100 python in org.allbinary.logic.visual.transform.template.customizer.bod
                     stringBuffer: StringMaker = StringMaker()
                     if True:
                         stringBuffer.append("Error: Data submitted is < ")
-                        stringBuffer.appendint(int(BodyData.getInstance().MIN))
+                        stringBuffer.appendint(BodyData.getInstance().MIN)
                         stringBuffer.append(" or > ")
-                        stringBuffer.appendint(int(AbSqlData.MAXBLOB))
+                        stringBuffer.appendint(AbSqlData.MAXBLOB)
                     return str(stringBuffer)
                 except Exception as e:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
@@ -149,7 +151,7 @@ init -100 python in org.allbinary.logic.visual.transform.template.customizer.bod
                 from org.allbinary.data.tree.dom.ModDomHelper import ModDomHelper
                 from org.w3c.dom.Document import Document
                 from org.w3c.dom.Node import Node
-                node: Node = ModDomHelper.createNameValueNodes(document, BodyData.getInstance().NAME, self.body)
+                node: Node = getattr(ModDomHelper, "createNameValueNodes_j3_1", ModDomHelper.createNameValueNodes)(document, BodyData.getInstance().NAME, self.body)
                 return node
         # from java.util.HashMap import HashMap
         # from org.allbinary.data.tree.dom.DomData import DomData

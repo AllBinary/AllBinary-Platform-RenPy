@@ -20,6 +20,7 @@ init -100 python in org.allbinary.graphics.color:
 
     def _jdefine_SmallBasicColorCacheFactory():
 
+        from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
         from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -44,8 +45,8 @@ init -100 python in org.allbinary.graphics.color:
 
             def add(self, basicDefaultColor: BasicColor) -> None:
                 self.BASIC_COLOR_ARRAY[self.colorIndex] = basicDefaultColor
-                self.INDEX_TO_COLOR[self.colorIndex] = int(basicDefaultColor)
-                self.colorIndex += 1
+                self.INDEX_TO_COLOR.__setitem__(self.colorIndex, int(basicDefaultColor))
+                self.colorIndex = self.colorIndex + 1 if self.colorIndex != 2147483647 else -2147483648
 
 
             def getAndOrCreate(self, colorAsInt: int) -> BasicColor:
@@ -55,7 +56,7 @@ init -100 python in org.allbinary.graphics.color:
                 for index in range(0, self.SIZE):
                     if self.INDEX_TO_COLOR[index] == colorAsInt:
                         return self.BASIC_COLOR_ARRAY[index]
-                ALPHA_MASK: int = 0xFF000000
+                ALPHA_MASK: int = (0xFF000000 - 0x100000000)
                 basicColor = BasicColorFactory.getInstance().createInstanceAN(colorAsInt & ALPHA_MASK, colorAsInt & 0x00FFFFFF, StringUtil.getInstance().EMPTY_STRING)
                 self.add(basicColor)
                 return basicColor
